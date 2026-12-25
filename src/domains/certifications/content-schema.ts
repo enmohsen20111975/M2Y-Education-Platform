@@ -39,15 +39,92 @@ export const keyPointsBlockSchema = z.object({
   items: z.array(z.string().min(1)).min(3),
 });
 
+// ─── Teacher-grade pedagogical blocks (UX-1, additive & backward-compatible) ───
+
+export const formulaVariableSchema = z.object({
+  symbol: z.string().min(1),
+  meaning: z.string().min(1),
+  unit: z.string().min(1).optional(),
+});
+
+export const formulaBlockSchema = z.object({
+  type: z.literal("formula"),
+  title: z.string().min(1).optional(),
+  latex: z.string().min(1),
+  variables: z.array(formulaVariableSchema).optional(),
+  note: z.string().min(1).optional(),
+});
+
+export const workedExampleStepSchema = z.object({
+  label: z.string().min(1),
+  detail: z.string().min(1),
+  math: z.string().min(1).optional(),
+});
+
+export const workedExampleBlockSchema = z.object({
+  type: z.literal("worked-example"),
+  title: z.string().min(1),
+  given: z.array(z.string().min(1)).min(1),
+  steps: z.array(workedExampleStepSchema).min(1),
+  result: z.string().min(1),
+  teacherNote: z.string().min(1).optional(),
+});
+
+export const mindMapBranchSchema = z.object({
+  label: z.string().min(1),
+  color: z.enum(["emerald", "blue", "amber", "violet", "rose"]).optional(),
+  children: z.array(z.string().min(1)),
+});
+
+export const mindMapBlockSchema = z.object({
+  type: z.literal("mind-map"),
+  title: z.string().min(1),
+  root: z.string().min(1),
+  branches: z.array(mindMapBranchSchema).min(1),
+});
+
+export const diagramNodeSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  detail: z.string().min(1).optional(),
+});
+
+export const diagramBlockSchema = z.object({
+  type: z.literal("diagram"),
+  title: z.string().min(1),
+  caption: z.string().min(1).optional(),
+  variant: z.enum(["flow", "comparison", "hierarchy", "cycle"]),
+  nodes: z.array(diagramNodeSchema).min(2),
+});
+
+export const examTipBlockSchema = z.object({
+  type: z.literal("exam-tip"),
+  title: z.string().min(1).optional(),
+  tip: z.string().min(1),
+  commonMistake: z.string().min(1).optional(),
+});
+
 export const lessonBlockSchema = z.discriminatedUnion("type", [
   headingBlockSchema,
   paragraphBlockSchema,
   listBlockSchema,
   calloutBlockSchema,
   keyPointsBlockSchema,
+  formulaBlockSchema,
+  workedExampleBlockSchema,
+  mindMapBlockSchema,
+  diagramBlockSchema,
+  examTipBlockSchema,
 ]);
 
 export type LessonBlock = z.infer<typeof lessonBlockSchema>;
+
+// Convenience aliases for the UX-1 pedagogical block payloads.
+export type FormulaBlockContent = z.infer<typeof formulaBlockSchema>;
+export type WorkedExampleBlockContent = z.infer<typeof workedExampleBlockSchema>;
+export type MindMapBlockContent = z.infer<typeof mindMapBlockSchema>;
+export type DiagramBlockContent = z.infer<typeof diagramBlockSchema>;
+export type ExamTipBlockContent = z.infer<typeof examTipBlockSchema>;
 
 // ─────────────────────────── Lessons ───────────────────────────
 
