@@ -178,7 +178,7 @@ describe("sitemap", () => {
   it("covers /engineering plus every canonical calculator from the registry", () => {
     const list = paths();
     expect(list).toContain("/engineering");
-    expect(CALCULATORS).toHaveLength(8);
+    expect(CALCULATORS).toHaveLength(20);
     for (const calculator of CALCULATORS) {
       expect(list).toContain(`/engineering/${calculator.slug}`);
     }

@@ -108,6 +108,8 @@ export const DISCIPLINE_LABELS_AR: Record<Discipline, string> = {
   electrical: "كهربائية",
   mechanical: "ميكانيكية",
   hydraulic: "هيدروليكية",
+  civil: "مدنية / إنشائية",
+  hvac: "تكييف وتهوية",
   reliability: "اعتمادية وصيانة",
 };
 
@@ -116,6 +118,8 @@ export const DISCIPLINE_FILTERS: Array<{ value: Discipline | "all"; labelAr: str
   { value: "electrical", labelAr: DISCIPLINE_LABELS_AR.electrical },
   { value: "mechanical", labelAr: DISCIPLINE_LABELS_AR.mechanical },
   { value: "hydraulic", labelAr: DISCIPLINE_LABELS_AR.hydraulic },
+  { value: "civil", labelAr: DISCIPLINE_LABELS_AR.civil },
+  { value: "hvac", labelAr: DISCIPLINE_LABELS_AR.hvac },
   { value: "reliability", labelAr: DISCIPLINE_LABELS_AR.reliability },
 ];
 

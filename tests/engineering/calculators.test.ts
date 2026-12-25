@@ -15,13 +15,15 @@ import type { CalculatorDefinition } from "@/domains/engineering/calculators/cor
  */
 
 describe("canonical registry invariants", () => {
-  it("exposes exactly 8 unique slugs across the 4 disciplines", () => {
+  it("exposes exactly 20 unique slugs across the 6 disciplines (Wave C3)", () => {
     const slugs = CALCULATORS.map((definition) => definition.slug);
     expect(new Set(slugs).size).toBe(CALCULATORS.length);
-    expect(CALCULATORS.length).toBe(8);
-    expect(listCalculatorsByDiscipline("electrical").length).toBe(2);
-    expect(listCalculatorsByDiscipline("mechanical").length).toBe(2);
-    expect(listCalculatorsByDiscipline("hydraulic").length).toBe(2);
+    expect(CALCULATORS.length).toBe(20);
+    expect(listCalculatorsByDiscipline("electrical").length).toBe(5);
+    expect(listCalculatorsByDiscipline("mechanical").length).toBe(5);
+    expect(listCalculatorsByDiscipline("hydraulic").length).toBe(4);
+    expect(listCalculatorsByDiscipline("civil").length).toBe(2);
+    expect(listCalculatorsByDiscipline("hvac").length).toBe(2);
     expect(listCalculatorsByDiscipline("reliability").length).toBe(2);
   });
 
@@ -41,7 +43,7 @@ describe("canonical registry invariants", () => {
   });
 });
 
-describe("all 8 calculators pass measured reference examples through the runner", () => {
+describe("all 20 calculators pass measured reference examples through the runner", () => {
   for (const definition of CALCULATORS) {
     describe(`${definition.slug} (${definition.discipline})`, () => {
       definition.referenceExamples.forEach((example, exampleIndex) => {

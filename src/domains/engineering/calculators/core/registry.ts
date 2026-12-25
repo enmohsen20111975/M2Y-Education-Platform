@@ -6,10 +6,22 @@ import type {
 } from "./types";
 import { threePhasePower } from "../electrical/three-phase-power";
 import { voltageDrop } from "../electrical/voltage-drop";
+import { transformerSizing } from "../electrical/transformer-sizing";
+import { powerFactorCorrection } from "../electrical/power-factor-correction";
+import { cableFaultCurrent } from "../electrical/cable-fault-current";
 import { shaftTorquePower } from "../mechanical/shaft-torque-power";
 import { pumpPower } from "../mechanical/pump-power";
+import { beltPulleyDrive } from "../mechanical/belt-pulley-drive";
+import { gearTrain } from "../mechanical/gear-train";
+import { bearingL10Life } from "../mechanical/bearing-l10-life";
 import { pipeHeadLoss } from "../hydraulic/pipe-head-loss";
 import { hydraulicCylinder } from "../hydraulic/hydraulic-cylinder";
+import { orificeFlow } from "../hydraulic/orifice-flow";
+import { pumpNpsha } from "../hydraulic/pump-npsha";
+import { rcBeamBending } from "../civil/rc-beam-bending";
+import { concreteMixVolume } from "../civil/concrete-mix-volume";
+import { coolingLoad } from "../hvac/cooling-load";
+import { ductSizing } from "../hvac/duct-sizing";
 import { oeeCalculator } from "../reliability/oee-calculator";
 import { mtbfReliability } from "../reliability/mtbf-reliability";
 
@@ -23,10 +35,22 @@ import { mtbfReliability } from "../reliability/mtbf-reliability";
 const CALCULATOR_LIST: readonly CalculatorDefinition[] = [
   threePhasePower,
   voltageDrop,
+  transformerSizing,
+  powerFactorCorrection,
+  cableFaultCurrent,
   shaftTorquePower,
   pumpPower,
+  beltPulleyDrive,
+  gearTrain,
+  bearingL10Life,
   pipeHeadLoss,
   hydraulicCylinder,
+  orificeFlow,
+  pumpNpsha,
+  rcBeamBending,
+  concreteMixVolume,
+  coolingLoad,
+  ductSizing,
   oeeCalculator,
   mtbfReliability,
 ];
