@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { ContentCache, type ContentCacheStats } from "@/core/cache/content-cache";
 import {
   manifestSchema,
   pillarContentSchema,
@@ -15,6 +16,8 @@ import {
  * Lesson/Exam/Question) and learner state (progress/attempts/access).
  * Loading validates every file through the canonical content schema — an
  * invalid file stops the seed/API loudly instead of serving broken content.
+ * Validated packs live in the shared bounded LRU ContentCache so heavy
+ * concurrent traffic never repeats the disk reads (Wave W9).
  */
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "certifications", "cmrp");
@@ -25,7 +28,10 @@ export interface CmrpContentLoaded {
   pillars: PillarContent[];
 }
 
-let cache: CmrpContentLoaded | null = null;
+const contentCache = new ContentCache<CmrpContentLoaded>({
+  name: "cmrp-content",
+  maxEntries: 2,
+});
 
 function readJsonFile(filePath: string, label: string): unknown {
   if (!fs.existsSync(filePath)) {
@@ -60,17 +66,19 @@ function loadCmrpContentLoaded(): CmrpContentLoaded {
   return { manifest, pillars };
 }
 
-/** Loads and validates all CMRP content (cached per process). */
+/** Loads and validates all CMRP content (served through the ContentCache). */
 export function loadCmrpContent(): CmrpContentLoaded {
-  if (!cache) {
-    cache = loadCmrpContentLoaded();
-  }
-  return cache;
+  return contentCache.getOrLoad("cmrp", loadCmrpContentLoaded);
 }
 
 /** Test-only escape hatch so validation changes are picked up. */
 export function resetCmrpContentCacheForTests(): void {
-  cache = null;
+  contentCache.clear();
+}
+
+/** Observable cache diagnostics (bounded size / TTL / hit rate) for tests & ops. */
+export function cmrpContentCacheStats(): ContentCacheStats {
+  return contentCache.stats();
 }
 
 // ─────────────────────────── Derived lookups ───────────────────────────
