@@ -4,9 +4,10 @@ import * as React from "react";
 import type { PillarBreakdownEntry, QuizReviewRow } from "@/lib/quiz-helpers";
 import { StatusBanner } from "@/components/shared/status-banner";
 import { Button } from "@/components/ui/button";
-import { QuestionCard } from "@/components/shared/quiz/question-card";
+import { MathText } from "@/components/shared/lesson/math-text";
+import { RichQuestionCard } from "@/components/shared/lesson/rich-question-card";
 import { QuestionNavigator } from "@/components/shared/quiz/question-navigator";
-import { QuizResults } from "@/components/shared/quiz/quiz-results";
+import { RichQuizResults } from "@/components/shared/lesson/rich-quiz-results";
 import { QuizTimer } from "@/components/shared/quiz/quiz-timer";
 import { useLocale } from "@/components/shared/shell/locale-provider";
 
@@ -146,7 +147,7 @@ export function QuizRunner({
   if (mode === "results" && result) {
     return (
       <section className="space-y-6">
-        <QuizResults result={result} labels={resultsLabels} />
+        <RichQuizResults result={result} labels={resultsLabels} />
         {onRetake ? (
           <div className="flex flex-wrap items-center gap-2">
             <Button type="button" variant="outline" onClick={handleRetake}>
@@ -168,8 +169,14 @@ export function QuizRunner({
   return (
     <section className="space-y-6">
       <header className="space-y-3">
-        <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
-        {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
+        <h1 className="text-2xl font-bold sm:text-3xl">
+          <MathText>{title}</MathText>
+        </h1>
+        {description ? (
+          <p className="text-sm text-muted-foreground">
+            <MathText>{description}</MathText>
+          </p>
+        ) : null}
         {secondsLeft !== null ? (
           <div className="flex flex-wrap items-center gap-3">
             <QuizTimer secondsLeft={secondsLeft} label={timeLabel} />
@@ -188,7 +195,7 @@ export function QuizRunner({
       />
 
       {currentQuestion ? (
-        <QuestionCard
+        <RichQuestionCard
           index={currentIndex}
           total={questions.length}
           inputName={`question-${currentQuestion.id}`}
