@@ -177,3 +177,66 @@ describe("practice helpers — explicit empty start, honest counting", () => {
     expect(unitCounts(SAMPLE_UNIT)).toEqual({ lessons: 1, practice: 2 });
   });
 });
+
+describe("schoolLessonToBlocks — rich textbook order (HARVEST-SCHOOL-MASTER)", () => {
+  const RICH_LESSON: Lesson = {
+    ...SAMPLE_LESSON,
+    analogyAr: "القانون العام زي آلة تعبئة آلية: تدخل المعاملات وتخرج الجذور — والمميز هو مفتاح تحديد شكل العبوة.",
+    deepExplanationAr: [
+      "الفقرة الأولى من الشرح المعمق تشرح اشتقاق الفكرة من إكمال المربع خطوة بخطوة.",
+      "الفقرة الثانية تفسر معنى المميز Δ في تحديد طبيعة الجذور وربطها بالرسم البياني.",
+    ],
+    blocks: [{ type: "exam-tip", tip: "في أسئلة المميز اكتب قيم a و b و c بإشارتها الصحيحة قبل التعويض." }],
+  };
+
+  it("opens with the analogy tip callout before the objectives (rich lessons only)", () => {
+    const blocks = schoolLessonToBlocks(RICH_LESSON);
+    expect(blocks[0]).toEqual({
+      type: "callout",
+      variant: "tip",
+      title: "تشبيه يقرّب الفكرة",
+      text: RICH_LESSON.analogyAr,
+    });
+    expect(blocks[1]).toEqual({ type: "heading", level: 2, text: "أهداف الدرس" });
+  });
+
+  it("renders deep explanation paragraphs between objectives and formulas", () => {
+    const blocks = schoolLessonToBlocks(RICH_LESSON);
+    const deepHeading = blocks.find(
+      (block) => block.type === "heading" && block.text === "شرح معمّق خطوة بخطوة",
+    );
+    expect(deepHeading).toBeDefined();
+    const deepHeadingIndex = blocks.indexOf(deepHeading!);
+    expect(blocks[deepHeadingIndex + 1]).toEqual({ type: "paragraph", text: RICH_LESSON.deepExplanationAr![0] });
+    expect(blocks[deepHeadingIndex + 2]).toEqual({ type: "paragraph", text: RICH_LESSON.deepExplanationAr![1] });
+    const formulasHeading = blocks.find(
+      (block) => block.type === "heading" && block.text === "القوانين الأساسية",
+    );
+    expect(blocks.indexOf(formulasHeading!)).toBeGreaterThan(deepHeadingIndex);
+  });
+
+  it("passes optional pedagogical blocks through between formulas and worked examples", () => {
+    const blocks = schoolLessonToBlocks(RICH_LESSON);
+    const examTip = blocks.find((block) => block.type === "exam-tip");
+    expect(examTip).toBeDefined();
+    const formulasHeading = blocks.find(
+      (block) => block.type === "heading" && block.text === "القوانين الأساسية",
+    );
+    const firstExampleHeading = blocks.find(
+      (block) => block.type === "heading" && block.text!.startsWith("مثال 1"),
+    );
+    expect(blocks.indexOf(examTip!)).toBeGreaterThan(blocks.indexOf(formulasHeading!));
+    expect(blocks.indexOf(examTip!)).toBeLessThan(blocks.indexOf(firstExampleHeading!));
+  });
+
+  it("keeps lessons without rich fields in the original order (backward compatible)", () => {
+    const blocks = schoolLessonToBlocks(SAMPLE_LESSON);
+    expect(blocks[0]).toEqual({ type: "heading", level: 2, text: "أهداف الدرس" });
+    expect(blocks.some((block) => block.type === "callout" && block.title === "تشبيه يقرّب الفكرة")).toBe(false);
+    expect(blocks.some((block) => block.type === "heading" && block.text === "شرح معمّق خطوة بخطوة")).toBe(false);
+  });
+
+  it("counts deep-explanation paragraphs toward the reading-time estimate", () => {
+    expect(estimateLessonMinutes(RICH_LESSON)).toBeGreaterThanOrEqual(estimateLessonMinutes(SAMPLE_LESSON));
+  });
+});

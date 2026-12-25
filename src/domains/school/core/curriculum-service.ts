@@ -1,7 +1,9 @@
 import algebraJson from "../../../../content/school/math/algebra.json";
 import calculusJson from "../../../../content/school/math/calculus.json";
 import geometryJson from "../../../../content/school/math/geometry.json";
+import mechanicsMathJson from "../../../../content/school/math/mechanics-math.json";
 import electricityJson from "../../../../content/school/physics/electricity.json";
+import electromagnetismJson from "../../../../content/school/physics/electromagnetism.json";
 import mechanicsJson from "../../../../content/school/physics/mechanics.json";
 import modernPhysicsJson from "../../../../content/school/physics/modern-physics.json";
 import {
@@ -16,7 +18,7 @@ import {
 import { ContentCache, type ContentCacheStats } from "@/core/cache/content-cache";
 
 /**
- * Canonical school curriculum service (Wave W6). Loads the six modular JSON
+ * Canonical school curriculum service (Wave W6 + HARVEST-SCHOOL-MASTER). Loads the eight modular JSON
  * files under content/school/**, validates them once through the canonical
  * Zod schemas, and serves units/lessons/practice deterministically. Grading
  * is server-side only (never trusted from the client).
@@ -26,7 +28,9 @@ const RAW_FILES: ReadonlyArray<{ file: string; json: unknown }> = [
   { file: "math/algebra.json", json: algebraJson },
   { file: "math/calculus.json", json: calculusJson },
   { file: "math/geometry.json", json: geometryJson },
+  { file: "math/mechanics-math.json", json: mechanicsMathJson },
   { file: "physics/electricity.json", json: electricityJson },
+  { file: "physics/electromagnetism.json", json: electromagnetismJson },
   { file: "physics/mechanics.json", json: mechanicsJson },
   { file: "physics/modern-physics.json", json: modernPhysicsJson },
 ];
@@ -201,6 +205,7 @@ export function gradePracticeSubmission(input: GradeSubmissionInput): PracticeGr
       correctIndex: question.correctIndex,
       isCorrect,
       explanationStepsAr: question.explanationStepsAr,
+      ...(question.trickWarningAr ? { trickWarningAr: question.trickWarningAr } : {}),
     };
   });
 

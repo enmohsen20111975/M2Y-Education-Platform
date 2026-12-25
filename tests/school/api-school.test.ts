@@ -21,7 +21,7 @@ describe("GET /api/v1/school/curriculum — free overview", () => {
     const body = await readJson(response);
     const subjects = body.subjects as Array<Record<string, unknown>>;
     expect(subjects.map((subject) => subject.subject).sort()).toEqual(["math", "physics"]);
-    expect(body.totalUnits).toBe(12);
+    expect(body.totalUnits).toBe(20); // 8 modular files — HARVEST-SCHOOL-MASTER
     for (const subject of subjects) {
       expect((subject.previewUnits as unknown[]).length).toBeGreaterThan(0);
       expect(Number(subject.unitCount)).toBeGreaterThan(0);
@@ -32,13 +32,13 @@ describe("GET /api/v1/school/curriculum — free overview", () => {
 });
 
 describe("GET /api/v1/school/subjects/[subject] — validated curriculum", () => {
-  it("serves the math track with 3 units and full lesson content", async () => {
+  it("serves the math track with all merged units and full lesson content", async () => {
     const response = await subjectGET(jsonRequest(`${base}/subjects/math`), subjectParams("math"));
     expect(response.status).toBe(200);
     const body = await readJson(response);
     expect(body.subject).toBe("math");
     const units = body.units as Array<Record<string, unknown>>;
-    expect(units.length).toBe(6);
+    expect(units.length).toBe(10); // math: 4 merged module files
     const lessons = units.flatMap((unit) => unit.lessons as unknown[]);
     expect(lessons.length).toBeGreaterThanOrEqual(2);
     const practice = units.flatMap((unit) => unit.practice as Array<Record<string, unknown>>);

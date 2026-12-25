@@ -27,8 +27,8 @@ describe("curriculum Zod validation & invariants", () => {
   it("loads both subjects and reports them in the overview", () => {
     const overview = getSchoolOverview();
     expect(overview.subjects.map((subject) => subject.subject).sort()).toEqual(SUBJECTS);
-    // 6 modular files × 2 units each = 12 units (6 per subject).
-    expect(overview.totalUnits).toBe(12);
+    // HARVEST-SCHOOL-MASTER: 8 modular files (4 per subject) — 20 units total.
+    expect(overview.totalUnits).toBe(20);
   });
 
   it("every file satisfies the >=2 lessons / >=5 practice invariants", () => {
@@ -133,5 +133,49 @@ describe("deterministic practice grading", () => {
     const question = unit!.practice[0];
     expect(unit!.lessons.length).toBeGreaterThanOrEqual(1);
     expect(question.promptAr.length).toBeGreaterThan(0);
+  });
+});
+
+describe("HARVEST-SCHOOL-MASTER — deep Thanaweya content", () => {
+  const allUnits = [...FILES.math.units, ...FILES.physics.units];
+  const allLessons = allUnits.flatMap((unit) => unit.lessons);
+  const allQuestions = allUnits.flatMap((unit) => unit.practice);
+
+  it("serves at least 50 deep lessons and 250 graded questions across 20 units", () => {
+    expect(allUnits.length).toBe(20);
+    expect(allLessons.length).toBeGreaterThanOrEqual(50);
+    expect(allQuestions.length).toBeGreaterThanOrEqual(250);
+  });
+
+  it("registers the two new module units (mechanics-math & electromagnetism)", () => {
+    expect(FILES.math.units.map((unit) => unit.slug)).toContain("statics-applied");
+    expect(FILES.physics.units.map((unit) => unit.slug)).toContain("ac-rlc-resonance");
+  });
+
+  it("every lesson is rich: analogy + multi-paragraph deep explanation + ≥3 worked examples", () => {
+    for (const lesson of allLessons) {
+      expect(lesson.analogyAr?.trim().length ?? 0, lesson.slug).toBeGreaterThanOrEqual(10);
+      expect(lesson.deepExplanationAr?.length ?? 0, lesson.slug).toBeGreaterThanOrEqual(2);
+      expect(lesson.workedExamples.length, lesson.slug).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("every practice question carries an exam-trap warning and explanation steps", () => {
+    for (const question of allQuestions) {
+      expect(question.trickWarningAr?.trim().length ?? 0, question.id).toBeGreaterThanOrEqual(8);
+      expect(question.explanationStepsAr.length).toBeGreaterThanOrEqual(1);
+    }
+    expect(allQuestions.filter((question) => question.trickWarningAr).length).toBe(allQuestions.length);
+  });
+
+  it("surfaces trickWarningAr through the grading result perQuestion", () => {
+    const unit = getUnit("physics", "ohm-circuits");
+    const question = unit!.practice[0];
+    const grading = gradePracticeSubmission({
+      subject: "physics",
+      unitSlug: "ohm-circuits",
+      answers: { [question.id]: question.correctIndex },
+    });
+    expect(grading?.perQuestion[0]?.trickWarningAr).toBeDefined();
   });
 });

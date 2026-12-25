@@ -53,7 +53,9 @@ function countWords(texts: readonly string[]): number {
  */
 export function estimateLessonMinutes(lesson: Lesson): number {
   const texts = [
+    ...(lesson.analogyAr ? [lesson.analogyAr] : []),
     ...lesson.objectivesAr,
+    ...(lesson.deepExplanationAr ?? []),
     ...lesson.formulasLatex,
     ...lesson.keyNotesAr,
     ...lesson.workedExamples.flatMap((example) => [example.problemAr, ...example.stepsAr, example.finalAnswerAr]),
@@ -66,20 +68,39 @@ export function estimateLessonMinutes(lesson: Lesson): number {
 /**
  * Maps one canonical school lesson into shared LessonViewer blocks (same
  * block renderer used by CMRP lessons — one presentation path, Constitution
- * §3). Sequence: objectives → formulas → worked examples → key notes.
+ * §3). Rich textbook order (HARVEST-SCHOOL-MASTER): analogy callout →
+ * objectives → deep-explanation paragraphs → KaTeX formula blocks → optional
+ * pedagogical blocks (mind-map/diagram/exam-tip) → worked examples → key
+ * notes. Lessons without the optional rich fields render exactly as before —
+ * 100% backward-compatible.
  */
 export function schoolLessonToBlocks(lesson: Lesson): LessonBlock[] {
-  const blocks: LessonBlock[] = [
+  const blocks: LessonBlock[] = [];
+  if (lesson.analogyAr) {
+    blocks.push({
+      type: "callout",
+      variant: "tip",
+      title: "تشبيه يقرّب الفكرة",
+      text: lesson.analogyAr,
+    });
+  }
+  blocks.push(
     { type: "heading", level: 2, text: "أهداف الدرس" },
     { type: "list", items: [...lesson.objectivesAr] },
-    { type: "heading", level: 2, text: "القوانين الأساسية" },
-    ...lesson.formulasLatex.map(
-      (latex): LessonBlock => ({
-        type: "formula",
-        latex,
-      }),
-    ),
-  ];
+  );
+  if (lesson.deepExplanationAr && lesson.deepExplanationAr.length > 0) {
+    blocks.push({ type: "heading", level: 2, text: "شرح معمّق خطوة بخطوة" });
+    for (const paragraph of lesson.deepExplanationAr) {
+      blocks.push({ type: "paragraph", text: paragraph });
+    }
+  }
+  blocks.push({ type: "heading", level: 2, text: "القوانين الأساسية" });
+  for (const latex of lesson.formulasLatex) {
+    blocks.push({ type: "formula", latex });
+  }
+  if (lesson.blocks && lesson.blocks.length > 0) {
+    blocks.push(...lesson.blocks);
+  }
   lesson.workedExamples.forEach((example, index) => {
     blocks.push({ type: "heading", level: 3, text: `مثال ${index + 1}: ${example.problemAr}` });
     blocks.push({ type: "list", items: [...example.stepsAr], ordered: true });
