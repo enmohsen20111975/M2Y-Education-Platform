@@ -1,16 +1,12 @@
-import { SectionState } from "@/components/shared/section-state";
+import type { Metadata } from "next";
+import { SchoolHubView } from "./hub-view";
 
+export const metadata: Metadata = {
+  title: "الثانوية العامة — رياضيات وفيزياء | M2Y Education",
+  description: "منهج منظم للعلمي رياضة: وحدات ودروس وحلابات تفاعلية وتدريبات مصححة على الخادم.",
+};
+
+/** School hub — Wave W6 UI over the canonical curriculum overview API. */
 export default function SchoolPage() {
-  return (
-    <SectionState
-      waveLabel="Wave 6 — School Vertical"
-      title="الثانوية العامة — علمي رياضة (رياضيات وفيزياء)"
-      description="مناهج منظمة للرياضيات والفيزياء مربوطة بنفس محرك التعلم والامتحانات المشترك، مع فصل المحتوى عن الكود."
-      plannedItems={[
-        "الرياضيات (الجبر، التفاضل والتكامل، الهندسة)",
-        "الفيزياء (الوحدات، الدروس، المحاكاة التفاعلية، المسائل)",
-        "بنوك الأسئلة والامتحانات ومتابعة تقدم الطالب",
-      ]}
-    />
-  );
+  return <SchoolHubView />;
 }

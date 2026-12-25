@@ -1,0 +1,146 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { ArrowLeft, FlaskConical, Wrench } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { StatusBanner, StatusLoadingBlock } from "@/components/shared/status-banner";
+import { fetchJson } from "@/lib/http-client";
+import {
+  DISCIPLINE_FILTERS,
+  filterToolsByDiscipline,
+  type ToolSummary,
+  type ToolsListResponse,
+} from "./engineering-ui-helpers";
+
+/**
+ * Engineering catalog (Wave W5 UI): one canonical list fetched from
+ * /api/v1/engineering/tools with a discipline filter — explicit loading /
+ * empty / error states, zero fake data (Constitution §11.6).
+ */
+export function EngineeringCatalogView() {
+  const [state, setState] = React.useState<"loading" | "ready" | "error">("loading");
+  const [tools, setTools] = React.useState<ToolSummary[]>([]);
+  const [error, setError] = React.useState<string | null>(null);
+  const [filter, setFilter] = React.useState<ToolSummary["discipline"] | "all">("all");
+  const [reloadToken, setReloadToken] = React.useState(0);
+
+  React.useEffect(() => {
+    let active = true;
+    fetchJson<ToolsListResponse>("/api/v1/engineering/tools")
+      .then((payload) => {
+        if (!active) return;
+        setTools(payload.tools);
+        setState("ready");
+      })
+      .catch((caught: unknown) => {
+        if (!active) return;
+        setError(caught instanceof Error ? caught.message : null);
+        setState("error");
+      });
+    return () => {
+      active = false;
+    };
+  }, [reloadToken]);
+
+  const refetch = React.useCallback(() => {
+    setState("loading");
+    setReloadToken((token) => token + 1);
+  }, []);
+
+  const visible = filterToolsByDiscipline(tools, filter);
+
+  return (
+    <div className="space-y-8">
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge>
+            <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
+            الأدوات الهندسية
+          </Badge>
+          {state === "ready" ? <Badge variant="outline">{tools.length} حاسبة معتمدة</Badge> : null}
+        </div>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">الحاسبات والمحاكيات الهندسية</h1>
+        <p className="max-w-3xl text-base leading-8 text-muted-foreground">
+          كل حاسبة تعمل عبر العقد الموحد (مدخلات / معادلات / وحدات / أمثلة مرجعية / حفظ وتصدير) عبر
+          واجهات المنصة القياسية — بدون أي محركات حسابية مكررة.
+        </p>
+      </header>
+
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="تصفية حسب التخصص">
+        {DISCIPLINE_FILTERS.map((option) => (
+          <Button
+            key={option.value}
+            type="button"
+            size="sm"
+            variant={filter === option.value ? "default" : "outline"}
+            aria-pressed={filter === option.value}
+            onClick={() => setFilter(option.value)}
+          >
+            {option.labelAr}
+          </Button>
+        ))}
+      </div>
+
+      {state === "loading" ? <StatusLoadingBlock rows={4} /> : null}
+
+      {state === "error" ? (
+        <StatusBanner
+          state="error"
+          message={error ?? undefined}
+          action={
+            <Button type="button" size="sm" variant="outline" onClick={refetch}>
+              إعادة المحاولة
+            </Button>
+          }
+        />
+      ) : null}
+
+      {state === "ready" && visible.length === 0 ? (
+        <StatusBanner
+          state="empty"
+          title="لا توجد حاسبات في هذا التخصص"
+          message="اختر تخصصاً آخر من أعلى القائمة لعرض الأدوات المتاحة."
+        />
+      ) : null}
+
+      {state === "ready" && visible.length > 0 ? (
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="قائمة الحاسبات">
+          {visible.map((tool) => (
+            <li key={tool.slug}>
+              <Card className="h-full transition-shadow hover:shadow-md">
+                <CardHeader className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="secondary">{tool.discipline}</Badge>
+                    <Badge variant="outline" className="gap-1">
+                      <FlaskConical className="h-3 w-3" aria-hidden="true" />
+                      {tool.referenceExampleCount} مثال مرجعي
+                    </Badge>
+                  </div>
+                  <CardTitle className="text-lg leading-snug">{tool.nameAr}</CardTitle>
+                  <CardDescription dir="ltr" className="text-xs">
+                    {tool.nameEn}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-sm leading-7 text-muted-foreground">{tool.descriptionAr}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {tool.inputCount} مدخل • {tool.outputCount} مخرج
+                  </p>
+                  <Button asChild size="sm" className="w-full">
+                    <Link href={`/engineering/${tool.slug}`}>
+                      افتح الحاسبة
+                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
