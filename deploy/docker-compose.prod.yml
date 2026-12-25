@@ -1,0 +1,57 @@
+# M2Y Education Platform — production compose stack (Wave W8-B).
+# Lightweight single-VPS layout (docs/05-ARCHITECT-LOG.md §5): one Next.js
+# standalone container + one PostgreSQL 16 container. Zero Python containers.
+#
+# Usage (from deploy/):  docker compose --env-file .env -f docker-compose.prod.yml up -d
+#
+# SECRETS POLICY (Constitution §4.7 / §9.4): every credential below is read
+# from environment variables only. The `:?` interpolation makes compose fail
+# fast when a secret is missing — nothing has a default password, and nothing
+# secret is committed anywhere.
+name: m2y-platform
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-m2y}
+      POSTGRES_DB: ${POSTGRES_DB:-m2y}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required (generate: openssl rand -base64 24) and must live only in deploy/.env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    # Never published to the host network — only the app service reaches it.
+    expose:
+      - "5432"
+    mem_limit: 512m
+    cpus: 1.0
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://m2y.net}
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required (generate: openssl rand -base64 48) and must live only in deploy/.env}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-m2y}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-m2y}
+    # Bound to loopback only: public traffic enters through the nginx reverse
+    # proxy on the same host (deploy/nginx.m2y-platform.conf), never directly.
+    ports:
+      - "127.0.0.1:3000:3000"
+    mem_limit: 768m
+    cpus: 1.5
+
+volumes:
+  db-data:
