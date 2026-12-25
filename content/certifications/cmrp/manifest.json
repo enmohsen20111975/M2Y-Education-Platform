@@ -1,0 +1,48 @@
+{
+  "course": {
+    "slug": "cmrp",
+    "titleAr": "شهادة CMRP — المسار الاحترافي للاعتمادية والصيانة",
+    "titleEn": "CMRP — Maintenance & Reliability Professional Track",
+    "descriptionAr": "مسار تدريبي متكامل يغطي المحاور الخمسة للجسم المعرفي SMRP: إدارة الأعمال، اعتمادية عمليات التصنيع، اعتمادية المعدات، التنظيم والقيادة، وإدارة الأعمال اليومية. يجمع المسار بين الشرح المفاهيمي والأدوات التطبيقية مثل RCM وFMEA وOEE وCMMS لربط الاعتمادية بالأثر المالي والتشغيلي. يُختتم المسار بامتحان تجريبي شامل يقيس جاهزيتك لامتحان CMRP المعتمد.",
+    "descriptionEn": "A complete preparation track covering the five SMRP pillars of the CMRP Body of Knowledge: Business & Management, Manufacturing Process Reliability, Equipment Reliability, Organization & Leadership, and Work Management. Each pillar pairs concise concept-driven lessons with practical tools such as RCM, FMEA, OEE and CMMS to connect reliability to financial and operational outcomes. A full practice exam at the end measures your readiness for the CMRP certification exam."
+  },
+  "exam": {
+    "slug": "cmrp-practice-exam",
+    "titleAr": "الامتحان التجريبي الشامل لمحاور SMRP الخمسة",
+    "titleEn": "CMRP Full Practice Exam",
+    "durationMin": 45,
+    "passScore": 70
+  },
+  "pricing": {
+    "productSlug": "CERTIFICATIONS",
+    "amountCents": 499900,
+    "currency": "EGP",
+    "subscriptionDays": 180,
+    "displayPriceAr": "٤,٩٩٩ ج.م لمدة ١٨٠ يوم",
+    "displayPriceEn": "EGP 4,999 / 180 days",
+    "paymentMethods": [
+      {
+        "id": "INSTAPAY",
+        "labelAr": "إنستاباي (تحويل فوري)",
+        "labelEn": "InstaPay instant transfer",
+        "instructionsAr": "خطوات الدفع عبر إنستاباي ومراجعة المشرف للتحويل يدوياً",
+        "instructionsEn": "Pay via InstaPay; SUPER_ADMIN verifies the transfer manually"
+      },
+      {
+        "id": "WALLET",
+        "labelAr": "محفظة إلكترونية",
+        "labelEn": "Mobile wallet",
+        "instructionsAr": "خطوات الدفع عبر المحفظة الإلكترونية مع كتابة رقم العملية",
+        "instructionsEn": "Pay via mobile wallet and enter the transaction reference"
+      },
+      {
+        "id": "MANUAL_RECEIPT",
+        "labelAr": "إيصال بنكي / إيصال يدوي",
+        "labelEn": "Bank / manual receipt",
+        "instructionsAr": "رفع أو كتابة رقم إيصال الإيداع البنكي ثم مراجعة المشرف",
+        "instructionsEn": "Provide your bank deposit receipt reference for manual review"
+      }
+    ]
+  },
+  "freePreviewLessons": 2
+}

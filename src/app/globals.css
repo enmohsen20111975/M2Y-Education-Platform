@@ -12,6 +12,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -36,6 +38,8 @@
   --primary-foreground: oklch(0.99 0.01 160);
   --secondary: oklch(0.96 0.01 165);
   --secondary-foreground: oklch(0.3 0.04 165);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 165);
   --muted: oklch(0.96 0.01 165);
   --muted-foreground: oklch(0.48 0.02 165);
   --accent: oklch(0.93 0.04 165);
@@ -55,6 +59,8 @@
   --primary-foreground: oklch(0.16 0.02 165);
   --secondary: oklch(0.26 0.02 165);
   --secondary-foreground: oklch(0.97 0.01 160);
+  --popover: oklch(0.2 0.018 165);
+  --popover-foreground: oklch(0.97 0.01 160);
   --muted: oklch(0.26 0.02 165);
   --muted-foreground: oklch(0.72 0.02 165);
   --accent: oklch(0.3 0.05 165);
@@ -71,5 +77,28 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Respect iOS safe areas for the fixed shell footer (UI rule: mobile safe area). */
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Custom scrollbar styling for long scrollable lists (UI standard). */
+@layer utilities {
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted-foreground) transparent;
+  }
+  .scroll-slim::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scroll-slim::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+    border-radius: 9999px;
   }
 }

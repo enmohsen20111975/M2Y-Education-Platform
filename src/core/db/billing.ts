@@ -215,3 +215,75 @@ export async function listPaymentsByStatus(
   });
   return rows.map(toPaymentDto);
 }
+
+// ─────────────────────────── W4 additive helpers ───────────────────────────
+// The helpers below are purely additive W4 extensions of the canonical billing
+// DAL (existing W2 contracts above are untouched and remain the source of truth).
+
+/** Activates a pending/requested subscription once its payment is VERIFIED. */
+export async function markSubscriptionActive(subscriptionId: string): Promise<SubscriptionDto> {
+  const row = await db.subscription.findUnique({ where: { id: subscriptionId } });
+  if (!row) {
+    throw new ApiError("NOT_FOUND", 404, `Unknown subscription id: ${subscriptionId}`);
+  }
+  const updated = await db.subscription.update({
+    where: { id: subscriptionId },
+    data: { status: "ACTIVE" },
+  });
+  return updated;
+}
+
+export interface SubscriptionWithProductDto extends SubscriptionDto {
+  productSlug: string;
+  productNameAr: string;
+}
+
+/** Lists a user's subscriptions together with their product slugs/names. */
+export async function listUserSubscriptionsWithProduct(
+  userId: string,
+): Promise<SubscriptionWithProductDto[]> {
+  const rows = await db.subscription.findMany({
+    where: { userId },
+    orderBy: { startsAt: "desc" },
+    include: { product: { select: { slug: true, nameAr: true } } },
+  });
+  return rows.map((row) => ({
+    id: row.id,
+    userId: row.userId,
+    productId: row.productId,
+    status: row.status,
+    startsAt: row.startsAt,
+    endsAt: row.endsAt,
+    productSlug: row.product.slug,
+    productNameAr: row.product.nameAr,
+  }));
+}
+
+export interface AdminPaymentView extends PaymentDto {
+  userEmail: string | null;
+  productSlug: string | null;
+}
+
+/**
+ * Admin review view: payments (optionally filtered by status) enriched with
+ * the payer email and the linked subscription's product slug.
+ */
+export async function listPaymentsForAdmin(options?: {
+  status?: PaymentStatus;
+  limit?: number;
+}): Promise<AdminPaymentView[]> {
+  const rows = await db.payment.findMany({
+    where: options?.status ? { status: options.status } : undefined,
+    orderBy: { createdAt: "desc" },
+    take: Math.min(Math.max(options?.limit ?? 100, 1), 200),
+    include: {
+      user: { select: { email: true } },
+      subscription: { select: { product: { select: { slug: true } } } },
+    },
+  });
+  return rows.map((row) => ({
+    ...toPaymentDto(row),
+    userEmail: row.user.email,
+    productSlug: row.subscription?.product.slug ?? null,
+  }));
+}
