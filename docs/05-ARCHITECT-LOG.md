@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-25  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** بعد دمج W8-A و C2 (29 ملف اختبار / 381 اختباراً + 52 مساراً)
+**آخر Commit على `main`:** بعد دمج W8-A, C1, C2, C3, UX-1, UX-2, CERT-ALL-CORE (**35 ملف اختبار / 541 اختباراً + 59 مساراً**)
 
 ---
 
@@ -22,12 +22,15 @@
 | **W8-A** | Admin Content Studio (إدارة الدورات والدروس وأسئلة الامتحانات داخل `/admin` + مسارات `/api/v1/admin/courses/**` و`exams/**` محمية بـ `requireSuperAdmin`) | ✅ مدمج على `main` | `547e530` | 20 ملفاً، جميع المسارات محمية بـ `requireSuperAdmin`، صفر `PrismaClient` خارج DAL، 15 اختباراً ناجحاً |
 | **W8-B** | Commercial Landing Page (`/`) + SEO (`sitemap`/`robots`/`manifest`) + Security Headers & Rate Limiter + حزمة النشر الخفيفة على VPS (`deploy/`) | ✅ مدمج على `main` | `55d384e` (`704b010`) | 20 ملفاً، صفر أسرار مضمنة، `npm run verify` ناجح (**25 ملف اختبار / 320 اختباراً** + 40 مساراً) |
 | **W8-C** | Engineering Simulators (`/engineering/simulators`: Electrical DC MNA & Hydraulic Newton-Raphson فوق `@xyflow/react` + إصلاح canvas `ssr:false`) | ✅ مدمج على `main` | `b93b316`, `81c2fe3` | 36 ملفاً، محركات فيزيائية حقيقية، `npm run verify` ناجح (**27 ملف اختبار / 347 اختباراً** + 41 مساراً) |
-| **C1 (محتوى CMRP)** | موسوعة CMRP التجارية الكاملة (25+ درساً عميقاً + 150+ سؤال امتحان SMRP بالشرح المفصل + Flashcards) | 🔄 قيد التنفيذ (مبرمج #1 — لم يُدفع بعد) | `wave/c1-cmrp-full-content` | ننتظر الدفع للمراجعة والدمج |
-| **C2 (محتوى وتعلم نشط للثانوية)** | مناهج الثانوية العامة الكاملة (رياضيات وفيزياء: 25 درساً + 120 سؤالاً + مختبر تفاعلي للرسوم والحركة `/school/labs/*`) | ✅ مدمج على `main` | `b2e0690` | 15 ملفاً، 19 اختباراً ناجحاً، `npm run verify` ناجح (**29 ملف اختبار / 381 اختباراً** + 52 مساراً) |
-| **C3 (توسعة الحاسبات وتحديات المحاكيات)** | توسعة الحاسبات الهندسية من 8 إلى 20 حاسبة صناعية + 6 تحديات تعلم نشط في `/engineering/simulators` | 🔄 قيد التنفيذ (مبرمج #3 — لم يُدفع بعد) | `wave/c3-engineering-calculators-expansion` | ننتظر الدفع للمراجعة والدمج |
-| **UX-1 + UX-2** | محرك المعادلات بـ **`KaTeX`** + إصلاح تضارب BiDi (RTL/LTR) + حيوية التصميم البصري + دعم الرسوم والخرائط الذهنية في الدروس + فصل التنقل التجاري (المهني vs الثانوية) | ⏳ التالي مباشرة بعد دمج W8-A/C1/C2/C3 | — | إلزامي بناءً على المعاينة الحية |
-| **CERT-ALL** | استخراج وتشغيل الشهادات الـ 6 الإضافية من `_sources/` (**CAMA, CRE, PMP, Six Sigma, MLT, CRL**) تحت `/certifications/[slug]` (دروس + بنك امتحانات + Flashcards + Formulas + Case Studies + Cheatsheets) | ⏳ بالتوازي مع UX-1/UX-2 | — | الكنز موجود بالفعل (~5.6 MB في `_sources/`) |
-| **W9** | Hardening & Launch Gate (الإطلاق على `smarteducation.sbs` مع حماية الـ VPS لـ `invist.m2y.net` + 301 Redirect من `engisuite.m2y.net` + ترقية بوابة `m2y.net` لكل قطاعات M2Y) | ⏳ المرحلة الأخيرة | — | بعد UX-1/UX-2 و CERT-ALL |
+| **C1 (محتوى CMRP)** | موسوعة CMRP التجارية الكاملة (25+ درساً عميقاً + 150+ سؤال امتحان SMRP بالشرح المفصل + Flashcards `/certifications/cmrp/flashcards`) | ✅ مدمج على `main` | `cf7d34f` | 15 ملفاً (+3,734 سطراً)، اختبارات جودة محتوى وE2E ناجحة |
+| **C2 (محتوى وتعلم نشط للثانوية)** | مناهج الثانوية العامة الكاملة (رياضيات وفيزياء: 25 درساً + 120 سؤالاً + مختبر تفاعلي للرسوم والحركة `/school/labs/*`) | ✅ مدمج على `main` | `b2e0690` | 15 ملفاً، 19 اختباراً ناجحاً |
+| **C3 (توسعة الحاسبات وتحديات المحاكيات)** | توسعة الحاسبات الهندسية من 8 إلى 20 حاسبة صناعية + 6 تحديات تعلم نشط في `/engineering/simulators` | ✅ مدمج على `main` | `6a98132` | 29 ملفاً (+3,222 سطراً)، 66 اختباراً جديداً ناجحاً |
+| **UX-1** | محرك المعادلات بـ **`KaTeX`** (صفر LaTeX خام) + عزل BiDi (`<bdi dir="ltr">`) + 5 كتل للمدرس المحترف (`formula`, `worked-example`, `mind-map`, `diagram`, `exam-tip`) + ترقية `QuizRunner` | ✅ مدمج على `main` | `e08d292` | 16 ملفاً، `katex` فقط في `package.json`، 22 اختباراً ناجحاً |
+| **UX-2** | الهوية البصرية الحيّة (`globals.css`) + فصل بوابة المهندسين والشهادات عن بوابة الثانوية في Navbar/Footer/Home + إخفاء `/admin` عن غير `SUPER_ADMIN` | ✅ مدمج على `main` | `e4998c1` | 20 ملفاً، 14 اختباراً ناجحاً |
+| **CERT-ALL-CORE** | كاتالوج ومنصة الشهادات الدولية الـ 7 الموحدة (`/certifications` + `/certifications/[slug]` + APIs محمية server-side) | ✅ مدمج على `main` | `3f1a02a` | 28 ملفاً (+3,185 سطراً)، 20 اختباراً ناجحاً، `npm run verify` ناجح (**35 ملف اختبار / 541 اختباراً + 59 مساراً**) |
+| **CERT-ALL-CONTENT** | حزم المحتوى الـ 6 الإضافية (`CAMA, CRE, PMP, Six Sigma, MLT, CRL`) تحت `content/certifications/<slug>/` | ⏳ متاح للمبرمجين الـ 3 المتبقين | — | صفر تداخل مع أي ملف كود |
+| **TURBO-OSS** | ترقية المختبرات والأدوات المجانية والمحاكيات بمحركات GitHub العالمية (`mafs`, `matter-js`, `@excalidraw/excalidraw`, `pdfjs-dist`, `ts-fsrs`, `mermaid`, `echarts`) | ⏳ بالتوازي مع CERT-ALL-CONTENT | — | قفزة سوقية 10x |
+| **W9** | Hardening, Performance Gate & Launch (حجم الحزم، كاش الكاتالوج، `loading.tsx`، الإطلاق على `smarteducation.sbs` مع حماية الـ VPS لـ `invist.m2y.net` + 301 Redirect من `engisuite.m2y.net` + ترقية بوابة `m2y.net`) | ⏳ المرحلة الأخيرة | — | بعد CERT-ALL-CONTENT و TURBO-OSS |
 
 ---
 
