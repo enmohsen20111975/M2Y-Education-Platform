@@ -1,0 +1,20 @@
+# Per-Dockerfile ignore file (BuildKit: deploy/Dockerfile.dockerignore is
+# honored when building with -f deploy/Dockerfile from the repo root).
+# Keeps the build context small and guarantees no secrets or local state
+# ever reach the image layers (Constitution §2/§10).
+# NEVER exclude: src/, content/, prisma/, package*.json — the build needs them.
+.git
+.env
+.env.*
+!.env.example
+node_modules
+.next
+coverage
+db
+*.db
+*.tsbuildinfo
+docs
+tests
+scripts
+cache
+deploy
