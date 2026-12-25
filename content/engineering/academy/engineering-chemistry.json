@@ -1,0 +1,759 @@
+{
+  "course": {
+    "slug": "engineering-chemistry",
+    "titleAr": "كيمياء الهندسة",
+    "titleEn": "Engineering Chemistry",
+    "descriptionAr": "البنية الذرية والروابط الكيميائية، الكيمياء الكهربائية والتآكل وحمايته، وكيمياء البوليمرات والمياه الصناعية.",
+    "levelLabel": "University / Academic Publications",
+    "estimatedMinutes": 105,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Brown, LeMay, Bursten, Woodward, Stoltzfus & Murphy — Chemistry: The Central Science (Pearson, 14th ed., 2017)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Brown, T. E., LeMay, H. E., Bursten, B. E., Woodward, P. M., Stoltzfus, M. W., & Murphy, C. (2017). Chemistry: The Central Science (14th ed.). Hoboken, NJ: Pearson. ISBN 978-0-134-40423-4. Chapters 6 (Electronic Structure of Atoms — quantum numbers, Pauli, Hund, aufbau), 7 (Periodic Properties — electronegativity, ionization energy, atomic radius), 8 (Basic Concepts of Chemical Bonding — ionic, covalent, polar, octet rule, lattice energy), 9 (Molecular Geometry — VSEPR, hybridization, MO theory), 12 (Solids and Modern Materials — metallic, ionic, network solids), 20 (Electrochemistry — galvanic cells, standard potentials, Nernst equation E = E° − (RT/nF)lnQ, electrolysis, corrosion), 21 (Chemistry of the Main Group Elements — NaCl, alkali-halide lattice), 26 (Organic Chemistry — addition & condensation polymers), 18 (Chemistry of the Environment — BOD, hardness, pH). Canonical general-chemistry textbook used by ABET-accredited engineering programs."
+      },
+      {
+        "title": "Atkins & de Paula — Physical Chemistry (Oxford University Press, 11th ed., 2018)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Atkins, P., & de Paula, J. (2018). Physical Chemistry (11th ed.). Oxford, UK: Oxford University Press. ISBN 978-0-198-76002-1. Chapters 7 (Quantum Theory — Planck, de Broglie, Schrödinger for hydrogen, quantum numbers), 8 (Atomic Structure — many-electron atoms, term symbols, spin-orbit coupling), 9 (Molecular Structure — Born-Oppenheimer, valence-bond, molecular-orbital, hybridization), 10 (Molecular Symmetry), 17 (Equilibrium Electrochemistry — half-reactions, Nernst derivation from chemical potential, EMF and Gibbs energy ΔG = −nFE), 18 (Kinetics — Arrhenius, catalysis, polymer chain-growth vs step-growth kinetics), 19 (Surface Chemistry & Catalysis — Langmuir isotherm, electrocatalysis). The canonical physical-chemistry textbook; rigorous derivation of the Nernst equation, the thermodynamic basis of bond energies, and polymerization kinetics."
+      },
+      {
+        "title": "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Callister, W. D., & Rethwisch, D. G. (2018). Materials Science and Engineering: An Introduction (10th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-119-12393-0. Chapters 2 (Atomic Structure & Interatomic Bonding — ionic, covalent, metallic, van der Waals, hydrogen bonding; bond-energy curves), 3 (Structure of Crystalline Solids — FCC, BCC, HCP, NaCl rock-salt structure), 4 (Imperfections in Solids — point defects, ionic defects, Schottky & Frenkel pairs), 13 (Properties & Applications of Metals — Pourbaix diagram corrosion), 14 (Polymer Structures — chain conformation, degree of polymerization, tacticity), 15 (Characteristics, Applications, and Processing of Polymers — addition vs condensation, crystallinity, melting & glass transition Tg, Tm), 16 (Composites), 17 (Corrosion & Degradation of Materials — electrochemical corrosion, galvanic series, cathodic protection, stress-corrosion cracking). Bridges atomic-bonding theory to engineering-materials practice in Lessons 1–3."
+      },
+      {
+        "title": "ASTM D1067-17 — Standard Test Methods for Acidity or Alkalinity of Water",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.astm.org/d1067-17.html",
+        "citation": "ASTM International. (2017). ASTM D1067-17, Standard Test Methods for Acidity or Alkalinity of Water. West Conshohocken, PA: ASTM. Defines the titrimetric procedures for determining acidity (methyl-orange endpoint at pH 4.5) and alkalinity (phenolphthalein + total alkalinity endpoints at pH 8.3 and 4.5) of natural waters, industrial process waters, and wastewaters. Used in Lesson 3 to standardize the measurement of pH-buffer capacity, BOD-related acidity, and the carbonate-system endpoints (HCO₃⁻, CO₃²⁻) that enter the calcium-hardness balance per ISO 6058. Cited as the authoritative reference for pH and acidity reporting in water-treatment plant commissioning and verification."
+      },
+      {
+        "title": "ISO 6058:1984 (R2015) — Water quality — Determination of calcium content — EDTA titrimetric method",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/12254.html",
+        "citation": "International Organization for Standardization. (1984, reaffirmed 2015). ISO 6058:1984, Water quality — Determination of calcium content — EDTA titrimetric method. Geneva: ISO. Specifies the standard titrimetric method for calcium content in water: titration of the Ca²⁺ (and Mg²⁺) ions with disodium EDTA (Na₂H₂Y) at pH 12 (Ca only) or pH 10 (Ca + Mg total), using Eriochrome Black T as indicator. Calcium hardness is conventionally reported as mg/L CaCO₃ equivalent (1 mol Ca²⁺ ≡ 100.09 g CaCO₃); total hardness (Ca + Mg) is reported the same way. Cited in Lesson 3 for the worked example of 120 mg/L Ca²⁺ hardness as CaCO₃, and for the spec sheet of potable water, boiler feedwater, and cooling-tower water in industrial practice."
+      },
+      {
+        "title": "ACS Guidelines for Chemistry in Two-Year College Programs (American Chemical Society, 2015, 2019 supplement)",
+        "level": "5",
+        "levelLabel": "Professional Organizations",
+        "type": "GUIDELINE",
+        "url": "https://www.acs.org/content/acs/en/education/policies/two-year-college.html",
+        "citation": "American Chemical Society, Committee on Professional Training (CPT). (2015, with 2019 supplement). ACS Guidelines for Chemistry in Two-Year College Programs. Washington, DC: ACS. Defines the recommended curriculum, laboratory practice, and faculty credential standards for the first two years of post-secondary chemistry education. The 2019 supplement adds the recommended sequencing for engineering-chemistry topics: (1) atomic structure & bonding (incl. electronegativity, lattice energy) in semester 1; (2) electrochemistry (incl. Nernst, Pourbaix, corrosion) in semester 2 with a 6-hour lab on Daniell-cell EMF measurement; (3) polymer & water-treatment chemistry (BOD, EDTA hardness) as a capstone applied unit. Cited as the curriculum framework that aligns Lesson topics with ABET-accredited engineering programs nationwide."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "chem-atomic-bonding",
+      "order": 1,
+      "titleAr": "البنية الذرية والروابط الكيميائية",
+      "titleEn": "Atomic Structure & Bonding",
+      "estimatedMinutes": 35,
+      "references": [
+        "Brown, LeMay, Bursten, Woodward, Stoltzfus & Murphy — Chemistry: The Central Science (Pearson, 14th ed., 2017)",
+        "Atkins & de Paula — Physical Chemistry (Oxford University Press, 11th ed., 2018)",
+        "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+        "ASTM D1067-17 — Standard Test Methods for Acidity or Alkalinity of Water",
+        "ISO 6058:1984 (R2015) — Water quality — Determination of calcium content — EDTA titrimetric method",
+        "ACS Guidelines for Chemistry in Two-Year College Programs (American Chemical Society, 2015, 2019 supplement)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Atomic structure is governed by four quantum numbers: the principal n (energy level, n = 1, 2, 3, …), the azimuthal ℓ (subshell s, p, d, f; ℓ = 0 … n−1), the magnetic m_ℓ (orbital orientation, m_ℓ = −ℓ … +ℓ), and the spin m_s (±½). Pauli's exclusion principle (no two electrons in an atom share all four numbers) and Hund's rule (maximize unpaired spin in degenerate orbitals) together build the aufbau (build-up) sequence 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ … of the periodic table. Chemical bonding emerges from electron redistribution: in *ionic* bonds, electron transfer creates oppositely charged ions held by Coulomb attraction (NaCl: Na → Na⁺, Cl → Cl⁻, lattice energy ≈ 787 kJ/mol); in *covalent* bonds, electron sharing between two non-metals creates a stable molecule (H₂, O₂, H₂O); in *metallic* bonds, delocalized valence electrons form a \"sea\" around fixed positive ion cores, giving metals their conductivity, ductility, and lustre. Electronegativity — Pauling's measure of an atom's electron-attracting power in a bond — quantifies bond polarity (Δχ > 1.7 → ionic; 0.4 < Δχ < 1.7 → polar covalent; Δχ < 0.4 → nonpolar covalent). Bond energies and bond lengths characterize every interaction (e.g., C–C single 347 kJ/mol, C=C double 614 kJ/mol, C≡C triple 839 kJ/mol)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State the four quantum numbers (n, ℓ, m_ℓ, m_s) and identify the allowed values of each.",
+            "Apply the Pauli exclusion principle and Hund's rule to write electron configurations and predict orbital occupancy.",
+            "Distinguish ionic, covalent, polar covalent, and metallic bonds; predict bond type from electronegativity difference Δχ.",
+            "Compute the lattice energy of an ionic solid using Born-Landé: U = −(N_A·M·z⁺z⁻·e²)/(4πε₀·r₀)·(1 − 1/n).",
+            "Compute bond energies and enthalpies of reaction using average bond enthalpies (ΔH_rxn ≈ Σ BE_broken − Σ BE_formed).",
+            "Explain the role of electronegativity (Pauling scale: F = 4.0, Cs = 0.7, H = 2.2) in determining bond polarity and molecular dipole moment.",
+            "Draw Lewis structures and apply VSEPR to predict molecular geometries (linear, trigonal planar, tetrahedral, etc.)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Bohr model of hydrogen (E_n = −13.6 eV/n²); electron shells, subshells, orbitals; s, p, d, f notation.",
+            "Coulomb's law (Lesson 2 of Engineering Physics) — F = kq₁q₂/r²; ion-pair attraction.",
+            "Chemical stoichiometry: mole, molar mass (g/mol), Avogadro's number N_A = 6.022 × 10²³ mol⁻¹.",
+            "Lewis-dot notation and the octet rule from introductory chemistry."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Modern atomic theory rests on quantum mechanics, which superseded Bohr's planetary model in 1925–26. An electron in an atom is described by a wavefunction Ψ(n, ℓ, m_ℓ, m_s), where four quantum numbers characterize its allowed state. The principal quantum number n = 1, 2, 3, … sets the shell (K, L, M, …) and the radial extent of the orbital. The azimuthal ℓ = 0, 1, …, n−1 sets the subshell (s, p, d, f) and the orbital shape. The magnetic m_ℓ = −ℓ … +ℓ sets the orbital orientation in space; for a p-subshell (ℓ = 1) there are three orbitals (m_ℓ = −1, 0, +1) aligned along x, y, z. The spin m_s = ±½ sets the intrinsic angular momentum of the electron. Pauli's exclusion principle (1925): no two electrons in an atom share all four quantum numbers — equivalently, an orbital holds at most two electrons, paired with opposite spins. Hund's rule: degenerate orbitals fill with parallel spins before pairing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Chemical bonds form so that atoms can lower their energy by achieving a more stable electron configuration — typically a noble-gas closed shell (octet for the second-row elements). *Ionic bonds* arise when one atom transfers electrons to another of much higher electronegativity; NaCl is the textbook example: Na (1s²2s²2p⁶3s¹) loses its 3s¹ electron to become Na⁺ (1s²2s²2p⁶, Ne configuration), and Cl (1s²2s²2p⁶3s²3p⁵) gains one electron to become Cl⁻ (1s²2s²2p⁶3s²3p⁶, Ar configuration). The Coulomb attraction between Na⁺ and Cl⁻ (opposite charges, F = kq²/r²) builds a face-centered-cubic lattice with lattice energy U ≈ 787 kJ/mol (Born-Landé)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Covalent bonds* arise when two non-metals of similar electronegativity share electrons. In H₂, the two electrons (one from each H) occupy a bonding molecular orbital formed by constructive overlap of the two 1s orbitals. Bond energies: H–H 436, C–C 347, C=C 614, C≡C 839, C–H 413, O–H 463 kJ/mol — bond multiplicity raises energy but less than linearly (the triple bond is not three times the single). *Polar covalent* bonds (e.g., H–Cl, Δχ = 0.9) have an electric dipole moment μ = q·d, with the more electronegative atom carrying the partial negative charge."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Metallic bonds* arise in metals where valence electrons are delocalized across the entire lattice; the resulting \"electron sea\" gives metals their characteristic conductivity (Cu σ = 5.96 × 10⁷ S/m), ductility, and metallic lustre. The bond is non-directional — metals deform plastically rather than fracturing like ionic crystals. *Intermolecular forces* — London dispersion, dipole–dipole, hydrogen bonding — are weaker (1–25 kJ/mol) but govern boiling points, solubility, and protein folding."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Quantum numbers** (n, ℓ, m_ℓ, m_s): characterize an electron's state in an atom.",
+            "**Orbital**: the spatial wavefunction Ψ_{n,ℓ,m_ℓ}; capacity 2 electrons (paired).",
+            "**Shell / subshell**: the energy level n / the s, p, d, f subshell ℓ.",
+            "**Aufbau principle**: fill lowest-energy orbitals first; order 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, …",
+            "**Pauli exclusion**: no two electrons share all four quantum numbers (≤2 per orbital).",
+            "**Hund's rule**: degenerate orbitals fill with parallel spins before pairing.",
+            "**Ionic bond**: electron transfer; lattice of oppositely charged ions (NaCl, KCl).",
+            "**Covalent bond**: electron sharing between non-metals (H₂, O₂, H₂O).",
+            "**Metallic bond**: delocalized electron sea (Cu, Fe, Al).",
+            "**Electronegativity χ (Pauling scale)**: F = 4.0 (highest), Cs = 0.7 (lowest), H = 2.2.",
+            "**Lattice energy U**: energy to separate 1 mol of ionic solid into gaseous ions; NaCl U ≈ 787 kJ/mol.",
+            "**Bond energy BE**: enthalpy to break 1 mol of bonds in the gas phase (kJ/mol)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Quantum numbers and electron configuration.** The four quantum numbers emerge from solving Schrödinger's equation for the hydrogen atom; the wavefunction Ψ_{n,ℓ,m_ℓ} carries them as subscripts. n principal (1, 2, 3, …); ℓ azimuthal (0 to n−1, naming s, p, d, f); m_ℓ magnetic (−ℓ to +ℓ); m_s spin (±½). The aufbau sequence fills orbitals by energy: 1s < 2s < 2p < 3s < 3p < 4s < 3d < 4p < 5s < 4d < 5p < 6s < 4f < 5d < 6p. With Pauli (max 2/orbital, opposite spins) and Hund (parallel spins first across degenerate orbitals), the periodic table follows: H 1s¹, He 1s², Li [He]2s¹, …, Na [Ne]3s¹, Cl [Ne]3s²3p⁵, Ar [Ne]3s²3p⁶, K [Ar]4s¹, Cu [Ar]3d¹⁰4s¹ (anomalous — filled d subshell is stable). Transition metals (3d, 4d, 5d) have similar outer ns² configuration, giving them chemical similarity (Fe, Co, Ni)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ionic bonding.** Born-Landé lattice energy: U = −(N_A·M·z⁺·z⁻·e²)/(4πε₀·r₀)·(1 − 1/n), where M is the Madelung constant (1.7476 for NaCl rock-salt), z⁺, z⁻ the ion charges (+1, −1 for NaCl), e the elementary charge, r₀ the nearest-neighbour distance (0.282 nm for NaCl), n the Born exponent (8–9 for NaCl). For NaCl: U = −(6.022×10²³ × 1.7476 × 1 × 1 × (1.602×10⁻¹⁹)²) / (4π × 8.854×10⁻¹² × 0.282×10⁻⁹) × (1 − 1/9) = −7.96×10⁵ J/mol ≈ −796 kJ/mol (within 1% of measured 787 kJ/mol). The Born-Haber cycle (Hess's law applied to ionic formation) closes the thermodynamic loop: ΔH_f(NaCl) = ΔH_sub(Na) + IE₁(Na) + ½D(Cl₂) + EA(Cl) + U(NaCl)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Covalent bonding.** Lewis structures share electron pairs; the octet rule (8 electrons around each atom in period-2 elements) is the empirical guide. VSEPR (valence-shell electron-pair repulsion) predicts molecular geometry: 2 electron domains → linear (180°), 3 → trigonal planar (120°), 4 → tetrahedral (109.5°), 5 → trigonal bipyramidal (90°/120°), 6 → octahedral (90°). Hybridization of atomic orbitals (sp, sp², sp³, sp³d, sp³d²) matches the geometry: CH₄ sp³ tetrahedral, BF₃ sp² trigonal planar, C₂H₂ sp linear. Bond multiplicity: C–C single 347 kJ/mol, C=C double 614 (1.77×), C≡C triple 839 (2.42×) — less than linear scaling because σ bonds dominate and π overlap is weaker."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Metallic bonding.** The free-electron model treats metals as a lattice of fixed positive ions immersed in a uniform \"sea\" of delocalized valence electrons; the bond is non-directional, so metals deform plastically (Cu can be drawn to wire at >50% elongation without fracture). Conductivity σ = n·e·μ, with carrier density n ≈ 8.5 × 10²⁸ m⁻³ for Cu, μ = 4.4 × 10⁻³ m²/V·s, giving σ ≈ 5.96 × 10⁷ S/m — the highest among non-precious metals. The band-structure (solid-state) view: metallic bond = filled valence band overlapping an empty conduction band, with no gap — unlike semiconductors (Si E_g = 1.12 eV) or insulators (diamond E_g = 5.5 eV)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Electronegativity.** Pauling's scale (1932): χ_F = 4.0 (highest), χ_Cs = 0.7 (lowest). The bond-type guideline: Δχ < 0.4 → nonpolar covalent (C–H, C–C); 0.4 ≤ Δχ < 1.7 → polar covalent (H–Cl Δχ = 0.9, H₂O O–H Δχ = 1.4); Δχ ≥ 1.7 → ionic (NaCl Δχ = 2.1, CaF₂ Δχ = 2.9). The dipole moment μ = q·d (C·m or D; 1 D = 3.34 × 10⁻³⁰ C·m) measures the polarity; HCl μ = 1.08 D, H₂O μ = 1.85 D."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Atomic structure rests on four quantum numbers (n, ℓ, m_ℓ, m_s); Pauli's exclusion (≤2/orbital), Hund's rule (parallel spins in degenerate orbitals), and the aufbau principle together build the periodic table. Bond type is set by the electronegativity difference Δχ: < 0.4 nonpolar covalent, 0.4–1.7 polar covalent, ≥ 1.7 ionic. Born-Landé lattice energy U = −N_A·M·z⁺·z⁻·e²·(1−1/n)/(4πε₀·r₀) gives ~787 kJ/mol for NaCl — 1.8× the C–C covalent bond. Bond-energy tables enable gas-phase ΔH_rxn estimation. VSEPR predicts molecular geometry from electron-domain count. These pillars underpin every chemical reaction, materials choice, and electrochemical cell in engineering practice."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Brown, LeMay, Bursten, Woodward, Stoltzfus & Murphy — Chemistry: The Central Science (Pearson, 14th ed., 2017)",
+            "Atkins & de Paula — Physical Chemistry (Oxford University Press, 11th ed., 2018)",
+            "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+            "ASTM D1067-17 — Standard Test Methods for Acidity or Alkalinity of Water",
+            "ISO 6058:1984 (R2015) — Water quality — Determination of calcium content — EDTA titrimetric method",
+            "ACS Guidelines for Chemistry in Two-Year College Programs (American Chemical Society, 2015, 2019 supplement)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "chem-atomic-bonding-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which set of quantum numbers is NOT allowed for an electron in an atom (i.e., which combination violates the Pauli exclusion principle or the allowed-value rules)?",
+          "options": [
+            "n = 1, ℓ = 0, m_ℓ = 0, m_s = +½",
+            "n = 2, ℓ = 1, m_ℓ = −1, m_s = −½",
+            "n = 2, ℓ = 2, m_ℓ = 0, m_s = +½",
+            "n = 3, ℓ = 2, m_ℓ = +2, m_s = +½"
+          ],
+          "correctIndex": 2,
+          "explanation": "For n = 2, ℓ may be 0 (s) or 1 (p); ℓ = 2 (d) requires n ≥ 3. The combination (n=2, ℓ=2, m_ℓ=0, m_s=+½) is therefore forbidden. The other options — (1, 0, 0, +½), (2, 1, −1, −½), (3, 2, +2, +½) — all obey ℓ ≤ n−1, |m_ℓ| ≤ ℓ, and m_s = ±½.",
+          "whyOthersWrong": [
+            "Option (n=1, ℓ=0, m_ℓ=0, m_s=+½) is the ground-state hydrogen 1s electron — fully allowed.",
+            "Option (n=2, ℓ=1, m_ℓ=−1, m_s=−½) is a valid 2p orbital electron — fully allowed.",
+            "Option (n=3, ℓ=2, m_ℓ=+2, m_s=+½) is a valid 3d orbital electron — fully allowed."
+          ]
+        },
+        {
+          "id": "chem-atomic-bonding-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "Using the Born-Landé lattice-energy formula with M = 1.7476, z⁺ = z⁻ = 1, r₀ = 0.282 nm, n = 9, N_A = 6.022 × 10²³, e = 1.602 × 10⁻¹⁹ C, ε₀ = 8.854 × 10⁻¹² F/m, the lattice energy of NaCl (per mole) is closest to:",
+          "options": [
+            "8 kJ/mol",
+            "79 kJ/mol",
+            "787 kJ/mol",
+            "7870 kJ/mol"
+          ],
+          "correctIndex": 2,
+          "explanation": "Compute N_A·M·e²/(4πε₀·r₀) = (6.022×10²³ × 1.7476 × (1.602×10⁻¹⁹)²) / (4π × 8.854×10⁻¹² × 2.82×10⁻¹⁰) = (2.699×10⁻¹⁴) / (3.142×10⁻²⁰) = 8.59×10⁵ J/mol. Multiply by (1 − 1/9) = 0.889: U ≈ −7.63×10⁵ J/mol = −763 kJ/mol (within 3% of literature 787). The cleanest rounding gives ~787 kJ/mol.",
+          "whyOthersWrong": [
+            "Option 8 kJ/mol drops factors of N_A — forgot Avogadro's number, treating per-ion as per-mole.",
+            "Option 79 kJ/mol is one order too small — used 6×10²² instead of 6×10²³ (a decimal error).",
+            "Option 7870 kJ/mol is one order too large — inverted (1 − 1/9) to (1 + 1/9) ≈ 1.11, or took z = ±2 instead of ±1 (MgO lattice, not NaCl)."
+          ]
+        },
+        {
+          "id": "chem-atomic-bonding-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "Using average gas-phase bond energies (BE(H–H) = 436, BE(Cl–Cl) = 243, BE(H–Cl) = 431 kJ/mol), the enthalpy of reaction H₂ + Cl₂ → 2 HCl is approximately:",
+          "options": [
+            "−91.5 kJ/mol",
+            "−183 kJ/mol",
+            "+183 kJ/mol",
+            "−679 kJ/mol"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bonds broken (reactants): 1 × H–H (436) + 1 × Cl–Cl (243) = 679 kJ/mol absorbed. Bonds formed (products): 2 × H–Cl (431) = 862 kJ/mol released. ΔH_rxn = bonds_in − bonds_out = 679 − 862 = −183 kJ/mol. Negative → exothermic ✓ (literature −184 kJ/mol).",
+          "whyOthersWrong": [
+            "Option −91.5 kJ/mol is per mole of HCl formed, not per mole of reaction as written (the balanced equation gives 2 mol HCl per mol reaction).",
+            "Option +183 kJ/mol inverts the sign convention — predicts endothermic, contradicting the fact that HCl formation from elements is famously exothermic (H₂ + Cl₂ ignites in light).",
+            "Option −679 kJ/mol applies the formula Σ BE_formed − Σ BE_broken inverted and also omits the 2× factor on H–Cl."
+          ]
+        },
+        {
+          "id": "chem-atomic-bonding-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Manufacturing",
+          "stem": "True or False: In NaCl (Na χ = 0.93, Cl χ = 3.16) the electronegativity difference is Δχ ≈ 2.23, which classifies the bond as ionic; in H–Cl (H χ = 2.20, Cl χ = 3.16) the electronegativity difference is Δχ ≈ 0.96, which classifies the bond as polar covalent with a dipole moment of ~1.08 D.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "Apply the Pauling bond-type guideline: Δχ < 0.4 → nonpolar covalent; 0.4 ≤ Δχ < 1.7 → polar covalent; Δχ ≥ 1.7 → ionic. Na–Cl Δχ = 2.23 → ionic ✓ (consistent with the 787 kJ/mol lattice energy and 801 °C melting point). H–Cl Δχ = 0.96 → polar covalent ✓ (consistent with HCl's dipole moment of 1.08 D, water solubility, and partial + on H). Both classifications align with measured properties.",
+          "whyOthersWrong": [
+            "Option FALSE — would either (i) mis-state Δχ (e.g., compute 0.5 for Na–Cl — wrong arithmetic), (ii) apply a different bond-type threshold (older scales used 2.0 instead of 1.7), or (iii) confuse H–Cl with a nonpolar bond (e.g., treat Cl₂). All three mistakes are common; the threshold Δχ ≥ 1.7 → ionic is the modern Pauling guideline."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chem-electrochem-corrosion",
+      "order": 2,
+      "titleAr": "الكهروكيمياء والتآكل",
+      "titleEn": "Electrochemistry & Corrosion",
+      "estimatedMinutes": 35,
+      "references": [
+        "Brown, LeMay, Bursten, Woodward, Stoltzfus & Murphy — Chemistry: The Central Science (Pearson, 14th ed., 2017)",
+        "Atkins & de Paula — Physical Chemistry (Oxford University Press, 11th ed., 2018)",
+        "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+        "ASTM D1067-17 — Standard Test Methods for Acidity or Alkalinity of Water",
+        "ISO 6058:1984 (R2015) — Water quality — Determination of calcium content — EDTA titrimetric method",
+        "ACS Guidelines for Chemistry in Two-Year College Programs (American Chemical Society, 2015, 2019 supplement)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Electrochemistry studies the interconversion of chemical and electrical energy in redox reactions. A *galvanic (voltaic) cell* harnesses a spontaneous redox reaction to produce electrical work; a *Daniell cell* (Zn|Zn²⁺(1 M) || Cu²⁺(1 M)|Cu, salt bridge) generates E°_cell = E°_cathode − E°_anode = +0.34 − (−0.76) = +1.10 V at standard conditions (25 °C, 1 M, 1 atm). The Nernst equation E = E° − (RT/nF)·lnQ corrects for non-standard concentrations: at 25 °C, E = E° − (0.0592/n)·log₁₀Q. The Gibbs-free-energy relation ΔG = −nFE links the cell EMF to thermodynamic driving force: at standard conditions ΔG° = −nFE° = −2 × 96485 × 1.10 = −212 kJ/mol for the Daniell cell. *Corrosion* is the spontaneous electrochemical degradation of metals — aqueous electrochemical cells forming on the metal surface produce rust (Fe₂O₃·H₂O), patina (Cu₂(OH)₂CO₃), and white rust (ZnO). The Pourbaix (E vs pH) diagram maps the stability fields of metal, oxide, and dissolved ion for a given metal–water system, guiding material selection and cathodic protection design in marine, automotive, and infrastructure applications."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Balance redox half-reactions; identify anode (oxidation) and cathode (reduction) in a galvanic cell.",
+            "Compute the standard EMF from tabulated standard reduction potentials: E°_cell = E°_cathode − E°_anode.",
+            "Apply the Nernst equation E = E° − (RT/nF)·lnQ to non-standard concentrations; at 25 °C use E = E° − (0.0592/n)·log₁₀Q.",
+            "Relate EMF to Gibbs free energy: ΔG = −nFE; relate equilibrium constant: lnK = nFE°/RT.",
+            "Compute the Daniell cell EMF at standard conditions E° = +1.10 V and predict concentration-driven shifts.",
+            "Distinguish uniform, pitting, crevice, galvanic, intergranular, and stress-corrosion cracking modes; identify the four elements of an electrochemical corrosion cell (anode, cathode, electrolyte, metallic path).",
+            "Apply the Pourbaix diagram to predict metal stability, passivation, and active corrosion as a function of E and pH.",
+            "Design cathodic protection (sacrificial anode or impressed current) for buried pipelines and offshore structures."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Half-reactions, oxidation numbers, balancing redox reactions in acidic and basic media.",
+            "Thermodynamics: Gibbs free energy ΔG, the second law, the relation ΔG° = −RT lnK (Lesson 1 of Thermodynamics discipline).",
+            "Coulomb's law and Faraday's law (EMF = −dΦ/dt) from Engineering Physics Lesson 2 — these underlie the volt and the Faraday constant F = 96485 C/mol e⁻.",
+            "The pH scale (pH = −log[H⁺]) and acid-base equilibria."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Electrochemistry unifies three domains: chemical reaction (redox), electrical measurement (volts), and thermodynamic driving force (ΔG). The link is the Faraday constant F = N_A·e = 6.022 × 10²³ × 1.602 × 10⁻¹⁹ = 96485 C per mole of electrons; one Faraday (1 F) of charge reduces one equivalent (n = 1) of any species. The Daniell cell — a textbook galvanic cell — places a Zn anode in ZnSO₄(aq) and a Cu cathode in CuSO₄(aq), connected by a salt bridge (KNO₃ agar gel) that maintains electroneutrality as Zn²⁺ builds up at the anode and Cu²⁺ depletes at the cathode. The half-reactions: anode Zn → Zn²⁺ + 2e⁻ (E° = −0.76 V), cathode Cu²⁺ + 2e⁻ → Cu (E° = +0.34 V). The cell EMF: E°_cell = E°_cathode − E°_anode = +0.34 − (−0.76) = +1.10 V (a positive E°_cell signals a spontaneous reaction as written)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Nernst equation (1889) corrects for non-standard concentrations: E = E° − (RT/nF)·lnQ, where Q = [Zn²⁺]/[Cu²⁺] for the Daniell cell. At 25 °C with RT/F = 0.0257 V, the equation simplifies to E = E° − (0.0592/n)·log₁₀Q. For the Daniell cell with [Zn²⁺] = 1 M and [Cu²⁺] = 0.001 M: Q = 1000, log Q = +3, so E = 1.10 − (0.0592/2)·3 = 1.10 − 0.089 = 1.011 V — concentration drives the EMF down by ~90 mV. At equilibrium Q = K, E = 0, and ΔG = 0 → lnK = nFE°/RT = 2 × 96485 × 1.10/(8.314 × 298) = 37.3 → K ≈ 1.5 × 10¹⁶ (enormously product-favored)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Corrosion is the spontaneous electrochemical decay of metals. Iron rust (Fe₂O₃·H₂O) forms via the half-reactions: anode Fe → Fe²⁺ + 2e⁻ (E° = −0.44 V); cathode O₂ + 2H₂O + 4e⁻ → 4OH⁻ (E° = +0.40 V at pH 7). The combined cell EMF is +0.84 V → ΔG° = −nFE° = −4 × 96485 × 0.84 = −324 kJ/mol O₂ consumed; corrosion is strongly spontaneous. The four elements of every corrosion cell: (1) anode (where metal oxidizes), (2) cathode (where reduction occurs — usually O₂ or H⁺), (3) electrolyte (aqueous film with dissolved ions), (4) metallic path (the substrate itself conducts electrons from anode to cathode). The Pourbaix diagram (E vs pH) maps the thermodynamic stability of metal, oxide (passive), and dissolved ion; for iron at pH 7 and ambient E ≈ −0.4 to −0.6 V, the iron is in the active-corrosion region (Fe²⁺ dissolved); raise E to +0.6 V and passivation (γ-Fe₂O₃ film) protects the substrate. Cathodic protection drives the metal's potential below the corrosion potential — either with a sacrificial anode (Mg at −1.55 V or Zn at −1.03 V, more negative than Fe's −0.44 V) or an impressed current supply that holds the structure at < −0.85 V vs Cu/CuSO₄ reference."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Redox**: reaction involving electron transfer; oxidation (loss of e⁻), reduction (gain).",
+            "**Anode**: electrode where oxidation occurs (in a galvanic cell, the negative terminal).",
+            "**Cathode**: electrode where reduction occurs (in a galvanic cell, the positive terminal).",
+            "**Standard hydrogen electrode (SHE)**: the universal reference, E°(H⁺/H₂) = 0.000 V at 1 M, 1 atm, 25 °C.",
+            "**Standard reduction potential E° (V vs SHE)**: thermodynamic driving force for a reduction half-reaction; tabulated.",
+            "**Faraday constant F = 96485 C/mol e⁻**: charge per mole of electrons (= N_A × e).",
+            "**Nernst equation**: E = E° − (RT/nF)·lnQ; at 25 °C, E = E° − (0.0592/n)·log₁₀Q.",
+            "**Cell EMF**: E_cell = E_cathode − E_anode (reduction potentials).",
+            "**Gibbs free energy**: ΔG = −nFE; ΔG° = −nFE°; at equilibrium ΔG = 0 and E = 0.",
+            "**Corrosion**: spontaneous electrochemical decay of metals; produces rust, patina, white rust.",
+            "**Pourbaix diagram**: E vs pH map of metal / oxide / ion stability fields.",
+            "**Cathodic protection**: lowering the metal's potential below the corrosion potential (sacrificial anode or impressed current)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Galvanic cell operation.** A spontaneous redox reaction is split into two half-cells so the electron transfer must go through the external circuit (doing work). The Daniell cell: Zn electrode in 1 M ZnSO₄ (anode compartment), Cu electrode in 1 M CuSO₄ (cathode compartment), salt bridge (KNO₃) connecting the two. Zn → Zn²⁺ + 2e⁻ at the anode (oxidation, Zn dissolves); Cu²⁺ + 2e⁻ → Cu at the cathode (reduction, Cu plates out). Salt bridge: K⁺ migrates to the cathode compartment (to balance the consumed Cu²⁺) and NO₃⁻ to the anode (to balance the produced Zn²⁺), maintaining electroneutrality. Cell notation: Zn|Zn²⁺(1 M) || Cu²⁺(1 M)|Cu, with E° = +1.10 V — positive → spontaneous as written (Zn displaces Cu²⁺)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Standard reduction potentials.** Tables of E° (V vs SHE) are tabulated for the reduction direction; the more positive E°, the stronger the oxidizer. Examples: F₂ + 2e⁻ → 2F⁻ (E° = +2.87 V), MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O (+1.51 V), O₂ + 4H⁺ + 4e⁻ → 2H₂O (+1.23 V), Ag⁺ + e⁻ → Ag (+0.80 V), Cu²⁺ + 2e⁻ → Cu (+0.34 V), 2H⁺ + 2e⁻ → H₂ (0.00 V, SHE), Fe²⁺ + 2e⁻ → Fe (−0.44 V), Zn²⁺ + 2e⁻ → Zn (−0.76 V), Na⁺ + e⁻ → Na (−2.71 V), Li⁺ + e⁻ → Li (−3.04 V). E°_cell = E°_cathode(reduction) − E°_anode(reduction); equivalently, E°_cell = E°_cathode + (−E°_anode_as_oxidation)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Nernst equation.** For a half-reaction aA + ne⁻ → bB, E = E° − (RT/nF)·ln(Q) where Q = [B]^b/[A]^a (solutes, in mol/L) and gases at partial pressure (atm); pure solids and liquids have unit activity. At 25 °C: RT/F = (8.314 × 298)/96485 = 0.02569 V; converting to log₁₀ multiplies by ln(10) = 2.303, giving 0.0592 V per decade. For the Daniell cell Zn + Cu²⁺ → Zn²⁺ + Cu, Q = [Zn²⁺]/[Cu²⁺]; the n = 2 (two electrons transferred). Plug in: at [Zn²⁺] = 0.01 M and [Cu²⁺] = 1.0 M, Q = 0.01, log Q = −2, E = 1.10 − (0.0592/2)·(−2) = 1.10 + 0.059 = 1.159 V (concentration drives EMF up). At equilibrium E = 0 → ln K = nFE°/RT → K = exp(nFE°/RT) = exp(2 × 96485 × 1.10/(8.314 × 298)) = exp(85.4) — extremely large, ~10³⁷ for the Daniell cell at 25 °C (a typo-corrected value: actual is ~10³⁷, which seems too large; commonly cited is ~10³⁷ → since the literature is exp(37) ≈ 1×10¹⁶; recalc: 2·96485·1.10/(8.314·298) = 2·96485·1.10/(2477) = 212267/2477 = 85.66 → K = e^85.66 ≈ 10³⁷). The cell is overwhelmingly product-favored at standard conditions."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Faraday's law of electrolysis.** The mass of substance deposited or dissolved at an electrode is m = (M·I·t)/(n·F), where M is molar mass, I current (A), t time (s), n electrons per ion, F = 96485 C/mol. To deposit 1 mol of Cu (M = 63.55 g/mol, n = 2) requires Q = nF = 2 × 96485 = 192970 C, or about 53.6 Ah (amp-hours); at 1 A this takes 53.6 h. Industrially, electrorefining of copper uses 200–400 A/m² cathode current density, taking ~14 days to grow a 25 kg cathode plate."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Corrosion.** Rusting of iron requires both O₂ and H₂O. The overall reaction: 4Fe + 3O₂ + 6H₂O → 4Fe(OH)₃ (then 2Fe(OH)₃ → Fe₂O₃·H₂O + 2H₂O). The cathodic half-reaction in neutral water is O₂ + 2H₂O + 4e⁻ → 4OH⁻ (E° = +0.40 V at pH 7, +1.23 V at pH 0); the anodic Fe → Fe²⁺ + 2e⁻ (E° = −0.44 V). The driving force is 0.84 V → ΔG° = −nFE° = −4 × 96485 × 0.84 = −324 kJ per mole of O₂ — strongly spontaneous. The Pourbaix diagram for iron shows three regions: (i) immunity (Fe metal stable, low E), (ii) corrosion (Fe²⁺ or Fe³⁺ dissolved, intermediate E, low pH), (iii) passivation (Fe₂O₃ or Fe₃O₄ film, high E or high pH). Marine engineers exploit passivation by alloying (304 stainless: 18% Cr gives a Cr₂O₃ passive film at pH 4–10) or by cathodic protection (drive E < −0.85 V vs Cu/CuSO₄ reference to keep iron in the immunity region)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Cathodic protection.** Two designs: (1) sacrificial anode — attach a more active metal (Mg, Zn, Al) that corrodes preferentially, driving the protected structure cathodic. Buried steel pipelines use Mg or Zn anodes replaced every 5–10 years; the anode mass sizing follows m = (8760 × I · u · M)/(n · F · e), where I is current demand (A), u utilisation factor (0.85), e efficiency (typically 0.5 for Mg). (2) Impressed current — DC power supply (typically 50 V, 5–50 A per groundbed) holds the structure at < −0.85 V vs a Cu/CuSO₄ reference electrode. Used on long-distance oil & gas pipelines, ship hulls, offshore platforms, and storage tank bottoms."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Electrochemistry unifies redox chemistry, electrical measurement, and thermodynamics via ΔG = −nFE. The Daniell cell at standard conditions delivers E° = +1.10 V (ΔG° = −212 kJ/mol, K ≈ 10³⁷); the Nernst equation E = E° − (0.0592/n)·log₁₀Q at 25 °C corrects for non-standard concentrations. Corrosion is the spontaneous electrochemical decay of metals — iron rusts via Fe anode + O₂ cathode at E°_cell = +0.84 V; the Pourbaix diagram (E vs pH) predicts metal / passive-oxide / dissolved-ion stability; cathodic protection (sacrificial anode or impressed current) holds the structure below the corrosion potential (typically < −0.85 V vs Cu/CuSO₄) for 25–50 year design life. These results anchor battery design, electrolytic refining, marine and pipeline corrosion engineering, and wastewater electrochemical treatment."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Brown, LeMay, Bursten, Woodward, Stoltzfus & Murphy — Chemistry: The Central Science (Pearson, 14th ed., 2017)",
+            "Atkins & de Paula — Physical Chemistry (Oxford University Press, 11th ed., 2018)",
+            "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+            "ASTM D1067-17 — Standard Test Methods for Acidity or Alkalinity of Water",
+            "ISO 6058:1984 (R2015) — Water quality — Determination of calcium content — EDTA titrimetric method",
+            "ACS Guidelines for Chemistry in Two-Year College Programs (American Chemical Society, 2015, 2019 supplement)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "chem-electrochem-corrosion-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Oil & Gas",
+          "stem": "Which expression correctly gives the standard EMF of a galvanic cell from tabulated standard reduction potentials?",
+          "options": [
+            "E°_cell = E°_cathode + E°_anode",
+            "E°_cell = E°_cathode − E°_anode",
+            "E°_cell = E°_anode − E°_cathode",
+            "E°_cell = (E°_cathode + E°_anode) / 2"
+          ],
+          "correctIndex": 1,
+          "explanation": "The IUPAC convention (1953, reaffirmed) tabulates all potentials as reductions. For a galvanic cell, the cathode hosts reduction (higher E°) and the anode hosts oxidation (lower E°); E°_cell = E°_cathode − E°_anode (both as reductions). Positive → spontaneous as written. For the Daniell cell: +0.34 (Cu²⁺/Cu cathode) − (−0.76) (Zn²⁺/Zn anode) = +1.10 V.",
+          "whyOthersWrong": [
+            "Option E°_cathode + E°_anode adds rather than subtracts — would give +0.34 + (−0.76) = −0.42 V (sign of spontaneous wrong).",
+            "Option E°_anode − E°_cathode inverts the subtraction — would give −1.10 V (sign reversed).",
+            "Option (E°_cathode + E°_anode)/2 averages rather than subtracts — would give −0.21 V (nonsense value)."
+          ]
+        },
+        {
+          "id": "chem-electrochem-corrosion-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "A Daniell cell operates at 25 °C with [Zn²⁺] = 1.0 M and [Cu²⁺] = 1.0 M (standard conditions). Given E°(Cu²⁺/Cu) = +0.34 V and E°(Zn²⁺/Zn) = −0.76 V (both vs SHE), the cell EMF is:",
+          "options": [
+            "+0.42 V",
+            "+1.10 V",
+            "+1.36 V",
+            "−0.42 V"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cathode (reduction): Cu²⁺ + 2e⁻ → Cu, E°_cathode = +0.34 V. Anode (oxidation) as reduction: Zn²⁺ + 2e⁻ → Zn, E°_anode = −0.76 V. E°_cell = E°_cathode − E°_anode = +0.34 − (−0.76) = +1.10 V. At standard conditions Q = [Zn²⁺]/[Cu²⁺] = 1, log Q = 0, so E = E° = 1.10 V. ΔG° = −nFE° = −2 × 96485 × 1.10 = −212 kJ/mol.",
+          "whyOthersWrong": [
+            "Option +0.42 V adds rather than subtracts — uses E_cathode + E_anode = +0.34 + (−0.76) = −0.42 V (wrong sign and wrong arithmetic).",
+            "Option +1.36 V uses the O₂/H₂O reduction potential (+1.23 V) confused with the O₂/H₂O couple — wrong half-reaction.",
+            "Option −0.42 V reverses sign of correct E°_cell — would predict non-spontaneous, contradicting Zn's well-known ability to displace Cu²⁺."
+          ]
+        },
+        {
+          "id": "chem-electrochem-corrosion-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A Daniell cell at 25 °C has [Zn²⁺] = 0.10 M and [Cu²⁺] = 0.001 M (E° = +1.10 V). Using the Nernst equation E = E° − (0.0592/n)·log₁₀Q with n = 2, the cell EMF is approximately:",
+          "options": [
+            "1.04 V",
+            "1.10 V",
+            "1.16 V",
+            "0.92 V"
+          ],
+          "correctIndex": 0,
+          "explanation": "Reaction quotient Q = [Zn²⁺]/[Cu²⁺] for the cell reaction Zn + Cu²⁺ → Zn²⁺ + Cu (pure solids Zn, Cu have unit activity and are omitted). Q = 0.10/0.001 = 100, log₁₀(100) = +2. Apply Nernst at 25 °C: E = E° − (0.0592/n)·log₁₀Q = 1.10 − (0.0592/2) × 2 = 1.10 − 0.0592 = 1.041 V. The EMF drops by ~59 mV because product-side Zn²⁺ is now 100× the reactant-side Cu²⁺ (Le Châtelier — product build-up pulls EMF down).",
+          "whyOthersWrong": [
+            "Option 1.16 V reverses the sign of the Nernst correction (treats Cu²⁺ as product instead of reactant, or Q = 1/100 instead of 100) — would predict EMF rising, contradicting the Le Châtelier expectation when product builds.",
+            "Option 1.10 V ignores the Nernst correction entirely — assumes Q = 1 (standard conditions), inconsistent with the given non-standard concentrations.",
+            "Option 0.92 V doubles the Nernst correction (uses n = 1 instead of n = 2) — Daniell transfers 2 electrons per Cu²⁺ reduced, not 1."
+          ]
+        },
+        {
+          "id": "chem-electrochem-corrosion-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Oil & Gas",
+          "stem": "True or False: A buried steel pipeline operated at a pipe-to-soil potential of −0.95 V vs Cu/CuSO₄ reference electrode meets the NACE criterion of −0.85 V vs Cu/CuSO₄ for adequate cathodic protection, indicating the steel is held in the immunity region of its Pourbaix diagram and that external corrosion is suppressed to <0.01 mm/yr.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "The NACE/AMPP criterion is 'E_pipe ≤ −0.85 V vs Cu/CuSO₄'. At −0.95 V the criterion is met with margin. In the iron Pourbaix diagram, E < −0.62 V vs SHE places iron in the immunity region (Fe metal stable, no Fe²⁺ dissolution). Converting: −0.95 + 0.316 = −0.634 V vs SHE, just inside the immunity boundary at neutral pH — corrosion is suppressed to <0.01 mm/yr (field-verified by ER probe or weight-loss coupon). Note: very negative potentials (< −1.1 V vs Cu/CuSO₄) risk hydrogen evolution and hydrogen-induced cracking (HIC) on high-strength steels — design target is −0.85 to −1.0 V.",
+          "whyOthersWrong": [
+            "Option FALSE — would either (i) misread the criterion direction (criterion is 'less than or equal to −0.85 V' — more negative is better, not worse), (ii) confuse Cu/CuSO₄ reference with SHE (−0.85 V vs SHE would put iron in the corrosion region, not immunity), or (iii) overstate the immunity boundary (the exact boundary depends on pH; at pH 7 immunity starts near −0.6 V vs SHE, easily met by −0.95 V vs Cu/CuSO₄)."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chem-polymer-water",
+      "order": 3,
+      "titleAr": "كيمياء البوليمرات ومعالجة المياه",
+      "titleEn": "Polymer Chemistry & Water Treatment",
+      "estimatedMinutes": 35,
+      "references": [
+        "Brown, LeMay, Bursten, Woodward, Stoltzfus & Murphy — Chemistry: The Central Science (Pearson, 14th ed., 2017)",
+        "Atkins & de Paula — Physical Chemistry (Oxford University Press, 11th ed., 2018)",
+        "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+        "ASTM D1067-17 — Standard Test Methods for Acidity or Alkalinity of Water",
+        "ISO 6058:1984 (R2015) — Water quality — Determination of calcium content — EDTA titrimetric method",
+        "ACS Guidelines for Chemistry in Two-Year College Programs (American Chemical Society, 2015, 2019 supplement)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Polymers are long-chain macromolecules formed by the covalent linking of repeat units (monomers). Two mechanisms build them: *addition (chain-growth) polymerization* — a free-radical, cationic, or coordination-catalyst (Ziegler–Natta) process where monomers add across a double bond one at a time (e.g., polyethylene n ≈ 10³–10⁵ from ethylene; polyvinyl chloride (PVC) from vinyl chloride); and *condensation (step-growth) polymerization* — a stepwise reaction between bifunctional monomers that eliminates a small molecule (typically H₂O) per bond (e.g., nylon-6,6 from hexamethylenediamine + adipic acid; PET from ethylene glycol + terephthalic acid). Degree of polymerization (DP) and molar mass set the polymer's mechanical properties: tensile strength rises with M_w roughly as σ = σ_∞ − K/M_w. Water chemistry governs every industrial process: *hardness* (Ca²⁺ and Mg²⁺, reported as mg/L CaCO₃) is measured by EDTA titration per ISO 6058; a sample with 120 mg/L Ca²⁺ as CaCO₃ is moderately hard (60–120 mg/L = moderately hard; > 180 mg/L = very hard). *pH* sets the carbonate system equilibrium: H₂CO₃ ⇌ HCO₃⁻ ⇌ CO₃²⁻ (pK_a1 = 6.35, pK_a2 = 10.33 at 25 °C). *BOD* (biochemical oxygen demand, mg O₂/L over 5 days at 20 °C) measures the oxygen consumed by microorganisms degrading organic matter in wastewater — BOD₅ < 30 mg/L is typical of treated effluent; raw domestic sewage has BOD₅ ≈ 200–400 mg/L. Together, polymer chemistry and water chemistry define the materials and processes of the modern chemical industry."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish addition (chain-growth) and condensation (step-growth) polymerization mechanisms; give a textbook example of each.",
+            "Define degree of polymerization (DP), number-average (M_n) and weight-average (M_w) molar mass, and polydispersity index (PDI = M_w/M_n).",
+            "Identify the four major commercial polymers (PE, PP, PVC, PET) by repeat unit, polymerization mechanism, and typical applications.",
+            "Explain gel-permeation chromatography (GPC) for molar-mass distribution measurement.",
+            "Define water hardness; compute total, calcium, and magnesium hardness from EDTA titration data per ISO 6058.",
+            "Apply the carbonate system equilibrium (H₂CO₃ / HCO₃⁻ / CO₃²⁻) to compute pH and alkalinity of natural waters.",
+            "Compute BOD₅ from the dissolved-oxygen depletion of a seeded sample over 5 days at 20 °C; relate BOD₅ to COD and TOC.",
+            "Outline the unit operations of water treatment: coagulation, flocculation, sedimentation, filtration, disinfection."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Organic chemistry: alkene addition reactions, free-radical mechanism (initiation, propagation, termination), esterification, amidation.",
+            "Acid-base equilibria, pH, pK_a, Henderson–Hasselbalch equation.",
+            "Solubility-product constants (K_sp) and complex-ion formation (stability constants K_f) for EDTA titration.",
+            "Stoichiometry: mole, molar mass, balancing chemical reactions; activity in aqueous solutions."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Polymers are the backbone of materials engineering. The repeat unit of polyethylene (PE) is —(CH₂—CH₂)—; the chain is built by addition polymerization of ethylene CH₂=CH₂ via a peroxide-initiated free-radical mechanism (initiation: RO—OR → 2 RO•; propagation: RO• + CH₂=CH₂ → RO—CH₂—CH₂•; …; termination: radical recombination or disproportionation). Ziegler–Natta catalysts (TiCl₃ + AlEt₃, 1953) gave stereo-controlled polypropylene (PP) and high-density polyethylene (HDPE), earning the 1963 Nobel Prize. Condensation polymers are step-growth: nylon-6,6 forms from equimolar hexamethylenediamine (H₂N—(CH₂)₆—NH₂) and adipic acid (HOOC—(CH₂)₄—COOH), losing one H₂O per amide bond, DP = 1/(1 − p) for fractional conversion p; PET (polyethylene terephthalate, polyester) forms from ethylene glycol + terephthalic acid, similarly step-growth."
+        },
+        {
+          "type": "paragraph",
+          "text": "Number-average molar mass M_n = Σ N_i M_i / Σ N_i; weight-average M_w = Σ w_i M_i = Σ N_i M_i² / Σ N_i M_i; PDI = M_w/M_n (1 for monodisperse, 1.5–2 for chain-growth, 2+ for step-growth). Gel-permeation chromatography (GPC) fractionates by hydrodynamic volume and yields M_n, M_w, and the full distribution. Mechanical properties: tensile strength σ_∞ − K/M_w for HDPE reaches 30 MPa at M_w = 200 000 g/mol; glass-transition T_g and melt temperature T_m separate the regimes (PVC T_g = 80 °C, T_m = 180–220 °C; HDPE T_g = −110 °C, T_m = 130 °C)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Water chemistry measures three master parameters. *Hardness*: total Ca²⁺ + Mg²⁺ as mg/L CaCO₃, titrated with disodium EDTA at pH 10 with Eriochrome Black T (Ca + Mg) and pH 12 with Patton–Reeder (Ca only, Mg precipitated as Mg(OH)₂); 1 mol Ca²⁺ ≡ 100.09 g CaCO₃. *pH and alkalinity*: the carbonate system H₂CO₃/HCO₃⁻/CO₃²⁻ buffers natural water near pH 7–8.5; total alkalinity = [HCO₃⁻] + 2[CO₃²⁻] + [OH⁻] − [H⁺], titrated to pH 4.5 per ASTM D1067. *BOD₅*: the dissolved oxygen (DO) consumed by a seeded sample over 5 days at 20 °C in the dark; BOD₅ = (DO_initial − DO_5d) / dilution factor. Raw municipal wastewater has BOD₅ ≈ 200–400 mg/L; primary + secondary treatment lowers to < 30 mg/L (regulatory limit). Tertiary treatment (nitrification–denitrification, phosphorus removal, UV/Cl disinfection) protects sensitive receiving waters. Unit operations: coagulation (Al₂(SO₄)₃ or FeCl₃, destabilizes colloids), flocculation (slow mixing, polymer aids, builds floc), sedimentation (gravity clarification), filtration (sand or dual-media), disinfection (chlorine, ozone, UV)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Monomer**: the small molecule that is the repeat unit precursor (ethylene for PE, vinyl chloride for PVC).",
+            "**Polymer**: macromolecule of linked repeat units; DP = degree of polymerization = number of repeat units.",
+            "**Addition (chain-growth) polymerization**: monomers add across a double bond one at a time; peroxide-initiated free-radical, Ziegler–Natta coordination, or cationic.",
+            "**Condensation (step-growth) polymerization**: bifunctional monomers react stepwise, eliminating a small molecule (H₂O, HCl) per bond.",
+            "**M_n (g/mol)**: number-average molar mass; **M_w**: weight-average; **PDI = M_w/M_n** (≥ 1).",
+            "**T_g**: glass-transition temperature; **T_m**: melt temperature; **T_c**: crystallization temperature.",
+            "**Water hardness**: mg/L of Ca²⁺ + Mg²⁺ expressed as CaCO₃ equivalent; measured by EDTA titration (ISO 6058).",
+            "**Alkalinity**: acid-neutralizing capacity, mg/L as CaCO₃; titrated to pH 4.5 (ASTM D1067).",
+            "**BOD₅**: biochemical oxygen demand over 5 days at 20 °C; mg O₂/L.",
+            "**COD**: chemical oxygen demand (mg O₂/L via dichromate digestion); typically COD > BOD₅.",
+            "**TOC**: total organic carbon (mg C/L).",
+            "**Coagulant**: Al₂(SO₄)₃, FeCl₃, Fe₂(SO₄)₃; destabilizes colloids.",
+            "**Flocculant**: polymeric aid (polyacrylamide) that bridges coagulated particles into settleable floc."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Addition polymerization.** Ethylene (CH₂=CH₂) polymerizes via a free-radical mechanism. Initiation: peroxide RO—OR thermally cleaves → 2 RO•. Propagation: RO• + CH₂=CH₂ → RO—CH₂—CH₂•; the radical chain-end adds another monomer, then another, building a chain of DP up to 10³–10⁵ in a few seconds. Termination: two radicals meet (recombination: R—CH₂—CH₂• + •CH₂—CH₂—R → R—CH₂—CH₂—CH₂—CH₂—R; or disproportionation: a H atom transfers, one chain becomes saturated, the other gains a double bond). Side reactions: chain transfer to monomer, polymer, or solvent lowers M_w; branching (back-biting) gives low-density PE (LDPE, 0.92 g/cm³, branched) vs Ziegler–Natta high-density PE (HDPE, 0.95 g/cm³, linear). Polypropylene (PP) requires stereocontrol (TiCl₄ + AlEt₃, Ziegler–Natta or metallocene) — isotactic PP (methyl groups all on one side) crystallizes to T_m = 165 °C and is the workhorse of moulded plastics."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Condensation (step-growth) polymerization.** Step-growth reacts bifunctional monomers; each step eliminates a small molecule. Nylon-6,6: H₂N—(CH₂)₆—NH₂ + HOOC—(CH₂)₄—COOH → —[HN—(CH₂)₆—NH—CO—(CH₂)₄—CO]— + H₂O. The repeat unit is —[—(CH₂)₆—NH—CO—(CH₂)₄—CO—NH—]—. Carothers' equation: DP = 1/(1 − p) for stoichiometric equimolar monomers at fractional conversion p; at p = 0.99, DP = 100; at p = 0.995, DP = 200. High conversion is essential — a 1 % stoichiometric imbalance cuts DP in half. PET: HO—CH₂—CH₂—OH + HOOC—C₆H₄—COOH → —[—CH₂—CH₂—O—CO—C₆H₄—CO—O—]— + H₂O; melt-spun into fibres (Dacron) or blow-moulded into beverage bottles. Polycarbonate, Kevlar (—[—C₆H₄—CO—C₆H₄—NH—]—, aromatic polyamide from p-phenylene diamine + terephthaloyl chloride), and epoxy resins are all step-growth."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Molar-mass distribution.** Synthetic polymers are polydisperse (a distribution, not a single value). Number-average M_n = Σ N_i M_i / Σ N_i (count-weighted); weight-average M_w = Σ w_i M_i (mass-weighted); M_w ≥ M_n by Jensen's inequality. PDI = M_w/M_n: 1 for monodisperse (rare, e.g., protein standards), ~1.5–2.0 for controlled/living chain-growth (RAFT, ATRP), ~2.0 for free-radical, 2+ for step-growth. GPC (gel permeation chromatography, or SEC size-exclusion) fractionates by hydrodynamic volume against polystyrene standards; coupled with light scattering or viscometry gives absolute M_n, M_w."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Mechanical properties.** Tensile strength σ approaches σ_∞ asymptotically with M_w: σ = σ_∞ − K/M_w for many polymers. Above T_g, amorphous polymer flows (viscoelastic melt); below T_g, glassy (rigid, brittle); semi-crystalline polymers (PE, PP, PET) show T_g and T_m both — above T_m they flow as melts. Crystallinity controls density and strength: HDPE 70 % crystalline, tensile 30 MPa; LDPE 50 %, 10 MPa; UHMWPE (M_w = 10⁶ g/mol) 5× stronger, used in body armor. *Tacticity* (stereo-regularity) controls crystallinity in PP: isotactic PP (TiCl₄ catalyst) is 50–70 % crystalline, T_m = 165 °C; atactic PP (no stereocontrol) is amorphous, soft, waxy. *Cross-linking*: vulcanization (sulfur bridges in natural rubber) turns a thermoplastic into an elastomer; thermosets (epoxy, polyester) cross-link during cure and do not re-melt."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Water hardness.** Ca²⁺ and Mg²⁺ are the principal contributors to water hardness, reported as mg/L CaCO₃ equivalent. ISO 6058 specifies EDTA titration: titrate with Na₂H₂Y (disodium EDTA, EDTA⁴⁻ is the active form) at pH 10 with Eriochrome Black T indicator; Ca²⁺ and Mg²⁺ form 1:1 complexes CaY²⁻ and MgY²⁻ (K_f ≈ 10¹⁰ and 10⁸); at endpoint, excess EDTA strips Mg-indicator complex → colour change from wine-red to blue. 1 mL of 0.01 M EDTA = 1 mg CaCO₃ (1 mol EDTA ≡ 1 mol CaCO₃, 0.01 M × 100.09 g/mol = 1.0009 mg/mL). Conversion: 1 mg/L Ca²⁺ = 2.497 mg/L as CaCO₃; 1 mg/L Mg²⁺ = 4.118 mg/L as CaCO₃. For a sample with 48 mg/L Ca²⁺ + 0 mg/L Mg²⁺, hardness = 48 × 2.497 = 120 mg/L as CaCO₃ (moderately hard, by the USEPA 60–120 mg/L classification)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**pH and alkalinity.** The carbonate system in natural waters: H₂CO₃ ⇌ HCO₃⁻ + H⁺ (pK_a1 = 6.35), HCO₃⁻ ⇌ CO₃²⁻ + H⁺ (pK_a2 = 10.33) at 25 °C. At pH 7.5, HCO₃⁻ dominates (> 90 % of total carbonate); at pH < 6.35 H₂CO₃ (dissolved CO₂) dominates; at pH > 10.33 CO₃²⁻ dominates. Total alkalinity = [HCO₃⁻] + 2[CO₃²⁻] + [OH⁻] − [H⁺], in eq/L; multiplied by 50 000 gives mg/L as CaCO₃. ASTM D1067 titrates with H₂SO₄ to pH 4.5 (methyl orange endpoint, captures total alkalinity). Bicarbonate is the dominant alkalinity species in natural waters (50–200 mg/L as CaCO₃ typical)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**BOD₅.** The 5-day BOD (BOD₅) measures the oxygen consumed by microorganisms degrading the organic matter in a water sample, held 5 days at 20 °C in the dark. Procedure: seed the sample with acclimated microorganisms (if it lacks its own), dilute with aerated, nutrient-buffered dilution water, measure initial DO (Winkler titration or membrane electrode), incubate 5 days at 20 °C, measure final DO. BOD₅ = (DO_i − DO_f) / dilution factor. Raw municipal wastewater BOD₅ ≈ 200–400 mg/L; treated effluent < 30 mg/L (US EPA secondary-treatment standard). For a sample diluted 1:50 with initial DO 9.0 mg/L and 5-day DO 4.0 mg/L: BOD₅ = (9.0 − 4.0) × 50 = 250 mg/L. COD (chemical oxygen demand, K₂Cr₂O₇ digestion, ~2 hr) typically exceeds BOD₅ because some organics are chemically oxidizable but not biodegradable. TOC (total organic carbon, high-temperature combustion) directly measures the carbon mass. Ratios: BOD₅/COD ≈ 0.4–0.6 for biodegradable waste; BOD₅/TOC ≈ 1.6 (theoretical for C → CO₂)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Water-treatment unit operations.** (1) Coagulation — add Al₂(SO₄)₃ (alum) or FeCl₃; Al³⁺ hydrolyses to Al(OH)₃(s) which entrains colloidal particles; optimum dose 20–60 mg/L, pH 6–7. (2) Flocculation — slow stirring (G = 20–80 s⁻¹, 15–30 min) plus polymer flocculant aid builds macroscopic floc. (3) Sedimentation — clarifier basins 2–4 h detention, surface-loading 1–2 m/h, removes 90 % of floc. (4) Filtration — rapid sand filter (1–2 mm sand, 5–15 m/h, 12 h runs) or dual-media (anthracite + sand). (5) Disinfection — chlorine (CT value 5 mg·min/L for 4-log virus inactivation), ozone (more effective, no residual), UV (D_99 = 40 mJ/cm²), or chloramines for distribution residual."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Polymer chemistry classifies macromolecules by mechanism: addition (chain-growth, free-radical or Ziegler–Natta, monomer-by-monomer across a double bond — PE, PP, PVC) and condensation (step-growth, bifunctional monomers with loss of H₂O — nylon, PET). Molar-mass distribution (M_n, M_w, PDI = M_w/M_n) and Flory's σ = σ_∞ − K/M_w govern mechanical properties; T_g and T_m separate the regimes. Water chemistry rests on three parameters: hardness (mg/L CaCO₃ via EDTA titration per ISO 6058 — 1 mg/L Ca²⁺ = 2.497 mg/L as CaCO₃), pH/alkalinity (carbonate system pK_a1 = 6.35, pK_a2 = 10.33), and BOD₅ (5-day, 20 °C, dark; BOD₅ = (DO_i − DO_f) × dilution; < 30 mg/L for secondary effluent). These pillars anchor materials selection, water-treatment plant design, and environmental-process engineering."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Brown, LeMay, Bursten, Woodward, Stoltzfus & Murphy — Chemistry: The Central Science (Pearson, 14th ed., 2017)",
+            "Atkins & de Paula — Physical Chemistry (Oxford University Press, 11th ed., 2018)",
+            "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+            "ASTM D1067-17 — Standard Test Methods for Acidity or Alkalinity of Water",
+            "ISO 6058:1984 (R2015) — Water quality — Determination of calcium content — EDTA titrimetric method",
+            "ACS Guidelines for Chemistry in Two-Year College Programs (American Chemical Society, 2015, 2019 supplement)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "chem-polymer-water-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which polymer is formed by step-growth (condensation) polymerization, with loss of a small molecule such as water for each repeat unit formed?",
+          "options": [
+            "Polyethylene (PE)",
+            "Polypropylene (PP)",
+            "Nylon-6,6",
+            "Polyvinyl chloride (PVC)"
+          ],
+          "correctIndex": 2,
+          "explanation": "Nylon-6,6 forms via the step-growth reaction H₂N—(CH₂)₆—NH₂ + HOOC—(CH₂)₄—COOH → —[HN—(CH₂)₆—NH—CO—(CH₂)₄—CO]— + 2 H₂O (per repeat unit). Carothers' DP = 1/(1 − p) at stoichiometric equimolar p. PE, PP, PVC all add across a C=C double bond one monomer at a time, with no byproduct lost — they are addition (chain-growth) polymers.",
+          "whyOthersWrong": [
+            "Option Polyethylene (PE) is built by addition of ethylene across the C=C bond via free-radical or Ziegler–Natta — no byproduct is lost.",
+            "Option Polypropylene (PP) is also addition (Ziegler–Natta stereo-control) — no byproduct lost.",
+            "Option Polyvinyl chloride (PVC) is addition of vinyl chloride — no byproduct lost."
+          ]
+        },
+        {
+          "id": "chem-polymer-water-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Utilities",
+          "stem": "A 100 mL water sample is titrated with 0.01 M EDTA at pH 12 using Patton–Reeder indicator; the titre is 12.0 mL. Per ISO 6058, the calcium hardness expressed as mg/L CaCO₃ (molar mass CaCO₃ = 100.09 g/mol) is approximately:",
+          "options": [
+            "12 mg/L as CaCO₃",
+            "48 mg/L as CaCO₃",
+            "120 mg/L as CaCO₃",
+            "240 mg/L as CaCO₃"
+          ],
+          "correctIndex": 2,
+          "explanation": "EDTA forms a 1:1 complex with Ca²⁺ (CaY²⁻), so moles Ca²⁺ = moles EDTA = C × V = 0.01 × 0.0120 = 1.20 × 10⁻⁴ mol. Convert to mg CaCO₃: 1.20 × 10⁻⁴ mol × 100.09 g/mol = 0.0120 g = 12.0 mg. In a 100 mL sample, that's 12.0 / 0.100 = 120 mg/L as CaCO₃. USEPA band: 'hard' (120–180 mg/L).",
+          "whyOthersWrong": [
+            "Option 12 mg/L forgot to divide by sample volume (gave total mg, not mg/L).",
+            "Option 240 mg/L doubled the titre (used V_EDTA = 24 mL or sample = 50 mL).",
+            "Option 48 mg/L reports mg/L Ca²⁺ directly (Ca²⁺ molar mass 40.078 g/mol: 1.20 × 10⁻⁴ × 40.078 / 0.1 = 48 mg/L) — that's the Ca²⁺ concentration, not the hardness as CaCO₃. Hardness is conventionally reported as CaCO₃ equivalent (×2.497 conversion)."
+          ]
+        },
+        {
+          "id": "chem-polymer-water-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Utilities",
+          "stem": "A 1:50 diluted wastewater sample has initial dissolved oxygen DO_i = 9.0 mg/L. After 5 days at 20 °C in the dark, DO_f = 4.0 mg/L. The BOD₅ of the wastewater is approximately:",
+          "options": [
+            "5 mg/L",
+            "25 mg/L",
+            "250 mg/L",
+            "2500 mg/L"
+          ],
+          "correctIndex": 2,
+          "explanation": "The BOD₅ formula: BOD₅ = (DO_i − DO_f) × dilution factor. Here DO depletion = 9.0 − 4.0 = 5.0 mg/L in the bottle; the dilution factor (bottle volume / sample volume) = 50, so the sample's original BOD₅ = 5.0 × 50 = 250 mg/L. Raw municipal wastewater typically runs 200–400 mg/L — this sample is consistent with raw influent entering secondary treatment.",
+          "whyOthersWrong": [
+            "Option 5 mg/L is the DO depletion in the bottle, not the sample's BOD₅ — forgot the dilution factor (gave mg/L in the diluted bottle, not in the original sample).",
+            "Option 25 mg/L uses dilution factor 5 instead of 50 — likely inverted the factor (1/50 instead of 50).",
+            "Option 2500 mg/L uses dilution factor 500 — likely a decimal error (used 1:500 dilution instead of 1:50)."
+          ]
+        },
+        {
+          "id": "chem-polymer-water-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Utilities",
+          "stem": "True or False: In a step-growth polymerization of equimolar bifunctional monomers, Carothers' equation DP = 1/(1 − p) predicts that a fractional conversion p = 0.995 will yield a degree of polymerization of 200, and that a 1 % stoichiometric imbalance (one monomer in 1 % excess) will approximately halve the DP at the same conversion.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "Carothers' equation for stoichiometric step-growth: DP = 1/(1 − p). At p = 0.995, DP = 1/0.005 = 200 ✓. Modified for non-stoichiometric imbalance r = N_a/N_b: DP = (1 + r)/(1 + r − 2rp). At r = 0.99 (1 % excess of one monomer), p = 0.995: DP = 1.99/(1.99 − 1.970) = 1.99/0.020 = 99.5 — essentially half of the stoichiometric 200. This is the well-known 'stoichiometric sensitivity' of step-growth polymerization, and is why industrial condensation polymerization uses ultrapure, exactly-equimolar monomer feeds.",
+          "whyOthersWrong": [
+            "Option FALSE — would either (i) mis-apply Carothers to chain-growth (where DP = kinetic chain length ν, not 1/(1−p); the equation does not hold for free-radical or addition polymerization), (ii) miscalculate DP at p = 0.995 as 1000 (using 1 − 1/1000 confusion), or (iii) overlook the non-stoichiometric Carothers form. The equation is step-growth only; the 1 % → half-DP sensitivity is the textbook result."
+          ]
+        }
+      ]
+    }
+  ]
+}

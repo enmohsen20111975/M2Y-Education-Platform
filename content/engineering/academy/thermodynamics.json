@@ -1,0 +1,1036 @@
+{
+  "course": {
+    "slug": "thermodynamics",
+    "titleAr": "الديناميكا الحرارية الهندسية",
+    "titleEn": "Engineering Thermodynamics",
+    "descriptionAr": "قوانين الديناميكا الحرارية الأربعة، الخواص والمواد النقية، الدورات القياسية (Rankine/Brayton/Otto)، الإنتروبيا والتحليل الثانوي، والتطبيقات الهندسية للأنظمة الحرارية.",
+    "levelLabel": "University / Academic Publications",
+    "estimatedMinutes": 145,
+    "lessonCount": 4,
+    "questionCount": 16,
+    "sources": [
+      {
+        "title": "Çengel & Boles — Thermodynamics: An Engineering Approach (McGraw-Hill, 9th ed., 2019)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Çengel, Y. A., & Boles, M. A. (2019). Thermodynamics: An Engineering Approach (9th ed.). New York, NY: McGraw-Hill Education. ISBN 978-1-259-82267-4. Chapters 1 (Introduction & Basic Concepts), 2 (Energy, Energy Transfer, General Analysis), 3 (Properties of Pure Substances — P-v-T surface, saturation tables), 4 (Energy Analysis of Closed Systems — ΔU = Q − W), 5 (Mass & Energy Analysis of Control Volumes), 6 (Second Law of Thermodynamics — Clausius & Kelvin–Planck statements), 7 (Entropy — ΔS = ∫δQ_rev/T, T ds relations), 8 (Exergy — flow & non-flow availability), 9 (Gas Power Cycles — Otto, Diesel, Brayton), 10 (Vapor Power Cycles — Rankine, reheat, regeneration), 11 (Refrigeration Cycles — reversed Carnot, vapor-compression, COP). The canonical undergraduate thermodynamics textbook used by ABET-accredited ME programs."
+      },
+      {
+        "title": "Moran, Shapiro, Boettner & Bailey — Fundamentals of Engineering Thermodynamics (Wiley, 9th ed., 2018)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Moran, M. J., Shapiro, H. N., Boettner, D. D., & Bailey, M. B. (2018). Fundamentals of Engineering Thermodynamics (9th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-119-39138-8. Chapters 2 (Energy and the First Law — closed & control-volume energy balances), 3 (Evaluating Properties — ideal-gas tables, generalized compressibility), 4 (Control Volume Analysis — steady & transient), 5 (Second Law — Clausius inequality), 6 (Entropy — entropy balance, isentropic processes, T ds relations), 7 (Exergy — availability, second-law efficiency η_II), 8 (Vapor Power — Rankine, reheat, regeneration, cogeneration), 9 (Gas Power — Otto/Diesel/Brayton, Ericsson, Stirling), 10 (Refrigeration & Heat Pump Systems — vapor-compression, cascade, absorption, COP). Reference for the rigorous control-volume formulation."
+      },
+      {
+        "title": "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Kreith, F. (2011). Principles of Heat Transfer (7th ed.). Stamford, CT: Cengage Learning. ISBN 978-0-495-66770-4. Chapters 1 (Introduction — conduction, convection, radiation modes), 2 (Steady-State Conduction — Fourier's law, thermal resistance networks), 3 (Transient Conduction — lumped capacitance, Heisler charts), 4 (Forced Convection — boundary-layer theory, Reynolds & Nusselt analogies), 5 (Natural Convection — Rayleigh & Grashof numbers), 6 (Radiation — Stefan–Boltzmann, view factors), 9 (Heat Exchangers — LMTD & ε-NTU). Bridges thermodynamic cycle analysis with the heat-transfer calculations needed for boiler/condenser/radiator sizing in Lessons 2 and 4."
+      },
+      {
+        "title": "Rajput — Engineering Thermodynamics (Laxmi Publications, 5th ed., 2017)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Rajput, R. K. (2017). Engineering Thermodynamics (5th ed.). New Delhi: Laxmi Publications. ISBN 978-93-85401-35-2. Chapters 1 (Introduction — SI units, thermodynamic systems, properties, state, equilibrium), 2 (Thermodynamic Work & Heat — sign conventions, PV work), 3 (First Law — ΔU = Q − W, flow & non-flow), 4 (Second Law — Kelvin–Planck, Clausius), 5 (Entropy — Clausius inequality, isentropic efficiency), 6 (Thermodynamic Properties — steam tables, Mollier chart), 7 (Air-Standard Cycles — Carnot, Otto, Diesel, Dual, Brayton, Rankine), 14 (Refrigeration & Air Conditioning — reversed Brayton, vapor-compression, absorption, COP). Practitioner reference with worked examples throughout."
+      },
+      {
+        "title": "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/55000.html",
+        "citation": "International Organization for Standardization. ISO 55000:2014, Asset management — Overview, principles and terminology. Geneva: ISO. Defines the asset-management framework (Plan–Do–Check–Act), the concept of an asset system, and the value/cost/risk triangle against which thermodynamic efficiency (η_II, second-law efficiency) and exergy destruction are reported as lifecycle asset-performance metrics. Cited in Lessons 3 and 4 to align thermodynamic second-law analysis with the ISO 55000 asset-management reporting structure that power utilities and oil & gas operators apply to boiler, turbine, and compressor fleets."
+      },
+      {
+        "title": "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)",
+        "level": "5",
+        "levelLabel": "Professional Organizations",
+        "type": "HANDBOOK",
+        "url": "https://www.ashrae.org/technical-resources/ashrae-handbook",
+        "citation": "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE). ASHRAE Handbook — HVAC Applications (2019 ed.). Atlanta, GA: ASHRAE. ISBN 978-1-936584-97-7. Chapters 1 (Residential & Commercial HVAC Load Calculations — cooling load temperature difference, CLTD/SCL/CLF method), 3 (Commercial & Public Buildings — air-handler selection), 5 (Cogeneration & CHP — topping & bottoming cycles), 7 (Solar Energy Utilization), 14 (Laboratories), 18 (Industrial Applications — process refrigeration, cold storage). The canonical reference for the vapor-compression refrigeration cycle parameters, cooling-load sizing, and HVAC application case study in Lesson 4."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "thermo-laws-properties",
+      "order": 1,
+      "titleAr": "قوانين الديناميكا الحرارية والخصائص",
+      "titleEn": "Laws of Thermodynamics & Properties",
+      "estimatedMinutes": 35,
+      "references": [
+        "Çengel & Boles — Thermodynamics: An Engineering Approach (McGraw-Hill, 9th ed., 2019)",
+        "Moran, Shapiro, Boettner & Bailey — Fundamentals of Engineering Thermodynamics (Wiley, 9th ed., 2018)",
+        "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+        "Rajput — Engineering Thermodynamics (Laxmi Publications, 5th ed., 2017)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Thermodynamics is the science of energy, its transformation from one form to another, and the limits that nature imposes on those transformations. Four laws — the Zeroth, First, Second, and Third — frame the entire subject. The *Zeroth Law* defines thermal equilibrium and temperature as a measurable property; the *First Law* (conservation of energy) states ΔU = Q − W for a closed system; the *Second Law* (Clausius & Kelvin–Planck statements) asserts that entropy of an isolated system never decreases and that no heat engine can convert all heat input into work; the *Third Law* sets the entropy of a perfect crystal at absolute zero to zero, anchoring the absolute entropy scale. The macroscopic behavior of pure substances (water, refrigerants, ideal gases) is captured by the P-v-T surface — the equation of state relating pressure, specific volume, and temperature — and, for ideal gases, by the ideal-gas law PV = mRT. These laws and properties are the foundation for every cycle in Lessons 2–4."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State the Zeroth, First, Second, and Third Laws of Thermodynamics and identify the physical phenomena each governs.",
+            "Distinguish closed, open (control-volume), and isolated thermodynamic systems; specify the appropriate energy-balance form for each.",
+            "Apply the First Law to a closed system: ΔU = Q − W (with the engineering sign convention Q-in positive, W-out positive).",
+            "Apply the Clausius and Kelvin–Planck statements of the Second Law to identify impossible engines, refrigerators, and heat pumps.",
+            "Use the ideal-gas equation of state PV = mRT and the polytropic relation PV^n = const for quasistatic processes.",
+            "Read the P-v-T surface and the saturation dome of a pure substance; locate saturated liquid, saturated vapor, two-phase mixture, compressed liquid, and superheated vapor states.",
+            "Use steam tables (saturated, superheated, compressed-liquid) to retrieve v, u, h, s at a specified (P, T) or (P, x) state."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Differential and integral calculus (chain rule, line integrals, partial derivatives) — Engineering Mathematics.",
+            "Newtonian mechanics: work as W = ∫F·dx, kinetic and potential energy, the work–energy theorem.",
+            "Basic chemistry/physics: the mole, molar mass, Boltzmann's constant k_B and the universal gas constant R̄ = 8.314 kJ/(kmol·K).",
+            "Units and dimensions: SI (kPa, kJ, kg, K) and the engineering sign conventions for Q and W."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "The four laws of thermodynamics are the axioms of energy science. The *Zeroth Law* (Fowler, 1931) is so named because it was recognized as logically prior to the other three only after they had already been numbered: if two bodies are each in thermal equilibrium with a third, they are in equilibrium with each other. This transitivity property licenses the use of thermometers and gives temperature operational meaning. The *First Law* (Joule, Mayer, Helmholtz, ~1847) is conservation of energy: the change in internal energy of a closed system equals the heat added minus the work done by the system, ΔU = Q − W. Internal energy U is a state function; Q and W are path functions."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Second Law* has two classical statements. Clausius: heat cannot spontaneously flow from a colder to a hotter body. Kelvin–Planck: no cyclic engine can convert heat from a single reservoir entirely into work — there must be a rejection of heat to a colder reservoir. Both are equivalent and lead to Clausius's inequality ∮ δQ/T ≤ 0 and the existence of the state function entropy S, defined by dS = δQ_rev/T. For an isolated system, ΔS ≥ 0; equality holds for reversible processes. The Second Law imposes the upper bound η_Carnot = 1 − T_L/T_H on any heat engine operating between two reservoirs."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Third Law* (Nernst, 1906; Planck strengthening, 1911) states that the entropy of a perfect crystalline substance approaches zero as T → 0 K. This anchors the absolute entropy scale and limits how close any refrigerator can approach absolute zero."
+        },
+        {
+          "type": "paragraph",
+          "text": "A *pure substance* (water, R-134a, ammonia) has a P-v-T surface with three regions — compressed liquid, two-phase (saturation) dome, and superheated vapor — joined along the saturation line. Within the dome, quality x = m_vapor/m_total fixes the state, and v = v_f + x·v_fg, h = h_f + x·h_fg, etc. For gases at low reduced pressure (P_R = P/P_crit ≪ 1) and high reduced temperature (T_R ≫ 1), the ideal-gas equation PV = mRT (or Pv = RT per unit mass, with R = R̄/M) holds within ~1%. Real-gas behavior uses the compressibility factor Z = Pv/(RT) via Nelson–Obert generalized charts."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**System**: the collection of matter under study; **boundary**: the surface separating the system from the surroundings; **surroundings**: everything outside the boundary.",
+            "**Closed system (control mass)**: no mass crosses the boundary; energy may.",
+            "**Open system (control volume)**: both mass and energy cross the boundary (e.g., a turbine, compressor, nozzle).",
+            "**Isolated system**: neither mass nor energy crosses.",
+            "**State**: the condition of a system described by its properties; **equilibrium**: a state that, if undisturbed, persists.",
+            "**Process**: a path of state changes; **cycle**: a process whose initial and final states coincide.",
+            "**Extensive property** (U, V, m, S, H): scales with system size; **intensive** (T, P, ρ): independent of size. Specific properties (u = U/m, v = V/m, s = S/m) are intensive.",
+            "**Enthalpy H = U + PV**: a convenience property for flow-process calculations.",
+            "**Quality x**: mass fraction of vapor in a saturated liquid–vapor mixture; defined only inside the dome (0 ≤ x ≤ 1).",
+            "**Heat Q**: energy transfer due to a temperature difference; **Work W**: energy transfer due to a non-temperature driving force (pressure, force, voltage, etc.).",
+            "**Sign convention (engineering)**: Q-in positive, Q-out negative; W-out positive, W-in negative. ΔU = Q − W."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Zeroth Law — Temperature.** If bodies A and B are each in thermal equilibrium with body C (the thermometer), then A and B are in equilibrium with each other. This transitivity defines temperature as the intensive property that is equal for bodies in thermal equilibrium. Empirical scales (Celsius, Fahrenheit) and the thermodynamic (Kelvin) scale T = dQ_rev/dS derive from this axiom."
+        },
+        {
+          "type": "paragraph",
+          "text": "**First Law — Conservation of Energy.** For a closed system undergoing a process from state 1 to state 2:\n  ΔU = U₂ − U₁ = Q − W        (closed, ΔKE = ΔPE = 0)\nFor a control volume at steady state:\n  Ẇ_out − Ẇ_in = Σ_out ṁ(h + V²/2 + gz) − Σ_in ṁ(h + V²/2 + gz) + Q̇_net\nFor a stationary, single-in/single-out CV (turbine, compressor, nozzle):\n  q − w = h₂ − h₁ + (V₂² − V₁²)/2 + g(z₂ − z₁) ≈ h₂ − h₁   (most devices)\nwhere q = Q̇/ṁ and w = Ẇ/ṁ are specific heat and work transfers."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Second Law — Entropy & Direction.** Clausius inequality: ∮ δQ/T ≤ 0, equality only for reversible cycles. This implies the existence of entropy S with dS = δQ_rev/T (between two equilibrium states, the entropy change is path-independent for the reversible path). For any process, the entropy balance on a closed system is:\n  ΔS = ∫ δQ/T_b + S_gen      with  S_gen ≥ 0\nwhere T_b is the boundary temperature and S_gen is the entropy generated by irreversibility (friction, mixing, free expansion, heat across finite ΔT). For an isolated system ΔS_iso ≥ 0 — the entropy of the universe can only increase."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Carnot cycle (two reversible isotherms + two reversible adiabats) operating between T_H and T_L has the maximum possible thermal efficiency:\n  η_Carnot = 1 − T_L/T_H     (T in Kelvin)\nNo real engine operating between the same reservoirs can exceed this."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Third Law — Absolute Zero.** Planck's statement: the entropy of a perfect crystal at 0 K is zero. Consequence: it is impossible to cool any body to absolute zero in a finite number of processes (Nernst unattainability principle)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Pure substances & P-v-T.** A pure substance has a unique P-v-T surface. For water: the critical point is (P_c = 22.064 MPa, T_c = 647.1 K, v_c = 0.003155 m³/kg). Below T_c, a constant-T line cuts the dome; the saturated-liquid state is f, saturated-vapor is g, and the two-phase mixture quality x is computed from v_x = v_f + x·v_fg. Above T_c, the gas is \"superheated\" and behaves increasingly ideally as P drops. The compressed-liquid region (left of the saturated-liquid line) is approximated by incompressible fluid (v ≈ v_f)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ideal-gas law.** PV = nR̄T = mRT, where R = R̄/M. For air, M = 28.97 kg/kmol, R = 0.287 kJ/(kg·K). The specific heats: c_p − c_v = R, and γ = c_p/c_v = 1.4 for diatomic ideal gas (air). Internal energy and enthalpy depend on T only: Δu = ∫c_v dT, Δh = ∫c_p dT. The reversible adiabatic (isentropic) relation is PV^γ = const, TV^(γ−1) = const, T^γ P^(1−γ) = const."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "The four laws of thermodynamics frame energy, its transformations, and nature's limits on them. The Zeroth Law defines temperature; the First Law (ΔU = Q − W) conserves energy; the Second Law (S_gen ≥ 0, η ≤ η_Carnot) imposes direction and a ceiling on efficiency; the Third Law anchors the absolute entropy scale. The P-v-T surface and the ideal-gas law PV = mRT describe pure-substance and gas behavior, with steam and refrigerant tables covering the real-gas region. These four laws and the property toolkit feed every cycle (Lesson 2), every entropy/exergy calculation (Lesson 3), and every heat-engineering application (Lesson 4)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Çengel & Boles — Thermodynamics: An Engineering Approach (McGraw-Hill, 9th ed., 2019)",
+            "Moran, Shapiro, Boettner & Bailey — Fundamentals of Engineering Thermodynamics (Wiley, 9th ed., 2018)",
+            "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+            "Rajput — Engineering Thermodynamics (Laxmi Publications, 5th ed., 2017)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "thermo-laws-properties-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Power",
+          "stem": "Which statement correctly expresses the Kelvin–Planck statement of the Second Law of Thermodynamics?",
+          "options": [
+            "Heat cannot spontaneously flow from a colder body to a hotter body.",
+            "No cyclic engine can convert heat from a single reservoir entirely into work; some heat must be rejected to a colder reservoir.",
+            "The entropy of an isolated system never decreases.",
+            "The entropy of a perfect crystal at 0 K is zero."
+          ],
+          "correctIndex": 1,
+          "explanation": "It is impossible for any cyclic device to operate such that its sole effect is the transfer of heat from a single thermal reservoir and the production of an equivalent amount of work. Some heat must be rejected to a lower-temperature reservoir.",
+          "whyOthersWrong": [
+            "Option A (heat cannot flow from cold to hot without work input) is the Clausius statement, not Kelvin–Planck.",
+            "Option C (entropy of an isolated system never decreases) is the entropy-balance form of the Second Law, not Kelvin–Planck's cyclic-engine statement.",
+            "Option D (S → 0 as T → 0 K) is the Third Law, not the Second."
+          ]
+        },
+        {
+          "id": "thermo-laws-properties-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "A Carnot heat engine operates between a hot reservoir at 1000 K and a cold reservoir at 300 K. If it receives 1000 kJ of heat from the hot reservoir, the net work output is closest to:",
+          "options": [
+            "300 kJ",
+            "700 kJ",
+            "1000 kJ",
+            "1300 kJ"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply η_Carnot = 1 − T_L/T_H with both temperatures in Kelvin: η = 1 − 300/1000 = 0.70. Then W_net = η·Q_H = 0.70 × 1000 kJ = 700 kJ. The rejected heat Q_L = 1000 − 700 = 300 kJ flows to the cold reservoir.",
+          "whyOthersWrong": [
+            "Option 300 kJ uses T_L/T_H·Q_H = 0.30 × 1000 = 300 kJ — that's the rejected heat, not the work output.",
+            "Option 1000 kJ assumes 100% conversion, which violates the Kelvin–Planck statement of the Second Law.",
+            "Option 1300 kJ exceeds the heat input, violating the First Law."
+          ]
+        },
+        {
+          "id": "thermo-laws-properties-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Automotive",
+          "stem": "Air (ideal gas, γ = 1.4, R = 0.287 kJ/(kg·K), c_p = 1.005 kJ/(kg·K)) at 100 kPa and 300 K is compressed isentropically to 800 kPa. The final temperature and the specific work input (steady-flow, adiabatic compressor) are approximately:",
+          "options": [
+            "300 K, 0 kJ/kg",
+            "300 K, 207 kJ/kg",
+            "543 K, 175 kJ/kg",
+            "543 K, 244 kJ/kg"
+          ],
+          "correctIndex": 3,
+          "explanation": "For an isentropic ideal-gas compression, T₂/T₁ = (P₂/P₁)^((γ−1)/γ) = 8^0.286 ≈ 1.811. T₂ = 300 × 1.811 = 543 K. Steady-flow energy balance (adiabatic, no Δke/Δpe): w_in = h₂ − h₁ = c_p·(T₂ − T₁) = 1.005 × 243 = 244 kJ/kg.",
+          "whyOthersWrong": [
+            "Option (300 K, 0 kJ/kg) ignores compression — only valid if the process were isothermal with a cooler, which contradicts the adiabatic premise.",
+            "Option (300 K, 207 kJ/kg) computes work using R·(T₂ − T₁) = 0.287 × 243 ≈ 70 kJ/kg — that's the boundary work for a closed-system adiabatic process, not the steady-flow shaft work (which uses c_p, not c_v or R).",
+            "Option (543 K, 175 kJ/kg) uses c_v·ΔT = 0.718 × 243 = 174 kJ/kg — that's the closed-system Δu, not the steady-flow Δh."
+          ]
+        },
+        {
+          "id": "thermo-laws-properties-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Power",
+          "stem": "True or False: In a closed, rigid (constant-volume) tank containing an ideal gas, an electric resistance heater inside the tank adds 600 kJ of energy to the gas. By the First Law, the change in internal energy of the gas is +600 kJ (with the engineering sign convention W-out positive).",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. The tank is rigid, so the boundary work W_b = ∫P dV = 0. The electric heater is work input to the system: with the engineering convention (W-out positive), W = −600 kJ. The closed-system First Law ΔU = Q − W gives ΔU = 0 − (−600) = +600 kJ. (Equivalently, treating the electric input as heat Q = +600 kJ also gives ΔU = +600 kJ because in a closed system the distinction between Q and W_in dissolves in the First Law's structure — the same energy enters the gas.)",
+          "whyOthersWrong": [
+            "Option FALSE — would claim ΔU = −600 kJ or ΔU = 0; both contradict the First Law. ΔU = 0 would require the heater energy to be entirely converted to boundary work, impossible in a rigid tank. ΔU = −600 kJ reverses the energy flow direction (the gas is being heated, not cooled)."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "thermo-power-refrigeration-cycles",
+      "order": 2,
+      "titleAr": "دورات القدرة والتبريد",
+      "titleEn": "Power & Refrigeration Cycles",
+      "estimatedMinutes": 40,
+      "references": [
+        "Çengel & Boles — Thermodynamics: An Engineering Approach (McGraw-Hill, 9th ed., 2019)",
+        "Moran, Shapiro, Boettner & Bailey — Fundamentals of Engineering Thermodynamics (Wiley, 9th ed., 2018)",
+        "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+        "Rajput — Engineering Thermodynamics (Laxmi Publications, 5th ed., 2017)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A thermodynamic cycle is a sequence of processes whose initial and final states coincide, so the working fluid returns to its starting condition. *Power cycles* convert heat input into net work output (W_net = Q_H − Q_L > 0); *refrigeration and heat-pump cycles* use work input to pump heat from a cold to a hot reservoir. The Carnot cycle (two isotherms + two adiabats, all reversible) is the thermodynamic ceiling against which every real cycle is benchmarked. The *Rankine cycle* (pump → boiler → turbine → condenser) is the working backbone of all fossil, nuclear, and concentrated-solar power plants. The *Brayton cycle* (compressor → combustor → turbine) drives gas-turbine power and aircraft propulsion. The *Otto* and *Diesel* cycles power internal-combustion engines. The *vapor-compression refrigeration cycle* (compressor → condenser → expansion valve → evaporator) is the cycle of every refrigerator, air conditioner, and chiller. Performance is measured by thermal efficiency η = W_net/Q_H for power cycles and by coefficient of performance COP = Q_L/W (refrigerator) or Q_H/W (heat pump) for refrigeration cycles — bounded above by the reversed-Carnot COP. Real cycles fall short of Carnot because of irreversibilities: finite-ΔT heat transfer, fluid friction, non-ideal compression/expansion, mixing, and pressure drops."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define a thermodynamic cycle and distinguish power cycles from refrigeration/heat-pump cycles.",
+            "Draw the Carnot, Rankine, Brayton, Otto, Diesel, and vapor-compression cycles on T-s and P-v diagrams.",
+            "Compute the thermal efficiency η = W_net/Q_in for the air-standard Otto, Diesel, and Brayton cycles.",
+            "Compute the Rankine cycle thermal efficiency and the isentropic efficiencies of the pump and turbine.",
+            "Compute the COP of a vapor-compression refrigerator COP_R = Q_L/W and of a reversed-Carnot refrigerator COP_R,Carnot = T_L/(T_H − T_L).",
+            "Quantify the effect of irreversibilities (turbine isentropic efficiency η_t, compressor η_c, pressure drops, superheat, subcooling) on cycle performance.",
+            "Apply reheat, regeneration, and cogeneration to lift Rankine efficiency beyond the basic cycle."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 — Laws of Thermodynamics & Properties (the four laws, steam tables, ideal-gas relations, the Carnot ceiling).",
+            "The First-Law steady-flow energy equation w = h₁ − h₂ (turbine, compressor).",
+            "Isentropic ideal-gas relations: T₂/T₁ = (P₂/P₁)^((γ−1)/γ); isentropic steam-table use.",
+            "The T-s diagram — area under the reversible heat-addition curve equals Q_in."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Every power plant, refrigerator, jet engine, and automobile engine is built around a thermodynamic cycle. The cycle's working fluid absorbs heat at high temperature, rejects heat at low temperature, and delivers net work = (Q_in − Q_out). The cycle efficiency is bounded above by the Carnot ceiling η_Carnot = 1 − T_L/T_H."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Carnot cycle* (reversible) is the idealization: two isothermal processes at T_H and T_L joined by two reversible adiabats. It defines the ceiling but is unrealizable because its isothermal heat transfer requires infinite-area heat exchangers (infinitesimal ΔT)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Rankine cycle* (W. J. M. Rankine, 1859) is the steam cycle of all power plants. States: 1 (saturated liquid at condenser P_L) → pump → 2 (compressed liquid at boiler P_H) → boiler → 3 (superheated vapor at P_H, T_H) → turbine → 4 (two-phase mixture at P_L) → condenser → 1. With pump work w_p = v_f·(P_H − P_L)/η_p, turbine work w_t = h₃ − h₄ (h₄ from isentropic expansion to P_L with η_t applied), heat input q_in = h₃ − h₂, and heat rejection q_out = h₄ − h₁, the cycle thermal efficiency is η_th = (w_t − w_p)/q_in = 1 − q_out/q_in. Real Rankine cycles reach 33–45%; the gap to Carnot is the irreversibility tax."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Brayton cycle* (George Brayton, 1872) is the gas-turbine cycle: 1 (air at P_L, T_1) → compressor → 2 (P_H, T_2) → combustor → 3 (P_H, T_3) → turbine → 4 (P_L, T_4) → exhaust. For the air-standard ideal Brayton cycle with pressure ratio r_p = P₂/P₁ and γ: η = 1 − 1/r_p^((γ−1)/γ). Regeneration (recuperator) recovers exhaust heat to preheat compressor discharge, lifting η by 5–10 percentage points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Otto cycle* (Nikolaus Otto, 1876) is the SI (spark-ignition) engine cycle: 1 → 2 isentropic compression, 2 → 3 constant-volume heat addition (combustion), 3 → 4 isentropic expansion, 4 → 1 constant-volume heat rejection. With compression ratio r = v₁/v₂: η = 1 − 1/r^(γ−1). For r = 10, γ = 1.4: η = 60% (ideal); real SI engines reach ~30% due to heat loss, finite combustion time, and pumping work."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Diesel cycle* (Rudolf Diesel, 1892) replaces the constant-V heat addition with constant-P heat addition (fuel injected over the expansion stroke): η_Diesel = 1 − (1/r^(γ−1))·[(r_c^γ − 1)/(γ(r_c − 1))], where r_c = v₃/v₂ is the cutoff ratio. For the same r and γ, Diesel η slightly exceeds Otto η; modern CI engines reach ~40%."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *vapor-compression refrigeration cycle* (Jacob Perkins, 1834) is the reversed-cycle analog of the Rankine, with a throttling valve replacing the pump-turbine: 1 (saturated vapor at evaporator P_L) → compressor → 2 (superheated vapor at P_H) → condenser → 3 (saturated liquid at P_H) → expansion valve → 4 (two-phase at P_L) → evaporator → 1. COP_R = Q_L/W = (h₁ − h₄)/(h₂ − h₁). The reversed-Carnot ceiling is COP_R,Carnot = T_L/(T_H − T_L)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Cycle**: a sequence of processes whose initial and final states coincide.",
+            "**Power cycle**: net work output > 0; efficiency η = W_net/Q_in.",
+            "**Refrigeration cycle**: net work input; COP_R = Q_L/W (cooling effect).",
+            "**Heat-pump cycle**: net work input; COP_HP = Q_H/W (heating effect); COP_HP = COP_R + 1.",
+            "**Air-standard assumptions**: working fluid is air (ideal gas) throughout; combustion replaced by external heat addition; exhaust replaced by constant-volume heat rejection to a sink.",
+            "**Compression ratio r = v₁/v₂** (Otto/Diesel); **pressure ratio r_p = P₂/P₁** (Brayton); **cutoff ratio r_c = v₃/v₂** (Diesel).",
+            "**Isentropic efficiency** of a turbine η_t = (h₃ − h₄a)/(h₃ − h₄s), where 4s is the isentropic exit and 4a is the actual; of a compressor η_c = (h₂s − h₁)/(h₂a − h₁).",
+            "**Back-work ratio** BWR = w_in/compressor/w_out/turbine (small for Rankine ~2–3%; large for Brayton ~50–60%).",
+            "**Quality x** at turbine exhaust: must be ≥ 0.88 to limit blade erosion in steam turbines.",
+            "**Superheat, reheat, regeneration**: Rankine improvements.",
+            "**Subcooling, superheat, IHX (internal heat exchanger)**: refrigeration improvements."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Carnot ceiling.** For any heat engine operating between two reservoirs at T_H and T_L (Kelvin), the maximum thermal efficiency is η_Carnot = 1 − T_L/T_H. The Carnot cycle achieves this with two reversible isotherms (heat addition at T_H, rejection at T_L) and two reversible adiabats (isentropic expansion from T_H to T_L and isentropic compression from T_L to T_H). Real cycles fall short because every heat-transfer step has finite ΔT, every expansion/compression has friction, and every pipe has a pressure drop."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Rankine (steam).** The basic Rankine cycle: (1) saturated liquid at condenser pressure P_L; (2) compressed liquid at boiler pressure P_H after an isentropic pump: h₂ = h₁ + v_f·(P_H − P_L); (3) superheated vapor at P_H, T_H (boiler/superheater exit): q_in = h₃ − h₂; (4) wet vapor at P_L after the turbine: h₄ = h₃ − η_t·(h₃ − h₄s) where h₄s is found from s₄s = s₃ and P₄ = P_L (interpolate from steam tables in the two-phase dome: x₄s = (s₃ − s_f)/s_fg, h₄s = h_f + x₄s·h_fg). Heat rejected q_out = h₄ − h₁. Net work w_net = q_in − q_out. Thermal efficiency η_th = w_net/q_in = 1 − q_out/q_in."
+        },
+        {
+          "type": "paragraph",
+          "text": "Improvements:\n- *Superheat* raises T_H (and the average temperature of heat addition), lifting η and reducing turbine-moisture (raises x₄).\n- *Reheat*: expand the steam partially in the HP turbine, return it to the boiler for reheat at constant P, then expand in the LP turbine. Reheat lifts η by 2–4 percentage points and raises x at LP exhaust.\n- *Regenerative feedwater heating*: bleed steam from intermediate turbine stages to preheat the feedwater before it enters the boiler. This raises the average T of heat addition (since some of Q_in is added at higher T) and lifts η by 5–8 percentage points in a 6-stage regenerative system.\n- *Supercritical (USC) and ultra-supercritical (AUSC) cycles*: throttle at 22–35 MPa, 600–620 °C; reach η ≈ 45–48% with modern Ni-superalloy metallurgy."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Brayton (gas turbine).** Air-standard ideal Brayton: (1) air at P_L, T₁; (2) isentropic compression to P_H: T₂/T₁ = (P₂/P₁)^((γ−1)/γ); (3) constant-P heat addition in the combustor: q_in = c_p·(T₃ − T₂); (4) isentropic expansion through the turbine: T₄/T₃ = (P₄/P₃)^((γ−1)/γ) = (P_L/P_H)^((γ−1)/γ); (4→1) constant-P heat rejection (close the cycle). Net work w_net = c_p·(T₃ − T₄) − c_p·(T₂ − T₁). Thermal efficiency η = 1 − 1/r_p^((γ−1)/γ). Real gas turbines reach η ≈ 33–42%; combined-cycle (Brayton + bottoming Rankine) reaches 55–63%."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Otto (SI engine).** Air-standard ideal Otto: (1→2) isentropic compression v₁ → v₂, T₂ = T₁·r^(γ−1); (2→3) constant-V heat addition q_in = c_v·(T₃ − T₂); (3→4) isentropic expansion v₃ = v₂ → v₄ = v₁, T₄ = T₃/r^(γ−1); (4→1) constant-V heat rejection q_out = c_v·(T₄ − T₁). Thermal efficiency η = 1 − q_out/q_in = 1 − 1/r^(γ−1). For r = 10, γ = 1.4: η = 1 − 1/10^0.4 = 1 − 1/2.512 = 60.2% (ideal). Real SI ~30% (heat loss, finite combustion time, pumping losses)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Diesel (CI engine).** Air-standard ideal Diesel: same as Otto except heat addition (2→3) is at constant P (fuel injected over the expansion stroke). η_Diesel = 1 − (1/r^(γ−1))·[(r_c^γ − 1)/(γ(r_c − 1))]. For r = 18, r_c = 2, γ = 1.4: η = 1 − (1/18^0.4)·(2^1.4 − 1)/(1.4 × 1) = 1 − (0.398)(0.641) = 74.5% ideal; real ~40%."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Vapor-compression refrigeration.** (1) saturated refrigerant vapor at evaporator P_L; (2) compressed (ideally isentropically) to P_H: h₂ = h₁ + (h₂s − h₁)/η_c; (3) condensed to saturated liquid at P_H: q_out = h₂ − h₃; (4) throttled to P_L (isenthalpic, h₄ = h₃); (1) evaporated: q_in = Q_L = h₁ − h₄. COP_R = Q_L/W = (h₁ − h₄)/(h₂ − h₁). The reversed-Carnot ceiling is COP_R,Carnot = T_L/(T_H − T_L). For a kitchen refrigerator (T_L = 4 °C = 277 K, T_H = 30 °C = 303 K): COP_R,Carnot = 277/26 = 10.7; real ≈ 2–4."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Power and refrigeration cycles convert heat and work between temperature reservoirs. The Carnot ceiling η_Carnot = 1 − T_L/T_H (or COP_R,Carnot = T_L/(T_H − T_L)) bounds every cycle. Rankine (steam, 33–48%) drives fossil and nuclear plants; Brayton (gas, 33–42%) drives gas turbines and jets; Otto and Diesel (25–40%) drive vehicles; vapor-compression (COP 2–6) drives refrigerators and air conditioners. Real cycles fall short of Carnot because of finite-ΔT heat transfer, fluid friction, throttling losses, and non-ideal compression/expansion. Superheat, reheat, regeneration, supercritical operation, and cogeneration are the principal levers for closing the gap."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Çengel & Boles — Thermodynamics: An Engineering Approach (McGraw-Hill, 9th ed., 2019)",
+            "Moran, Shapiro, Boettner & Bailey — Fundamentals of Engineering Thermodynamics (Wiley, 9th ed., 2018)",
+            "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+            "Rajput — Engineering Thermodynamics (Laxmi Publications, 5th ed., 2017)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "thermo-power-refrigeration-cycles-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Automotive",
+          "stem": "For an air-standard Otto cycle with compression ratio r and specific-heat ratio γ, the thermal efficiency is:",
+          "options": [
+            "η = 1 − 1/r_p^((γ−1)/γ)",
+            "η = 1 − T_L/T_H",
+            "η = 1 − 1/r^(γ−1)",
+            "η = 1 − (1/r^(γ−1))·[(r_c^γ − 1)/(γ(r_c − 1))]"
+          ],
+          "correctIndex": 2,
+          "explanation": "The Otto cycle thermal efficiency is η = 1 − 1/r^(γ−1). It depends only on the compression ratio r = v₁/v₂ and the specific-heat ratio γ = c_p/c_v (1.4 for air). Heat-addition magnitude (q_in) and engine size do not enter. Raising r increases η monotonically (limited by knock for SI engines).",
+          "whyOthersWrong": [
+            "Option (1 − 1/r_p^((γ−1)/γ)) is the Brayton cycle efficiency (depends on pressure ratio r_p, not compression ratio r).",
+            "Option (1 − T_L/T_H) is the Carnot ceiling — the upper bound; the Otto cycle falls below it.",
+            "Option (1 − (1/r^(γ−1))·[(r_c^γ − 1)/(γ(r_c − 1))]) is the Diesel cycle efficiency (involves cutoff ratio r_c)."
+          ]
+        },
+        {
+          "id": "thermo-power-refrigeration-cycles-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "A basic Rankine cycle operates with throttle 8 MPa, 480 °C, condenser 8 kPa, η_t = 0.85, η_p = 0.90. Using steam tables: h₁ = 173.88 kJ/kg, h₂ = 182.81 kJ/kg, h₃ = 3348 kJ/kg, h₄s = 2081.94 kJ/kg (isentropic turbine exit at x₄s = 0.794). The cycle thermal efficiency is closest to:",
+          "options": [
+            "28.5%",
+            "33.7%",
+            "41.0%",
+            "58.2%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Compute the actual turbine exit h₄ = h₃ − η_t·(h₃ − h₄s) = 3348 − 0.85·(3348 − 2081.94) = 2271.90 kJ/kg. Then w_t = h₃ − h₄ = 1076.10, w_p = h₂ − h₁ = 8.93, w_net = 1067.17, q_in = h₃ − h₂ = 3165.19. η_th = w_net/q_in = 1067.17/3165.19 = 0.3372 = 33.7%.",
+          "whyOthersWrong": [
+            "Option 28.5% would result from using the isentropic h₄s (1076 → 2081.94) without applying η_t — that overestimates turbine work and thus η.",
+            "Option 41.0% is the level achievable only with reheat + 5-stage regenerative feedwater — not a basic Rankine.",
+            "Option 58.2% is the Carnot ceiling for these reservoirs (T_H = 753 K, T_L = 315 K) — no real cycle reaches it."
+          ]
+        },
+        {
+          "id": "thermo-power-refrigeration-cycles-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Oil & Gas",
+          "stem": "A vapor-compression refrigerator uses R-134a with evaporator at −10 °C (h₁ = 392.4 kJ/kg, h₂s = 432 kJ/kg) and condenser at 30 °C (h₃ = 91.5 kJ/kg). Compressor isentropic efficiency η_c = 0.80, throttling is isenthalpic (h₄ = h₃). The COP is closest to:",
+          "options": [
+            "8.75",
+            "6.575",
+            "6.08",
+            "0.16"
+          ],
+          "correctIndex": 2,
+          "explanation": "Apply isentropic-efficiency correction: h₂ = h₁ + (h₂s − h₁)/η_c = 392.4 + (432 − 392.4)/0.80 = 441.9 kJ/kg. Compressor work W = h₂ − h₁ = 49.5 kJ/kg. Throttling is isenthalpic, so h₄ = h₃ = 91.5 kJ/kg. Cooling effect Q_L = h₁ − h₄ = 300.9 kJ/kg. COP_R = Q_L/W = 300.9/49.5 = 6.08.",
+          "whyOthersWrong": [
+            "Option 8.75 uses the isentropic W_s = 432 − 392.4 = 39.6 kJ/kg (no η_c correction): COP = 300.9/39.6 = 7.6 — overestimates COP by ignoring compressor irreversibility.",
+            "Option 6.575 is the reversed-Carnot COP = T_L/(T_H − T_L) = 263/40 = 6.575 — the ceiling, not the actual.",
+            "Option 0.16 reverses numerator and denominator (W/Q_L = 49.5/300.9 = 0.165) — the inverse of COP."
+          ]
+        },
+        {
+          "id": "thermo-power-refrigeration-cycles-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Analyze",
+          "scenario": "Power",
+          "stem": "True or False: In an air-standard Brayton cycle, the back-work ratio (BWR = compressor work input / turbine work output) is typically much larger than in a Rankine cycle (BWR ≈ 0.02–0.03), because gas-turbine compressors and turbines process the same low-density fluid (air), so compressor work is comparable in magnitude to turbine work.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. The Rankine pump handles liquid water (specific volume ~0.001 m³/kg); the Brayton compressor handles air (specific volume ~0.8 m³/kg at inlet). Pump/compressor work scales as w = ∫v dP, so for the same pressure ratio the gas-turbine compressor consumes 100–1000× the work of the liquid pump. In Rankine, w_t ~1000 kJ/kg vs w_p ~10 kJ/kg → BWR ~1%; in Brayton, w_t ~1000 kJ/kg vs w_c ~500 kJ/kg → BWR ~50%. Consequence: Brayton cycle efficiency is very sensitive to compressor isentropic efficiency (a 1-point drop in η_c can drop cycle η by 2 points), while Rankine is dominated by turbine efficiency and T_H.",
+          "whyOthersWrong": [
+            "Option FALSE — would claim the two cycles have comparable BWR; in fact, the Rankine BWR is ~1–3% (liquid pump on water) while the Brayton BWR is ~40–60% (gas compressor on air). The different fluid densities make the compressor work an order of magnitude larger in Brayton."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "thermo-entropy-availability",
+      "order": 3,
+      "titleAr": "الإنتروبية والتوفر",
+      "titleEn": "Entropy & Availability",
+      "estimatedMinutes": 35,
+      "references": [
+        "Çengel & Boles — Thermodynamics: An Engineering Approach (McGraw-Hill, 9th ed., 2019)",
+        "Moran, Shapiro, Boettner & Bailey — Fundamentals of Engineering Thermodynamics (Wiley, 9th ed., 2018)",
+        "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+        "Rajput — Engineering Thermodynamics (Laxmi Publications, 5th ed., 2017)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Entropy S is the state function whose existence is mandated by the Second Law: between two equilibrium states, the entropy change equals the integral of δQ_rev/T along any reversible path connecting them, dS = δQ_rev/T. Real processes generate additional entropy because of irreversibility — the entropy balance ΔS = ∫δQ/T_b + S_gen with S_gen ≥ 0 quantifies this generation. The isentropic process (Δs = 0) is the idealization against which real turbines and compressors are measured by their isentropic efficiencies η_t = (h₃ − h₄a)/(h₃ − h₄s). *Availability* (or *exergy*) is the maximum useful work obtainable as a system comes into equilibrium with a reference environment (P_0, T_0). The non-flow (closed-system) exergy is ψ = (u − u_0) + P_0(v − v_0) − T_0(s − s_0); the flow exergy is ψ = (h − h_0) − T_0(s − s_0). Exergy destroyed is proportional to entropy generated: X_dest = T_0·S_gen — the Gouy–Stodola theorem. *Second-law efficiency* η_II = (useful exergy output)/(exergy input) measures how well a device uses available energy, distinct from first-law η which counts only energy, not its quality. Together, the entropy balance and exergy analysis are the rigorous tools for cycle improvement, targeting the components where irreversibility (and thus lost work) is greatest."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define entropy S as the state function dS = δQ_rev/T and write the entropy balance ΔS = ∫δQ/T_b + S_gen with S_gen ≥ 0.",
+            "Compute entropy changes for ideal gases, incompressible substances, two-phase mixtures, and steam-table states.",
+            "Identify an isentropic process (Δs = 0) and apply it to compute turbine/compressor isentropic efficiencies.",
+            "Define flow exergy ψ = (h − h_0) − T_0(s − s_0) and non-flow exergy ψ = (u − u_0) + P_0(v − v_0) − T_0(s − s_0).",
+            "Apply the Gouy–Stodola theorem: X_dest = T_0·S_gen; quantify lost work in a heat exchanger, turbine, valve, or mixing chamber.",
+            "Define second-law efficiency η_II = (exergy recovered)/(exergy supplied) and compute it for turbines, compressors, heat exchangers, and complete cycles.",
+            "Use exergy destruction as a cycle-improvement diagnostic, prioritizing components with the largest X_dest."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 — Laws & Properties (Clausius inequality dS ≥ δQ/T, the existence of entropy, steam tables).",
+            "Lesson 2 — Power & Refrigeration Cycles (component energy balances, isentropic efficiency definition).",
+            "The T-s diagram — area under the reversible heat-addition curve is Q; the cycle area is W_net.",
+            "Calculus: line integrals and the second law's role in defining exact vs inexact differentials."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Entropy is the central state function of the Second Law. Defined operationally by dS = δQ_rev/T, it measures the \"unavailability\" of energy for conversion to work. For a closed system exchanging heat with a boundary at temperature T_b, the entropy balance is:\n  ΔS = ∫(δQ/T_b) + S_gen      with  S_gen ≥ 0\nwhere S_gen is the entropy generated inside the system by irreversibility (friction, mixing, free expansion, heat across finite ΔT, chemical reaction). For an isolated system, ΔS ≥ 0 with equality only for reversible processes — the entropy of the universe can only increase."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *isentropic process* (Δs = 0) is the reversible-adiabatic idealization. Real turbines, compressors, and nozzles have η_is < 1: their actual exit state has higher entropy than the inlet. The isentropic efficiency compares the actual work to the ideal:\n  Turbine: η_t = (h₃ − h₄a)/(h₃ − h₄s)\n  Compressor: η_c = (h₂s − h₁)/(h₂a − h₁)\nwhere 4s and 2s are the isentropic exit states (s_4s = s_3, s_2s = s_1)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Exergy* (also *availability*) is the maximum useful work as a system comes into equilibrium with the dead state (P_0, T_0) — usually the local environment. For a closed system: ψ = (u − u_0) + P_0(v − v_0) − T_0(s − s_0) + ke + pe. For a steady-flow stream: ψ = (h − h_0) − T_0(s − s_0) + ke + pe. Exergy is destroyed by irreversibility:\n  X_dest = T_0·S_gen   (Gouy–Stodola theorem)\nEvery kJ/kg of entropy generated destroys T_0 kJ/kg of potential work — at T_0 = 298 K, each kJ/(kg·K) of S_gen costs 298 kJ/kg of lost work."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Second-law efficiency* η_II is the ratio of useful exergy recovered to exergy supplied:\n  Turbine: η_II = (actual work output)/(exergy drop across the turbine) = w_t,actual/(ψ₃ − ψ₄)\n  Compressor: η_II = (exergy rise, isentropic)/(exergy rise, actual) ≈ η_c for the same T₁, P₂/P₁\n  Heat exchanger (no work): η_II = (exergy gained by the cold stream)/(exergy lost by the hot stream)\n  Cycle: η_II = η_th/η_Carnot\nη_II is the right KPI for ISO 55000 asset-performance reporting — it benchmarks against the reversible ideal, not against an arbitrary fuel-based number."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Entropy S**: state function with dS = δQ_rev/T; measured in kJ/K (specific s in kJ/(kg·K)).",
+            "**Entropy generation S_gen**: entropy created inside the system by irreversibility; S_gen ≥ 0, equality only for reversible processes.",
+            "**Isentropic process**: Δs = 0; the reversible-adiabatic idealization.",
+            "**Dead state (P_0, T_0)**: the local environmental state the system would equilibrate with.",
+            "**Exergy / availability ψ**: maximum useful work as the system comes to the dead state; measured in kJ/kg.",
+            "**Flow exergy**: ψ = (h − h_0) − T_0(s − s_0) (per unit mass, plus ke, pe).",
+            "**Non-flow (closed) exergy**: ψ = (u − u_0) + P_0(v − v_0) − T_0(s − s_0).",
+            "**Exergy destroyed X_dest = T_0·S_gen** (Gouy–Stodola theorem).",
+            "**Second-law efficiency η_II**: exergy recovered / exergy supplied.",
+            "**Exergy balance on a CV**: Σ_in ṁψ_in − Σ_out ṁψ_out = Ẇ + (1 − T_0/T_b)·Q̇_b − Ẋ_dest.",
+            "**T ds relations**: T ds = du + P dv (first form); T ds = dh − v dP (second form)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Entropy balance.** For a closed system from state 1 to state 2, exchanging heat Q with a boundary at temperature T_b:\n  S₂ − S₁ = ∫(δQ/T_b) + S_gen\nS_gen ≥ 0 for any real process (equality only for reversible). For an isolated system, Q = 0 ⇒ ΔS_iso = S_gen ≥ 0. For a steady-state CV:\n  Σ_out ṁs_out − Σ_in ṁs_in = Σ_k Q̇_k/T_b,k + Ṡ_gen\nand Ṡ_gen ≥ 0. S_gen is the irreversibility tax — every frictional pressure drop, every finite-ΔT heat transfer, every mixing event contributes."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Property relations.** The T ds relations:\n  T ds = du + P dv        (first form, from First Law + reversible Q = T dS)\n  T ds = dh − v dP        (second form, since dh = du + P dv + v dP)\nFor an ideal gas with constant c_p, c_v:\n  Δs = c_v·ln(T₂/T₁) + R·ln(v₂/v₁)\n  Δs = c_p·ln(T₂/T₁) − R·ln(P₂/P₁)\nFor an incompressible substance (c ≈ const):\n  Δs = c·ln(T₂/T₁)\nFor a two-phase liquid–vapor mixture (saturation):\n  s = s_f + x·s_fg (x = quality, s_f and s_fg from saturated tables)"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Isentropic process.** Δs = 0. For an ideal gas: T₂/T₁ = (v₁/v₂)^(γ−1) = (P₂/P₁)^((γ−1)/γ); equivalently PV^γ = const. For steam: s₂ = s₁ with P₂ known → look up h₂ from steam tables. Real turbines/compressors have η_is < 1; their actual exit state has higher entropy than the isentropic exit."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Exergy.** Define the dead state as (P_0, T_0) — usually the local environment (P_0 = 101.325 kPa, T_0 = 298.15 K unless site-specific). The non-flow (closed-system) exergy:\n  ψ = (u − u_0) + P_0(v − v_0) − T_0(s − s_0) + ke + pe\nThe flow exergy (more useful for steady-flow devices):\n  ψ = (h − h_0) − T_0(s − s_0) + ke + pe\nExergy is the maximum work a stream can deliver before equilibrating with the environment."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Gouy–Stodola theorem.** The exergy destroyed by irreversibility is:\n  X_dest = T_0·S_gen\nEvery kJ/(kg·K) of entropy generated destroys T_0 kJ/kg of work potential. For a steam turbine at T_0 = 298 K with S_gen = 0.4 kJ/(kg·K): X_dest = 298 × 0.4 = 119 kJ/kg — a direct loss of 119 kJ/kg of shaft work."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Exergy balance on a CV:**\n  Σ_in ṁψ_in − Σ_out ṁψ_out = Ẇ_u + Σ_k (1 − T_0/T_b,k)·Q̇_k − Ẋ_dest\nwhere Ẇ_u is the useful work output and the (1 − T_0/T_b) factor is the Carnot-quality correction on heat transferred across boundary T_b."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Second-law efficiency.** Definitions vary by device:\n- Work device (turbine, compressor): η_II = (exergy recovered)/(exergy supplied). Turbine: η_II = w_t,actual/(ψ₃ − ψ₄) — typically ~85–95%, slightly above the isentropic efficiency because exergy accounts for the dead-state offset.\n- Heat exchanger: η_II = (cold-stream exergy gain)/(hot-stream exergy loss) — typically 40–70%, sensitive to the temperature lift and ΔT_min.\n- Cycle: η_II = η_th/η_Carnot — for the basic Rankine of Lesson 2: η_II = 0.337/0.582 = 0.579 = 57.9%. The remaining 42.1% is the \"irreversibility tax\" — split (with example) ~60% boiler combustion, ~15% turbine, ~10% condenser, ~10% pump + piping + other."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Entropy S is the state function dS = δQ_rev/T; its balance ΔS = ∫(δQ/T_b) + S_gen with S_gen ≥ 0 quantifies irreversibility. The isentropic (Δs = 0) process is the reversible-adiabatic idealization benchmarking turbines and compressors. Exergy ψ = (h − h_0) − T_0(s − s_0) is the work potential of a stream relative to the dead state; it is destroyed by irreversibility per the Gouy–Stodola theorem X_dest = T_0·S_gen. Second-law efficiency η_II = (exergy recovered)/(exergy supplied) is the right KPI for ISO 55000 asset-performance reporting — for a basic Rankine cycle, η_II ≈ 0.58, meaning 42% of the supplied exergy is destroyed, mostly in the boiler furnace (combustion irreversibility) and the condenser (heat rejected to ambient)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Çengel & Boles — Thermodynamics: An Engineering Approach (McGraw-Hill, 9th ed., 2019)",
+            "Moran, Shapiro, Boettner & Bailey — Fundamentals of Engineering Thermodynamics (Wiley, 9th ed., 2018)",
+            "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+            "Rajput — Engineering Thermodynamics (Laxmi Publications, 5th ed., 2017)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "thermo-entropy-availability-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Power",
+          "stem": "The Gouy–Stodola theorem states that the exergy destroyed by irreversibility in a process is:",
+          "options": [
+            "X_dest = T_H·S_gen",
+            "X_dest = η_Carnot·Q_in",
+            "X_dest = T_0·S_gen",
+            "X_dest = T_L·Q_out"
+          ],
+          "correctIndex": 2,
+          "explanation": "The Gouy–Stodola theorem: X_dest = T_0·S_gen. The exergy destroyed is the dead-state temperature (Kelvin) multiplied by the entropy generated. At T_0 = 298 K, every kJ/(kg·K) of S_gen destroys 298 kJ/kg of work potential — the irreversibility tax in work-equivalent units.",
+          "whyOthersWrong": [
+            "Option (T_H·S_gen) uses the hot-reservoir temperature instead of the dead-state temperature — overestimates X_dest at high-T_H processes.",
+            "Option (η_Carnot·Q_in) is a thermal-efficiency calculation, not the exergy-destruction formula.",
+            "Option (T_L·Q_out) mixes the cold-reservoir temperature with heat rejected — not a valid exergy formula."
+          ]
+        },
+        {
+          "id": "thermo-entropy-availability-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Oil & Gas",
+          "stem": "Refrigerant R-134a throttles isenthalpically through an expansion valve from 0.8 MPa, 30 °C (h₁ = 95 kJ/kg, s₁ = 0.354 kJ/(kg·K)) to 0.2 MPa (h₂ = h₁ = 95 kJ/kg, s₂ = 0.398 kJ/(kg·K)). At T_0 = 298 K, the exergy destroyed per kg of refrigerant is closest to:",
+          "options": [
+            "0 kJ/kg",
+            "13.1 kJ/kg",
+            "26.2 kJ/kg",
+            "95 kJ/kg"
+          ],
+          "correctIndex": 1,
+          "explanation": "The throttling valve is adiabatic and isenthalpic (h₂ = h₁) but irreversible. The entropy balance on a throttling valve reduces to S_gen = s₂ − s₁ = 0.398 − 0.354 = 0.044 kJ/(kg·K). By the Gouy–Stodola theorem: X_dest = T_0·S_gen = 298 × 0.044 = 13.1 kJ/kg — this is the work potential destroyed by the valve per kg of refrigerant, the irreversibility tax of throttling.",
+          "whyOthersWrong": [
+            "Option 0 kJ/kg assumes reversible throttling — impossible (throttling always generates entropy for real gases/liquids in the two-phase or compressed-liquid-to-two-phase region).",
+            "Option 26.2 kJ/kg uses T = T_H = 303 K instead of T_0 = 298 K — close to the right value but uses the wrong temperature reference.",
+            "Option 95 kJ/kg is the enthalpy (h₁ = h₂ = 95 kJ/kg) — confuses enthalpy conservation with exergy destruction; enthalpy is conserved in throttling, exergy is destroyed."
+          ]
+        },
+        {
+          "id": "thermo-entropy-availability-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Power",
+          "stem": "A counterflow oil cooler transfers 700 kW of heat from a 5 kg/s oil stream (120 °C → 50 °C, c = 2.0 kJ/(kg·K)) to 12 kg/s of cooling water (25 °C → 39 °C, c = 4.18 kJ/(kg·K)). At T_0 = 298 K, the exergy lost by the oil stream is 114.8 kW and the exergy gained by the water is 6.86 kW. The second-law efficiency of this heat exchanger is:",
+          "options": [
+            "100%",
+            "58.2%",
+            "6.0%",
+            "6.575"
+          ],
+          "correctIndex": 2,
+          "explanation": "For a heat exchanger with no work interaction, the second-law efficiency is η_II = (exergy gained by the cold stream)/(exergy lost by the hot stream) = 6.86/114.8 = 0.0598 ≈ 6.0%. The first-law efficiency is essentially 100% (all heat transferred from oil to water) but the second-law efficiency is only 6% — the heat delivered to the water is at low temperature (39 °C), close to T_0, so it carries little exergy. The other 94% of the oil-stream exergy is destroyed (X_dest = 107.94 kW).",
+          "whyOthersWrong": [
+            "Option 100% is the first-law efficiency — energy is conserved, so all heat is transferred. But η_II measures exergy, not energy.",
+            "Option 58.2% is the Carnot ceiling for the Rankine cycle of Lesson 2 — unrelated to this heat exchanger.",
+            "Option 6.575 is the COP_R,Carnot of a vapor-compression refrigerator — also unrelated to this heat exchanger."
+          ]
+        },
+        {
+          "id": "thermo-entropy-availability-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Power",
+          "stem": "True or False: For a real adiabatic steam turbine, the second-law efficiency η_II = w_actual/(ψ_in − ψ_out) is always greater than the isentropic efficiency η_t = w_actual/w_isentropic, because the exergy drop across the turbine (ψ_in − ψ_out) is always less than the isentropic enthalpy drop (h_in − h_isentropic_out) for the same inlet and outlet pressures.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. The two efficiencies measure different things but are typically close (within 1–2 percentage points). η_t = w_actual/w_isentropic compares actual work to the isentropic ideal. η_II = w_actual/(ψ_in − ψ_out) compares actual work to the exergy drop. The exergy drop ψ_in − ψ_out = (h_in − h_out) − T_0(s_in − s_out) for an adiabatic turbine, which differs from h_in − h_isentropic_out by the dead-state entropy term T_0·(s_in − s_out_actual). The claim that ψ_in − ψ_out is 'always less than' the isentropic enthalpy drop is the false premise — the difference can go either way depending on the dead-state entropy. In practice, η_II and η_t agree to within 1–2 points for steam turbines; for compressors they diverge more because the dead-state entropy offset matters more.",
+          "whyOthersWrong": [
+            "Option TRUE — accepts a false premise. The exergy drop is NOT always less than the isentropic enthalpy drop; it depends on the dead-state offset. The relationship is closer to η_II ≈ η_t within a few percentage points for typical turbines, not a strict inequality."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "thermo-heat-engines-applications",
+      "order": 4,
+      "titleAr": "محركات الحرارة والتطبيقات",
+      "titleEn": "Heat Engines & Applications",
+      "estimatedMinutes": 35,
+      "references": [
+        "Çengel & Boles — Thermodynamics: An Engineering Approach (McGraw-Hill, 9th ed., 2019)",
+        "Moran, Shapiro, Boettner & Bailey — Fundamentals of Engineering Thermodynamics (Wiley, 9th ed., 2018)",
+        "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+        "Rajput — Engineering Thermodynamics (Laxmi Publications, 5th ed., 2017)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A heat engine is any cyclic device that converts heat into net shaft work, bounded by the Carnot ceiling η ≤ 1 − T_L/T_H. The four canonical heat engines in engineering practice are: (1) the *steam turbine* (Rankine cycle of Lesson 2, fossil and nuclear plants); (2) the *gas turbine* (Brayton cycle, aviation and stationary power); (3) the *automotive IC engine* (Otto SI, Diesel CI); and (4) the *combined cycle* (Brayton topping + Rankine bottoming, reaching 58–63% LHV). *Cogeneration* (CHP) recovers turbine exhaust or process heat that would otherwise be rejected, raising total fuel-utilization efficiency η_total = (W + Q_proc)/Q_fuel to 70–80% (vs. 33–45% for separate power generation). *HVAC* applies the reversed vapor-compression cycle (Lesson 2) for cooling and heat-pumping; the ASHRAE Handbook defines the application engineering — cooling-load sizing (CLTD/SCL/CLF method), air-handler selection, chiller COP, and the integration of cogeneration with absorption chillers. The decision between topping cycles (cogen with power first, then process heat), bottoming cycles (process heat first, then power from the waste heat), and combined cycles is governed by the relative value of power and heat at the site, the temperature match between source and sink, and the ISO 55000 asset-management framework that reports lifecycle efficiency KPIs."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Identify the four canonical heat-engine types (steam turbine, gas turbine, automotive IC, combined) and their typical efficiencies and applications.",
+            "Compute the steam-turbine stage work and the cycle thermal efficiency for a 4-stage steam turbine with reheat.",
+            "Compute the Brayton cycle efficiency of a stationary gas turbine and the effect of TIT (turbine inlet temperature) on η.",
+            "Compute the combined-cycle efficiency η_cc = (W_Brayton + W_Rankine)/Q_fuel and identify the optimum pressure ratio and TIT for combined-cycle integration.",
+            "Compute cogeneration total efficiency η_total = (W + Q_proc)/Q_fuel and the second-law efficiency η_II for a topping or bottoming cogen plant.",
+            "Size a vapor-compression refrigeration cycle for a given HVAC cooling load (tons of refrigeration) and compute its COP and kW/ton.",
+            "Apply the ISO 55000 asset-management framework to track cycle η, COP, η_II, heat rate, and X_dest per component as lifecycle KPIs."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 — Laws & Properties (steam tables, ideal-gas relations, Carnot ceiling).",
+            "Lesson 2 — Power & Refrigeration Cycles (Rankine, Brayton, Otto, Diesel, vapor-compression formulas).",
+            "Lesson 3 — Entropy & Availability (X_dest, η_II, Gouy–Stodola).",
+            "Heat-transfer basics: conduction, convection, radiation (Kreith 2011, Ch. 1) for condenser/evaporator/radiator sizing.",
+            "ISO 55000 asset-management framework (cited as the reporting structure for cycle KPIs)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Heat engines convert thermal energy into shaft work, bounded by the Carnot ceiling. The four canonical configurations cover the bulk of engineering practice:"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Steam turbines** drive the Rankine cycle (Lesson 2). Modern fossil sub-critical plants run 16.5 MPa, 540 °C; supercritical (SC) plants run 25 MPa, 600 °C; ultra-supercritical (USC) 25–35 MPa, 600–620 °C; advanced ultra-supercritical (AUSC) targets 35 MPa, 700 °C with Ni-superalloy metallurgy. Nuclear plants (PWR, BWR) run ~6 MPa, 280 °C saturated (lower η ≈ 33%). Concentrated solar (CSP) runs salt-to-steam at 565 °C. Steam-turbine isentropic efficiencies range from 0.85 (small) to 0.92 (large, multi-stage with reheat). Stage-by-stage analysis uses the velocity-compounded (Curtis) or pressure-compounded (Rateau) design."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Gas turbines** drive the Brayton cycle. The turbine inlet temperature TIT is the controlling parameter: industrial Frame engines run TIT ≈ 1200–1400 °C (η ≈ 33–38%); aero-derivative engines (LM2500, Trent) run TIT ≈ 1400–1500 °C (η ≈ 38–42%); the latest H-class engines (Siemens SGT-8000H, GE 7HA.02, Mitsubishi M501J) run TIT ≈ 1500–1600 °C (η ≈ 40–42% single-cycle, 60–63% combined-cycle). Ceramic-blade and thermal-barrier-coating technologies target TIT > 1700 °C. The pressure ratio r_p ranges from 15 (small Frame) to 30–40 (H-class)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Automotive IC engines.** SI (Otto) engines dominate passenger cars; modern direct-injection turbocharged SI engines reach η ≈ 35–40% at the optimal operating point. CI (Diesel) engines dominate trucks and large vehicles; modern turbocharged CI engines reach η ≈ 40–45%. The gap to the air-standard ideal (Otto η = 60% at r = 10; Diesel η = 74% at r = 18) is consumed by: heat loss to coolant (~25%), exhaust enthalpy (~35%), pumping work (~5%), finite combustion time (~5%), friction (~5%). Variable-valve-timing, downsizing+turbocharging, and Atkinson-cycle hybrids (Prius) push the practical peak η closer to 40–45% (Toyota Dynamic Force Engine 41% peak)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Combined cycle.** A Brayton topping cycle exhausts at 500–650 °C to a heat-recovery steam generator (HRSG) feeding a Rankine bottoming cycle. Triple-pressure-with-reheat HRSG reaches the highest η_cc. Net combined-cycle efficiency: η_cc = (W_GT + W_ST)/Q_fuel ≈ 55–63%. The bottoming Rankine typically contributes 1/3 of the total output. Track under ISO 55000 as a single-asset KPI set."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Cogeneration (CHP).** When a site needs both power and process heat (chemicals, paper, refining, district heating), cogeneration recovers the heat that would otherwise be rejected, raising total fuel-utilization efficiency η_total = (W + Q_proc)/Q_fuel to 70–80% (vs. 55–60% for separate production of power and process heat). Topping cycle: power first (Brayton or Rankine), then process heat from exhaust. Bottoming cycle: process heat first (e.g., a furnace), then power from the waste heat (organic Rankine bottoming). PURPA 1978 in the US and the EU Cogeneration Directive 2004/8/EC incentivize qualifying cogeneration."
+        },
+        {
+          "type": "paragraph",
+          "text": "**HVAC.** The vapor-compression refrigeration cycle of Lesson 2 (COP_R = Q_L/W) is the cycle of every refrigerator, air conditioner, and chiller. The ASHRAE Handbook defines the application engineering: cooling-load sizing (CLTD/SCL/CLF method, or refined methods like RTS in ASHRAE Handbook 2017 Fundamentals), air-handler selection (CFM per ton, static pressure), chiller COP and kW/ton, cooling-tower approach, and the integration of cogeneration with absorption chillers (LiBr-water or NH₃-water) which use heat instead of work to drive the refrigeration effect."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Heat engine**: any cyclic device converting heat into net shaft work; η ≤ η_Carnot.",
+            "**Steam turbine (HP, IP, LP)**: the work-extraction device of the Rankine cycle; stage-wise η_t ≈ 0.85–0.92.",
+            "**Gas turbine (compressor + combustor + turbine)**: the Brayton cycle; TIT controls η.",
+            "**IC engine (Otto SI, Diesel CI)**: piston-cylinder heat engine; compression ratio r and cutoff ratio r_c control η.",
+            "**Combined cycle (CC)**: Brayton topping + Rankine bottoming via HRSG; η_cc ≈ 55–63%.",
+            "**Cogeneration / CHP**: simultaneous production of power and useful heat; η_total = (W + Q_proc)/Q_fuel ≈ 70–80%.",
+            "**Topping cycle**: power first, then process heat from exhaust.",
+            "**Bottoming cycle**: process heat first (e.g., furnace), then power from waste heat (often organic Rankine cycle ORC).",
+            "**HRSG (heat-recovery steam generator)**: the boiler of a combined cycle, recovering Brayton exhaust heat.",
+            "**Absorption chiller (LiBr-H₂O or NH₃-H₂O)**: uses heat instead of work to drive refrigeration; COP_abs ≈ 0.7–1.2 (single-effect), 1.2–1.4 (double-effect).",
+            "**Cooling tower**: rejects condenser heat to the ambient via evaporation.",
+            "**Ton of refrigeration**: 3.517 kW (12,000 BTU/h) — the standard HVAC cooling-load unit.",
+            "**Heat rate**: 3600/η kJ/kWh (utility-scale); lower is better.",
+            "**Variable-geometry / variable-frequency drive (VFD)**: efficiency improvements on pumps, fans, compressors."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Steam turbine.** Modern multi-stage steam turbines are axially divided into HP (high-pressure, 16 MPa → 4 MPa), IP (intermediate, 4 MPa → 0.5 MPa with reheat in between), and LP (low-pressure, 0.5 MPa → 8 kPa with moisture removal) sections. Stage efficiency η_t,stage ≈ 0.88–0.92; the cycle overall η_t ≈ 0.85 (small) to 0.92 (large USC). The key design constraint is moisture at LP exhaust — x_LP ≥ 0.88 to limit blade erosion. Reheat between HP and IP raises x_LP and lifts cycle η by 2–4 percentage points. Steam-turbine sizing: for a 500 MW unit, throttle flow ~ 1500 tonne/h (417 kg/s), HP blade path ~ 20 stages, LP double-flow with 42-inch last-stage blades. Cost: ~$250/kW installed for a 500 MW sub-critical; ~$350/kW for USC."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Gas turbine.** Cycle analysis: TIT (turbine inlet temperature) and r_p control η. The optimum r_p (for max η) is approximately r_p* ≈ (TIT/T_1)^((γ)/(2(γ−1))} (simple Brayton optimum) — for TIT = 1500 K, T_1 = 300 K, γ = 1.4: r_p* ≈ (5)^(1.75) ≈ 16. Higher r_p is needed for max specific work (different optimum). The TIT is limited by blade material: conventionally cast (CC) blades ~ 900 °C; directionally solidified (DS) ~ 1050 °C; single-crystal (SX) with thermal-barrier coating (TBC) and internal cooling ~ 1500–1600 °C. H-class engines run TIT ≈ 1500 °C with SX blades. Cycle η at 1500 °C TIT, r_p = 18: ~38% (single-cycle); combined cycle with triple-pressure HRSG: ~60%."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Automotive IC engine.** SI (Otto) — gasoline. CI (Diesel) — diesel. The practical peak η of a modern SI engine is 35–40% (Toyota A25A-FXS 41%, Honda LFA1 40%, Hyundai Smartstream 40%); modern CI engines reach 40–45% (Daimler OM 470, 44%; Scania DC 09, 46%; Daimler OM 471, 45%); the engine in a hybrid Atkinson-cycle Prius reaches 41% at the optimal operating point. The principal loss is exhaust enthalpy (~35% of fuel energy at peak torque, ~25% at peak η) — recovered by the turbocharger and the bottoming Rankine cycle (rare but commercially deployed on heavy-duty trucks). Heat loss to coolant (~25%); pumping work (~5%); friction (~5%); finite combustion (~5%). Strategies: downsizing+turbocharging (raise BMEP), variable valve timing (close intake valve early — Atkinson cycle, raise effective r), homogeneous-charge compression-ignition (HCCI), and electrification (hybridization shifts the operating point to the peak-η region)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Combined cycle.** A 2-on-1 arrangement (two GTs + 1 ST) is typical for 500–750 MW units. Each GT exhausts ~ 600 °C, ~ 650 kg/s to its HRSG. Triple-pressure HRSG with reheat: HP 17 MPa / 565 °C, IP 4 MPa / 565 °C (reheat), LP 0.7 MPa / 230 °C. Combined-cycle net efficiency: η_cc = (W_GT × 2 + W_ST)/Q_fuel ≈ 58–60% (H-class on natural gas, LHV basis). The bottoming Rankine contributes ~ 1/3 of the total output. ISO 55000 KPI: net heat rate (kJ/kWh), starts/year, capacity factor, equivalent forced outage rate."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Cogeneration.** Topping cogen: ~ 25–50 MW gas turbine → 500 °C exhaust → HRSG → 10 bar, 200 °C process steam to a chemicals complex + ~ 40 MW electric to the grid. η_total = (W + Q_proc)/Q_fuel ≈ 75–80%. PURPA-qualifying facility (US, 1978) and EU Directive 2004/8/EC qualified cogen plants enjoy preferential dispatch and pricing."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Bottoming cogen** (organic Rankine cycle ORC): a furnace or kiln exhausts at 200–400 °C; an ORC with refrigerant (R-245fa, R-1233zd, n-butane, siloxanes) bottoming generates 0.5–5 MW of power at 12–20% cycle η (low because the heat source is low-T). Total η_total = (Q_proc + W_ORC)/Q_fuel barely moves vs. no bottoming — but the recovered W is \"free\" power. Common on cement plants, glass furnaces, geothermal sites, and biomass CHP."
+        },
+        {
+          "type": "paragraph",
+          "text": "**HVAC.** Vapor-compression refrigeration cycle (Lesson 2): COP_R = Q_L/W. Application engineering:\n- Cooling load (tons) = (sensible + latent heat gains)/3.517 kW per ton. Methods: CLTD/SCL/CLF (older), RTS (Radiant Time Series, ASHRAE 2017 Fundamentals).\n- Chiller sizing: ton × 3.517 kW/ton; COP ≈ 3–6 (water-cooled); kW/ton ≈ 0.6–0.8 (water-cooled centrifugal) or 1.0–1.5 (air-cooled).\n- Air handler: CFM = (ton × 400) — typical 400 CFM per ton.\n- Cooling tower: rejects condenser heat; approach ≈ 3–5 °C (cold-water temperature minus ambient wet-bulb).\n- Absorption chillers (single-effect LiBr-H₂O): COP ≈ 0.7; double-effect ≈ 1.2–1.4; driven by 0.8 MPa steam or 150–200 °C hot water from a cogeneration exhaust — common in trigeneration plants (power + process heat + cooling)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The ISO 55000 framework ties these KPIs to lifecycle asset-management decision-making: each cycle improvement is evaluated for CapEx, fuel-savings payback, emissions reduction, and exergy-destruction reduction (η_II lift)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Heat engines convert heat into shaft work; the four canonical configurations are the steam turbine (Rankine, 33–48%), the gas turbine (Brayton, 33–42% single-cycle, 55–63% combined-cycle), the automotive IC engine (Otto SI, 25–35%; Diesel CI, 30–45%), and the combined cycle (55–63% LHV). Cogeneration recovers process heat that would otherwise be rejected, raising η_total = (W + Q_proc)/Q_fuel to 70–80% (topping) or partially (bottoming ORC). HVAC applies the vapor-compression cycle (COP 3–6 water-cooled, 0.7–1.4 absorption). The ISO 55000 framework tracks cycle η, η_total, η_II, heat rate, and X_dest per component as lifecycle asset-performance KPIs, driving cycle-improvement decisions via CapEx, fuel-savings payback, emissions, and exergy-destruction reduction."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Çengel & Boles — Thermodynamics: An Engineering Approach (McGraw-Hill, 9th ed., 2019)",
+            "Moran, Shapiro, Boettner & Bailey — Fundamentals of Engineering Thermodynamics (Wiley, 9th ed., 2018)",
+            "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+            "Rajput — Engineering Thermodynamics (Laxmi Publications, 5th ed., 2017)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "thermo-heat-engines-applications-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Power",
+          "stem": "In a gas-and-steam combined-cycle power plant, what is the role of the heat-recovery steam generator (HRSG)?",
+          "options": [
+            "It preheats compressor discharge air before the combustor.",
+            "It recovers gas-turbine exhaust heat to raise steam for the bottoming Rankine cycle.",
+            "It condenses the steam-turbine exhaust back to liquid water.",
+            "It compresses the Brayton-cycle air to the combustor pressure."
+          ],
+          "correctIndex": 1,
+          "explanation": "The HRSG recovers Brayton-cycle exhaust heat to generate steam for the bottoming Rankine-cycle steam turbine. It is the bridge that integrates the topping Brayton and bottoming Rankine cycles, enabling combined-cycle efficiencies of 55–63% (vs. 33–42% for the gas turbine alone).",
+          "whyOthersWrong": [
+            "Option (preheats compressor discharge air before the combustor) describes a recuperator/regenerator on a simple-cycle Brayton — not the HRSG of a combined cycle.",
+            "Option (condenses the steam-turbine exhaust to liquid water) describes the condenser of the Rankine cycle, not the HRSG.",
+            "Option (compresses the Brayton-cycle air) describes the gas-turbine compressor."
+          ]
+        },
+        {
+          "id": "thermo-heat-engines-applications-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Chemical",
+          "stem": "A topping cogeneration plant has a 50 MW gas turbine (η_GT = 0.32) that exhausts heat to an HRSG, which recovers 60 MW as 1.0 MPa, 200 °C process steam for a chemicals complex. The plant's total fuel-utilization efficiency η_total = (W + Q_proc)/Q_fuel is:",
+          "options": [
+            "32%",
+            "38.4%",
+            "70.4%",
+            "92%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Compute Q_fuel = W/η_GT = 50 MW/0.32 = 156.25 MW. Then η_total = (W + Q_proc)/Q_fuel = (50 + 60)/156.25 = 0.704 = 70.4%. The recovered 60 MW of process heat (that would otherwise be rejected to the atmosphere in a power-only GT plant) raises the fuel-utilization efficiency from 32% (power only) to 70.4% (cogen) — the principal thermodynamic advantage of cogeneration.",
+          "whyOthersWrong": [
+            "Option 32% is the gas-turbine single-cycle efficiency η_GT — ignores the recovered 60 MW of process heat.",
+            "Option 38.4% computes (50 + 60)/287 — uses the wrong Q_fuel (287 MW would correspond to η_GT = 0.17, not 0.32).",
+            "Option 92% computes (50 + 60)/120 — uses Q_fuel = W + Q_proc = 110 MW (circular reasoning); the correct denominator is the actual fuel input Q_fuel = 156.25 MW."
+          ]
+        },
+        {
+          "id": "thermo-heat-engines-applications-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A 200-ton water-cooled centrifugal chiller has a COP of 6.0 (at ARI conditions). The required electrical input (kW) and the kW-per-ton metric are:",
+          "options": [
+            "703 kW, 3.517 kW/ton",
+            "1172 kW, 5.86 kW/ton",
+            "117 kW, 0.586 kW/ton",
+            "70 kW, 0.35 kW/ton"
+          ],
+          "correctIndex": 2,
+          "explanation": "Convert tons to kW: Q_L = 200 × 3.517 = 703.4 kW. Apply the COP definition: W = Q_L/COP = 703.4/6.0 = 117.2 kW. The industry-standard metric is kW/ton = W/ton = 117.2/200 = 0.586 kW/ton — best-in-class for a water-cooled centrifugal chiller (typical range 0.5–0.7 kW/ton for high-efficiency machines, 0.9–1.5 for air-cooled).",
+          "whyOthersWrong": [
+            "Option (703 kW, 3.517 kW/ton) reports the cooling load Q_L as if it were the input — confuses Q_L with W; kW/ton of 3.517 is the cooling-load conversion factor, not the input power per ton.",
+            "Option (1172 kW, 5.86 kW/ton) moves the decimal point — factor-of-10 error.",
+            "Option (70 kW, 0.35 kW/ton) uses an impossible COP of 10 — well above the reversed-Carnot ceiling for typical HVAC conditions (T_L = 4 °C, T_H = 30 °C → COP_Carnot = 10.7, so a real machine at COP = 6 is ~92% of Carnot; a COP of 10 would violate the Second Law for non-ideal machines)."
+          ]
+        },
+        {
+          "id": "thermo-heat-engines-applications-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Power",
+          "stem": "True or False: For an air-standard Brayton cycle with fixed compressor inlet T_1 and pressure ratio r_p, raising the turbine inlet temperature TIT always increases the cycle thermal efficiency η.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. For an air-standard ideal Brayton cycle with constant γ and constant c_p, the thermal efficiency η = 1 − 1/r_p^((γ−1)/γ) depends ONLY on the pressure ratio r_p and γ. It is INDEPENDENT of TIT. Raising TIT increases the specific work output (and thus the net power per kg of air) but does NOT change the ideal cycle η. (Two qualifications: (i) with variable specific heats, η has a small TIT-dependence through the average γ; (ii) in a combined cycle, raising TIT raises the exhaust temperature, which lifts the bottoming Rankine efficiency — so combined-cycle η_cc does rise with TIT, but the simple-cycle Brayton η itself does not.)",
+          "whyOthersWrong": [
+            "Option TRUE — would conflate the specific-work benefit of higher TIT with an efficiency benefit. The thermodynamic efficiency of the simple ideal Brayton cycle is set by r_p and γ, not by TIT. (Real engines benefit at the system level via the combined-cycle exhaust, but the single-statement claim is false.)"
+          ]
+        }
+      ]
+    }
+  ]
+}
