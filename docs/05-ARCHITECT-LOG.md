@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-26  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** `b0d4c9c` — **43 ملف اختبار / 741 اختباراً ناجحاً + 91 مساراً ناجحاً (0 أخطاء، 0 تحذيرات)**
+**آخر Commit على `main`:** `e22e38d` — **43 ملف اختبار / 741 اختباراً ناجحاً + 91 مساراً ناجحاً (0 أخطاء، 0 تحذيرات)**
 
 ---
 
@@ -40,9 +40,10 @@
 | **W9 Final SEO/AI/Ads** | `public/llms.txt`, `public/llms-full.txt`, `public/ads.txt`, ترقية `robots.ts` (Googlebot + AI Bots), ترقية `sitemap.ts`, `JSON-LD` (`schema.org`), ربط `AdSense`/`GA4`/`Search Console` عبر env vars، شعار M2Y الرسمي (`m2y.jpg`) | ✅ مدمج على `main` | `24246f5`, `18258cf` | 0 أخطاء و0 تحذيرات (بما فيها `metadataBase`) |
 | **P2-ACADEMY-22** | استخراج كل الـ 17 مقرراً هندسياً المتبقية من `EngiSuite-Analytics/src/ref-content/` → **22 مقرراً جامعياً كاملاً** في `/engineering/academy` مع بحث وتصنيف بالتخصص | ✅ مدمج على `main` | `c4e33a0` | 29 ملفاً (+13,547 سطراً)، كل الـ 46 ملفاً في `ref-content` أصبحت حيّة الآن |
 | **P2-EQUATIONS-SCIENTIFIC** | **298 معادلة هندسية تفاعلية** (`/engineering/equations`) بمحرك حساب آمن (صفر `eval()`) + منصة الحاسبة العلمية ومحول الوحدات والثوابت ومختبر الكيمياء (`/engineering/scientific`) | ✅ مدمج على `main` | `5b38a7f` | 26 ملفاً (+17,198 سطراً)، `npm run verify` ناجح (**43 ملف اختبار / 741 اختباراً + 91 مساراً**) |
-| **P2-PRO-TOOLS-AND-LOGIC** | محاكي البوابات الرقمية (`/engineering/simulators/logic`) + محرر PDF (علامة مائية/ختم/ترقيم) + مكتبة أشكال وقوالب `diagram-studio` + منشئ تقارير BI (`/free-tools/report-builder`) | 🔄 قيد التنفيذ (مبرمج #1) | `wave/p2-pro-tools-and-logic` | يقرأ من `staging-sources/p2-pro-tools/` |
-| **P2-SCHOOL-VIDEOS-AND-GRADES** | مكتبة الفيديوهات التعليمية (400 فيديو YouTube `youtube-nocookie`) + خريطة مناهج أولى وثانية ثانوي (43 كتاباً / 511 وحدة) + اختبارات `PDF-extractor` تحت `/school/videos` | 🔄 قيد التنفيذ (مبرمج #2) | `wave/p2-school-videos-and-grades` | يقرأ من `staging-sources/p2-school-video-catalog/` |
-| **خطة الغد (5 مبرمجين بالتوازي)** | 1) ترقية `Diagram Studio` بـ `@excalidraw/excalidraw` أو `mermaid` + 2) ترقية `Data Analyzer` بـ `echarts` ومنحنيات Pump/Weibull/Oscilloscope + 3) دمج الجبر الرمزي `Algebrite` + 4) استكمال تعميق محتوى أولى وثانية ثانوي + `SINAMICS MasterClass` + 5) ترقية محرر الإدارة `/admin` بـ `@tiptap/react` + مراجعة UX الحية لكل مسار | ⏳ خطة جلسة الغد (5 مبرمجين) | — | بعد دمج فرعَي `P2-B` |
+| **P2-PRO-TOOLS-AND-LOGIC** | محاكي البوابات الرقمية (`/engineering/simulators/logic`) + محرر PDF (علامة مائية/ختم/ترقيم) + مكتبة أشكال وقوالب `diagram-studio` + منشئ تقارير BI (`/free-tools/report-builder`) | 🔄 بانتظار الرفع (`push`) | `wave/p2-pro-tools-and-logic` | لم يُرفع على `origin` بعد — يُراجع ويُدمج غداً |
+| **P2-SCHOOL-VIDEOS-AND-GRADES** | مكتبة الفيديوهات التعليمية (400 فيديو YouTube `youtube-nocookie`) + خريطة مناهج أولى وثانية ثانوي (31 كتاباً / 506 وحدات / 498 درساً) + 12 اختباراً تحت `/school/videos` | 🟡 وصل على `origin` (`e1d7e23`) | `origin/wave/p2-school-videos-and-grades` | 12 ملفاً، 44 suite / 754 اختباراً — جاهز للمراجعة والدمج غداً |
+| **Foundation Stabilization & Polish (أولوية الغد #1)** | مراجعة ودمج `Batch P2-B` ثم **حملة تثبيت الأساس وحل كل العيوب (الـ 50% المرصودة + الـ 50% من ملاحظات المالك)** قبل أي توسع جديد | ⏳ أولوية قصوى غداً | — | راجع القسم 6 أدناه |
+| **Batch P3 (بعد تثبيت الأساس فقط)** | 1) منحنيات `echarts` + 2) سبورة ومخططات `@excalidraw/excalidraw` & `mermaid` + 3) `SINAMICS MasterClass` + 4) الجبر الرمزي `algebrite` + 5) تعميق أولى وثانية ثانوي ومركز الامتحانات `/school/exams` + `@tiptap/react` لـ `/admin` | ⏳ مؤجلة لحين تثبيت الأساس 100% | — | لا نبدأ التوسع قبل إغلاق كل عيوب الأساس |
 | **W9 Launch + `m2y_home` (`m2y.net`)** | تنظيف `staging-sources/` (و`_sources/` بإذن المالك)، تحديث `sitemap.ts` و`llms.txt` للمسارات النهائية، الإطلاق على `smarteducation.sbs` (حماية الـ VPS `72.61.137.86` لـ `invist.m2y.net` + 301 من `engisuite.m2y.net`)، ثم ترقية مستودع **`https://github.com/enmohsen20111975/m2y_home`** (`m2y.net`) كبوابة الهبوط المركزية لكل قطاعات M2Y | ⏳ المرحلة الأخيرة بقرار المالك | `m2y_home` | لا نلمس Hostinger أو الـ VPS إلا بإذن صريح |
 
 ---
@@ -104,4 +105,33 @@
   3. **إصلاح BiDi (العربي/الإنجليزي):** عزل المصطلحات الإنجليزية بـ `<bdi dir="ltr">` ومنع العناوين الإنجليزية العائمة عشوائياً في الوضع العربي.
   4. **الحيوية البصرية + الترتيب التجاري والتسويقي:** هوية لونية حية لكل قطاع وفصل واضح في التنقل والتسويق بين **بوابة المهندسين والشهادات الدولية الـ 7** وبين **بوابة الثانوية العامة** والأدوات المجانية.
   5. **استثمار كنز الـ 7 شهادات في `_sources/`:** `_sources/EngiSuite-Analytics/Master Industry-Leading Certifications/data/courses/{cmrp,cama,cre,pmp,lss,mlt,crl}` (دروس + بنوك امتحانات + Flashcards + Formulas + Case Studies + Cheatsheets) + `_sources/eng_Educations/src/lib/ref-content/` (~5.6 MB إجمالاً).
-- **2026-12-25 (إغلاق W3+W4 و W5+W6 Core بنجاح):** تم دمج الفرعين على `main` بدون أي تعارضات (`ce5c398`, `1692bb8`) واجتاز المشروع `npm run verify` بالكامل (`verify:constitution` + `tsc --noEmit` + `eslint` بـ 0 تحذيرات + `vitest`: 19 suite / 233 tests + `next build`: 30 مساراً). المرحلة التالية تعمل بالتوازي التام بين المبرمج #1 (`wave/w5-w6-engineering-school-ui`) والمبرمج #2 (`wave/w7-free-tools-suite`) بصفر تداخل ملفات.
+- **2026-12-25 (إغلاق W3+W4 و W5+W6 Core بنجاح):** تم دمج الفرعين على `main` بدون أي تعارضات (`ce5c398`, `1692bb8`) واجتاز المشروع `npm run verify` بالكامل (`verify:constitution` + `tsc --noEmit` + `eslint` بـ 0 تحذيرات + `vitest`: 19 suite / 233 tests + `next build`: 30 مساراً).
+
+---
+
+## 6. خطة تثبيت الأساس والعيوب المرصودة قبل أي توسع جديد (`Foundation Stabilization Backlog`)
+
+> **قرار المالك الإلزامي (2026-12-26):** جمعنا من كل المشاريع الفرعية القديمة لنضع **الأساس السليم** الذي سنبني ونكمّل عليه. لذلك **أولوية الغد #1 هي حل جميع العيوب وضبط الأساس 100%** قبل إطلاق `Batch P3` أو أي ميزات جديدة.
+
+### أ) العيوب المرصودة بالفعل في الفحص الأولي (~50% من الصورة):
+1. **اختلال اللغة العربية في محتوى الشهادات والأكاديمية:**
+   - أكاديمية الأسس الهندسية (22 مقرراً): **0% عربي** (100% إنجليزي خام).
+   - الشهادات الدولية: `CMRP` (**19% عربي**)، `CAMA` (**10% عربي**)، `CRE` (**7% عربي**) — بينما الثانوية العامة ممتازة (**73%–77% عربي** بأسلوب مدرس).
+   - **المطلوب:** خطة واضحة لتعريب/تلخيص/توضيح لغة المحتوى لكل قطاع بدلاً من مفاجأة العميل العربي بنصوص إنجليزية صرفة داخل واجهة عربية.
+2. **كسر تبديل اللغة (i18n) في 78% من الصفحات:**
+   - فقط **33 ملفاً من أصل 153 ملفاً** في `src/app/` يستخدم `useLocale()`؛ معظم صفحات `/engineering` و`/school` و`/engineering/simulators` و`/engineering/equations` مكتوبة عربي ثابت (Hardcoded Arabic).
+3. **تضارب وتقادم الأرقام والنصوص والملاحة (Copy & Navigation Drift):**
+   - `src/app/page.tsx`: ما زال يحسب `LIVE_SIMULATOR_COUNT = 2` (بدلاً من الكهرباء + الهيدروليك + PLC + التدريب).
+   - `src/app/engineering/catalog-view.tsx`: ما زال يكتب **"5 دورات أكاديمية"** بدلاً من **22 مقرراً**.
+   - `public/llms.txt`: ما زال يذكر **"5 engineering foundation courses"** دون الـ 22 مقرراً ولا الـ 298 معادلة ولا `/engineering/scientific`.
+   - `src/components/shared/shell/nav-model.ts`: القائمة العلوية لـ «بوابة المهندسين» تخفي الأكاديمية الـ 22 والمعادلات الـ 298 والمحطة العلمية والـ Pipelines داخل بطاقات `/engineering` فقط.
+4. **ازدواجية تجربة الشهادات (`CMRP` vs الـ 6 شهادات الأخرى):**
+   - `CMRP` يعمل عبر `redirect` لتجربة قديمة مستقلة (`/certifications/cmrp/*`)، بينما `CAMA/CRE/PMP/Six Sigma/MLT/CRL` تعمل عبر `MultiCertExperience` بتبويبات مختلفة.
+5. **نظافة تشغيلية وهندسية:**
+   - وجود **10 ملفات قواعد بيانات اختبار مؤقتة مسرّبة** في `prisma/` (`w2-test-*.db`) يجب تنظيفها وإغلاق سبب تسريبها في اختبارات Vitest.
+   - إضافة `agentRules: false` في `next.config.ts` لمنع Next.js 16.5 من توليد `AGENTS.md` مع كل `next dev`.
+
+### ب) العيوب الإضافية من معاينة المالك (الـ ~50% المتبقية — تُجمع وتُسجّل أول جلسة غداً):
+- [ ] تفعيل معاينة حية كاملة (`http://localhost:3001` أو عبر `chrome://inspect/#remote-debugging`) وتدوين كل ملاحظات المالك البصرية والوظيفية والتجارية صفحةً بصفحة.
+- [ ] دمج ومراجعة فرعَي `Batch P2-B` (`origin/wave/p2-school-videos-and-grades` الجاهز عند `e1d7e23` + `wave/p2-pro-tools-and-logic` عند رفعه).
+- [ ] تقسيم خطة الإصلاح والتثبيت على المبرمجين الخمسة بالتوازي (0% تداخل) حتى يصبح الأساس صلباً 100% قبل استكمال التطوير.
