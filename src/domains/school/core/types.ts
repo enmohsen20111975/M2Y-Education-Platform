@@ -1,9 +1,14 @@
 import { z } from "zod";
+import { lessonBlockSchema } from "@/domains/certifications/content-schema";
 
 /**
  * Canonical school-domain contract (Wave W6 — Constitution §4/§8). The Zod
  * schemas below are the ONLY validation path for curriculum JSON files under
  * content/school/**. Types are inferred from the schemas — never duplicated.
+ *
+ * HARVEST-SCHOOL-MASTER: optional teacher-grade fields were added to the
+ * lesson/question schemas (analogyAr, deepExplanationAr, blocks, trickWarningAr)
+ * — 100% backward-compatible, every old file still validates unchanged.
  */
 
 export const SCHOOL_SUBJECTS = ["math", "physics"] as const;
@@ -29,6 +34,12 @@ export const LessonSchema = z.object({
   formulasLatex: z.array(z.string().min(1)).min(1),
   workedExamples: z.array(WorkedExampleSchema).min(1),
   keyNotesAr: z.array(z.string().min(1)).min(1),
+  /** «تشبيه مبسّط يقرّب الفكرة» — human-professor analogy (optional, rich). */
+  analogyAr: z.string().min(1).optional(),
+  /** Rich multi-paragraph professor narrative (optional, ≥2 paragraphs). */
+  deepExplanationAr: z.array(z.string().min(1)).min(2).optional(),
+  /** Optional full UX-1 pedagogical blocks (mind-map/diagram/exam-tip/...). */
+  blocks: z.array(lessonBlockSchema).optional(),
 });
 export type Lesson = z.infer<typeof LessonSchema>;
 
@@ -38,6 +49,8 @@ export const PracticeQuestionSchema = z.object({
   optionsAr: z.array(z.string().min(1)).length(4),
   correctIndex: z.number().int().min(0).max(3),
   explanationStepsAr: z.array(z.string().min(1)).min(1),
+  /** «مطب امتحان» — exam trap warning surfacing the classic pitfall (optional). */
+  trickWarningAr: z.string().min(1).optional(),
 });
 export type PracticeQuestion = z.infer<typeof PracticeQuestionSchema>;
 
@@ -73,6 +86,8 @@ export interface PracticeGradingResult {
     correctIndex: number;
     isCorrect: boolean;
     explanationStepsAr: readonly string[];
+    /** Exam-trap warning when the source question carries one (optional). */
+    trickWarningAr?: string;
   }>;
 }
 

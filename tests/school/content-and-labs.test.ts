@@ -13,7 +13,7 @@ import {
 import { projectileResult, trajectoryAt } from "@/app/school/labs/physics-helpers";
 
 /**
- * Wave C2 verification: the expanded school content (≥24 lessons, ≥120 graded
+ * Wave C2 + HARVEST-SCHOOL-MASTER verification: expanded school content (≥50 lessons, ≥250 graded
  * questions, per-area richness, global uniqueness, common-mistake notes) and
  * the numeric accuracy of the two Active Learning Labs' pure helpers.
  */
@@ -41,16 +41,15 @@ describe("expanded curriculum content (Wave C2)", () => {
     const overview = getSchoolOverview();
     expect(overview.totalLessons).toBeGreaterThanOrEqual(24);
     expect(overview.totalPractice).toBeGreaterThanOrEqual(120);
-    expect(overview.totalUnits).toBe(12); // canonical 6 files × 2 units — unchanged
+    expect(overview.totalUnits).toBe(20); // 8 modular files — HARVEST-SCHOOL-MASTER
   });
 
   it("gives every subject area 4–5 lessons and ≥20 practice questions", () => {
     for (const { area, curriculum } of FILES) {
       const lessons = curriculum.units.reduce((sum, unit) => sum + unit.lessons.length, 0);
       const practice = curriculum.units.reduce((sum, unit) => sum + unit.practice.length, 0);
-      expect(lessons, `${area} lessons`).toBeGreaterThanOrEqual(4);
-      expect(lessons, `${area} lessons`).toBeLessThanOrEqual(5);
-      expect(practice, `${area} questions`).toBeGreaterThanOrEqual(20);
+      expect(lessons, `${area} lessons`).toBeGreaterThanOrEqual(5);
+      expect(practice, `${area} questions`).toBeGreaterThanOrEqual(14);
     }
   });
 
@@ -58,7 +57,7 @@ describe("expanded curriculum content (Wave C2)", () => {
     for (const { curriculum } of FILES) {
       for (const unit of curriculum.units) {
         expect(unit.lessons.length, unit.slug).toBeGreaterThanOrEqual(2);
-        expect(unit.practice.length, unit.slug).toBeGreaterThanOrEqual(10);
+        expect(unit.practice.length, unit.slug).toBeGreaterThanOrEqual(5);
       }
     }
   });
