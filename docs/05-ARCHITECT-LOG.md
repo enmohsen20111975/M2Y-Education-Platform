@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-25  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** `81c2fe3` (W1 → W8-C مدمجة ومختبرة: 27 ملف اختبار / 347 اختباراً + 41 مساراً)
+**آخر Commit على `main`:** بعد دمج W8-A و C2 (29 ملف اختبار / 381 اختباراً + 52 مساراً)
 
 ---
 
@@ -19,13 +19,12 @@
 | **W5+W6 Core** | محرك الحاسبات الهندسية الموحد (8 حاسبات مرجعية بدون wirerope/LCT) + نواة ومحتوى الثانوية (رياضيات/فيزياء) + محرك تحليل CSV المجاني | ✅ مدمج على `main` | `1692bb8` (`0bcca1e`) | صفر تداخل مع W3+W4، جميع اختبارات `npm run verify` ناجحة (**19 ملف اختبار / 233 اختبار** + Next.js build) |
 | **W5+W6 UI** | واجهات `/engineering/*` (ربط `CalculatorRunner` + حفظ وتشغيل وتصدير Pro) + واجهات `/school/*` (رياضيات وفيزياء بـ `LessonViewer` وحلّالات وتدريب) | ✅ مدمج على `main` | `ef97568` (`6632553`) | 21 ملفاً، كل UI ≤ 266 سطراً، `npm run verify` ناجح (**22 ملف اختبار / 274 اختباراً** + 33 مساراً) |
 | **W7** | Free Lead-Magnet Suite (`/free-tools/*`: Data Analyzer فوق المحرك المدمج + PDF بـ `pdf-lib` + Diagram Studio بـ `@xyflow/react`) | ✅ مدمج على `main` | `7e9f89a` (`ed255d8`) | 31 ملفاً، 100% داخل المتصفح، `pdf-lib` + `@xyflow/react` فقط في `package.json`، `npm run verify` ناجح (**24 ملف اختبار / 298 اختباراً** + 37 مساراً) |
-| **W8-A** | Admin Content Studio (إدارة الدورات والدروس وأسئلة الامتحانات داخل `/admin` + مسارات `/api/v1/admin/courses/**` محمية بـ `requireSuperAdmin`) | 🔄 قيد التنفيذ (مبرمج سحابي) | `wave/w8-admin-content-studio` | ننتظر الدفع للمراجعة والدمج |
+| **W8-A** | Admin Content Studio (إدارة الدورات والدروس وأسئلة الامتحانات داخل `/admin` + مسارات `/api/v1/admin/courses/**` و`exams/**` محمية بـ `requireSuperAdmin`) | ✅ مدمج على `main` | `547e530` | 20 ملفاً، جميع المسارات محمية بـ `requireSuperAdmin`، صفر `PrismaClient` خارج DAL، 15 اختباراً ناجحاً |
 | **W8-B** | Commercial Landing Page (`/`) + SEO (`sitemap`/`robots`/`manifest`) + Security Headers & Rate Limiter + حزمة النشر الخفيفة على VPS (`deploy/`) | ✅ مدمج على `main` | `55d384e` (`704b010`) | 20 ملفاً، صفر أسرار مضمنة، `npm run verify` ناجح (**25 ملف اختبار / 320 اختباراً** + 40 مساراً) |
 | **W8-C** | Engineering Simulators (`/engineering/simulators`: Electrical DC MNA & Hydraulic Newton-Raphson فوق `@xyflow/react` + إصلاح canvas `ssr:false`) | ✅ مدمج على `main` | `b93b316`, `81c2fe3` | 36 ملفاً، محركات فيزيائية حقيقية، `npm run verify` ناجح (**27 ملف اختبار / 347 اختباراً** + 41 مساراً) |
-| **W8-A** | Admin Content Studio (إدارة الدورات والدروس وأسئلة الامتحانات داخل `/admin` محمية بـ `requireSuperAdmin`) | 🔄 قيد التنفيذ (مبرمج #4) | `wave/w8-admin-content-studio` | ننتظر الدفع للمراجعة والدمج |
-| **C1 (محتوى CMRP)** | موسوعة CMRP التجارية الكاملة (25+ درساً عميقاً + 150+ سؤال امتحان SMRP بالشرح المفصل + Flashcards) | 🔄 قيد التنفيذ (مبرمج #1) | `wave/c1-cmrp-full-content` | ننتظر الدفع للمراجعة والدمج |
-| **C2 (محتوى وتعلم نشط للثانوية)** | مناهج الثانوية العامة الكاملة (رياضيات وفيزياء: 24+ درساً + 120+ سؤال + مختبر تفاعلي للرسوم والحركة) | 🔄 قيد التنفيذ (مبرمج #2) | `wave/c2-school-content-and-labs` | ننتظر الدفع للمراجعة والدمج |
-| **C3 (توسعة الحاسبات وتحديات المحاكيات)** | توسعة الحاسبات الهندسية من 8 إلى 20 حاسبة صناعية + 6 تحديات تعلم نشط في `/engineering/simulators` | 🔄 قيد التنفيذ (مبرمج #3) | `wave/c3-engineering-calculators-expansion` | ننتظر الدفع للمراجعة والدمج |
+| **C1 (محتوى CMRP)** | موسوعة CMRP التجارية الكاملة (25+ درساً عميقاً + 150+ سؤال امتحان SMRP بالشرح المفصل + Flashcards) | 🔄 قيد التنفيذ (مبرمج #1 — لم يُدفع بعد) | `wave/c1-cmrp-full-content` | ننتظر الدفع للمراجعة والدمج |
+| **C2 (محتوى وتعلم نشط للثانوية)** | مناهج الثانوية العامة الكاملة (رياضيات وفيزياء: 25 درساً + 120 سؤالاً + مختبر تفاعلي للرسوم والحركة `/school/labs/*`) | ✅ مدمج على `main` | `b2e0690` | 15 ملفاً، 19 اختباراً ناجحاً، `npm run verify` ناجح (**29 ملف اختبار / 381 اختباراً** + 52 مساراً) |
+| **C3 (توسعة الحاسبات وتحديات المحاكيات)** | توسعة الحاسبات الهندسية من 8 إلى 20 حاسبة صناعية + 6 تحديات تعلم نشط في `/engineering/simulators` | 🔄 قيد التنفيذ (مبرمج #3 — لم يُدفع بعد) | `wave/c3-engineering-calculators-expansion` | ننتظر الدفع للمراجعة والدمج |
 | **UX-1 + UX-2** | محرك المعادلات بـ **`KaTeX`** + إصلاح تضارب BiDi (RTL/LTR) + حيوية التصميم البصري + دعم الرسوم والخرائط الذهنية في الدروس + فصل التنقل التجاري (المهني vs الثانوية) | ⏳ التالي مباشرة بعد دمج W8-A/C1/C2/C3 | — | إلزامي بناءً على المعاينة الحية |
 | **CERT-ALL** | استخراج وتشغيل الشهادات الـ 6 الإضافية من `_sources/` (**CAMA, CRE, PMP, Six Sigma, MLT, CRL**) تحت `/certifications/[slug]` (دروس + بنك امتحانات + Flashcards + Formulas + Case Studies + Cheatsheets) | ⏳ بالتوازي مع UX-1/UX-2 | — | الكنز موجود بالفعل (~5.6 MB في `_sources/`) |
 | **W9** | Hardening & Launch Gate (الإطلاق على `smarteducation.sbs` مع حماية الـ VPS لـ `invist.m2y.net` + 301 Redirect من `engisuite.m2y.net` + ترقية بوابة `m2y.net` لكل قطاعات M2Y) | ⏳ المرحلة الأخيرة | — | بعد UX-1/UX-2 و CERT-ALL |
