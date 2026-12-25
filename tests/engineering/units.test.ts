@@ -7,7 +7,6 @@ import {
   kelvinToCelsius,
   toLitersPerMinute,
   toPascals,
-  toWatts,
 } from "@/domains/engineering/calculators/core/units";
 
 describe("canonical unit conversions (exact factors)", () => {

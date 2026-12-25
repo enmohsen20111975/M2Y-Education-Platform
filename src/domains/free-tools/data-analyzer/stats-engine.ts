@@ -1,4 +1,4 @@
-import type { CsvCell, CsvDataset } from "./csv-parser";
+import type { CsvDataset } from "./csv-parser";
 
 /**
  * Descriptive statistics engine for the free data-analyzer (Wave W7 core).
