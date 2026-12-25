@@ -1,0 +1,593 @@
+{
+  "discipline": "mathematics",
+  "total": 14,
+  "categories": [
+    "algebra",
+    "calculus",
+    "geometry",
+    "statistics",
+    "trigonometry"
+  ],
+  "equations": [
+    {
+      "id": "eq_math_discriminant",
+      "nameAr": "معادلات هندسية — Discriminant",
+      "nameEn": "Discriminant",
+      "discipline": "mathematics",
+      "category": "algebra",
+      "categoryAr": "معادلات هندسية",
+      "latex": "D = b^2 - 4ac",
+      "descriptionAr": "Determinant of quadratic root nature",
+      "difficulty": "beginner",
+      "tags": [
+        "algebra",
+        "quadratic",
+        "discriminant"
+      ],
+      "variables": [
+        {
+          "symbol": "a",
+          "nameEn": "Coefficient of x²",
+          "unit": "",
+          "defaultValue": 1
+        },
+        {
+          "symbol": "b",
+          "nameEn": "Coefficient of x",
+          "unit": "",
+          "defaultValue": -5
+        },
+        {
+          "symbol": "c",
+          "nameEn": "Constant Term",
+          "unit": "",
+          "defaultValue": 6
+        }
+      ],
+      "formula": "b^2 - 4*a*c",
+      "output": {
+        "symbol": "D",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 1,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_math_logarithm",
+      "nameAr": "معادلات هندسية — Logarithm",
+      "nameEn": "Logarithm",
+      "discipline": "mathematics",
+      "category": "algebra",
+      "categoryAr": "معادلات هندسية",
+      "latex": "y = \\ln(x)",
+      "descriptionAr": "Natural logarithm",
+      "difficulty": "beginner",
+      "tags": [
+        "algebra",
+        "logarithm",
+        "natural"
+      ],
+      "variables": [
+        {
+          "symbol": "x",
+          "nameEn": "Input Value",
+          "unit": "",
+          "defaultValue": 10,
+          "min": 0.001
+        }
+      ],
+      "formula": "ln(x)",
+      "output": {
+        "symbol": "y",
+        "unit": "",
+        "precision": 6
+      },
+      "defaultResult": 2.302585092994046,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_math_exponential",
+      "nameAr": "معادلات هندسية — Exponential Function",
+      "nameEn": "Exponential Function",
+      "discipline": "mathematics",
+      "category": "algebra",
+      "categoryAr": "معادلات هندسية",
+      "latex": "y = e^x",
+      "descriptionAr": "Euler's number raised to power",
+      "difficulty": "beginner",
+      "tags": [
+        "algebra",
+        "exponential",
+        "euler"
+      ],
+      "variables": [
+        {
+          "symbol": "x",
+          "nameEn": "Exponent",
+          "unit": "",
+          "defaultValue": 2
+        }
+      ],
+      "formula": "exp(x)",
+      "output": {
+        "symbol": "y",
+        "unit": "",
+        "precision": 6
+      },
+      "defaultResult": 7.38905609893065,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_math_power",
+      "nameAr": "معادلات هندسية — Power Function",
+      "nameEn": "Power Function",
+      "discipline": "mathematics",
+      "category": "algebra",
+      "categoryAr": "معادلات هندسية",
+      "latex": "y = x^n",
+      "descriptionAr": "Base raised to exponent",
+      "difficulty": "beginner",
+      "tags": [
+        "algebra",
+        "power",
+        "exponent"
+      ],
+      "variables": [
+        {
+          "symbol": "x",
+          "nameEn": "Base",
+          "unit": "",
+          "defaultValue": 2
+        },
+        {
+          "symbol": "n",
+          "nameEn": "Exponent",
+          "unit": "",
+          "defaultValue": 3
+        }
+      ],
+      "formula": "x^n",
+      "output": {
+        "symbol": "y",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 8,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_math_nth_root",
+      "nameAr": "معادلات هندسية — Nth Root",
+      "nameEn": "Nth Root",
+      "discipline": "mathematics",
+      "category": "algebra",
+      "categoryAr": "معادلات هندسية",
+      "latex": "y = \\sqrt[n]{x}",
+      "descriptionAr": "Nth root of a number",
+      "difficulty": "beginner",
+      "tags": [
+        "algebra",
+        "root",
+        "radical"
+      ],
+      "variables": [
+        {
+          "symbol": "x",
+          "nameEn": "Radicand",
+          "unit": "",
+          "defaultValue": 27,
+          "min": 0
+        },
+        {
+          "symbol": "n",
+          "nameEn": "Root Index",
+          "unit": "",
+          "defaultValue": 3,
+          "min": 1
+        }
+      ],
+      "formula": "x^(1/n)",
+      "output": {
+        "symbol": "y",
+        "unit": "",
+        "precision": 6
+      },
+      "defaultResult": 3,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_math_integral_power",
+      "nameAr": "التفاضل والتكامل — Power Rule Integral",
+      "nameEn": "Power Rule Integral",
+      "discipline": "mathematics",
+      "category": "calculus",
+      "categoryAr": "التفاضل والتكامل",
+      "latex": "\\int x^n dx = \\frac{x^{n+1}}{n+1}",
+      "descriptionAr": "Integral of x^n",
+      "difficulty": "beginner",
+      "tags": [
+        "calculus",
+        "integral",
+        "power-rule"
+      ],
+      "variables": [
+        {
+          "symbol": "x",
+          "nameEn": "Upper Limit",
+          "unit": "",
+          "defaultValue": 5
+        },
+        {
+          "symbol": "n",
+          "nameEn": "Power",
+          "unit": "",
+          "defaultValue": 2
+        }
+      ],
+      "formula": "x^(n+1) / (n+1)",
+      "output": {
+        "symbol": "integral",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 41.666666666666664,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_math_integral_exponential",
+      "nameAr": "التفاضل والتكامل — Exponential Integral",
+      "nameEn": "Exponential Integral",
+      "discipline": "mathematics",
+      "category": "calculus",
+      "categoryAr": "التفاضل والتكامل",
+      "latex": "\\int e^{ax} dx = \\frac{e^{ax} - 1}{a}",
+      "descriptionAr": "Integral of e^(ax)",
+      "difficulty": "intermediate",
+      "tags": [
+        "calculus",
+        "integral",
+        "exponential"
+      ],
+      "variables": [
+        {
+          "symbol": "a",
+          "nameEn": "Coefficient",
+          "unit": "",
+          "defaultValue": 2
+        },
+        {
+          "symbol": "x",
+          "nameEn": "Upper Limit",
+          "unit": "",
+          "defaultValue": 1
+        }
+      ],
+      "formula": "(exp(a*x) - 1) / a",
+      "output": {
+        "symbol": "integral",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 3.194528049465325,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_stats_median_position",
+      "nameAr": "الإحصاء — Median Position",
+      "nameEn": "Median Position",
+      "discipline": "mathematics",
+      "category": "statistics",
+      "categoryAr": "الإحصاء",
+      "latex": "position = \\frac{n+1}{2}",
+      "descriptionAr": "Position of median in sorted data",
+      "difficulty": "beginner",
+      "tags": [
+        "statistics",
+        "median",
+        "position"
+      ],
+      "variables": [
+        {
+          "symbol": "n",
+          "nameEn": "Number of Values",
+          "unit": "",
+          "defaultValue": 10,
+          "min": 1
+        }
+      ],
+      "formula": "(n + 1) / 2",
+      "output": {
+        "symbol": "position",
+        "unit": "",
+        "precision": 1
+      },
+      "defaultResult": 5.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_stats_z_score",
+      "nameAr": "الإحصاء — Z-Score",
+      "nameEn": "Z-Score",
+      "discipline": "mathematics",
+      "category": "statistics",
+      "categoryAr": "الإحصاء",
+      "latex": "z = \\frac{x - \\mu}{\\sigma}",
+      "descriptionAr": "Standard score",
+      "difficulty": "beginner",
+      "tags": [
+        "statistics",
+        "z-score",
+        "standard"
+      ],
+      "variables": [
+        {
+          "symbol": "x",
+          "nameEn": "Value",
+          "unit": "",
+          "defaultValue": 75
+        },
+        {
+          "symbol": "mu",
+          "nameEn": "Mean",
+          "unit": "",
+          "defaultValue": 50
+        },
+        {
+          "symbol": "sigma",
+          "nameEn": "Standard Deviation",
+          "unit": "",
+          "defaultValue": 10,
+          "min": 0.001
+        }
+      ],
+      "formula": "(x - mu) / sigma",
+      "output": {
+        "symbol": "z",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 2.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_stats_standard_error",
+      "nameAr": "الإحصاء — Standard Error",
+      "nameEn": "Standard Error",
+      "discipline": "mathematics",
+      "category": "statistics",
+      "categoryAr": "الإحصاء",
+      "latex": "SE = \\frac{\\sigma}{\\sqrt{n}}",
+      "descriptionAr": "Standard error of the mean",
+      "difficulty": "intermediate",
+      "tags": [
+        "statistics",
+        "standard-error",
+        "sampling"
+      ],
+      "variables": [
+        {
+          "symbol": "sigma",
+          "nameEn": "Standard Deviation",
+          "unit": "",
+          "defaultValue": 10,
+          "min": 0.001
+        },
+        {
+          "symbol": "n",
+          "nameEn": "Sample Size",
+          "unit": "",
+          "defaultValue": 100,
+          "min": 1
+        }
+      ],
+      "formula": "sigma / sqrt(n)",
+      "output": {
+        "symbol": "SE",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 1,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_geo_pyramid_volume",
+      "nameAr": "معادلات هندسية — Pyramid Volume",
+      "nameEn": "Pyramid Volume",
+      "discipline": "mathematics",
+      "category": "geometry",
+      "categoryAr": "معادلات هندسية",
+      "latex": "V = \\frac{1}{3}A_{base} h",
+      "descriptionAr": "Volume of a pyramid",
+      "difficulty": "beginner",
+      "tags": [
+        "geometry",
+        "pyramid",
+        "volume"
+      ],
+      "variables": [
+        {
+          "symbol": "A_base",
+          "nameEn": "Base Area",
+          "unit": "m²",
+          "defaultValue": 20,
+          "min": 0
+        },
+        {
+          "symbol": "h",
+          "nameEn": "Height",
+          "unit": "m",
+          "defaultValue": 6,
+          "min": 0
+        }
+      ],
+      "formula": "(1/3) * A_base * h",
+      "output": {
+        "symbol": "V",
+        "unit": "m³",
+        "precision": 4
+      },
+      "defaultResult": 40,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_geo_distance_2d",
+      "nameAr": "معادلات هندسية — Distance Between Two Points (2D)",
+      "nameEn": "Distance Between Two Points (2D)",
+      "discipline": "mathematics",
+      "category": "geometry",
+      "categoryAr": "معادلات هندسية",
+      "latex": "d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}",
+      "descriptionAr": "Euclidean distance in 2D",
+      "difficulty": "beginner",
+      "tags": [
+        "geometry",
+        "distance",
+        "2d"
+      ],
+      "variables": [
+        {
+          "symbol": "x1",
+          "nameEn": "X Coordinate 1",
+          "unit": "",
+          "defaultValue": 1
+        },
+        {
+          "symbol": "y1",
+          "nameEn": "Y Coordinate 1",
+          "unit": "",
+          "defaultValue": 2
+        },
+        {
+          "symbol": "x2",
+          "nameEn": "X Coordinate 2",
+          "unit": "",
+          "defaultValue": 4
+        },
+        {
+          "symbol": "y2",
+          "nameEn": "Y Coordinate 2",
+          "unit": "",
+          "defaultValue": 6
+        }
+      ],
+      "formula": "sqrt((x2-x1)^2 + (y2-y1)^2)",
+      "output": {
+        "symbol": "d",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_geo_distance_3d",
+      "nameAr": "معادلات هندسية — Distance Between Two Points (3D)",
+      "nameEn": "Distance Between Two Points (3D)",
+      "discipline": "mathematics",
+      "category": "geometry",
+      "categoryAr": "معادلات هندسية",
+      "latex": "d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}",
+      "descriptionAr": "Euclidean distance in 3D",
+      "difficulty": "intermediate",
+      "tags": [
+        "geometry",
+        "distance",
+        "3d"
+      ],
+      "variables": [
+        {
+          "symbol": "x1",
+          "nameEn": "X Coordinate 1",
+          "unit": "",
+          "defaultValue": 1
+        },
+        {
+          "symbol": "y1",
+          "nameEn": "Y Coordinate 1",
+          "unit": "",
+          "defaultValue": 2
+        },
+        {
+          "symbol": "z1",
+          "nameEn": "Z Coordinate 1",
+          "unit": "",
+          "defaultValue": 3
+        },
+        {
+          "symbol": "x2",
+          "nameEn": "X Coordinate 2",
+          "unit": "",
+          "defaultValue": 4
+        },
+        {
+          "symbol": "y2",
+          "nameEn": "Y Coordinate 2",
+          "unit": "",
+          "defaultValue": 6
+        },
+        {
+          "symbol": "z2",
+          "nameEn": "Z Coordinate 2",
+          "unit": "",
+          "defaultValue": 8
+        }
+      ],
+      "formula": "sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)",
+      "output": {
+        "symbol": "d",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 7.0710678118654755,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_trig_area_triangle",
+      "nameAr": "المثلثات — Triangle Area (SAS)",
+      "nameEn": "Triangle Area (SAS)",
+      "discipline": "mathematics",
+      "category": "trigonometry",
+      "categoryAr": "المثلثات",
+      "latex": "A = \\frac{1}{2}ab\\sin C",
+      "descriptionAr": "Area using two sides and included angle",
+      "difficulty": "intermediate",
+      "tags": [
+        "trigonometry",
+        "area",
+        "triangle"
+      ],
+      "variables": [
+        {
+          "symbol": "a",
+          "nameEn": "Side a",
+          "unit": "m",
+          "defaultValue": 5,
+          "min": 0
+        },
+        {
+          "symbol": "b",
+          "nameEn": "Side b",
+          "unit": "m",
+          "defaultValue": 7,
+          "min": 0
+        },
+        {
+          "symbol": "C",
+          "nameEn": "Included Angle",
+          "unit": "rad",
+          "defaultValue": 0.785,
+          "min": 0
+        }
+      ],
+      "formula": "(1/2) * a * b * sin(C)",
+      "output": {
+        "symbol": "A",
+        "unit": "m²",
+        "precision": 4
+      },
+      "defaultResult": 12.369440669343904,
+      "source": "prisma-equations"
+    }
+  ]
+}

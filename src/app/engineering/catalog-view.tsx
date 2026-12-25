@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, FlaskConical, GitBranch, GraduationCap, Wrench, Zap } from "lucide-react";
+import { ArrowLeft, BookMarked, FlaskConical, GitBranch, GraduationCap, Sigma, Wrench, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -127,6 +127,45 @@ export function EngineeringCatalogView() {
             <Button asChild size="sm" className="shrink-0">
               <Link href="/engineering/academy">
                 افتح الأكاديمية
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+        <Card className="border-primary/50 bg-primary/5">
+          <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1.5">
+              <CardTitle className="flex items-center gap-2 text-lg leading-snug">
+                <BookMarked className="h-5 w-5" aria-hidden="true" />
+                موسوعة المعادلات الهندسية
+              </CardTitle>
+              <CardDescription className="leading-7">
+                298 معادلة موثقة عبر 5 تخصصات بحل مباشر للمتغيرات عبر مقيّم رياضي آمن (بدون eval) وعرض KaTeX.
+              </CardDescription>
+            </div>
+            <Button asChild size="sm" className="shrink-0">
+              <Link href="/engineering/equations">
+                افتح الموسوعة
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+        <Card className="border-primary/50 bg-primary/5">
+          <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1.5">
+              <CardTitle className="flex items-center gap-2 text-lg leading-snug">
+                <Sigma className="h-5 w-5" aria-hidden="true" />
+                المحطة العلمية والميكانيكية
+              </CardTitle>
+              <CardDescription className="leading-7">
+                محول وحدات (14 فئة)، ثوابت CODATA وجداول ميكانيكية حقيقية، حلّال متجهات/معادلات/تفاضل وتكامل، ومختبر
+                كيمياء بموازن تفاعلات خوارزمي.
+              </CardDescription>
+            </div>
+            <Button asChild size="sm" className="shrink-0">
+              <Link href="/engineering/scientific">
+                افتح المحطة
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
