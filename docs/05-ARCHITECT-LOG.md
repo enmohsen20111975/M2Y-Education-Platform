@@ -37,7 +37,8 @@
 | **SIM-PLC-ARMY** | دمج جيش المحاكيات الصناعية من `staging-sources/sim-plc-ref/` (PLC + Ladder Logic + I/O + راسم الإشارة + كتالوج القواطع والمحركات 131 KB + دروس الهيدروليك التفاعلية) | ✅ مدمج على `main` | `8a9fb3b` | 24 ملفاً (+3,308 سطراً)، `/engineering/simulators/plc` و`/engineering/simulators/training` |
 | **SCHOOL-SIMS-ARMY** | دمج جيش محاكيات وإنفوجرافيك الثانوية من `staging-sources/school-sims-ref/` (`/school/labs/simulations` + حلّال المصفوفات والمحددات `/school/labs/matrix-solver`) | ✅ مدمج على `main` | `6978ee0` | 18 ملفاً (+2,735 سطراً)، محاكيات فيزياء ورياضيات وإنفوجرافيك ومصفوفات |
 | **ENG-PIPELINES-AND-ACADEMY** | دمج خطوط الحساب الهندسية (`/engineering/pipelines`) + جداول IEC/NEC للكابلات والمحركات + المقررات الهندسية الـ 5 (`/engineering/academy/[slug]`) | ✅ مدمج على `main` | `cc7de57` | 29 ملفاً (+8,209 سطراً)، 5 مقررات هندسية كاملة + Pipelines متسلسلة |
-| **W9 Final (Architect)** | ملفات جوجل والذكاء الاصطناعي والإعلانات (`llms.txt`, `ads.txt`, `sitemap`, `JSON-LD`, `AdSense`, `GA4`) + حذف `staging-sources/` والمجلدات القديمة الـ 3 (~30 GB) + الإطلاق على `smarteducation.sbs` (مع حماية `invist.m2y.net` ثم 301 من `engisuite.m2y.net` ثم ترقية `m2y.net`) | ⏳ المرحلة الختامية (ينفذها المنسق المعماري) | — | بعد دمج موجات الكنوز وبإذن صريح قبل لمس Hostinger |
+| **W9 Final SEO/AI/Ads & Cleanup (Architect)** | `public/llms.txt`, `public/llms-full.txt`, `public/ads.txt`, ترقية `robots.ts` (Googlebot + AI Bots), ترقية `sitemap.ts` (كل الشهادات الـ 7 + الحاسبات الـ 20 + Pipelines + Academy + PLC + مختبرات الثانوية), `JSON-LD` (`schema.org`), ربط `AdSense`/`GA4`/`Search Console` عبر env vars، حذف `staging-sources/` | ✅ مدمج على `main` | — | جاهز 100% للإطلاق على `smarteducation.sbs` |
+| **W9 Launch + `m2y_home` (`m2y.net`)** | الإطلاق على `smarteducation.sbs` (مع حماية الـ VPS `72.61.137.86` لـ `invist.m2y.net` + 301 من `engisuite.m2y.net`)، ثم ترقية مستودع الواجهة الرئيسية **`https://github.com/enmohsen20111975/m2y_home`** (`m2y.net`) ليكون بوابة الهبوط المركزية لكل قطاعات ومشاريع M2Y | ⏳ المرحلة القادمة بقرار المالك | `m2y_home` | لا نلمس Hostinger أو الـ VPS إلا بإذن صريح |
 
 ---
 
@@ -83,7 +84,7 @@
     - يستضيف مشروع الشركة الرئيسي **`invist.m2y.net` (`GLMinvestment`)** عبر PM2 (9 خدمات). مشاكل الحمل السابقة تم حلها وتحت المراقبة الحالية من المالك.
     - **قاعدة الحماية:** يبقى الـ VPS مخصصاً ومحميّاً 100% لـ `invist.m2y.net` ولا يُلمس أثناء المرحلة الأولى لإطلاق المنصة التعليمية؛ وإعادة الترتيب أو النقل لـ VPS تتم لاحقاً بعد استقرار المراقبة ونمو الزيارات.
   - **Hostinger Business Web Hosting (`u449943183` — Node.js + MySQL `127.0.0.1:3306` + Hostinger CDN):**
-    - **`m2y.net` (الواجهة الرئيسية للعلامة التجارية — Brand Storefront):** صفحة رئيسية احترافية فخمة تجمع وتعرض **جميع قطاعات M2Y** بروابط مباشرة:
+    - **`m2y.net` (الواجهة الرئيسية للعلامة التجارية — مستودع [`m2y_home`](https://github.com/enmohsen20111975/m2y_home)):** صفحة الهبوط الرئيسية الفخمة للشركة التي يصل منها العميل بروابط مباشرة لجميع قطاعات ومشاريع M2Y:
       1. التعليم والشهادات المهنية (`smarteducation.sbs` — CMRP والثانوية العامة)
       2. الهندسة والحاسبات والمحاكيات (`smarteducation.sbs/engineering`)
       3. الاستثمار والتحليلات (`invist.m2y.net`)

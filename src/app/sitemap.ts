@@ -1,25 +1,19 @@
 import type { MetadataRoute } from "next";
 import { siteUrlFor } from "@/core/security/site-url";
+import { CERTIFICATION_CATALOG } from "@/domains/certifications/catalog-registry";
+import { listAcademyCourses } from "@/domains/engineering/academy/academy-service";
 import { CALCULATORS } from "@/domains/engineering/calculators/core/registry";
 import { getSchoolOverview } from "@/domains/school/core/curriculum-service";
 
 /**
- * Canonical dynamic sitemap (Wave W8-B). Every entry is derived from the
- * canonical registries (Constitution §8 — no duplicated slug lists):
- *  - engineering calculators come straight from the W5 calculator registry
- *    (the 8 canonical solvers — wirerope/LCT_Maintenance stay excluded by
- *    construction, docs/05-ARCHITECT-LOG.md §5);
- *  - school subjects/units come straight from the W6 curriculum service;
- *  - free-tools paths follow the W7 lead-magnet wave contract (queued merge).
+ * Canonical dynamic sitemap — pulls every public route from the platform's
+ * canonical registries (Constitution §8: zero duplicated slug lists):
+ *  - 7 international certifications (/certifications + /certifications/[slug])
+ *  - 20 engineering calculators (/engineering/[slug]) + pipelines + simulators + 5 academy courses
+ *  - High school Math & Physics subjects, units & 4 interactive labs
+ *  - 3 browser-native free lead-magnet tools
  * Admin/API/dashboard routes are intentionally absent (see robots.ts).
  */
-
-/** W7 lead-magnet routes (docs/05-ARCHITECT-LOG.md §1, wave W7 scope). */
-const FREE_TOOL_PATHS: readonly { path: string; priority: number }[] = [
-  { path: "/free-tools/data-analyzer", priority: 0.8 },
-  { path: "/free-tools/pdf", priority: 0.8 },
-  { path: "/free-tools/diagram-studio", priority: 0.8 },
-] as const;
 
 interface StaticRoute {
   path: string;
@@ -29,57 +23,64 @@ interface StaticRoute {
 
 const STATIC_ROUTES: readonly StaticRoute[] = [
   { path: "/", priority: 1.0, changeFrequency: "daily" },
-  { path: "/certifications", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/certifications/cmrp", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/engineering", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/school", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/certifications", priority: 0.95, changeFrequency: "weekly" },
+  { path: "/certifications/cmrp", priority: 0.95, changeFrequency: "weekly" },
+  { path: "/certifications/cmrp/flashcards", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/engineering", priority: 0.95, changeFrequency: "weekly" },
+  { path: "/engineering/pipelines", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/engineering/academy", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/engineering/simulators", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/engineering/simulators/plc", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/engineering/simulators/training", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/school", priority: 0.95, changeFrequency: "weekly" },
+  { path: "/school/labs", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/school/labs/function-plotter", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/school/labs/motion-lab", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/school/labs/simulations", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/school/labs/matrix-solver", priority: 0.8, changeFrequency: "weekly" },
   { path: "/free-tools", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/free-tools/data-analyzer", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/free-tools/pdf", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/free-tools/diagram-studio", priority: 0.85, changeFrequency: "weekly" },
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+  const seen = new Set<string>();
+  const entries: MetadataRoute.Sitemap = [];
 
-  const entries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
-    url: siteUrlFor(route.path),
-    lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  function push(
+    path: string,
+    priority: number,
+    changeFrequency: "daily" | "weekly" | "monthly",
+  ) {
+    if (seen.has(path)) return;
+    seen.add(path);
+    entries.push({ url: siteUrlFor(path), lastModified, changeFrequency, priority });
+  }
+
+  for (const route of STATIC_ROUTES) {
+    push(route.path, route.priority, route.changeFrequency);
+  }
+
+  for (const cert of CERTIFICATION_CATALOG) {
+    push(`/certifications/${cert.slug}`, 0.9, "weekly");
+  }
 
   for (const calculator of CALCULATORS) {
-    entries.push({
-      url: siteUrlFor(`/engineering/${calculator.slug}`),
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    });
+    push(`/engineering/${calculator.slug}`, 0.8, "weekly");
+  }
+
+  for (const course of listAcademyCourses()) {
+    push(`/engineering/academy/${course.slug}`, 0.8, "monthly");
   }
 
   const school = getSchoolOverview();
   for (const subject of school.subjects) {
-    entries.push({
-      url: siteUrlFor(`/school/${subject.subject}`),
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    });
+    push(`/school/${subject.subject}`, 0.85, "weekly");
     for (const unit of subject.previewUnits) {
-      entries.push({
-        url: siteUrlFor(`/school/${subject.subject}/${unit.slug}`),
-        lastModified,
-        changeFrequency: "monthly",
-        priority: 0.6,
-      });
+      push(`/school/${subject.subject}/${unit.slug}`, 0.7, "monthly");
     }
-  }
-
-  for (const tool of FREE_TOOL_PATHS) {
-    entries.push({
-      url: siteUrlFor(tool.path),
-      lastModified,
-      changeFrequency: "weekly",
-      priority: tool.priority,
-    });
   }
 
   return entries;

@@ -1,0 +1,5 @@
+# M2Y Education Platform — Authorized Digital Sellers (ads.txt)
+# Replace pub-0000000000000000 with your approved Google AdSense Publisher ID
+# (matching NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX) before enabling ads.
+# Format: <ad-system-domain>, <publisher-account-id>, <relationship>, <certification-authority-id>
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import { SECURITY_HEADERS, REQUIRED_SECURITY_HEADER_NAMES } from "@/core/security/headers";
 import {
@@ -233,5 +235,53 @@ describe("web manifest", () => {
     expect(entry.display).toBe("standalone");
     expect(entry.theme_color).toMatch(/^#[0-9a-f]{6}$/i);
     expect(entry.background_color).toBe("#ffffff");
+  });
+});
+
+describe("AI discovery (llms.txt), ads.txt & expanded sitemap coverage", () => {
+  it("ships non-empty public/llms.txt, public/llms-full.txt and public/ads.txt", () => {
+    const pubDir = path.join(process.cwd(), "public");
+    const llms = fs.readFileSync(path.join(pubDir, "llms.txt"), "utf8");
+    const llmsFull = fs.readFileSync(path.join(pubDir, "llms-full.txt"), "utf8");
+    const ads = fs.readFileSync(path.join(pubDir, "ads.txt"), "utf8");
+
+    expect(llms).toContain("M2Y Education Platform");
+    expect(llms).toContain("/certifications");
+    expect(llms).toContain("/engineering");
+    expect(llms).toContain("/school");
+    expect(llmsFull).toContain("CMRP");
+    expect(llmsFull).toContain("CAMA");
+    expect(llmsFull).toContain("PLC");
+    expect(ads).toContain("ads.txt");
+  });
+
+  it("welcomes major Search & AI bots in robots.txt while blocking private routes", () => {
+    const rules = robots();
+    const ruleList = Array.isArray(rules.rules) ? rules.rules : [rules.rules];
+    const agents = ruleList.map((r) => r.userAgent);
+    for (const bot of ["Googlebot", "GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) {
+      expect(agents).toContain(bot);
+    }
+  });
+
+  it("includes all 7 certifications, PLC/pipelines/academy and school labs in sitemap", () => {
+    const paths = sitemap().map((e) => new URL(e.url).pathname);
+    for (const expected of [
+      "/certifications/cmrp",
+      "/certifications/cama",
+      "/certifications/cre",
+      "/certifications/pmp",
+      "/certifications/six-sigma",
+      "/certifications/mlt",
+      "/certifications/crl",
+      "/engineering/pipelines",
+      "/engineering/simulators/plc",
+      "/engineering/simulators/training",
+      "/engineering/academy/thermodynamics",
+      "/school/labs/simulations",
+      "/school/labs/matrix-solver",
+    ]) {
+      expect(paths).toContain(expected);
+    }
   });
 });

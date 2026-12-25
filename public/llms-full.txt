@@ -1,0 +1,57 @@
+# M2Y Education Platform — Complete Structured Catalog (`llms-full.txt`)
+
+## Organization & Ecosystem
+- Brand: M2Y Education Platform (by M2Y Developers)
+- Primary Education Domain: https://smarteducation.sbs
+- Brand Storefront Hub: https://m2y.net
+- Languages: Arabic (primary, RTL) and English (bilingual technical terminology, BiDi isolated)
+- Math & Science Rendering: KaTeX (academic typography, zero raw LaTeX)
+- Privacy & Performance Architecture: All free tools (PDF, CSV, Diagrams) and simulators run 100% client-side in the browser; server-side APIs enforce RBAC and entitlement verification.
+
+## 1. International Professional Certifications (`/certifications`)
+All 7 credentials include structured Arabic-first lessons with English terminology, KaTeX formulas, worked industrial examples, exam banks with standard citations, FSRS-4.5 spaced-repetition flashcards, case studies, cheatsheets, and downloadable PDF Completion Certificates upon passing:
+1. CMRP (`/certifications/cmrp`) — Society for Maintenance & Reliability Professionals (SMRP): 5 Pillars (Business & Management, Manufacturing Process Reliability, Equipment Reliability, Organization & Leadership, Work Management).
+2. CAMA (`/certifications/cama`) — World Partners in Asset Management (WPiAM): ISO 55000 / 55001 / 55002 Asset Management Systems.
+3. CRE (`/certifications/cre`) — American Society for Quality (ASQ): Reliability Fundamentals, Probability & Statistics, Reliability Modeling, Reliability Design, Reliability Testing, Maintenance & Logistics.
+4. PMP (`/certifications/pmp`) — Project Management Institute (PMI): People, Process (EVM, CPM, Risk, Agile/Hybrid), Business Environment.
+5. Lean Six Sigma (`/certifications/six-sigma`) — ASQ / IASSC: DMAIC (Define, Measure, Analyze, Improve, Control), SPC, Cpk, DPMO, DOE.
+6. MLT (`/certifications/mlt`) — International Council for Machinery Lubrication (ICML): Lubrication Fundamentals, Contamination Control (ISO 4406), Oil Analysis, Application.
+7. CRL (`/certifications/crl`) — Association of Asset Management Professionals (AMP): Uptime Elements & Reliability Leadership.
+
+## 2. Engineering Tools, Pipelines, Simulators & Academy (`/engineering`)
+- 20 Reference Calculators (`/engineering/[slug]`):
+  - Electrical: Ohm's Law & Power, Voltage Drop, Cable Fault Current, Power Factor Correction, Transformer Sizing.
+  - Mechanical: Shaft Stress & Torsion, Bearing L10 Life, Belt & Pulley Drive, Gear Train.
+  - Hydraulic: Pipe Flow & Friction (Darcy-Weisbach), Pump Power, Pump NPSHa, Orifice Flow.
+  - HVAC: Cooling Load, Duct Sizing.
+  - Civil: Concrete Mix Volume, RC Beam Bending.
+  - Pro Deliverable: Instant downloadable PDF Engineering Calculation Reports (`pdf-lib`, client-side).
+- Engineering Pipelines & IEC/NEC Tables (`/engineering/pipelines`):
+  - Chained multi-step engineering workflows where each step's outputs feed the next step with pass/warn engineering checks.
+  - Searchable IEC/NEC standard cable ampacity and industrial motor specification tables.
+- Interactive Engineering Simulators (`/engineering/simulators`):
+  - Electrical DC Circuit Simulator (Modified Nodal Analysis on React Flow).
+  - Hydraulic Network Simulator (Newton-Raphson solver on React Flow).
+  - PLC & Ladder Logic Simulator (`/engineering/simulators/plc`): XIC/XIO/OTE/OTL/OTU/TON/TOF/CTU scan-cycle engine, live I/O panel, SVG Waveform Oscilloscope, 5 industrial presets.
+  - Hydraulic & Automation Training Lab (`/engineering/simulators/training`): Interactive hydraulic/pneumatic lessons + real circuit breakers & motors catalog.
+- Engineering Foundation Academy (`/engineering/academy`):
+  - Thermodynamics (`/engineering/academy/thermodynamics`)
+  - Hydraulics & Hydrology (`/engineering/academy/hydraulics-and-hydrology`)
+  - Electrical Circuits (`/engineering/academy/electrical-circuits`)
+  - Digital Logic Design (`/engineering/academy/digital-logic-design`)
+  - Engineering Chemistry (`/engineering/academy/engineering-chemistry`)
+
+## 3. High School Science — الثانوية العامة المصرية (`/school`)
+- 70+ deep Arabic lessons with human-professor analogies, KaTeX equations, graduated worked examples, and 280+ server-graded practice questions with exam-trap warnings:
+  - Mathematics (`/school/math`): Algebra & Solid Geometry, Calculus (Differentiation & Integration), Analytic Geometry & Statistics, Applied Mechanics (Statics & Dynamics).
+  - Physics (`/school/physics`): All 8 official chapters (Electricity & Kirchhoff, Magnetism & Measuring Instruments, Electromagnetic Induction, AC RLC Circuits, Wave-Particle Duality, Atomic Spectra, Lasers, Modern Electronics & Logic Gates).
+- 4 Interactive High School Labs (`/school/labs`):
+  - Mafs Interactive Function Plotter (`/school/labs/function-plotter`)
+  - Matter.js 2D Physics Motion Lab (`/school/labs/motion-lab`)
+  - Chapter Science Simulations & Infographics (`/school/labs/simulations`)
+  - Step-by-Step Matrix & Determinant Solver (`/school/labs/matrix-solver`)
+
+## 4. Free Lead-Magnet Tools (`/free-tools`)
+- CSV Data Analyzer (`/free-tools/data-analyzer`): PapaParse streaming parser, descriptive statistics, interactive numeric histograms.
+- PDF Studio (`/free-tools/pdf`): Visual page thumbnails (`pdfjs-dist`), merge, split, rotate (`pdf-lib`).
+- Diagram Studio (`/free-tools/diagram-studio`): Interactive node/edge engineering & process diagramming (`@xyflow/react`).
