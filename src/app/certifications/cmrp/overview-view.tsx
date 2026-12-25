@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Award, CreditCard, FileQuestion, Timer } from "lucide-react";
+import { Award, CreditCard, FileQuestion, Layers, Timer } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,7 +17,7 @@ import { useCmrpOverview } from "./use-cmrp-overview";
  * /certifications; the learner-focused workspace lives in course-view.tsx.
  */
 export function CmrpOverviewView() {
-  const { copy } = useLocale();
+  const { locale, copy } = useLocale();
   const { state, data, error } = useCmrpOverview();
 
   if (state === "loading") {
@@ -43,6 +43,12 @@ export function CmrpOverviewView() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild size="lg">
             <Link href="/certifications/cmrp">{copy.cmrp.startLearning}</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/certifications/cmrp/flashcards">
+              <Layers className="me-1.5 h-4 w-4" aria-hidden="true" />
+              {locale === "ar" ? "البطاقات التعليمية والدفع على المؤشرات" : "Flashcards & KPI Drill"}
+            </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
             <Link href="/register">{copy.actions.getStarted}</Link>

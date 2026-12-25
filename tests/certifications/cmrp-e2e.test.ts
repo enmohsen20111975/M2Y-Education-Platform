@@ -42,6 +42,14 @@ import {
 
 const base = "http://localhost/api/v1";
 
+// Wave C1 commercial content scale (content/certifications/cmrp/**): the
+// canonical bank now ships 25 lessons and 150 questions (30 per pillar), so
+// the count expectations below mirror the canonical content scale. The seed
+// idempotency journey and every flow assertion are unchanged.
+const TOTAL_LESSONS = 25;
+const TOTAL_QUESTIONS = 150;
+const QUESTIONS_PER_PILLAR = 30;
+
 let studentCookie = "";
 let studentEmail = "";
 let adminCookie = "";
@@ -65,11 +73,11 @@ describe("CMRP seed idempotency", () => {
     const first = await seedCmrpContent();
     expect(first.counts.modules).toBe(5);
     expect(first.counts.lessons).toBeGreaterThanOrEqual(10);
-    expect(first.counts.questions).toBe(30);
-    expect(first.questionSync.created).toBe(30);
+    expect(first.counts.questions).toBe(TOTAL_QUESTIONS);
+    expect(first.questionSync.created).toBe(TOTAL_QUESTIONS);
 
     const second = await seedCmrpContent();
-    expect(second.questionSync).toEqual({ created: 0, updated: 0, removed: 0, total: 30 });
+    expect(second.questionSync).toEqual({ created: 0, updated: 0, removed: 0, total: TOTAL_QUESTIONS });
     expect(second.course.id).toBe(first.course.id);
     expect(second.exam.id).toBe(first.exam.id);
     expect(second.lessons.map((lesson) => lesson.id)).toEqual(first.lessons.map((lesson) => lesson.id));
@@ -108,14 +116,14 @@ describe("registration & public overview", () => {
     expect(pillars.map((pillar) => pillar.index)).toEqual([1, 2, 3, 4, 5]);
 
     const counts = body.counts as { lessons: number; questions: number };
-    expect(counts).toEqual({ lessons: 10, questions: 30 });
+    expect(counts).toEqual({ lessons: TOTAL_LESSONS, questions: TOTAL_QUESTIONS });
 
     const pricing = body.pricing as { amountCents: number; freePreviewLessons: number };
     expect(pricing.amountCents).toBe(getCmrpPricing().amountCents);
     expect(pricing.freePreviewLessons).toBe(2);
 
     const exam = body.exam as { questionCount: number; passScore: number };
-    expect(exam.questionCount).toBe(30);
+    expect(exam.questionCount).toBe(TOTAL_QUESTIONS);
     expect(exam.passScore).toBe(70);
 
     // Free preview lessons are flagged; paid ones are not.
@@ -343,7 +351,7 @@ describe("unlocked learning journey", () => {
     const body = await readJson(complete);
     expect(body.completed).toBe(true);
     expect(body.completedLessons).toBe(1);
-    expect(body.totalLessons).toBe(10);
+    expect(body.totalLessons).toBe(TOTAL_LESSONS);
   });
 
   it("serves exam questions without leaking correct answers or explanations", async () => {
@@ -351,7 +359,7 @@ describe("unlocked learning journey", () => {
     expect(response.status).toBe(200);
     const body = await readJson(response);
     const questions = body.questions as Array<Record<string, unknown>>;
-    expect(questions).toHaveLength(30);
+    expect(questions).toHaveLength(TOTAL_QUESTIONS);
     for (const question of questions) {
       expect(question).not.toHaveProperty("correctIndex");
       expect(question).not.toHaveProperty("explanationAr");
@@ -367,7 +375,7 @@ describe("unlocked learning journey", () => {
           .map((question) => [question.id as string, ref.content.correctIndex]),
       ),
     );
-    expect(correctByQuestionId.size).toBe(30);
+    expect(correctByQuestionId.size).toBe(TOTAL_QUESTIONS);
   });
 
   it("grades server-side: perfect run scores 30/30 with 5 pillars at 100%", async () => {
@@ -382,21 +390,21 @@ describe("unlocked learning journey", () => {
     const body = await readJson(response);
 
     const attempt = body.attempt as { score: number; total: number; passed: boolean; percentage: number };
-    expect(attempt.score).toBe(30);
-    expect(attempt.total).toBe(30);
+    expect(attempt.score).toBe(TOTAL_QUESTIONS);
+    expect(attempt.total).toBe(TOTAL_QUESTIONS);
     expect(attempt.percentage).toBe(100);
     expect(attempt.passed).toBe(true);
 
     const breakdown = body.breakdown as Array<{ pillarIndex: number; total: number; correct: number; percentage: number }>;
     expect(breakdown).toHaveLength(5);
     for (const pillar of breakdown) {
-      expect(pillar.total).toBe(6);
-      expect(pillar.correct).toBe(6);
+      expect(pillar.total).toBe(QUESTIONS_PER_PILLAR);
+      expect(pillar.correct).toBe(QUESTIONS_PER_PILLAR);
       expect(pillar.percentage).toBe(100);
     }
 
     const review = body.review as Array<{ isCorrect: boolean; correctIndex: number; explanationAr: string; reference: string }>;
-    expect(review).toHaveLength(30);
+    expect(review).toHaveLength(TOTAL_QUESTIONS);
     expect(review.every((row) => row.isCorrect)).toBe(true);
     expect(review.every((row) => row.explanationAr.length > 0)).toBe(true);
     expect(review.every((row) => row.reference.includes("SMRP"))).toBe(true);
@@ -446,11 +454,11 @@ describe("dashboard & audit trail reflect the real journey", () => {
       progress: { completedLessons: number; totalLessons: number };
     }>;
     const cmrp = courses.find((course) => course.slug === "cmrp");
-    expect(cmrp?.progress).toMatchObject({ completedLessons: 1, totalLessons: 10 });
+    expect(cmrp?.progress).toMatchObject({ completedLessons: 1, totalLessons: TOTAL_LESSONS });
 
     const attempts = body.attempts as Array<{ score: number; total: number }>;
     expect(attempts.length).toBeGreaterThanOrEqual(2);
-    expect(attempts.some((attempt) => attempt.score === 30 && attempt.total === 30)).toBe(true);
+    expect(attempts.some((attempt) => attempt.score === TOTAL_QUESTIONS && attempt.total === TOTAL_QUESTIONS)).toBe(true);
   });
 
   it("audits the payment lifecycle end-to-end", async () => {

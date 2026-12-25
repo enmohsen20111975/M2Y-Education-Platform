@@ -1,0 +1,537 @@
+{
+  "cards": [
+    {
+      "id": "fc-p1-reliability-definition",
+      "pillarIndex": 1,
+      "category": "concept",
+      "termAr": "الاعتمادية Reliability",
+      "termEn": "Reliability",
+      "definitionAr": "وفق الجسم المعرفي SMRP: قدرة الأصل على أداء وظيفته المطلوبة في ظروف التشغيل والصيانة المحددة. لا تُقاس بالحالة العامة للمعدة بل بأداء الوظيفة المطلوبة في السياق المحدد."
+    },
+    {
+      "id": "fc-p1-cost-of-unreliability",
+      "pillarIndex": 1,
+      "category": "concept",
+      "termAr": "تكلفة عدم الاعتمادية Cost of Unreliability",
+      "termEn": "Cost of Unreliability",
+      "definitionAr": "مجموع الخسائر الناتجة عن الأعطال والتوقفات غير المخططة: الإنتاج المفقود، الإصلاح الطارئ والعمل الإضافي، الشحن المستعجل للقطع، النفايات وإعادة العمل، وأثر الحوادث. تُقاس أولًا قبل اقتراح أي حل للاستثمار في الاعتمادية."
+    },
+    {
+      "id": "fc-p1-hidden-factory",
+      "pillarIndex": 1,
+      "category": "concept",
+      "termAr": "المصنع الخفي Hidden Factory",
+      "termEn": "Hidden Factory",
+      "definitionAr": "الطاقة الإنتاجية المهدرة بسبب عدم الاعتمادية وضعف الجودة (توقفات، إعادة عمل، تشغيل بحالة متدهورة) والتي لا تظهر كبند مستقل في التقارير المحاسبية التقليدية لكنها تستنزف هامش الربح."
+    },
+    {
+      "id": "fc-p1-roi",
+      "pillarIndex": 1,
+      "category": "kpi",
+      "termAr": "العائد على الاستثمار ROI",
+      "termEn": "Return on Investment (ROI)",
+      "definitionAr": "مقياس كفاءة رأس المال المستثمر في مبادرة اعتمادية: صافي المنفعة مقابل التكلفة.",
+      "formula": "ROI = (صافي المنفعة − تكلفة الاستثمار) ÷ تكلفة الاستثمار × 100",
+      "benchmark": "مثال: تكلفة 200,000 ومنفعة 600,000 → ROI = 200%"
+    },
+    {
+      "id": "fc-p1-payback",
+      "pillarIndex": 1,
+      "category": "kpi",
+      "termAr": "فترة الاسترداد Payback Period",
+      "termEn": "Payback Period",
+      "definitionAr": "المدة اللازمة لاسترداد تكلفة الاستثمار من صافي المنفعة السنوية للمبادرة، وتقيس سرعة استرداد النقد بالسنوات.",
+      "formula": "Payback = تكلفة الاستثمار ÷ صافي المنفعة السنوية",
+      "benchmark": "مثال: استثمار 1,200,000 ومنفعة سنوية 400,000 → 3 سنوات"
+    },
+    {
+      "id": "fc-p1-lcc",
+      "pillarIndex": 1,
+      "category": "concept",
+      "termAr": "تكلفة دورة الحياة LCC",
+      "termEn": "Life-Cycle Cost (LCC)",
+      "definitionAr": "مجموع كل تكاليف امتلاك الأصل: الشراء والتركيب CAPEX، التشغيل والصيانة والتوقف والطاقة OPEX، حتى الإخراج من الخدمة. مقارنة البدائل تُبنى على LCC الكاملة لا سعر الشراء فقط."
+    },
+    {
+      "id": "fc-p1-rav",
+      "pillarIndex": 1,
+      "category": "kpi",
+      "termAr": "قيمة استبدال الأصول RAV",
+      "termEn": "Replacement Asset Value (RAV)",
+      "definitionAr": "التكلفة الكاملة لاستبدال أصول المنشأة الإنتاجية بمعدات جديدة عند أسعار السوق الحالية شاملة التركيب والتكليف. أساس تطبيع مؤشرات تكلفة الصيانة بين المنشآت المختلفة الأحجام.",
+      "formula": "نسبة تكلفة الصيانة = التكلفة السنوية للصيانة ÷ RAV × 100",
+      "benchmark": "النطاق المرجعي العام: 2% إلى 3%"
+    },
+    {
+      "id": "fc-p1-iso55001",
+      "pillarIndex": 1,
+      "category": "concept",
+      "termAr": "سلسلة ISO 55000 لإدارة الأصول",
+      "termEn": "ISO 55000 Series",
+      "definitionAr": "ISO 55000 المفاهيم والمصطلحات، ISO 55001 المتطلبات القابلة للتدقيق لنظام إدارة الأصول، ISO 55002 إرشادات التطبيق. قرارات الصيانة تنبع من أهداف المنشأة وتُدار عبر دورة حياة الأصل كاملة."
+    },
+    {
+      "id": "fc-p1-sunk-cost",
+      "pillarIndex": 1,
+      "category": "concept",
+      "termAr": "التكاليف الغارقة Sunk Costs",
+      "termEn": "Sunk Costs",
+      "definitionAr": "النقود المنصرفة سابقًا ولا يمكن استردادها بأي قرار حاضر. لا تدخل في قرار الإصلاح أو الاستبدال: القرار يقارن التكاليف المستقبلية فقط لكل خيار. تضمينها مغالطة معروفة تؤخر الاستبدال الأمثل."
+    },
+    {
+      "id": "fc-p1-smart",
+      "pillarIndex": 1,
+      "category": "concept",
+      "termAr": "أهداف SMART",
+      "termEn": "SMART Goals",
+      "definitionAr": "الهدف الجيد: محدد Specific، قابل للقياس Measurable، قابل للتحقيق Achievable، ذو صلة Relevant، ومحدد زمنيًا Time-bound. مثال: رفع PM Compliance من 55% إلى 90% خلال 12 شهرًا في خط محدد."
+    },
+    {
+      "id": "fc-p1-leading-lagging",
+      "pillarIndex": 1,
+      "category": "concept",
+      "termAr": "المؤشرات القائدة والمتأخرة Leading vs Lagging",
+      "termEn": "Leading vs Lagging Indicators",
+      "definitionAr": "القائدة تقيس السلوك اليومي الذي يمنع الأحداث مثل PM Compliance وساعات التدريب، والمتأخرة تقيس النتائج بعد وقوعها مثل MTBF وتكلفة الصيانة. تُقرأ معًا: القائدة تُدار لتصحيح المستقبل والمتأخرة تأكد النتيجة."
+    },
+    {
+      "id": "fc-p1-benchmarking",
+      "pillarIndex": 1,
+      "category": "concept",
+      "termAr": "المقارنة المرجعية Benchmarking",
+      "termEn": "Benchmarking",
+      "definitionAr": "مقارنة المؤشرات بمنشآت مماثلة. خطأها الشائع: مقارنة خام بين صناعات مختلفة أو معدات مختلفة العمر دون تطبيع. الصحيح: تشابه السياق وتطبيع بأبعاد مشتركة مثل RAV وساعات التشغيل ومرحلة النضج الاعتمادي."
+    },
+    {
+      "id": "fc-p2-oee",
+      "pillarIndex": 2,
+      "category": "kpi",
+      "termAr": "الكفاءة الكلية للمعدات OEE",
+      "termEn": "Overall Equipment Effectiveness (OEE)",
+      "definitionAr": "المؤشر الشامل لأداء خط الإنتاج، يجمع خسائر الإتاحة والأداء والجودة في رقم واحد يُفكك لتشخيص المصدر.",
+      "formula": "OEE = الإتاحة Availability × الأداء Performance × الجودة Quality",
+      "benchmark": "المستوى العالمي المُستشهد به ≈ 85%"
+    },
+    {
+      "id": "fc-p2-availability-factor",
+      "pillarIndex": 2,
+      "category": "kpi",
+      "termAr": "الإتاحة في OEE",
+      "termEn": "Availability (OEE Factor)",
+      "definitionAr": "نسبة الوقت المتاح للتشغيل الفعلي بعد استثناء التوقفات والأعطال وأوقات الإعداد والتحويل — أول عوامل OEE الثلاثة.",
+      "formula": "Availability = (الوقت المخطط − التوقفات) ÷ الوقت المخطط × 100",
+      "benchmark": "مثال: 480 دقيقة مخططة وتوقف 60 → 420 ÷ 480 = 87.5%"
+    },
+    {
+      "id": "fc-p2-performance-factor",
+      "pillarIndex": 2,
+      "category": "kpi",
+      "termAr": "الأداء في OEE",
+      "termEn": "Performance (OEE Factor)",
+      "definitionAr": "نسبة الإنتاج الفعلي إلى الإنتاج المثالي الممكن في زمن التشغيل الصافي — يشمل خسائر السرعة البطيئة والتوقفات الصغيرة.",
+      "formula": "Performance = الإنتاج الفعلي ÷ (معدل المثالي × زمن التشغيل الصافي) × 100",
+      "benchmark": "مثال: 408 وحدات فعلية مقابل 480 مثالية → 85%"
+    },
+    {
+      "id": "fc-p2-quality-factor",
+      "pillarIndex": 2,
+      "category": "kpi",
+      "termAr": "الجودة في OEE",
+      "termEn": "Quality (OEE Factor)",
+      "definitionAr": "نسبة الوحدات المطابقة من إجمالي الوحدات المنتجة، وتشمل رفض بدء التشغيل Startup Rejects ووحدات إعادة العمل.",
+      "formula": "Quality = الوحدات الجيدة ÷ إجمالي الوحدات المنتجة × 100",
+      "benchmark": "مثال: 475 جيدة من 500 → 95%"
+    },
+    {
+      "id": "fc-p2-teep",
+      "pillarIndex": 2,
+      "category": "kpi",
+      "termAr": "الكفاءة الشاملة TEEP",
+      "termEn": "Total Effective Equipment Performance (TEEP)",
+      "definitionAr": "يقيس الأداء مقابل الوقت الكالي 24/7 شاملًا الورديات غير المجدولة، فيفصل مشكلة أداء المعدات المشغلة عن مشكلة الاستغلال التجاري.",
+      "formula": "TEEP = OEE × نسبة الاستغلال Utilization",
+      "benchmark": "مثال: OEE 85% على وردية من ثلاث (استغلال 33%) → TEEP ≈ 28%"
+    },
+    {
+      "id": "fc-p2-cpk",
+      "pillarIndex": 2,
+      "category": "kpi",
+      "termAr": "قدرة العملية Cp وCpk",
+      "termEn": "Process Capability Cp / Cpk",
+      "definitionAr": "Cp يقيس القدرة الكامنة بافتراض التمركز على الهدف، وCpk يقيس القدرة الفعلية مع انزياح المتوسط. Cpk ≤ Cp دائمًا، والمساواة فقط عندما تكون العملية متمركزة تمامًا.",
+      "formula": "Cpk يقارب الحد الأقرب بعد إضافة أثر الانزياح؛ Cp = عرض المواصفة ÷ 6σ",
+      "benchmark": "قاعدة عملية: Cpk ≥ 1.33 معيار جودة شائع في العمليات الحساسة"
+    },
+    {
+      "id": "fc-p2-common-special-cause",
+      "pillarIndex": 2,
+      "category": "concept",
+      "termAr": "الأسباب المشتركة والخاصة Common / Special Cause",
+      "termEn": "Common vs Special Cause Variation",
+      "definitionAr": "المشتركة: تباين طبيعي متأصل في تصميم العملية تُعالج بإعادة التصميم أو ترقية النظام. الخاصة: مصدر غير عادي يظهر كإشارة على مخطط التحكم ويستوجب تحقيقًا فوريًا. الخلط بينهما ينتج تحايل Tampering يزيد التباين."
+    },
+    {
+      "id": "fc-p2-fpy",
+      "pillarIndex": 2,
+      "category": "kpi",
+      "termAr": "العائد الأول FPY",
+      "termEn": "First Pass Yield (FPY)",
+      "definitionAr": "نسبة الوحدات التي اجتازت الخطوة من أول مرة دون إعادة عمل أو رفض — أنقى مقياس لجودة العملية لأنه لا يقبل النجاح عبر الإصلاح.",
+      "formula": "FPY = الوحدات المطابقة من أول مرة ÷ إجمالي الوحدات المنتجة × 100",
+      "benchmark": "مثال: 9,500 مطابقة من أول مرة من 10,000 → 95%"
+    },
+    {
+      "id": "fc-p2-rty",
+      "pillarIndex": 2,
+      "category": "kpi",
+      "termAr": "العائد التراكمي RTY",
+      "termEn": "Rolled Throughput Yield (RTY)",
+      "definitionAr": "حاصل ضرب العائد الأول FPY لكل خطوات المسار، فيكشف التآكل التراكمي عبر الخط الممتد الذي يخفيه المتوسط البسيط.",
+      "formula": "RTY = FPY₁ × FPY₂ × … × FPYₙ",
+      "benchmark": "مثال: 95% × 92% × 98% × 90% ≈ 77%"
+    },
+    {
+      "id": "fc-p2-copq",
+      "pillarIndex": 2,
+      "category": "kpi",
+      "termAr": "تكلفة الجودة الرديئة COPQ",
+      "termEn": "Cost of Poor Quality (COPQ)",
+      "definitionAr": "مجموع خسائر عدم المطابقة: النفايات، إعادة العمل، الفشل الداخلي والخارجي مثل الضمان والمرتجعات. الوفر فيها وفر نقدي مباشر يُستشهد به في درجات الأعمال.",
+      "formula": "COPQ = النفايات + إعادة العمل + تكاليف الفشل الداخلي والخارجي",
+      "benchmark": "مثال: 300k نفايات + 120k إعادة عمل + 80k ضمان = 500k شهريًا"
+    },
+    {
+      "id": "fc-p2-bottleneck-toc",
+      "pillarIndex": 2,
+      "category": "concept",
+      "termAr": "الاختناق ونظرية القيود TOC",
+      "termEn": "Bottleneck & Theory of Constraints",
+      "definitionAr": "الاختناق المحطة الأدنى قدرة أمام الطلب وهو يحدد إنتاج النظام كله: ساعة توقف عنده ساعة إنتاج مفقودة لا تعوض. خطوات التركيز الخمس: حدد القيد، استغله، أخضع الباقي، ارفع سقفه، ثم كرر."
+    },
+    {
+      "id": "fc-p2-dbr",
+      "pillarIndex": 2,
+      "category": "concept",
+      "termAr": "الطبل والحاجز والحبل Drum-Buffer-Rope",
+      "termEn": "Drum-Buffer-Rope (DBR)",
+      "definitionAr": "نموذج حماية القيد: الطبل وتيرة القيد التي تنظم الجدولة، والحاجز مخزون حماية أمام القيد يمنع انتظار المدخلات، والحبل آلية إطلاق المواد من أول الخط بوتيرة الطبل فقط."
+    },
+    {
+      "id": "fc-p3-mtbf",
+      "pillarIndex": 3,
+      "category": "kpi",
+      "termAr": "متوسط الوقت بين الأعطال MTBF",
+      "termEn": "Mean Time Between Failures (MTBF)",
+      "definitionAr": "مقياس الاعتمادية للأصول القابلة للإصلاح: متوسط زمن التشغيل بين عطلين متتاليين. يقاس زمن التشغيل لا الوقت الكالي، وارتفاعه هدف برنامج الاعتمادية.",
+      "formula": "MTBF = زمن التشغيل الكلي ÷ عدد الأعطال",
+      "benchmark": "مثال: 6,000 ساعة تشغيل وعطلان → MTBF = 3,000 ساعة"
+    },
+    {
+      "id": "fc-p3-mttr",
+      "pillarIndex": 3,
+      "category": "kpi",
+      "termAr": "متوسط زمن الإصلاح MTTR",
+      "termEn": "Mean Time To Repair (MTTR)",
+      "definitionAr": "مقياس القابلية للصيانة: متوسط الزمن من التوقف حتى العودة للتشغيل شاملًا التشخيص والقطع والعمل والاختبار. خفضه يرفع الإتاحة فورًا دون تغيير الاعتمادية.",
+      "formula": "MTTR = إجمالي زمن الإصلاح ÷ عدد الإصلاحات",
+      "benchmark": "مثال: 5 إصلاحات بمجموع 10 ساعات → MTTR = ساعتان"
+    },
+    {
+      "id": "fc-p3-mttf",
+      "pillarIndex": 3,
+      "category": "concept",
+      "termAr": "متوسط الزمن حتى الفشل MTTF",
+      "termEn": "Mean Time To Failure (MTTF)",
+      "definitionAr": "متوسط زمن التشغيل حتى الفشل للأصول غير القابلة للإصلاح التي تُستبدل عند العطل مثل الأختام والمصابيح والمحامل. القاعدة: القابل للإصلاح يوصف بـ MTBF، والغير قابل يوصف بـ MTTF."
+    },
+    {
+      "id": "fc-p3-availability",
+      "pillarIndex": 3,
+      "category": "kpi",
+      "termAr": "الإتاحة الجاهزية Availability",
+      "termEn": "Availability",
+      "definitionAr": "نسبة الوقت الذي يكون فيه الأصل قادرًا على أداء وظيفته عند الطلب، وتجمع الاعتمادية والقابلية للصيانة في رقم جاهزية واحد.",
+      "formula": "A = MTBF ÷ (MTBF + MTTR) × 100",
+      "benchmark": "مثال: MTBF 400 وMTTR 8 → 400 ÷ 408 ≈ 98%"
+    },
+    {
+      "id": "fc-p3-pf-interval",
+      "pillarIndex": 3,
+      "category": "concept",
+      "termAr": "فاصل P-F",
+      "termEn": "P-F Interval",
+      "definitionAr": "الفترة الزمنية بين النقطة P حيث تظهر أول إشارة قابلة للقياس للفشل الكامن، والنقطة F الفشل الوظيفي. شرط نجاح المهمة القائمة على الحالة: أن يكون الفاصل أطول من زمن الاستجابة المطلوب."
+    },
+    {
+      "id": "fc-p3-six-patterns",
+      "pillarIndex": 3,
+      "category": "concept",
+      "termAr": "أنماط الفشل الستة Nowlan & Heap",
+      "termEn": "Six Failure Patterns",
+      "definitionAr": "الأنماط A-F: من الحوض Bathtub حتى الموت المبكر Infant Mortality (النمط F). الخلاصة: أقلية فقط من الأنماط ترتبط بالعمر مباشرة، فالوقائية الزمنية وحدها لا تمنع الأعطال العشوائية وقد تدخل فشلًا جديدًا."
+    },
+    {
+      "id": "fc-p3-rcm",
+      "pillarIndex": 3,
+      "category": "concept",
+      "termAr": "الصيانة المتمركزة حول الاعتمادية RCM",
+      "termEn": "Reliability Centered Maintenance (RCM)",
+      "definitionAr": "منهجية سبعة أسئلة تبدأ من وظائف الأصل ومعايير أدائه ثم الفشل الوظيفي وأنماطه وآثارها وتبعاتها، وتنتهي باختيار مهام استباقية أو تعديل تصميم أو قبول مدروس. تبدأ بالوظيفة لا بمهام الصيانة."
+    },
+    {
+      "id": "fc-p3-rpn",
+      "pillarIndex": 3,
+      "category": "kpi",
+      "termAr": "أولوية المخاطر RPN في FMEA",
+      "termEn": "Risk Priority Number (RPN)",
+      "definitionAr": "أداة ترتيب أنماط الفشل في FMEA بضرب ثلاثة عوامل تقييم. تنبيه: نمط بشدة سلامة قصوى يُراجع فورًا حتى لو كان RPN منخفضًا.",
+      "formula": "RPN = الشدة Severity × الاحتمال Occurrence × قابلية الكشف Detection",
+      "benchmark": "مثال: 8 × 4 × 4 = 128"
+    },
+    {
+      "id": "fc-p3-weibull-beta",
+      "pillarIndex": 3,
+      "category": "concept",
+      "termAr": "معامل الشكل Beta في Weibull",
+      "termEn": "Weibull Shape Parameter (Beta)",
+      "definitionAr": "Beta < 1 معدل فشل متناقص (موت مبكر) — عالج التركيب والتشغيل. Beta = 1 فشل عشوائي — المراقبة الشرطية هي الحل. Beta > 1 تدهور بالعمر — المهام الزمنية والاستبدال المخطط مجدية. Eta الزمن المميز عند نحو 63% من الفشل."
+    },
+    {
+      "id": "fc-p3-vibration",
+      "pillarIndex": 3,
+      "category": "concept",
+      "termAr": "تحليل الاهتزاز Vibration Analysis",
+      "termEn": "Vibration Analysis",
+      "definitionAr": "الأداة الأساسية لمعدات الدوران: تكشف عدم التوازن، الانحياز، عيوب المحامل، الرخاوة، قبل الفشل الوظيفي. تُقرأ بخط أساس وحدود إنذار واتجاه زمني Trend لا بقراءة منفردة."
+    },
+    {
+      "id": "fc-p3-thermography",
+      "pillarIndex": 3,
+      "category": "concept",
+      "termAr": "التصوير الحراري Thermography",
+      "termEn": "Infrared Thermography",
+      "definitionAr": "التقاط النقاط الساخنة الناتجة عن المقاومة الزائدة والأحمال غير المتوازنة: الأداة الأساسية للفحص الدوري للوحات الكهربائية والوصلات والعزل أثناء التشغيل دون إيقاف."
+    },
+    {
+      "id": "fc-p3-oil-analysis",
+      "pillarIndex": 3,
+      "category": "concept",
+      "termAr": "تحليل الزيت Oil Analysis",
+      "termEn": "Oil Analysis",
+      "definitionAr": "يكتشف انحلال المعدن والتلوث وتدهور الزيت في المسارات المبردة وصناديق التروس قبل أن يتحول التآكل إلى اهتزاز قابل للقياس — الإشارة الأبكر في المكونات المبردة."
+    },
+    {
+      "id": "fc-p3-precision-maintenance",
+      "pillarIndex": 3,
+      "category": "concept",
+      "termAr": "الصيانة الدقيقة والتشحيم Precision Maintenance",
+      "termEn": "Precision Maintenance & Lubrication",
+      "definitionAr": "محاذاة الأعمدة بالليزر، الموازنة الديناميكية، عزوم التثبيت المضبوطة، والتشحيم بقواعد الخمسة: المادة والكمية والوقت والمكان والطريقة الصحيحة مع ضبط التلوث. أعلى عائد لخفض الأعطال المبكرة."
+    },
+    {
+      "id": "fc-p4-raci",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "مصفوفة المسؤولية RACI",
+      "termEn": "RACI Matrix",
+      "definitionAr": "تحدد لكل نشاط: من ينفذ R، من يحمل المسؤولية النهائية A، من يُستشار C، من يُبلغ I. القاعدة الذهبية: لكل نشاط محاسَب واحد A فقط وإلا انهارت المساءلة."
+    },
+    {
+      "id": "fc-p4-skills-matrix",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "مصفوفة الكفاءات Skills Matrix",
+      "termEn": "Skills Matrix",
+      "definitionAr": "تربط كل وظيفة بالمهارات المطلوبة ومستوى إتقان كل فرد حاليًا، فتظهر الفجوات الحرجة وتتحول إلى خطة تدريب مرتبة بالأولوية مع معايير تحقق عملية لا حضور دورات فقط."
+    },
+    {
+      "id": "fc-p4-operator-driven",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "الاعتمادية القائدة من المشغلين Operator-Driven Reliability",
+      "termEn": "Operator-Driven Reliability",
+      "definitionAr": "نقل الفحوصات الأولية للمشغلين المدربين: الفحص البصري اليومي، النظافة، التشحيم الأساسي، والإبلاغ عند الانحراف. تفك الصيانة للمهام المتقدمة وتلتقط المشاكل في لحظتها، بحدود واضحة لما يُنفذ."
+    },
+    {
+      "id": "fc-p4-kotter",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "نموذج كوتر Kotter لإدارة التغيير",
+      "termEn": "Kotter's 8-Step Change Model",
+      "definitionAr": "الإلحاح، التحالف القيادي، الرؤية والاستراتيجية، توصيل الرؤية، تمكين الفريق، المكاسب القريبة Quick Wins، البناء على المكاسب، ثم تثبيت التغيير في الثقافة — الخطوة الأولى دائمًا الإلحاح بالبيانات."
+    },
+    {
+      "id": "fc-p4-adkar",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "نموذج ADKAR",
+      "termEn": "ADKAR Model",
+      "definitionAr": "رحلة الفرد في التغيير بالترتيب: الوعي Awareness بالحاجة، الرغبة Desire، المعرفة Knowledge بكيفية التغيير، القدرة Ability على التنفيذ، والتثبيت Reinforcement. الفرد لا يتعلم قبل أن يدرك لماذا."
+    },
+    {
+      "id": "fc-p4-span-of-control",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "مدى الإشراف Span of Control",
+      "termEn": "Span of Control",
+      "definitionAr": "عدد المبلغين المباشرين للمشرف الواحد. الممارسة الصناعية تميل إلى 6-12 فنيًا حسب التعقيد والتباعد: المدى المتمدد يحول المشرف من مدرّب متحقق إلى مجتزٍ طوارئ.",
+      "benchmark": "النطاق العملي المعتاد: 6 إلى 12 فنيًا للمشرف"
+    },
+    {
+      "id": "fc-p4-leadership-styles",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "أساليب القيادة وسياقها",
+      "termEn": "Leadership Styles",
+      "definitionAr": "الأوتوقراطية للطوارئ والسلامة، التشاركية للفرق الخبيرة وقرارات التحسين، الحرة Laissez-faire للفرق شديدة النضج فقط، والتحويلية Transformational لتغيير الثقافة طويل المدى. الأسلوب يتبع السياق لا شخصية القائد."
+    },
+    {
+      "id": "fc-p4-permit-to-work",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "تصريح العمل Permit to Work",
+      "termEn": "Permit to Work",
+      "definitionAr": "توثيق النشاط الخطر ومخاطره وضوابطه قبل البدء والتحقق بعد الإغلاق. ضابط حياة لا ورقة إدارية: حذفه تحت ضغط الجدول نمط خطير يتكرر بمجرد نجاحه مرة واحدة."
+    },
+    {
+      "id": "fc-p4-loto",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "عزل الطاقة LOTO",
+      "termEn": "Lockout / Tagout (LOTO)",
+      "definitionAr": "فصل وإقفال جميع مصادر الطاقة الكهربائية والميكانيكية والهيدروليكية والحرارية والجاذبية، بمفاتيح شخصية وتعليقات، واختبار انعدام الطاقة (الصفر) قبل التدخل لمنع التشغيل العارض."
+    },
+    {
+      "id": "fc-p4-error-types",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "تصنيف الأخطاء البشرية",
+      "termEn": "Human Error Types",
+      "definitionAr": "التزحلق/النسيان Skill-Based Slip في الروتين المألوف — دفاعه قوائم التحقق والتأكد المتبادل. خطأ القاعدة Rule-Based — دفعه حدود القواعد وشروطها. الخطأ المعرفي Knowledge-Based في موقف جديد — دفعه الإيقاف والتقييم والاستشارة لا التخمين."
+    },
+    {
+      "id": "fc-p4-error-proofing",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "التصميم المقاوم للأخطاء Error-Proofing",
+      "termEn": "Error-Proofing (Poka-Yoke)",
+      "definitionAr": "أقوى الدفاعات: تصميم يجعل الخطأ مستحيلًا فيزيائيًا — وصلات لا تُركب معاكسة، أنظمة تمنع البدء قبل اكتمال الضوابط، شاشات تمنع حفظ بيانات ناقصة — بلا اعتماد على الانتباه البشري."
+    },
+    {
+      "id": "fc-p4-stop-work",
+      "pillarIndex": 4,
+      "category": "concept",
+      "termAr": "صلاحية إيقاف العمل Stop Work Authority",
+      "termEn": "Stop Work Authority",
+      "definitionAr": "حق كل عامل في إيقاف النشاط عند مخاطر غير مضبوطة بلا خوف من المساءلة. شرط ثقافة سلامة حقيقية: الإيقاف الصادق يُشكر دائمًا حتى لو ثبت لاحقًا أن الخطر كان أقل تقديرًا."
+    },
+    {
+      "id": "fc-p5-wrench-time",
+      "pillarIndex": 5,
+      "category": "kpi",
+      "termAr": "وقت العمل الفعلي Wrench Time",
+      "termEn": "Wrench Time",
+      "definitionAr": "النسبة التي يقضيها الصانع في العمل المباشر على المعدة من إجمالي ساعاته، والباقي بحث عن قطع وأذونات وتنقل وانتظار — فجوات تنظيمية تعالجها الإدارة بالتخطيط لا الفني بالتدريب.",
+      "formula": "Wrench Time = العمل المباشر على المعدة ÷ إجمالي ساعات الصانع × 100",
+      "benchmark": "حول 25%-35% دون تخطيط جيد، ويرتفع فوق 50% مع خطط كاملة وتحضير مسبق"
+    },
+    {
+      "id": "fc-p5-backlog-weeks",
+      "pillarIndex": 5,
+      "category": "kpi",
+      "termAr": "التراكم بالأسابيع-طاقم Backlog Weeks",
+      "termEn": "Backlog in Crew-Weeks",
+      "definitionAr": "حجم الأعمال الجاهزة المنتظرة موازنًا بالطاقة البشرية: كم أسبوع عمل كامل تحتاجه الطواقم المتاحة. صغير جدًا يعني تشتتًا وكشفًا ضعيفًا، وكبير جدًا يعني تأخرًا متراكمًا وتكلفة فشل تنمو مع عمر الأعمال.",
+      "formula": "Backlog Weeks = ساعات التراكم الجاهز ÷ الطاقة الأسبوعية للطواقم",
+      "benchmark": "النطاق المعتدل المُستشهد به: 4 إلى 8 أسابيع-طاقم للأعمال الجاهزة"
+    },
+    {
+      "id": "fc-p5-planner-scheduler",
+      "pillarIndex": 5,
+      "category": "concept",
+      "termAr": "المخطط والمجدول Planner / Scheduler",
+      "termEn": "Planner & Scheduler Roles",
+      "definitionAr": "المخطط يجيب عن الكيفية: نطاق، قطع، أدوات، أذونات، إجراءات، زمن مقدر. المجدول يجيب عن متى وبأي موارد: توزيع الخطط الجاهزة على الطواقم في الجدول الأسبوعي. خلطهما أو تورط المخطط في الطوارئ يكسر الدورة."
+    },
+    {
+      "id": "fc-p5-schedule-compliance",
+      "pillarIndex": 5,
+      "category": "kpi",
+      "termAr": "الالتزام بالجدول Schedule Compliance",
+      "termEn": "Schedule Compliance",
+      "definitionAr": "نسبة أعمال الأسبوع المنفذة كما جدولت من إجمالي المجدول — مقياس الانضباط الكامل للأسبوع شامل الوقائي والتصحيحي المخطط. يُقرأ مع نسبة الطوارئ لأن جدولة العمل السهل فقط ترفعه زيفًا.",
+      "formula": "Schedule Compliance = المنفذ كما جدولت ÷ المجدول × 100",
+      "benchmark": "المستوى المستهدف في البرامج الناضجة: نحو 80% إلى 90%"
+    },
+    {
+      "id": "fc-p5-pm-compliance",
+      "pillarIndex": 5,
+      "category": "kpi",
+      "termAr": "الالتزام بالصيانة الوقائية PM Compliance",
+      "termEn": "PM Compliance",
+      "definitionAr": "نسبة أوامر الصيانة الوقائية المنفذة داخل النافذة الزمنية المسموحة من إجمالي المستحق — مؤشر رائد على الانضباط التشغيلي وأكثر المؤشرات ارتباطًا بالمشتريات المتدنية في PM.",
+      "formula": "PM Compliance = أوامر PM المنفذة داخل النافذة ÷ أوامر PM المستحقة × 100",
+      "benchmark": "المستوى المستهدف الشائع: 90% فأعلى"
+    },
+    {
+      "id": "fc-p5-breakin-ratio",
+      "pillarIndex": 5,
+      "category": "kpi",
+      "termAr": "نسبة العمل الطارئ Break-in Work Ratio",
+      "termEn": "Break-in / Emergent Work Ratio",
+      "definitionAr": "نسبة الأعمال الطارئة التي اقتحمت الجدول من إجمالي أعمال الأسبوع. المرتفعة تشخيص لنقص الاكتشاف المبكر والتخطيط، ويُعالج بتحليل أكواد الطوارئ المتكررة لا بضغط الفريق.",
+      "formula": "Break-in Ratio = الأعمال الطارئة ÷ إجمالي أعمال الأسبوع × 100",
+      "benchmark": "مثال: 15 طارئًا من 40 → 37.5% وهي مرتفعة وتستوجب تشخيصًا"
+    },
+    {
+      "id": "fc-p5-work-order-lifecycle",
+      "pillarIndex": 5,
+      "category": "concept",
+      "termAr": "دورة حياة أمر العمل Work Order Life Cycle",
+      "termEn": "Work-Order Life Cycle",
+      "definitionAr": "الطلب، الفرز والاعتماد (غير الواضح يُعاد للتوضيح موثقًا)، التخطيط، الجدولة، التنفيذ، الإغلاق الدقيق بأكواد الفشل والزمن والقطع. جودة الإغلاق تحدد جودة التاريخ المتراكم كله."
+    },
+    {
+      "id": "fc-p5-failure-coding",
+      "pillarIndex": 5,
+      "category": "concept",
+      "termAr": "أكواد الفشل Failure Coding",
+      "termEn": "Failure Codes",
+      "definitionAr": "تصنيف منظم للعطل: الفشل الوظيفي، النمط، السبب، الإجراء. تحليلها عبر Pareto يكشف الأنماط المتكررة ويغذي تحليل الأسباب الجذرية وقرارات RCM وقائمة قطع الغيار الحرجة."
+    },
+    {
+      "id": "fc-p5-priority-matrix",
+      "pillarIndex": 5,
+      "category": "concept",
+      "termAr": "مصفوفة الأولويات Criticality × Urgency",
+      "termEn": "Work Priority Matrix",
+      "definitionAr": "الأولوية ببعدين: الأهمية الحرجة للأصل (أثر على السلامة والإنتاج والبيئة والتكلفة) والإلحاح الزمني للحالة. أعمال السلامة تسبق دائمًا الاقتصادية، والمصفوفة المعلنة تمنع التفاوض الفردي."
+    },
+    {
+      "id": "fc-p5-kitting",
+      "pillarIndex": 5,
+      "category": "concept",
+      "termAr": "التحضير المسبق للقطع Kitting",
+      "termEn": "Material Kitting",
+      "definitionAr": "تجميع كل قطع أمر العمل في وعاء جاهز قبل موعد الجدول: يختصر البحث أثناء التنفيذ، يرفع Wrench Time مباشرة، ويكشف أي نقص قبل التوقف لا بعده."
+    },
+    {
+      "id": "fc-p5-min-max",
+      "pillarIndex": 5,
+      "category": "concept",
+      "termAr": "حدود المخزون Min / Max",
+      "termEn": "Min-Max Reorder Policy",
+      "definitionAr": "الحد الأدنى نقطة إطلاق طلب الشراء عند بلوغ الرصيد له، والحد الأعلى سقف الرصيد المستهدف لتجنب ربط رأس المال العامل، وكمية الطلب مستقلة عن الحد الأدنى وتُحدد وفق سياسة الشراء."
+    },
+    {
+      "id": "fc-p5-storeroom-accuracy",
+      "pillarIndex": 5,
+      "category": "kpi",
+      "termAr": "دقة بيانات المخزن Storeroom Accuracy",
+      "termEn": "Storeroom Accuracy",
+      "definitionAr": "نسبة الأصناف التي يطابق رصيدها المسجل الواقع الفعلي. الدقة المنخفضة تظهر في أسوأ لحظة: قطعة مسجلة متاحة ثم لا توجد فتتحول إلى شحن مستعجل وتوقف إضافي يرفع MTTR.",
+      "formula": "Accuracy = الأصناف المطابقة للجرد ÷ إجمالي الأصناف المجردة × 100",
+      "benchmark": "النطاق المقبول عمومًا: 95% إلى 98% عبر جرد دوري ومعاملات موثقة"
+    }
+  ]
+}
