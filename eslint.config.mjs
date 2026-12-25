@@ -5,7 +5,7 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: [".next/**", "out/**", "dist/**", "node_modules/**", ".venv/**"],
+    ignores: [".next/**", "out/**", "dist/**", "node_modules/**", ".venv/**", "staging-sources/**"],
   },
   {
     // Scoped integration note (wave CERT-ALL-CORE): the @next/next plugin
