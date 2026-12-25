@@ -1,0 +1,1916 @@
+{
+  "quizzes": [
+    {
+      "quiz_id": 11,
+      "title": "اختبار الوحدة الأولى - الأعداد المركبة",
+      "grade": "grade-10",
+      "subject": "math",
+      "unit_number": 1,
+      "lesson_id": 1,
+      "quiz_type": "unit_test",
+      "difficulty": "medium",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:44"
+    },
+    {
+      "quiz_id": 12,
+      "title": "اختبار الوحدة الثانية - المعادلات",
+      "grade": "grade-10",
+      "subject": "math",
+      "unit_number": 2,
+      "lesson_id": 2,
+      "quiz_type": "unit_test",
+      "difficulty": "medium",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:45"
+    },
+    {
+      "quiz_id": 13,
+      "title": "اختبار الوحدة الثالثة - الدوال",
+      "grade": "grade-10",
+      "subject": "math",
+      "unit_number": 3,
+      "lesson_id": 3,
+      "quiz_type": "unit_test",
+      "difficulty": "hard",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:45"
+    },
+    {
+      "quiz_id": 14,
+      "title": "اختبار الوحدة الأولى - الحركة",
+      "grade": "grade-10",
+      "subject": "physics",
+      "unit_number": 1,
+      "lesson_id": 1,
+      "quiz_type": "unit_test",
+      "difficulty": "medium",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:45"
+    },
+    {
+      "quiz_id": 15,
+      "title": "اختبار الوحدة الثانية - القوى",
+      "grade": "grade-10",
+      "subject": "physics",
+      "unit_number": 2,
+      "lesson_id": 2,
+      "quiz_type": "unit_test",
+      "difficulty": "medium",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:45"
+    },
+    {
+      "quiz_id": 16,
+      "title": "اختبار الوحدة الأولى - الذرة",
+      "grade": "grade-10",
+      "subject": "chemistry",
+      "unit_number": 1,
+      "lesson_id": 1,
+      "quiz_type": "unit_test",
+      "difficulty": "medium",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:45"
+    },
+    {
+      "quiz_id": 17,
+      "title": "اختبار الوحدة الأولى - الخلية",
+      "grade": "grade-10",
+      "subject": "biology",
+      "unit_number": 1,
+      "lesson_id": 1,
+      "quiz_type": "unit_test",
+      "difficulty": "easy",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:45"
+    },
+    {
+      "quiz_id": 18,
+      "title": "اختبار النحو - المعرب والمبني",
+      "grade": "grade-10",
+      "subject": "arabic",
+      "unit_number": 1,
+      "lesson_id": 1,
+      "quiz_type": "unit_test",
+      "difficulty": "medium",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:46"
+    },
+    {
+      "quiz_id": 19,
+      "title": "اختبار التفاضل - المشتقات",
+      "grade": "grade-11",
+      "subject": "math",
+      "unit_number": 1,
+      "lesson_id": 1,
+      "quiz_type": "unit_test",
+      "difficulty": "hard",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:46"
+    },
+    {
+      "quiz_id": 20,
+      "title": "اختبار الكهرباء الساكنة",
+      "grade": "grade-11",
+      "subject": "physics",
+      "unit_number": 1,
+      "lesson_id": 1,
+      "quiz_type": "unit_test",
+      "difficulty": "hard",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:46"
+    },
+    {
+      "quiz_id": 21,
+      "title": "اختبار التكامل - الأساسيات",
+      "grade": "grade-12",
+      "subject": "math",
+      "unit_number": 1,
+      "lesson_id": 1,
+      "quiz_type": "final_model",
+      "difficulty": "hard",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:46"
+    },
+    {
+      "quiz_id": 22,
+      "title": "اختبار الفيزياء الحديثة",
+      "grade": "grade-12",
+      "subject": "physics",
+      "unit_number": 1,
+      "lesson_id": 1,
+      "quiz_type": "final_model",
+      "difficulty": "hard",
+      "number_of_questions": 5,
+      "created_at": "2026-03-19 01:16:46"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": 101,
+      "quiz_id": 11,
+      "question_text": "ما قيمة i²؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "-1",
+      "explanation": "i² = -1 بحسب التعريف",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 102,
+      "quiz_id": 11,
+      "question_text": "ما مرافق العدد 3 + 4i؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "3 - 4i",
+      "explanation": "مرافق a + bi هو a - bi",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 103,
+      "quiz_id": 11,
+      "question_text": "ما طول العدد المركب 3 + 4i؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "5",
+      "explanation": "الطول = √(9+16) = 5",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 104,
+      "quiz_id": 11,
+      "question_text": "العدد 5 هو عدد مركب",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "كل عدد حقيقي هو عدد مركب",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 105,
+      "quiz_id": 11,
+      "question_text": "ما ناتج (2+3i) + (4+5i)؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "6 + 8i",
+      "explanation": "نجمع الأجزاء المتشابهة",
+      "image_path": null,
+      "order_num": 5
+    },
+    {
+      "question_id": 106,
+      "quiz_id": 12,
+      "question_text": "حل المعادلة: x² - 9 = 0",
+      "question_type": "multiple_choice",
+      "correct_answer": "x = ±3",
+      "explanation": "x² = 9، إذن x = ±3",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 107,
+      "quiz_id": 12,
+      "question_text": "حل المعادلة: 2x + 6 = 0",
+      "question_type": "multiple_choice",
+      "correct_answer": "x = -3",
+      "explanation": "2x = -6، إذن x = -3",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 108,
+      "quiz_id": 12,
+      "question_text": "المعادلة x² + 1 = 0 لها حلول حقيقية",
+      "question_type": "true_false",
+      "correct_answer": "خطأ",
+      "explanation": "x² = -1 ليس لها حل حقيقي",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 109,
+      "quiz_id": 12,
+      "question_text": "ما جذري المعادلة: x² - 5x + 6 = 0؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "2, 3",
+      "explanation": "(x-2)(x-3) = 0",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 110,
+      "quiz_id": 12,
+      "question_text": "المعادلة من الدرجة الثانية لها جذران على الأكثر",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "المعادلة من الدرجة الثانية لها جذران على الأكثر",
+      "image_path": null,
+      "order_num": 5
+    },
+    {
+      "question_id": 111,
+      "quiz_id": 13,
+      "question_text": "ما مجال الدالة f(x) = 1/x؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "ℝ - {0}",
+      "explanation": "لا يمكن القسمة على صفر",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 112,
+      "quiz_id": 13,
+      "question_text": "ما مدى الدالة f(x) = x²؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "ℝ⁺ ∪ {0}",
+      "explanation": "مربع أي عدد حقيقي موجب أو صفر",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 113,
+      "quiz_id": 13,
+      "question_text": "الدالة f(x) = x³ دالة زوجية",
+      "question_type": "true_false",
+      "correct_answer": "خطأ",
+      "explanation": "x³ دالة فردية لأن f(-x) = -f(x)",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 114,
+      "quiz_id": 13,
+      "question_text": "الدالة f(x) = x² دالة زوجية",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "f(-x) = (-x)² = x² = f(x)",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 115,
+      "quiz_id": 13,
+      "question_text": "ما نقطة تقاطع f(x) = 2x - 4 مع محور x؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "(2, 0)",
+      "explanation": "2x - 4 = 0 → x = 2",
+      "image_path": null,
+      "order_num": 5
+    },
+    {
+      "question_id": 116,
+      "quiz_id": 14,
+      "question_text": "ما وحدة قياس السرعة في النظام الدولي؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "m/s",
+      "explanation": "متر/ثانية هي وحدة السرعة",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 117,
+      "quiz_id": 14,
+      "question_text": "التسارع هو معدل تغير السرعة مع الزمن",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "a = Δv/Δt",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 118,
+      "quiz_id": 14,
+      "question_text": "ما قانون السرعة النهائية؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "v = v₀ + at",
+      "explanation": "معادلة الحركة",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 119,
+      "quiz_id": 14,
+      "question_text": "إذا تحرك جسم بسرعة ثابتة، فإن تسارعه يساوي صفر",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "التسارع هو تغير السرعة",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 120,
+      "quiz_id": 14,
+      "question_text": "ما وحدة قياس التسارع؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "m/s²",
+      "explanation": "متر/ثانية²",
+      "image_path": null,
+      "order_num": 5
+    },
+    {
+      "question_id": 121,
+      "quiz_id": 15,
+      "question_text": "ما قانون نيوتن الثاني؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "F = ma",
+      "explanation": "القوة = الكتلة × التسارع",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 122,
+      "quiz_id": 15,
+      "question_text": "وحدة قياس القوة هي النيوتن",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "النيوتن (N) = kg·m/s²",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 123,
+      "quiz_id": 15,
+      "question_text": "إذا كانت القوة 10N والكتلة 2kg، ما التسارع؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "5 m/s²",
+      "explanation": "a = F/m = 10/2 = 5",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 124,
+      "quiz_id": 15,
+      "question_text": "قانون نيوتن الأول ينص على أن الجسم الساكن يبقى ساكناً",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "ما لم تؤثر عليه قوة خارجية",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 125,
+      "quiz_id": 15,
+      "question_text": "ما قوة الجاذبية على جسم كتلته 5kg؟ (g = 10)",
+      "question_type": "multiple_choice",
+      "correct_answer": "50 N",
+      "explanation": "W = mg = 5 × 10 = 50 N",
+      "image_path": null,
+      "order_num": 5
+    },
+    {
+      "question_id": 126,
+      "quiz_id": 16,
+      "question_text": "ما مكونات الذرة؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "بروتونات، نيوترونات، إلكترونات",
+      "explanation": "الذرة تتكون من البروتونات والنيوترونات في النواة والإلكترونات تدور حولها",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 127,
+      "quiz_id": 16,
+      "question_text": "العدد الذري يساوي عدد البروتونات",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "العدد الذري Z = عدد البروتونات",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 128,
+      "quiz_id": 16,
+      "question_text": "أين توجد البروتونات في الذرة؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "في النواة",
+      "explanation": "البروتونات والنيوترونات في النواة",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 129,
+      "quiz_id": 16,
+      "question_text": "الإلكترونات سالبة الشحنة",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "شحنة الإلكترون = -1",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 130,
+      "quiz_id": 16,
+      "question_text": "ما العدد الكتلي؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "عدد البروتونات + عدد النيوترونات",
+      "explanation": "A = p + n",
+      "image_path": null,
+      "order_num": 5
+    },
+    {
+      "question_id": 131,
+      "quiz_id": 17,
+      "question_text": "ما العضو المسؤول عن إنتاج الطاقة في الخلية؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "الميتوكوندريا",
+      "explanation": "الميتوكوندريا هي محطة الطاقة",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 132,
+      "quiz_id": 17,
+      "question_text": "الغشاء الخلوي يتحكم في دخول وخروج المواد",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "الغشاء نفاذي انتقائي",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 133,
+      "quiz_id": 17,
+      "question_text": "أين توجد المادة الوراثية؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "النواة",
+      "explanation": "DNA في النواة",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 134,
+      "quiz_id": 17,
+      "question_text": "الخلية النباتية تحتوي على جدار خلوي",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "جدار خلوي من السيليلوز",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 135,
+      "quiz_id": 17,
+      "question_text": "ما وظيفة الريبوسومات؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "تصنيع البروتين",
+      "explanation": "الريبوسومات تصنع البروتين",
+      "image_path": null,
+      "order_num": 5
+    },
+    {
+      "question_id": 136,
+      "quiz_id": 18,
+      "question_text": "ما إعراب كلمة 'الطالب' في: جاء الطالبُ؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "فاعل مرفوع",
+      "explanation": "الطالب: فاعل مرفوع بالضمة",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 137,
+      "quiz_id": 18,
+      "question_text": "الفعل الماضي مبني على الفتح",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "الفعل الماضي مبني",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 138,
+      "quiz_id": 18,
+      "question_text": "ما إعراب 'الكتابَ' في: قرأتُ الكتابَ؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "مفعول به منصوب",
+      "explanation": "مفعول به منصوب بالفتحة",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 139,
+      "quiz_id": 18,
+      "question_text": "الاسم المفرد يرفع بالضمة",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "الضمة علامة الرفع",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 140,
+      "quiz_id": 18,
+      "question_text": "ما نوع الجملة: العلمُ نورٌ؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "جملة اسمية",
+      "explanation": "تبدأ باسم",
+      "image_path": null,
+      "order_num": 5
+    },
+    {
+      "question_id": 141,
+      "quiz_id": 19,
+      "question_text": "ما مشتقة x²؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "2x",
+      "explanation": "d/dx(x²) = 2x",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 142,
+      "quiz_id": 19,
+      "question_text": "مشتقة sin(x) هي cos(x)",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "d/dx(sin x) = cos x",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 143,
+      "quiz_id": 19,
+      "question_text": "ما مشتقة eˣ؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "eˣ",
+      "explanation": "d/dx(eˣ) = eˣ",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 144,
+      "quiz_id": 19,
+      "question_text": "مشتقة ln(x) هي 1/x",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "d/dx(ln x) = 1/x",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 145,
+      "quiz_id": 19,
+      "question_text": "ما مشتقة 3x³؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "9x²",
+      "explanation": "d/dx(3x³) = 9x²",
+      "image_path": null,
+      "order_num": 5
+    },
+    {
+      "question_id": 146,
+      "quiz_id": 20,
+      "question_text": "ما قانون كولوم؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "F = kq₁q₂/r²",
+      "explanation": "قوة التجاذب/التنافر",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 147,
+      "quiz_id": 20,
+      "question_text": "الشحنات المتشابهة تتنافر",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "الموجب يتنافر مع الموجب",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 148,
+      "quiz_id": 20,
+      "question_text": "ما وحدة الشحنة الكهربائية؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "كولوم",
+      "explanation": "الكولوم (C)",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 149,
+      "quiz_id": 20,
+      "question_text": "الشحنة السالبة تتجاذب مع الموجبة",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "الشحنات المختلفة تتجاذب",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 150,
+      "quiz_id": 20,
+      "question_text": "ما المجال الكهربائي عند نقطة؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "E = F/q",
+      "explanation": "القوة لكل وحدة شحنة",
+      "image_path": null,
+      "order_num": 5
+    },
+    {
+      "question_id": 151,
+      "quiz_id": 21,
+      "question_text": "ما تكامل x dx؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "x²/2 + C",
+      "explanation": "∫x dx = x²/2 + C",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 152,
+      "quiz_id": 21,
+      "question_text": "تكامل sin(x) هو -cos(x)",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "∫sin x dx = -cos x + C",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 153,
+      "quiz_id": 21,
+      "question_text": "ما تكامل eˣ؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "eˣ + C",
+      "explanation": "∫eˣ dx = eˣ + C",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 154,
+      "quiz_id": 21,
+      "question_text": "تكامل 1/x هو ln|x|",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "∫1/x dx = ln|x| + C",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 155,
+      "quiz_id": 21,
+      "question_text": "ما تكامل 2x³؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "x⁴/2 + C",
+      "explanation": "∫2x³ dx = x⁴/2 + C",
+      "image_path": null,
+      "order_num": 5
+    },
+    {
+      "question_id": 156,
+      "quiz_id": 22,
+      "question_text": "ما معادلة أينشتاين للطاقة؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "E = mc²",
+      "explanation": "تكافؤ الطاقة والكتلة",
+      "image_path": null,
+      "order_num": 1
+    },
+    {
+      "question_id": 157,
+      "quiz_id": 22,
+      "question_text": "سرعة الضوء في الفراغ ثابتة",
+      "question_type": "true_false",
+      "correct_answer": "صح",
+      "explanation": "c ≈ 3 × 10⁸ m/s",
+      "image_path": null,
+      "order_num": 2
+    },
+    {
+      "question_id": 158,
+      "quiz_id": 22,
+      "question_text": "ما ظاهرة التأثير الكهروضوئي؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "انبعاث إلكترونات من سطح معدني",
+      "explanation": "أينشتاين فسرها",
+      "image_path": null,
+      "order_num": 3
+    },
+    {
+      "question_id": 159,
+      "quiz_id": 22,
+      "question_text": "الفوتون له كتلة سكون",
+      "question_type": "true_false",
+      "correct_answer": "خطأ",
+      "explanation": "الفوتون كتلته صفر",
+      "image_path": null,
+      "order_num": 4
+    },
+    {
+      "question_id": 160,
+      "quiz_id": 22,
+      "question_text": "ما ثابت بلانك؟",
+      "question_type": "multiple_choice",
+      "correct_answer": "6.63 × 10⁻³⁴ J·s",
+      "explanation": "h = 6.63 × 10⁻³⁴",
+      "image_path": null,
+      "order_num": 5
+    }
+  ],
+  "options": [
+    {
+      "option_id": 361,
+      "question_id": 101,
+      "option_text": "1",
+      "is_correct": 0
+    },
+    {
+      "option_id": 362,
+      "question_id": 101,
+      "option_text": "-1",
+      "is_correct": 1
+    },
+    {
+      "option_id": 363,
+      "question_id": 101,
+      "option_text": "i",
+      "is_correct": 0
+    },
+    {
+      "option_id": 364,
+      "question_id": 101,
+      "option_text": "-i",
+      "is_correct": 0
+    },
+    {
+      "option_id": 365,
+      "question_id": 102,
+      "option_text": "3 + 4i",
+      "is_correct": 0
+    },
+    {
+      "option_id": 366,
+      "question_id": 102,
+      "option_text": "3 - 4i",
+      "is_correct": 1
+    },
+    {
+      "option_id": 367,
+      "question_id": 102,
+      "option_text": "-3 + 4i",
+      "is_correct": 0
+    },
+    {
+      "option_id": 368,
+      "question_id": 102,
+      "option_text": "-3 - 4i",
+      "is_correct": 0
+    },
+    {
+      "option_id": 369,
+      "question_id": 103,
+      "option_text": "7",
+      "is_correct": 0
+    },
+    {
+      "option_id": 370,
+      "question_id": 103,
+      "option_text": "5",
+      "is_correct": 1
+    },
+    {
+      "option_id": 371,
+      "question_id": 103,
+      "option_text": "25",
+      "is_correct": 0
+    },
+    {
+      "option_id": 372,
+      "question_id": 103,
+      "option_text": "1",
+      "is_correct": 0
+    },
+    {
+      "option_id": 373,
+      "question_id": 104,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 374,
+      "question_id": 104,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 375,
+      "question_id": 105,
+      "option_text": "6 + 8i",
+      "is_correct": 1
+    },
+    {
+      "option_id": 376,
+      "question_id": 105,
+      "option_text": "8 + 6i",
+      "is_correct": 0
+    },
+    {
+      "option_id": 377,
+      "question_id": 105,
+      "option_text": "6 + 15i",
+      "is_correct": 0
+    },
+    {
+      "option_id": 378,
+      "question_id": 105,
+      "option_text": "2 + 8i",
+      "is_correct": 0
+    },
+    {
+      "option_id": 379,
+      "question_id": 106,
+      "option_text": "x = 3",
+      "is_correct": 0
+    },
+    {
+      "option_id": 380,
+      "question_id": 106,
+      "option_text": "x = ±3",
+      "is_correct": 1
+    },
+    {
+      "option_id": 381,
+      "question_id": 106,
+      "option_text": "x = 9",
+      "is_correct": 0
+    },
+    {
+      "option_id": 382,
+      "question_id": 106,
+      "option_text": "x = 0",
+      "is_correct": 0
+    },
+    {
+      "option_id": 383,
+      "question_id": 107,
+      "option_text": "x = 3",
+      "is_correct": 0
+    },
+    {
+      "option_id": 384,
+      "question_id": 107,
+      "option_text": "x = -3",
+      "is_correct": 1
+    },
+    {
+      "option_id": 385,
+      "question_id": 107,
+      "option_text": "x = 6",
+      "is_correct": 0
+    },
+    {
+      "option_id": 386,
+      "question_id": 107,
+      "option_text": "x = -6",
+      "is_correct": 0
+    },
+    {
+      "option_id": 387,
+      "question_id": 108,
+      "option_text": "صح",
+      "is_correct": 0
+    },
+    {
+      "option_id": 388,
+      "question_id": 108,
+      "option_text": "خطأ",
+      "is_correct": 1
+    },
+    {
+      "option_id": 389,
+      "question_id": 109,
+      "option_text": "1, 6",
+      "is_correct": 0
+    },
+    {
+      "option_id": 390,
+      "question_id": 109,
+      "option_text": "2, 3",
+      "is_correct": 1
+    },
+    {
+      "option_id": 391,
+      "question_id": 109,
+      "option_text": "-2, -3",
+      "is_correct": 0
+    },
+    {
+      "option_id": 392,
+      "question_id": 109,
+      "option_text": "0, 5",
+      "is_correct": 0
+    },
+    {
+      "option_id": 393,
+      "question_id": 110,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 394,
+      "question_id": 110,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 395,
+      "question_id": 111,
+      "option_text": "ℝ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 396,
+      "question_id": 111,
+      "option_text": "ℝ - {0}",
+      "is_correct": 1
+    },
+    {
+      "option_id": 397,
+      "question_id": 111,
+      "option_text": "ℝ⁺",
+      "is_correct": 0
+    },
+    {
+      "option_id": 398,
+      "question_id": 111,
+      "option_text": "ℝ⁻",
+      "is_correct": 0
+    },
+    {
+      "option_id": 399,
+      "question_id": 112,
+      "option_text": "ℝ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 400,
+      "question_id": 112,
+      "option_text": "ℝ⁺ ∪ {0}",
+      "is_correct": 1
+    },
+    {
+      "option_id": 401,
+      "question_id": 112,
+      "option_text": "ℝ⁺",
+      "is_correct": 0
+    },
+    {
+      "option_id": 402,
+      "question_id": 112,
+      "option_text": "ℝ⁻",
+      "is_correct": 0
+    },
+    {
+      "option_id": 403,
+      "question_id": 113,
+      "option_text": "صح",
+      "is_correct": 0
+    },
+    {
+      "option_id": 404,
+      "question_id": 113,
+      "option_text": "خطأ",
+      "is_correct": 1
+    },
+    {
+      "option_id": 405,
+      "question_id": 114,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 406,
+      "question_id": 114,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 407,
+      "question_id": 115,
+      "option_text": "0, 0)",
+      "is_correct": 0
+    },
+    {
+      "option_id": 408,
+      "question_id": 115,
+      "option_text": "(2, 0)",
+      "is_correct": 1
+    },
+    {
+      "option_id": 409,
+      "question_id": 115,
+      "option_text": "(0, -4)",
+      "is_correct": 0
+    },
+    {
+      "option_id": 410,
+      "question_id": 115,
+      "option_text": "(4, 0)",
+      "is_correct": 0
+    },
+    {
+      "option_id": 411,
+      "question_id": 116,
+      "option_text": "m/s",
+      "is_correct": 1
+    },
+    {
+      "option_id": 412,
+      "question_id": 116,
+      "option_text": "km/h",
+      "is_correct": 0
+    },
+    {
+      "option_id": 413,
+      "question_id": 116,
+      "option_text": "m/s²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 414,
+      "question_id": 116,
+      "option_text": "N",
+      "is_correct": 0
+    },
+    {
+      "option_id": 415,
+      "question_id": 117,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 416,
+      "question_id": 117,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 417,
+      "question_id": 118,
+      "option_text": "v = v₀ + at",
+      "is_correct": 1
+    },
+    {
+      "option_id": 418,
+      "question_id": 118,
+      "option_text": "v = v₀t",
+      "is_correct": 0
+    },
+    {
+      "option_id": 419,
+      "question_id": 118,
+      "option_text": "v = at",
+      "is_correct": 0
+    },
+    {
+      "option_id": 420,
+      "question_id": 118,
+      "option_text": "v = v₀/t",
+      "is_correct": 0
+    },
+    {
+      "option_id": 421,
+      "question_id": 119,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 422,
+      "question_id": 119,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 423,
+      "question_id": 120,
+      "option_text": "m/s",
+      "is_correct": 0
+    },
+    {
+      "option_id": 424,
+      "question_id": 120,
+      "option_text": "m/s²",
+      "is_correct": 1
+    },
+    {
+      "option_id": 425,
+      "question_id": 120,
+      "option_text": "N",
+      "is_correct": 0
+    },
+    {
+      "option_id": 426,
+      "question_id": 120,
+      "option_text": "J",
+      "is_correct": 0
+    },
+    {
+      "option_id": 427,
+      "question_id": 121,
+      "option_text": "F = ma",
+      "is_correct": 1
+    },
+    {
+      "option_id": 428,
+      "question_id": 121,
+      "option_text": "F = mv",
+      "is_correct": 0
+    },
+    {
+      "option_id": 429,
+      "question_id": 121,
+      "option_text": "F = m/a",
+      "is_correct": 0
+    },
+    {
+      "option_id": 430,
+      "question_id": 121,
+      "option_text": "F = mg",
+      "is_correct": 0
+    },
+    {
+      "option_id": 431,
+      "question_id": 122,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 432,
+      "question_id": 122,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 433,
+      "question_id": 123,
+      "option_text": "5 m/s²",
+      "is_correct": 1
+    },
+    {
+      "option_id": 434,
+      "question_id": 123,
+      "option_text": "20 m/s²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 435,
+      "question_id": 123,
+      "option_text": "0.2 m/s²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 436,
+      "question_id": 123,
+      "option_text": "12 m/s²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 437,
+      "question_id": 124,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 438,
+      "question_id": 124,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 439,
+      "question_id": 125,
+      "option_text": "5 N",
+      "is_correct": 0
+    },
+    {
+      "option_id": 440,
+      "question_id": 125,
+      "option_text": "50 N",
+      "is_correct": 1
+    },
+    {
+      "option_id": 441,
+      "question_id": 125,
+      "option_text": "0.5 N",
+      "is_correct": 0
+    },
+    {
+      "option_id": 442,
+      "question_id": 125,
+      "option_text": "500 N",
+      "is_correct": 0
+    },
+    {
+      "option_id": 443,
+      "question_id": 126,
+      "option_text": "بروتونات فقط",
+      "is_correct": 0
+    },
+    {
+      "option_id": 444,
+      "question_id": 126,
+      "option_text": "بروتونات، نيوترونات، إلكترونات",
+      "is_correct": 1
+    },
+    {
+      "option_id": 445,
+      "question_id": 126,
+      "option_text": "إلكترونات فقط",
+      "is_correct": 0
+    },
+    {
+      "option_id": 446,
+      "question_id": 126,
+      "option_text": "نيوترونات فقط",
+      "is_correct": 0
+    },
+    {
+      "option_id": 447,
+      "question_id": 127,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 448,
+      "question_id": 127,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 449,
+      "question_id": 128,
+      "option_text": "في النواة",
+      "is_correct": 1
+    },
+    {
+      "option_id": 450,
+      "question_id": 128,
+      "option_text": "حول النواة",
+      "is_correct": 0
+    },
+    {
+      "option_id": 451,
+      "question_id": 128,
+      "option_text": "في المستويات",
+      "is_correct": 0
+    },
+    {
+      "option_id": 452,
+      "question_id": 128,
+      "option_text": "في الأغلفة",
+      "is_correct": 0
+    },
+    {
+      "option_id": 453,
+      "question_id": 129,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 454,
+      "question_id": 129,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 455,
+      "question_id": 130,
+      "option_text": "عدد البروتونات",
+      "is_correct": 0
+    },
+    {
+      "option_id": 456,
+      "question_id": 130,
+      "option_text": "عدد الإلكترونات",
+      "is_correct": 0
+    },
+    {
+      "option_id": 457,
+      "question_id": 130,
+      "option_text": "عدد البروتونات + عدد النيوترونات",
+      "is_correct": 1
+    },
+    {
+      "option_id": 458,
+      "question_id": 130,
+      "option_text": "عدد النيوترونات",
+      "is_correct": 0
+    },
+    {
+      "option_id": 459,
+      "question_id": 131,
+      "option_text": "النواة",
+      "is_correct": 0
+    },
+    {
+      "option_id": 460,
+      "question_id": 131,
+      "option_text": "الميتوكوندريا",
+      "is_correct": 1
+    },
+    {
+      "option_id": 461,
+      "question_id": 131,
+      "option_text": "الريبوسومات",
+      "is_correct": 0
+    },
+    {
+      "option_id": 462,
+      "question_id": 131,
+      "option_text": "جهاز جولجي",
+      "is_correct": 0
+    },
+    {
+      "option_id": 463,
+      "question_id": 132,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 464,
+      "question_id": 132,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 465,
+      "question_id": 133,
+      "option_text": "النواة",
+      "is_correct": 1
+    },
+    {
+      "option_id": 466,
+      "question_id": 133,
+      "option_text": "السيتوبلازم",
+      "is_correct": 0
+    },
+    {
+      "option_id": 467,
+      "question_id": 133,
+      "option_text": "الغشاء",
+      "is_correct": 0
+    },
+    {
+      "option_id": 468,
+      "question_id": 133,
+      "option_text": "الميتوكوندريا",
+      "is_correct": 0
+    },
+    {
+      "option_id": 469,
+      "question_id": 134,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 470,
+      "question_id": 134,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 471,
+      "question_id": 135,
+      "option_text": "إنتاج الطاقة",
+      "is_correct": 0
+    },
+    {
+      "option_id": 472,
+      "question_id": 135,
+      "option_text": "تصنيع البروتين",
+      "is_correct": 1
+    },
+    {
+      "option_id": 473,
+      "question_id": 135,
+      "option_text": "هضم المواد",
+      "is_correct": 0
+    },
+    {
+      "option_id": 474,
+      "question_id": 135,
+      "option_text": "تخزين المواد",
+      "is_correct": 0
+    },
+    {
+      "option_id": 475,
+      "question_id": 136,
+      "option_text": "فاعل مرفوع",
+      "is_correct": 1
+    },
+    {
+      "option_id": 476,
+      "question_id": 136,
+      "option_text": "مبتدأ مرفوع",
+      "is_correct": 0
+    },
+    {
+      "option_id": 477,
+      "question_id": 136,
+      "option_text": "خبر مرفوع",
+      "is_correct": 0
+    },
+    {
+      "option_id": 478,
+      "question_id": 136,
+      "option_text": "مفعول به",
+      "is_correct": 0
+    },
+    {
+      "option_id": 479,
+      "question_id": 137,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 480,
+      "question_id": 137,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 481,
+      "question_id": 138,
+      "option_text": "فاعل",
+      "is_correct": 0
+    },
+    {
+      "option_id": 482,
+      "question_id": 138,
+      "option_text": "مفعول به منصوب",
+      "is_correct": 1
+    },
+    {
+      "option_id": 483,
+      "question_id": 138,
+      "option_text": "مبتدأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 484,
+      "question_id": 138,
+      "option_text": "خبر",
+      "is_correct": 0
+    },
+    {
+      "option_id": 485,
+      "question_id": 139,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 486,
+      "question_id": 139,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 487,
+      "question_id": 140,
+      "option_text": "جملة اسمية",
+      "is_correct": 1
+    },
+    {
+      "option_id": 488,
+      "question_id": 140,
+      "option_text": "جملة فعلية",
+      "is_correct": 0
+    },
+    {
+      "option_id": 489,
+      "question_id": 140,
+      "option_text": "شبه جملة",
+      "is_correct": 0
+    },
+    {
+      "option_id": 490,
+      "question_id": 140,
+      "option_text": "جملة شرطية",
+      "is_correct": 0
+    },
+    {
+      "option_id": 491,
+      "question_id": 141,
+      "option_text": "x",
+      "is_correct": 0
+    },
+    {
+      "option_id": 492,
+      "question_id": 141,
+      "option_text": "2x",
+      "is_correct": 1
+    },
+    {
+      "option_id": 493,
+      "question_id": 141,
+      "option_text": "2x²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 494,
+      "question_id": 141,
+      "option_text": "x²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 495,
+      "question_id": 142,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 496,
+      "question_id": 142,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 497,
+      "question_id": 143,
+      "option_text": "xeˣ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 498,
+      "question_id": 143,
+      "option_text": "eˣ",
+      "is_correct": 1
+    },
+    {
+      "option_id": 499,
+      "question_id": 143,
+      "option_text": "e",
+      "is_correct": 0
+    },
+    {
+      "option_id": 500,
+      "question_id": 143,
+      "option_text": "1",
+      "is_correct": 0
+    },
+    {
+      "option_id": 501,
+      "question_id": 144,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 502,
+      "question_id": 144,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 503,
+      "question_id": 145,
+      "option_text": "3x²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 504,
+      "question_id": 145,
+      "option_text": "9x²",
+      "is_correct": 1
+    },
+    {
+      "option_id": 505,
+      "question_id": 145,
+      "option_text": "x²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 506,
+      "question_id": 145,
+      "option_text": "9x",
+      "is_correct": 0
+    },
+    {
+      "option_id": 507,
+      "question_id": 146,
+      "option_text": "F = kq₁q₂/r²",
+      "is_correct": 1
+    },
+    {
+      "option_id": 508,
+      "question_id": 146,
+      "option_text": "F = kq₁q₂/r",
+      "is_correct": 0
+    },
+    {
+      "option_id": 509,
+      "question_id": 146,
+      "option_text": "F = q₁q₂/r²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 510,
+      "question_id": 146,
+      "option_text": "F = kr²/q₁q₂",
+      "is_correct": 0
+    },
+    {
+      "option_id": 511,
+      "question_id": 147,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 512,
+      "question_id": 147,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 513,
+      "question_id": 148,
+      "option_text": "نيوتن",
+      "is_correct": 0
+    },
+    {
+      "option_id": 514,
+      "question_id": 148,
+      "option_text": "كولوم",
+      "is_correct": 1
+    },
+    {
+      "option_id": 515,
+      "question_id": 148,
+      "option_text": "جول",
+      "is_correct": 0
+    },
+    {
+      "option_id": 516,
+      "question_id": 148,
+      "option_text": "فولت",
+      "is_correct": 0
+    },
+    {
+      "option_id": 517,
+      "question_id": 149,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 518,
+      "question_id": 149,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 519,
+      "question_id": 150,
+      "option_text": "E = F/q",
+      "is_correct": 1
+    },
+    {
+      "option_id": 520,
+      "question_id": 150,
+      "option_text": "E = Fq",
+      "is_correct": 0
+    },
+    {
+      "option_id": 521,
+      "question_id": 150,
+      "option_text": "E = q/F",
+      "is_correct": 0
+    },
+    {
+      "option_id": 522,
+      "question_id": 150,
+      "option_text": "E = 1/Fq",
+      "is_correct": 0
+    },
+    {
+      "option_id": 523,
+      "question_id": 151,
+      "option_text": "x² + C",
+      "is_correct": 0
+    },
+    {
+      "option_id": 524,
+      "question_id": 151,
+      "option_text": "x²/2 + C",
+      "is_correct": 1
+    },
+    {
+      "option_id": 525,
+      "question_id": 151,
+      "option_text": "2x + C",
+      "is_correct": 0
+    },
+    {
+      "option_id": 526,
+      "question_id": 151,
+      "option_text": "x/2 + C",
+      "is_correct": 0
+    },
+    {
+      "option_id": 527,
+      "question_id": 152,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 528,
+      "question_id": 152,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 529,
+      "question_id": 153,
+      "option_text": "xeˣ + C",
+      "is_correct": 0
+    },
+    {
+      "option_id": 530,
+      "question_id": 153,
+      "option_text": "eˣ + C",
+      "is_correct": 1
+    },
+    {
+      "option_id": 531,
+      "question_id": 153,
+      "option_text": "e + C",
+      "is_correct": 0
+    },
+    {
+      "option_id": 532,
+      "question_id": 153,
+      "option_text": "1/eˣ + C",
+      "is_correct": 0
+    },
+    {
+      "option_id": 533,
+      "question_id": 154,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 534,
+      "question_id": 154,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 535,
+      "question_id": 155,
+      "option_text": "2x⁴ + C",
+      "is_correct": 0
+    },
+    {
+      "option_id": 536,
+      "question_id": 155,
+      "option_text": "x⁴/2 + C",
+      "is_correct": 1
+    },
+    {
+      "option_id": 537,
+      "question_id": 155,
+      "option_text": "6x² + C",
+      "is_correct": 0
+    },
+    {
+      "option_id": 538,
+      "question_id": 155,
+      "option_text": "x⁴ + C",
+      "is_correct": 0
+    },
+    {
+      "option_id": 539,
+      "question_id": 156,
+      "option_text": "E = mc²",
+      "is_correct": 1
+    },
+    {
+      "option_id": 540,
+      "question_id": 156,
+      "option_text": "E = mv²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 541,
+      "question_id": 156,
+      "option_text": "E = ½mv²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 542,
+      "question_id": 156,
+      "option_text": "E = mgh",
+      "is_correct": 0
+    },
+    {
+      "option_id": 543,
+      "question_id": 157,
+      "option_text": "صح",
+      "is_correct": 1
+    },
+    {
+      "option_id": 544,
+      "question_id": 157,
+      "option_text": "خطأ",
+      "is_correct": 0
+    },
+    {
+      "option_id": 545,
+      "question_id": 158,
+      "option_text": "انبعاث إلكترونات من سطح معدني",
+      "is_correct": 1
+    },
+    {
+      "option_id": 546,
+      "question_id": 158,
+      "option_text": "انعكاس الضوء",
+      "is_correct": 0
+    },
+    {
+      "option_id": 547,
+      "question_id": 158,
+      "option_text": "انكسار الضوء",
+      "is_correct": 0
+    },
+    {
+      "option_id": 548,
+      "question_id": 158,
+      "option_text": "تشتت الضوء",
+      "is_correct": 0
+    },
+    {
+      "option_id": 549,
+      "question_id": 159,
+      "option_text": "صح",
+      "is_correct": 0
+    },
+    {
+      "option_id": 550,
+      "question_id": 159,
+      "option_text": "خطأ",
+      "is_correct": 1
+    },
+    {
+      "option_id": 551,
+      "question_id": 160,
+      "option_text": "6.63 × 10⁻³⁴ J·s",
+      "is_correct": 1
+    },
+    {
+      "option_id": 552,
+      "question_id": 160,
+      "option_text": "3 × 10⁸ m/s",
+      "is_correct": 0
+    },
+    {
+      "option_id": 553,
+      "question_id": 160,
+      "option_text": "9.8 m/s²",
+      "is_correct": 0
+    },
+    {
+      "option_id": 554,
+      "question_id": 160,
+      "option_text": "6.67 × 10⁻¹¹ N·m²/kg²",
+      "is_correct": 0
+    }
+  ]
+}

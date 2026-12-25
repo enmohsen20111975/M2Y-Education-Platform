@@ -27,6 +27,8 @@ const STATIC_ROUTES: readonly StaticRoute[] = [
   { path: "/certifications/cmrp", priority: 0.95, changeFrequency: "weekly" },
   { path: "/certifications/cmrp/flashcards", priority: 0.8, changeFrequency: "weekly" },
   { path: "/engineering", priority: 0.95, changeFrequency: "weekly" },
+  { path: "/engineering/equations", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/engineering/scientific", priority: 0.9, changeFrequency: "weekly" },
   { path: "/engineering/pipelines", priority: 0.9, changeFrequency: "weekly" },
   { path: "/engineering/academy", priority: 0.9, changeFrequency: "weekly" },
   { path: "/engineering/simulators", priority: 0.9, changeFrequency: "weekly" },
