@@ -1,0 +1,454 @@
+{
+  "questions": [
+    {
+      "id": "crl-q01",
+      "moduleSlug": "uptime-elements-framework",
+      "difficulty": "foundation",
+      "textAr": "ما جوهر إطار Uptime Elements في شهادة CRL؟",
+      "options": [
+        "قائمة أدوات صيانة فنية",
+        "منظومة قيادة تجمع الثقافة والأداء وإدارة الأعمال والربط المالي",
+        "معيار ترشيح أصول",
+        "نظام جدولة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الإطار منظومة قيادة لا قائمة أدوات: يجمع عناصر القيادة والأداء وإدارة الأعمال والربط المالي في تكامل واحد — وأي عنصر منفرد يضعف المنظومة ككل.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q02",
+      "moduleSlug": "uptime-elements-framework",
+      "difficulty": "exam",
+      "textAr": "مصنع لديه أدوات مراقبة حالة متقدمة لكن ثقافته تعتبر الصيانة وظيفة دعم بلا ربط مالي. ما التشخيص الصحيح وفق الإطار؟",
+      "options": [
+        "المنظومة ممتازة لأن الأدوات متقدمة",
+        "منظومة ناقصة: عناصر القيادة والربط المالي تحتاج بناءً قبل أي استثمار فني إضافي",
+        "يجب استبدال الأدوات",
+        "المشكلة في الفريق الفني فقط"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الإطار يقيّم المجموعات الأربع معًا: أدوات متقدمة بثقافة ضعيفة وربط مالي غائب منظومة ناقصة — والنضج يُبنى بالتوازن لا بالاستثمار الفني الأعمق.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q03",
+      "moduleSlug": "uptime-elements-framework",
+      "difficulty": "exam",
+      "textAr": "ما الفرق الجوهري بين مدير صيانة قوي وقائد اعتمادية وفق Uptime Elements؟",
+      "options": [
+        "لا فرق جوهريًا",
+        "قائد الاعتمادية يقود منظومة تعتبر الاعتمادية رافعة أعمال بلغة المال وثقافة شاملة",
+        "مدير الصيانة أعلى منزلة",
+        "قائد الاعتمادية يهتم بالتقارير فقط"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "مدير الصيانة يدير وظيفة دعم؛ وقائد الاعتمادية يقود منظومة تربط الاعتمادية بالربح والسلامة والتكلفة — ويظهر هذا في لغة الموارد والقرارات.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q04",
+      "moduleSlug": "reliability-culture-and-defect-elimination",
+      "difficulty": "foundation",
+      "textAr": "ما الذي يُقاس به نجاح ثقافة الاعتمادية في المنشأة؟",
+      "options": [
+        "عدد الدورات التدريبية",
+        "ما تحتفي به المنشأة فعليًا: البطل المُصلح أم المكتشف المبكر",
+        "عدد أدوات المراقبة",
+        "حجم ميزانية الصيانة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الثقافة تُقاس بما تحتفي به المنشأة: الاحتفاء بالمُصلح السريع يعلّم التجاوز، والاحتفاء بالمكتشف المبكر يبني ثقافة منع — والقصص المتداولة هي العداد الحقيقي.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q05",
+      "moduleSlug": "reliability-culture-and-defect-elimination",
+      "difficulty": "exam",
+      "textAr": "ما التعريف الصحيح للحذور Defect في منهجية Defect Elimination؟",
+      "options": [
+        "كل عطل وظيفي كامل",
+        "كل خلل موثق يمكن أن يقود إلى فشل — قابل للاكتشاف المبكر قبل الفشل الوظيفي",
+        "كل تكلفة صيانة مرتفعة",
+        "كل تأخير في الجدولة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الحذور أي خلل موثق يقود لفشل — تسريب، صوت، إعداد خاطئ — واكتشافه وتصحيحه المبكر أرخص صيانة ممكنة، والفشل الوظيفي آخر مراحله.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q06",
+      "moduleSlug": "reliability-culture-and-defect-elimination",
+      "difficulty": "exam",
+      "textAr": "فني اكتشف حذورًا في تشغيله نفسه وأبلغ عنها. ما المعاملة المنهجية الصحيحة؟",
+      "options": [
+        "مساءلة عن التشغيل الرديء",
+        "احتفاء وثيق ودعم — لأن إخفاء الحذور يكلف أعطالًا مكلفة ومعاقبة الإبلاغ تقتل القناة",
+        "تجاهل البلاغ لأنه داخلي",
+        "معاقبة بخصم"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "معاقبة الإبلاغ تقتل قناة الحذور وتُخفي المشاكل حتى تفشل — والاحتفاء بالاكتشاف المبكر هو ما يبني المنظومة ويقلّل الأعطال الكارثية.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q07",
+      "moduleSlug": "reliability-culture-and-defect-elimination",
+      "difficulty": "hard",
+      "textAr": "لماذا يُعد تحليل السبب الجذري شرطًا في منهجية Defect Elimination؟",
+      "options": [
+        "لأنه يزيد عدد التقارير",
+        "لأن الإصلاح المسكن يعيد الحذور ويكلف أعطالًا متكررة — والجذر يمنع التكرار",
+        "لأنه شرط إداري فقط",
+        "لأنه يخفض عدد الأعمال"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الإصلاح المسكن يعيد الحذور بنفس السبب فيتكرر العطل بتكلفة مضاعفة — والتحليل الجذري يحوّل الحذور إلى درس منهجي يمنع التكرار في كل الأسطول.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q08",
+      "moduleSlug": "reliability-culture-and-defect-elimination",
+      "difficulty": "exam",
+      "textAr": "أصلان: A بإصلاح 200 ألف وتوقف إنتاج 1.8 مليون، وB بإصلاح 600 ألف وتوقف 0.9 مليون. أيهما الباد أكتور الأشد؟",
+      "options": [
+        "B لأن إصلاحه أعلى",
+        "A لأن التكلفة المجمعة 2.0 مليون مقابل 1.5 مليون — رغم أن إصلاحه أرخص",
+        "كلاهما بالدرجة نفسها",
+        "لا يُحدد دون عمر الأصلين"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الترتيب بالتكلفة المجمعة الكلية — الإصلاح + الإنتاج المفقود — لا بالإصلاح وحده: مضخة صغيرة بإصلاح رخيص وتوقف مكلف قد تسبق مضخة كبيرة بإصلاح غالي بلا توقف.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q09",
+      "moduleSlug": "reliability-culture-and-defect-elimination",
+      "difficulty": "exam",
+      "textAr": "ما مجموع مكونات تكلفة الفشل التي تُعرض للإدارة العليا؟",
+      "options": [
+        "تكلفة الإصلاح فقط",
+        "الإصلاح + الإنتاج المفقود + العمل الإضافي + الشحن المستعجل + الأثر على الجودة والسلامة",
+        "المواد والعمالة",
+        "الغرامات فقط"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "تكلفة الفشل تُقاس بالتركيبة الكاملة — والنقطة الحاسمة أن الإنتاج المفقود غالبًا يفوق تكلفة الإصلاح، وهو ما يحوّل قائمة الباد أكتورز إلى درجة أعمال مالية.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q10",
+      "moduleSlug": "reliability-culture-and-defect-elimination",
+      "difficulty": "hard",
+      "textAr": "لماذا يُبنى ترتيب الباد أكتورز بـ Pareto على البيانات المجمعة لا بالانطباع؟",
+      "options": [
+        "لأن Pareto أداة عرض",
+        "لأن الانطباع يركز على الأصول الضجيجية أو الكبيرة، والبيانات تُظهر أين تتركز الخسارة الفعلية",
+        "لأن الانطباع دائمًا صحيح",
+        "لأن البيانات أسرع"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الانطباع يُغري بالأصول الضجيجية أو الكبيرة ظاهريًا، بينما البيانات المجمعة تُظهر أين تتركز الخسارة الحقيقية — غالبًا في أقلية غير متوقعة — وهذه قائمة معالجة مرتبة بعائد.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q11",
+      "moduleSlug": "reliability-culture-and-defect-elimination",
+      "difficulty": "exam",
+      "textAr": "ما الخطوة التالية الصحيحة بعد تحديد قائمة الباد أكتورز؟",
+      "options": [
+        "زيادة ميزانية الصيانة للجميع",
+        "خطة معالجة لكل باد أكتور: تحليل جذري، استراتيجية صيانة، أو قرار استبدال — مرتبة بعائد",
+        "استبدال كل الأصول",
+        "تغيير الموردين"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "القائمة ليست تقريرًا بل خطة معالجة مرتبة: لكل باد أكتور مسار — تحليل جذري، إعادة تقييم استراتيجية، أو قرار استبدال — بترتيب عائد معلن.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q12",
+      "moduleSlug": "condition-management-financial",
+      "difficulty": "foundation",
+      "textAr": "ما الخطوة الأولى الصحيحة في بناء برنامج إدارة حالة وفق منهجية Uptime Elements؟",
+      "options": [
+        "شراء أدوات مراقبة حديثة",
+        "ترشيح الأصول بالحرجية وتحديد أين تتركز العواقب قبل الأجهزة",
+        "تدريب فريق كبير",
+        "إصدار تقرير شهري"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الترشيح بالحرجية يسبق الأجهزة ويحدد نطاق البرنامج — شراء الأدوات قبل الأهداف يستهلك الجهد في أصول منخفضة الأثر.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q13",
+      "moduleSlug": "condition-management-financial",
+      "difficulty": "exam",
+      "textAr": "ما الذي يُقاس به نجاح برنامج إدارة الحالة؟",
+      "options": [
+        "عدد الأجهزة المشتراة",
+        "عدد القراءات الشهرية",
+        "أعمال مخططة ناتجة عنه، أعطال ممنوعة، وفر موثق مقابل التكلفة",
+        "عدد الفنيين المدربين"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "البرنامج استثمار بعائد: يُقاس بأعمال مخططة أنتجها، وأعطال ممنوعة قبل وقوعها، ووفر موثق مقابل تكلفته — لا بعدد الأجهزة ولا القراءات.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q14",
+      "moduleSlug": "condition-management-financial",
+      "difficulty": "exam",
+      "textAr": "لماذا لا يكفي برنامج واحد لكل أنماط الفشل؟",
+      "options": [
+        "لأنه مكلف جدًا",
+        "لأن كل نمط فشل له تقنية رصد أنسب — الاهتزاز للمعدات الدوارة والحرارة للوحات والزيت للمسارات المبردة",
+        "لأن الأجهزة محدودة",
+        "لأن الفنيين قليلون"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "أنماط الفشل تُكتشف بتقنيات مختلفة: برنامج واحد لا يغطيها كلها — والربط الصحيح بين النمط والتقنية هو جودة البرنامج الحقيقية.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q15",
+      "moduleSlug": "condition-management-financial",
+      "difficulty": "hard",
+      "textAr": "برنامج بإجهاد سنوي 400 ألف وخفض التوقف غير المخطط 90 ساعة بقيمة ساعة 20 ألفًا. ما قراءة العائد؟",
+      "options": [
+        "خسارة — العائد أقل من التكلفة",
+        "عائد يتجاوز 4 أضعاف التكلفة — برنامج يستحق التوسعة",
+        "عائد متوازن بالضبط",
+        "لا يمكن الحكم"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الوفر = 90 × 20,000 = 1.8 مليون مقابل 400 ألف تكلفة — عائد يتجاوز 4 أضعاف، إضافة إلى قيمة الأعطال الممنوعة — وهذا ما يبرر توسعة البرنامج.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q16",
+      "moduleSlug": "condition-management-financial",
+      "difficulty": "foundation",
+      "textAr": "ما التعريف الصحيح لقيمة استبدال الأصول RAV؟",
+      "options": [
+        "القيمة الدفترية المحاسبية",
+        "التكلفة الكاملة اليوم لاستبدال الأصول الإنتاجية بأصول جديدة شاملة التركيب",
+        "سعر بيع الأصول المستعملة",
+        "رسوم الإهلاك المتراكمة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "RAV تقيّم اليوم بأسعار السوق الحالية شاملة التركيب والتكليف — والقيمة الدفترية تعتمد الإهلاك وتاريخ الشراء فتفسد المؤشرات المقارنة.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q17",
+      "moduleSlug": "condition-management-financial",
+      "difficulty": "exam",
+      "textAr": "مصنع بتكلفة صيانة سنوية 8 ملايين وRAV = 320 مليون. ما نسبة التكلفة إلى RAV؟",
+      "options": [
+        "نحو 1.5%",
+        "نحو 2.5%",
+        "نحو 4%",
+        "نحو 40%"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "النسبة = 8 ÷ 320 × 100 = 2.5% — داخل النطاق المرجعي العام 2%–3%، وتُقرأ مع مؤشرات الاعتمادية لا منفردة.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q18",
+      "moduleSlug": "condition-management-financial",
+      "difficulty": "exam",
+      "textAr": "مبادرة بتكلفة 600 ألف ومنفعة سنوية صافية 400 ألف. ما فترة الاسترداد؟",
+      "options": [
+        "نحو سنة ونصف",
+        "نحو سنتين ونصف",
+        "نحو 6 أشهر",
+        "نحو 3 سنوات"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Payback = الاستثمار ÷ المنفعة السنوية = 600 ÷ 400 = 1.5 سنة — وسرعة الاسترداد أول أسئلة المالي في درجة الأعمال.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q19",
+      "moduleSlug": "condition-management-financial",
+      "difficulty": "hard",
+      "textAr": "لماذا لا تكفي نسبة التكلفة إلى RAV المنخفضة كدليل على تميز الصيانة؟",
+      "options": [
+        "لأن RAV تتغير سنويًا",
+        "لأنها قد تعكس صيانة مؤجلة تُظهر وفرًا اليوم وتكلفة أعطالًا غدًا — تُقرأ مع مؤشرات الاعتمادية معًا",
+        "لأن التكلفة معلنة دائمًا",
+        "لأن RAV تُحسب من الإهلاك"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "النسبة المنخفضة وحدها قد تعني تأجيلًا: خفض الإنفاق يخفي أعطالًا متراكمة — لهذا تُقرأ مع MTBF والإتاحة ونسبة الطوارئ معًا.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q20",
+      "moduleSlug": "governance-roadmap-people",
+      "difficulty": "exam",
+      "textAr": "أي مجموعة مؤشرات تُصنف مؤشرات قائدة Leading في لوحة الاعتمادية؟",
+      "options": [
+        "MTBF وتكلفة الصيانة وساعات التوقف",
+        "امتثال PM وامتثال الجدولة وجودة إغلاق الأوامر وساعات التدريب",
+        "عدد الأعطال الشهرية",
+        "قيمة RAV"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "القائدة تقيس السلوك اليومي الذي يمنع الأحداث — امتثال PM وجدولة وجودة إغلاق وتدريب — بينما MTBF والتكلفة وساعات التوقف متأخرة تُقاس بعد الوقوع.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q21",
+      "moduleSlug": "governance-roadmap-people",
+      "difficulty": "exam",
+      "textAr": "ما الإيقاع الصحيح لمراجعة لوحات الاعتمادية؟",
+      "options": [
+        "تقرير سنوي واحد",
+        "أسبوعي تشغيلي للقائدة، وشهري إداري للمتأخرة، وربع سنوي استراتيجي للأهداف",
+        "تقرير شهري للمتأخرة فقط",
+        "يومي لكل المؤشرات"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الإيقاع المزدوج: أسبوعي تشغيلي يُدار بالقائدة لتصحيح المستقبل، وشهري إداري للمتأخرة، وربع سنوي للأهداف والاستثمار.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q22",
+      "moduleSlug": "governance-roadmap-people",
+      "difficulty": "hard",
+      "textAr": "لماذا لا تكفي لوحة متأخرة Lagging وحدها للقيادة؟",
+      "options": [
+        "لأنها مكلفة",
+        "لأنها تقيس النتائج بعد وقوعها — فالقيادة تصحح بعد الضرر ولا تتحكم في الأسباب اليومية",
+        "لأنها غير مقروءة",
+        "لأن المتأخرة أرخص"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "المتأخرة تُقرأ بعد الضرر: MTBF وتكلفة الشهر الماضي نتيجة سلوك انتهى. القائدة هي المقبضة التي تُدار اليوم لتغيير المستقبل — واللوحة تجمع النوعين.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q23",
+      "moduleSlug": "governance-roadmap-people",
+      "difficulty": "exam",
+      "textAr": "ما الذي يُفرق الحوكمة الناضجة عن التقارير العادية؟",
+      "options": [
+        "عدد الصفحات",
+        "مالك لكل مؤشر وصيغة موثقة ومصدر بيانات وقرارات متابعة موثقة",
+        "جمال العرض",
+        "عدد الاجتماعات"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الحوكمة تُدار بالمساءلة: كل مؤشر له مالك وصيغة موثقة ومصدر بيانات، والاجتماع ينتهي بقرارات موثقة تُتابع — لا تقرير يُقرأ فقط.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q24",
+      "moduleSlug": "governance-roadmap-people",
+      "difficulty": "foundation",
+      "textAr": "أي مستوى يمثل المنشأة التي تعتمد الصيانة بعد الفشل بلا منهجية؟",
+      "options": [
+        "المستوى 1 تفاعلي ReActive",
+        "المستوى 3 استباقي ProActive",
+        "المستوى 4 موثوق Reliable",
+        "المستوى 5 رائد Excellence"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "المستوى 1 تفاعلي: صيانة بعد الفشل بلا منهجية ولا خط أساس — ومنه يبدأ النضج نحو المخطط ثم الاستباقي ثم الموثوق ثم الرائد.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q25",
+      "moduleSlug": "governance-roadmap-people",
+      "difficulty": "exam",
+      "textAr": "ما شرط الانتقال من مستوى نضج إلى الأعلى وفق التقييم المهني؟",
+      "options": [
+        "إعلان تنظيمي رسمي",
+        "أدلة موثقة على سمات المستوى الأعلى — سجلات واتجاهات وثقافة فعلية",
+        "زيادة الميزانية",
+        "شراء أدوات متقدمة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "النضج يُقيّم بأدلة موثقة — سجلات أعمال مخططة، اتجاه مؤشرات، ثقافة إبلاغ فعلية — لا بالإعلان التنظيمي ولا بالأدوات المشتراة.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q26",
+      "moduleSlug": "governance-roadmap-people",
+      "difficulty": "exam",
+      "textAr": "مصنع بمستوى 2 (وقائية وجدولة أساسية) بلا مراقبة حالة ولا ربط مالي. ما المرحلة الأولى الصحيحة في خريطة الطريق؟",
+      "options": [
+        "الاستثمار الفوري في أدوات مراقبة متقدمة",
+        "تثبيت الأساس: خط أساس وحوكمة لوحات وقناة حذور وثقافة إبلاغ",
+        "الانتقال المباشر للمستوى 4",
+        "استبدال الفريق"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "المرحلة الأولى تثبيت الأساس — الحوكمة والثقافة وخط الأساس — قبل أي استثمار فني متقدم: الاستثمار في منظومة ناقصة يعيد نفس النتائج.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q27",
+      "moduleSlug": "governance-roadmap-people",
+      "difficulty": "hard",
+      "textAr": "لماذا يُقاس تقدم خريطة الطريق بمستوى النضج المتحقق لا بعدد المشاريع المنفذة؟",
+      "options": [
+        "لأن المشاريع أقل أهمية",
+        "لأن عدد المشاريع مؤشر نشاط — والنضج يُقاس بأدلة تحقق المستوى لا بحجم الجهود",
+        "لأن المشاريع سريعة",
+        "لأن النضج يُعلن إداريًا"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "مشاريع كثيرة بلا تحقق نضج نشاط لا قيمة — والتقدم الحقيقي يُقاس بأدلة تحقق مستوى أعلى: سجلات واتجاهات وثقافة.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q28",
+      "moduleSlug": "governance-roadmap-people",
+      "difficulty": "exam",
+      "textAr": "ما العلاقة الجوهرية بين الاعتمادية والسلامة وفق Uptime Elements؟",
+      "options": [
+        "لا علاقة بينهما",
+        "الأعطال المفاجئة مولد تعرض خطرة — فالاعتمادية ضمانة سلامة في الوقت ذاته",
+        "السلامة تُدار من الصيانة فقط",
+        "الاعتمادية تُدار من السلامة فقط"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الأعطال المفاجئة تولد تدخلًا طارئًا تحت ضغط وإجراءات مختصرة — فالمنشآت التي تعالج حالة الأصول وضبط التدخلات يرتفع أداء السلامة والاعتمادية معًا.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q29",
+      "moduleSlug": "governance-roadmap-people",
+      "difficulty": "exam",
+      "textAr": "في نموذج الاعتمادية القائدة من المشغلين، ما الفحوصات التي تُنقل للتشغيل المدرب؟",
+      "options": [
+        "الإصلاحات التقنية الكبيرة",
+        "الفحص البصري اليومي والنظافة والتشحيم الأساسي وقراءة المؤشرات مع الإبلاغ",
+        "تحليل الاهتزاز المتقدم",
+        "معايرة الأجهزة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "النموذج ينقل الفحوصات الأولية البسيطة: بصري، نظافة، تشحيم أساسي، قراءة مؤشرات مع إبلاغ — والمعايرة والتحليل المتقدم والإصلاحات تبقى للصيانة المتخصصة.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    },
+    {
+      "id": "crl-q30",
+      "moduleSlug": "governance-roadmap-people",
+      "difficulty": "hard",
+      "textAr": "ما خطر توسيع دور المشغل إلى إصلاحات تقنية؟",
+      "options": [
+        "تسريع الصيانة",
+        "خلق مخاطر سلامة وأعطالًا — فالنموذج الناجح بحدود موثقة لما ينفذه المشغل",
+        "رفع تكلفة التشغيل",
+        "انخفاض الجودة فقط"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "توسيع الدور إلى إصلاحات تقنية يخلق مخاطر سلامة وأعطالًا — والنموذج ينجح بحدود واضحة موثقة: فحوصات أولية، إبلاغ عند الانحراف، وكل ما يتجاوزها للصيانة.",
+      "reference": "AMP CRL Body of Knowledge — Uptime Elements Framework"
+    }
+  ]
+}

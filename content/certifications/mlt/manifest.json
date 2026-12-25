@@ -1,0 +1,24 @@
+{
+  "slug": "mlt",
+  "code": "MLT",
+  "track": "reliability",
+  "titleAr": "شهادة MLT — فني تشحيم الآلات I/II (ICML)",
+  "titleEn": "MLT — Machinery Lubrication Technician I/II (ICML)",
+  "issuingBody": "ICML — International Council for Machinery Lubrication",
+  "badgeColor": "#EF4444",
+  "summaryAr": "مسار فني متكامل لتشحيم الآلات وفق ICML MLT I/II: من التزيت ومنحنى ستريبك ومعامل λ إلى اللزوجة وISO VG وVI والإضافات والشحوم وNLGI، ثم التحكم بالتلوث بISO 4406 وBeta Ratio وتحليل الزيت وتفسير المعادن البالية وممارسات التشحيم والتشخيص — بصيغ KaTeX وأمثلة محلولة.",
+  "summaryEn": "A complete machinery lubrication technician track per ICML MLT I/II: tribology and the Stribeck curve, viscosity and ISO VG grades with VI, additives and NLGI greases, ISO 4406 contamination control and Beta ratio filtration, oil analysis and wear-metal trends, and field lubrication practices — with KaTeX-ready math and solved examples.",
+  "targetAudienceAr": "فنيو ومشرفو التشحيم، وفرق الصيانة الميدانية، وكل من يستعد لشهادات ICML MLT I/II الراغبون في فهم علمي عميق لا حفظًا ميدانيًا.",
+  "examInfo": {
+    "questionsCount": 100,
+    "durationMin": 120,
+    "passScore": 70,
+    "formatAr": "امتحان محوسب أسئلة متعددة الخيارات وفق جسم معرفة ICML MLT"
+  },
+  "pricing": {
+    "displayPriceAr": "٤,٩٩٩ ج.م / 180 يوم",
+    "displayPriceEn": "EGP 4,999 / 180 days",
+    "productSlug": "CERTIFICATIONS"
+  },
+  "freePreviewLessons": 2
+}

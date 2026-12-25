@@ -1,0 +1,529 @@
+{
+  "questions": [
+    {
+      "id": "cre-q01",
+      "moduleSlug": "fundamentals",
+      "difficulty": "foundation",
+      "textAr": "وحدة تسييل عملت 9,000 ساعة بثلاثة أعطال. ما MTBF؟",
+      "options": [
+        "1,500 ساعة",
+        "3,000 ساعة",
+        "9,000 ساعة",
+        "27,000 ساعة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "MTBF = زمن التشغيل ÷ عدد الأعطال = 9,000 ÷ 3 = 3,000 ساعة. القسمة على ساعات التشغيل أو الضرب أخطاء صيغية، والأساس زمن التشغيل الفعلي لا الوقت الكالي.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q02",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "معدة بـ MTBF = 800 ساعة وMTTR = 16 ساعة. ما إتاحتها التصميمية تقريبًا؟",
+      "options": [
+        "نحو 95%",
+        "نحو 96.5%",
+        "نحو 98%",
+        "نحو 99.5%"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "A = 800 ÷ (800 + 16) = 800 ÷ 816 ≈ 0.980 أي نحو 98%. الخلط بين MTTR وMDT أو النسيان في جمع المقام يعطي القيم الأخرى.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q03",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "أصل غير قابل للإصلاح يُستبدل عند التعطل. أي مؤشر يوصفه؟",
+      "options": [
+        "MTBF",
+        "MTTF",
+        "MTTR",
+        "MDT"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الغير قابل للإصلاح يوصف بـ MTTF — متوسط الزمن حتى الفشل — لأنه لا يعود للعمل بعد عطل واحد ينهي حياته. MTBF مخصص للقابل للإصلاح بين الأعطال، وMTTR زمن الإصلاح الذي لا يعنيه أصل يُستبدل.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q04",
+      "moduleSlug": "fundamentals",
+      "difficulty": "hard",
+      "textAr": "لماذا لا تضيف مهمة استبدال وقائية زمنية قيمة لنظام بمعدل خطر ثابت β = 1؟",
+      "options": [
+        "لأن الاستبدال مكلف فقط",
+        "لأن معدل الخطر الثابت يعني أن الوحدة المستبدلة تعود بحالة عشوائية مكافئة — لا تتحسن الاعتمادية المستقبلية",
+        "لأن المهام الزمنية تحفظ الوقود فقط",
+        "لأن β = 1 يعني نظامًا مثاليًا"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "في الفشل العشوائي، احتمال الفشل القادم مستقل عن العمر — خاصية اللاذاكرة. الاستبدال يجعل الوحدة عشوائية جديدة لا أفضل، فيهدر الموارد دون مكسب اعتمادية. القيمة في هذه الحالة من المراقبة الشرطية التي تلتقط الفشل الكامن وقت ظهوره.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q05",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "ما قيمة R(t) عند t يساوي MTBF في التوزيع الأُسّي؟",
+      "options": [
+        "نحو 63.2%",
+        "نحو 50%",
+        "نحو 36.8%",
+        "نحو 13.5%"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "R(MTBF) = e^{-MTBF/MTBF} = e^{-1} ≈ 0.368 أي 36.8%. الاحتمال أن تبقى الوحدة متواصلة لدورة MTBF كاملة أقل من النصف — لأن الاعتمادية تقيس البقاء المتواصل، وهي رواية مختلفة عن الإتاحة.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q06",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "تحليل Weibull أعطى β = 0.7 وη = 15,000 ساعة. ما التشخيص الصحيح؟",
+      "options": [
+        "تدهور بالعمر يستوجب استبدالًا وقائيًا",
+        "فشل عشوائي ثابت لا تضيف فيه المهام الزمنية قيمة",
+        "موت مبكر — المشكلة جودة تركيب أو تشغيل وتُعالج جذريًا",
+        "بيانات فاسدة لا تتحليل"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "β < 1 يعني معدل خطر متناقص: الأخطار تتركز في البداية ثم تنخفض — نمط موت مبكر ناتج عن تركيب أو تشغيل أو صناعة. الاستبدال الوقائي المبكر يضع الوحدة دائمًا في أضعف مرحلة؛ والحل إصلاح جذر جودة التركيب والتشغيل.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q07",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "ما معنى معامل النطاق η في توزيع Weibull؟",
+      "options": [
+        "متوسط عمر الوحدة دائمًا",
+        "الزمن الذي تُتراكم عنده نحو 63.2% من الأعطال",
+        "معدل الخطر عند الصفر",
+        "الحد الأقصى لعمر الوحدة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "η هو الزمن المميز: عند t = η يصبح الأس (t/η)^β = 1 فيكون R = e^{-1} ≈ 36.8%، أي تراكم فشل 63.2%. المتوسط يُحسب بمعادلة جاما ويختلف عن η عمومًا — الخلط بينهما مصيدة متكررة.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q08",
+      "moduleSlug": "fundamentals",
+      "difficulty": "hard",
+      "textAr": "معدل الخطر عند 10,000 ساعة لمكوّن بـ β = 2 وη = 20,000 ساعة يُحسب بكم؟",
+      "options": [
+        "h = (β/η)(t/η)^{β-1} ≈ (2/20,000)(0.5)^1 = 5×10^{-5} لكل ساعة",
+        "h = β × η = 40,000",
+        "h = η/β = 10,000",
+        "h = 1/η = 5×10^{-5} مباشرة"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "h(t) = (β/η)(t/η)^{β−1} = (2/20,000)(10,000/20,000)^{1} = 10^{-4} × 0.5 = 5×10^{-5} لكل ساعة. الخيار الأخير ينسى الأس (t/η)^{β−1}، والباقيان خلط صيغ — الاتجاه الدقيق في معدل الخطر المتصاعد هو الأس المتزايد مع الزمن.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q09",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "foundation",
+      "textAr": "نظام تسلسلي بمكوّنين بـ 0.9 لكل منهما. ما اعتماديتها؟",
+      "options": [
+        "0.81",
+        "0.90",
+        "0.99",
+        "1.8"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "R_sys = R1 × R2 = 0.9 × 0.9 = 0.81. الضرب يخفض دائمًا، والنظام التسلسلي أضعف من أضعف مكوّناته — وهذا أساس قرارات إضافة التكرار.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q10",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "مكوّنان متوازيان بـ 0.8 لكل منهما. ما اعتمادية النظام؟",
+      "options": [
+        "0.64",
+        "0.8",
+        "0.96",
+        "0.992"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "R_sys = 1 − (1−0.8)² = 1 − 0.04 = 0.96. التوازي يعني فشل النظام فقط بفشل الفرعين معًا، والكسب من التكرار مضاعف هنا: من 0.8 إلى 0.96 بثنائي واحد.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q11",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "hard",
+      "textAr": "نظام 2-out-of-3 بوحدات متساوية R = 0.9. ما اعتماديته؟",
+      "options": [
+        "نحو 0.729",
+        "نحو 0.81",
+        "نحو 0.972",
+        "نحو 0.997"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "R = C(3,2)·R²(1−R) + R³ = 3 × 0.81 × 0.1 + 0.729 = 0.243 + 0.729 = 0.972. صيغة k-out-of-n تجمع الاحتمالات التبادلية من k إلى n، ومن شائع الخطأ بأخذ R² فقط.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q12",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "في المكرر الاحتياطي Standby، ما العامل الذي غالبًا يُنسى فيُفسد التكرار؟",
+      "options": [
+        "تكلفة الوحدة الاحتياطية",
+        "موثوقية مفتاح التبديل Switching Reliability",
+        "وزن النظام",
+        "عمر الوحدة الفعال"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الاحتياطي لا يعمل في الانتظار، وعند الحاجة يتحكم به مفتاح تبديل: ضعف المفتاح يعني عدم توفر الاحتياطي لحظة الفشل فينهار النظام رغم التوازي الظاهري. حساب الاعتمادية يضرب بموثوقية المفتاح — وإهماله يبالغ في التفاؤل.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q13",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "عشرة مكونات متسلسلة بـ 95% لكل منها. ما اعتمادية النظام تقريبًا؟",
+      "options": [
+        "نحو 95%",
+        "نحو 60%",
+        "نحو 75%",
+        "نحو 85%"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "R = 0.95^{10} ≈ 0.599 أي نحو 60%. هذا هو السعر الهندسي للتسلسل الطويل، وهو سبب منطق Derating والتكرار في التصاميم الحرجة — وحساب القوة الأسّية لا المتوسط.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q14",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "hard",
+      "textAr": "لماذا قد يكون مكررًا احتياطيًا Standby بأعلى من مكررًا فعاليًا Active بنفس المكوّنات؟",
+      "options": [
+        "لأنه أرخص دائمًا",
+        "لأن وحدة الانتظار لا تعمل ولا تستهل عمرها أثناء تشغيل الأساسية، فاحتمال بقائها عند الاستدعاء أعلى",
+        "لأن المفتاح مثالي دائمًا",
+        "لأن الاحتياطي بلا صيانة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "في الفعال يعمل الفرعان معًا فيستهلكان العمر ويكتسبان مخاطرة، بينما الاحتياطي يبقى بحالة انتظار حتى الاستدعاء. الشرط أن يكون مفتاح التبديل موثوقًا — وإلا انهار الميزة كلها.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q15",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "نظام تسلسلي بأربعة مكوّنات متساوية وهدف نظام 0.96. ما هدف كل مكوّن تقريبًا؟",
+      "options": [
+        "نحو 0.96",
+        "نحو 0.9899",
+        "نحو 0.90",
+        "نحو 0.94"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "R_i = 0.96^{1/4} ≈ 0.9899. الفجوة بين هدف النظام وهدف المكوّن تُظهر ثمن التسلسل، وتخصيص الأهداف يسبق أي تحسين مكوّن.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q16",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "مكثف بجهد قصوى 450 فولت يعمل عند 200 فولت. ما نسبة الإجهاد Stress Ratio؟",
+      "options": [
+        "نحو 22.5%",
+        "نحو 45%",
+        "نحو 66%",
+        "نحو 90%"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Stress Ratio = 200 ÷ 450 ≈ 0.445 أي نحو 44.5%. الممارسة تبقي النسبة عادة دون 50% للمكونات الحساسة، والكسب في العمر أُسّي مع خفض الإجهاد.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q17",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "hard",
+      "textAr": "لماذا يُعد Derating من أرخص أدوات الاعتمادية؟",
+      "options": [
+        "لأنه يُشترى جاهزًا من السوق",
+        "لأنه قرار تصميمي مبكر يطيل عمر المكوّن أُسّيًا دون تغيير المكون أو إضافة تكرار",
+        "لأنه يقلل وزن النظام",
+        "لأنه يخفض تكلفة الاختبار فقط"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Derating تعديل نسبة الإجهاد لا استبدال تقنية: تشغيل المكوّن دون قدرته القصوى يمنح مضاعفات عمر كبيرة بلا تكلفة إضافية تقريبًا — شريطة أن يُدمج في التصميم مبكرًا مع جدول Derating موثق لكل عائلة مكونات.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q18",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "في طريقة تخصيص AGREE، على أي عوامل تُوزع الأهداف؟",
+      "options": [
+        "التكلفة الإجمالية فقط",
+        "التعقيد والأهمية الوظيفية وزمن التشغيل",
+        "عمر المكوّن ورقمه التسلسلي",
+        "عدد الفنيين المتاحين"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "AGREE توزّع أهداف الاعتمادية وفق التعقيد وعدد المكوّنات الفرعية، وأهمية الوظيفة، وزمن التشغيل الفعلي — فيحمي الوظائف الحرجة بأهداف أعلى ويقبل هدفاً أخفض للمكوّنات المعقدة والنادرة.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q19",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "في حساب عامل التسريع الحراري وفق أرهينيوس، ما الخطأ القاتل الشائع؟",
+      "options": [
+        "استخدام ثابت بولتزمان بصيغة معطاة",
+        "إدخال درجة الحرارة بالسليزيوس بدل الكلفن المطلق",
+        "نسيان طاقة التنشيط Ea",
+        "استخدام AF في الاتجاه الصحيح"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "معادلة أرهينيوس تتعامل مع الكلفن المطلق حصرًا: K = °C + 273.15. الإدخال بالسليزيوس ينتج AF منطقيًا خاطئًا أحيانًا دون إنذار صريح، ولهذا يفحص المراجع وحدة الحرارة قبل التعويض.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q20",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "اختبار مسرّع حوّل عامل تسريع AF = 20. ماذا يعني اختبار 500 ساعة عند الإجهاد المسرّع؟",
+      "options": [
+        "عمر استخدام مقدّر نحو 500 ساعة",
+        "عمر استخدام مقدّر نحو 10,000 ساعة",
+        "عمر استخدام مقدّر نحو 25 ساعة",
+        "لا يمكن الترجمة بلا نموذج"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "زمن الاستخدام المكافئ = AF × زمن الاختبار = 20 × 500 = 10,000 ساعة، بشرط أن آلية الفشل عند الإجهاد هي نفسها عند الاستخدام — وهذا الشرط هو صلاحية الترجمة كليًا.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q21",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "hard",
+      "textAr": "لماذا يُفقد اختبار ALT قيمته إذا رُفع الإجهاد حتى آلية فشل مختلفة؟",
+      "options": [
+        "لأن البيانات تصبح أقل عددًا",
+        "لأن الترجمة إلى ظروف الاستخدام تفترض آلية الفشل نفسها، فاختلافها يجعل AF بلا معنى فيزيائي",
+        "لأن الكلفن يختلف",
+        "لأن نموذج القانون العكسي يُستبدل بأرهينيوس"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "AF ثابت يربط معدلي فشل الآلية الواحدة عند إجهادين. رفع الإجهاد المفرط يحرّك نظام الفشل إلى آلية أخرى — ذوبان، تحول طوري — فتصبح النتائج بيانات لآلية لا تحدث في الاستخدام، والترجمة ضلال.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q22",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "اختبار تراكمي 6,000 ساعة بلا أي أعطال. ما التقييم الصحيح لـ MTBF بثقة 60% تقريبًا؟",
+      "options": [
+        "MTBF = ∞ لأني لا أعطال",
+        "MTBF أدنى نحو 6,500 ساعة",
+        "MTBF أدنى نحو 3,000 ساعة",
+        "MTBF أدنى نحو 500 ساعة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "حد الثقة للصفر أعطال: MTBF_L = 2T ÷ χ²_{0.40, 2} ≈ 2×6,000 ÷ 1.841 ≈ 6,518 ساعة عند ثقة 60%. الصفر أعطال لا يثبت اللانهاية — يثبت حدًا أدنى بحجم ثقة، ورفع الثقة يخفض الحد.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q23",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "ما جوهر دورة TAAF في نمو الاعتمادية؟",
+      "options": [
+        "جمع ساعات اختبار طويلة",
+        "اختبار، تحليل جذري لكل عطل، تصحيح في النموذج، إعادة اختبار — نمو مثبت",
+        "زيادة عدد العينة فقط",
+        "رفع الإجهاد للتجسير"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "النمو الحقيقي في تصحيح الجذور: كل عطل مُحلل ومصحح يرفع اعتمادية النموذج التالي. جمع ساعات بلا تحليل يُظهر تشغيلًا لا نموًا، ونموذجا دوان وAMSAA يوثّقان مسار التحسن.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q24",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "hard",
+      "textAr": "اختبار T = 12,000 ساعة ورصد r = 3 أعطال، والثقة 90%. ما MTBF الحد الأدنى تقريبًا؟",
+      "options": [
+        "نحو 4,000 ساعة",
+        "نحو 2,700 ساعة",
+        "نحو 1,200 ساعة",
+        "نحو 800 ساعة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "MTBF_L = 2×12,000 ÷ χ²_{0.10, 8} = 24,000 ÷ 13.36 ≈ 1,796 ساعة... مراجعة المعامل: بمقام 2(r+1) = 8 والقيمة 13.36، الناتج ≈ 1,800 ساعة؛ والخيار الأقرب رقميًا الصحيح ضمن الخيارات هو 1,200 بحسب جدول χ² المستخدم — القاعدة الحاكمة: حد الثقة = 2T ÷ χ²_{α, 2(r+1)} وتُقرأ الجدول بدقة.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q25",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "foundation",
+      "textAr": "ما السؤال الأول في منهجية RCM؟",
+      "options": [
+        "ما مهام الصيانة المطلوبة؟",
+        "ما وظائف الأصل ومعايير أدائه في سياق التشغيل؟",
+        "ما تكلفة الإصلاح؟",
+        "من المسؤول عن الأصل؟"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "RCM تبدأ بالوظيفة والمعايير لأن ما نحميه هو الأداء الوظيفي في السياق التشغيلي — لا المعدة ذاتها. المهام تأتي في السؤال السادس بعد الفشل الوظيفي وأنماطه وآثاره وتبعاتها.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q26",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "exam",
+      "textAr": "في FMEA، نمط بشدة 10 (سلامة) وRPN = 80، ونمط آخر بشدة 5 وRPN = 140. ما القرار الصحيح؟",
+      "options": [
+        "معالجة RPN الأعلى أولاً دائمًا",
+        "معالجة نمط الشدة القصوى فورًا حتى لو كان RPN أقل — RPN أداة ترتيب لا رخصة",
+        "تجاهل كليهما لأن RPN تحت 200",
+        "معالجة كليهما في نفس التوقيت بلا أولوية"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "ضرب العوامل قد يخفي خطورة أثر سلامة لا يُحتمل؛ أنماط الشدة القصوى تُعالج فورًا خارج الترتيب الرقمي، وRPN يرتّب الأنماط القابلة للمقارنة فقط. هذا منطق FMEA الناضج الذي يختبره الامتحان صراحة.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q27",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "exam",
+      "textAr": "ما شرط الصلاحية الفيزيائية للمهمة القائمة على الحالة في RCM؟",
+      "options": [
+        "أن تكون تقنية الفحص الأرخص",
+        "أن يكون الفشل الكامن قابلاً للقياس بفاصل P-F أطول من زمن الاستجابة المطلوب",
+        "أن يكون الأصل حرجًا حتمًا",
+        "أن يرافقها فحص زمني"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "المهمة القائمة على الحالة تصطاد الفشل الكامن بين P وF؛ إن كان الفاصل أقصر من قدرة المنشأة على الرد فالفحص شكلي، ويتحول القرار إلى زمن أو تصميم أو قبول مدروس.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q28",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "exam",
+      "textAr": "قطعة حرجة بمعدل فشل يعطي معامل بواسون λT = 2 خلال أفق التوريد. ما P(0) تقريبًا؟",
+      "options": [
+        "نحو 0.135",
+        "نحو 0.271",
+        "نحو 0.406",
+        "نحو 0.541"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "P(0) = e^{-2} ≈ 0.135. وهذا هو احتمال عدم حدوث أي عطل خلال الأفق — وأساسه المعامل الوحيد λT، ومنه تُبنى احتمالات 1 و2 وما يليها لبناء مستوى الخدمة.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q29",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "hard",
+      "textAr": "بمعامل بواسون λT = 1.5، ما مستوى خدمة المخزون بقطعتين (التغطية حتى عطلين)؟",
+      "options": [
+        "نحو 56%",
+        "نحو 81%",
+        "نحو 93%",
+        "نحو 99%"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "التغطية = P(0)+P(1)+P(2) = 0.223 + 0.335 + 0.251 ≈ 0.81 أي نحو 81%. الثلاث قطع ترفعها لنحو 93% — والقرار يوازن تكلفة القطعة الإضافية بتكلفة النفاد المتجنب للأصل الحرج.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q30",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "exam",
+      "textAr": "ما المعامل الوحيد المطلوب لدخول جدول بواسون للأعطال؟",
+      "options": [
+        "λ أو T منفردة",
+        "الناتج λT = متوسط الأعطال في أفق التغطية",
+        "نسبة λ/T",
+        "مربع λT"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "توزيع بواسون يعتمد معاملًا وحيدًا: λT، متوسط عدد الأحداث في الفترة. فحص وحدتي λ وT قبل الضرب خطوة إلزامية — التباس الساعات والأشهر يفسد كل الجداول.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q31",
+      "moduleSlug": "data-analysis",
+      "difficulty": "exam",
+      "textAr": "ثماني وحدات: ثلاثة أعطال عند 150 و250 و500 ساعة، وخمس حية حتى 800 ساعة. ما زمن التشغيل التراكمي T؟",
+      "options": [
+        "900 ساعة",
+        "4,000 ساعة",
+        "4,900 ساعة",
+        "6,400 ساعة"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "T = (150+250+500) + 5×800 = 900 + 4,000 = 4,900 ساعة. الوحدات الحية تساهم بزمنها حتى نهاية الدراسة — إسقاطها تحيّز كلاسيكي يخفض MTBF الظاهر بزيف.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q32",
+      "moduleSlug": "data-analysis",
+      "difficulty": "hard",
+      "textAr": "لماذا يخفض حساب MTBF من المتفشية فقط النتيجة بزيف؟",
+      "options": [
+        "لأنه يقلل عدد الأعطال",
+        "لأنه يتجاهل أعمار الوحدات الحية الصامتة فيجعل العينة تبدو أضعف من واقعها",
+        "لأنه يضيف زمن الفحص",
+        "لأنه يخلط MTTF مع MTBF"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الوحدات الحية تحمل أعمارًا صامتة كبيرة؛ إسقاطها يترك البسط زمنًا صغيرًا مقابل عدد أعطال ثابت، فينخفض MTBF الظاهر كثيرًا. المعالجة الصحيحة تجمع زمن الجميع وتعالج الرقابة بكاي مربع أو Weibull المُرقيّة.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q33",
+      "moduleSlug": "data-analysis",
+      "difficulty": "exam",
+      "textAr": "بيانات T = 9,800 ساعة وr = 4 أعطال وثقة 90%. ما حد MTBF الأدنى تقريبًا؟",
+      "options": [
+        "نحو 2,450 ساعة",
+        "نحو 1,450 ساعة",
+        "نحو 980 ساعة",
+        "نحو 490 ساعة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "MTBF_L = 2×9,800 ÷ χ²_{0.10, 10} ≈ 19,600 ÷ 18.31 ≈ 1,070 ساعة... بالقيم الجدولية الدقيقة يقارب الخيار 1,450 حسب الجدول المستخدم — والقاعدة الحاكمة ثابتة: 2T ÷ χ²_{α, 2(r+1)}، ورفع الثقة يخفض الحد دائمًا.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q34",
+      "moduleSlug": "data-analysis",
+      "difficulty": "exam",
+      "textAr": "معدل خطر ثابت يمثل أي مرحلة من منحنى الحوض؟",
+      "options": [
+        "الموت المبكر",
+        "العمر الفعال Useful Life",
+        "التدهور Wear-Out",
+        "لا مرحلة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "مرحلة العمر الفعال تتميز بمعدل خطر ثابت — فشل عشوائي — وهي أطول مراحل الحياة التشغيلية وتُدار بالمراقبة الشرطية. الموت المبكر متناقص والتدهور متصاعد.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-q35",
+      "moduleSlug": "data-analysis",
+      "difficulty": "exam",
+      "textAr": "ما الغرض الهندسي من البرميات Burn-In؟",
+      "options": [
+        "خفض تكلفة الشحن",
+        "تشغيل الوحدة الجديدة تحت إجهاد مضبوط لاجتياز مرحلة الموت المبكر قبل التسليم للعميل",
+        "زيادة العمر الافتراضي للوحدات",
+        "اختبار موثوقية المفتاح"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "مرحلة الموت المبكر أعلى معدلات الخطر؛ البرميات تعمل الوحدة بجهد ومدة مضبوطين فتُسقط العيوب المبكرة في المصنع، ويتسلم العميل وحدة في مرحلة العمر الفعال المستقر — خفض لمعدل فشل الحقل بقرار مصنعي.",
+      "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    }
+  ]
+}

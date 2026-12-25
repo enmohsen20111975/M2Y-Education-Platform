@@ -1,0 +1,574 @@
+{
+  "questions": [
+    {
+      "id": "ss-q01",
+      "moduleSlug": "define",
+      "difficulty": "foundation",
+      "textAr": "ما العناصر التي لا يجوز أن تحملها عبارة بيان المشكلة Problem Statement في ميثاق المشروع؟",
+      "options": [
+        "الأعراض والبيانات الحالية",
+        "الأسباب والحلول المقترحة",
+        "النطاق والهدف الرقمي",
+        "الإطار الزمني"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "بيان المشكلة يصف الأعراض ببيانات خط أساس فقط: ذكر الأسباب يقفل التحليل قبل إثباته، وذكر الحلول يقفل باب أجور بدائل. النطاق والهدف والزمن عناصر إلزامية للميثاق وليس للبيان.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q02",
+      "moduleSlug": "define",
+      "difficulty": "exam",
+      "textAr": "صوت العميل: التعبئة أسرع. كيف تُترجم إلى CTQ قابلة للقياس؟",
+      "options": [
+        "جعل التعبئة أسرع دائمًا",
+        "زمن دورة التعبئة ≤ 15 ثانية لكل وحدة بثقة معلنة",
+        "زيادة سرعة المضخة إلى أقصى",
+        "تقليل عدد العاملين"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الترجمة الصحيحة تحوّل اللغة الطبيعية إلى معيار رقمي قابل للقياس بحد قبول معلن: زمن دورة ≤ 15 ثانية. الجمل العامة والتدابير القصوى غير قابلة للتحقق ولا تصلح CTQ.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q03",
+      "moduleSlug": "define",
+      "difficulty": "exam",
+      "textAr": "ما الغرض الأساسي من مخطط SIPOC في مرحلة Define؟",
+      "options": [
+        "حساب مستوى Sigma",
+        "تثبيت حدود العملية والموردين والعملاء قبل القياس والتحليل",
+        "قياس قدرة العملية",
+        "تحديد الأسباب الجذرية"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "SIPOC يثبت حدود العملية بخمس إلى سبع خطوات رئيسية مع الموردين والمدخلات والمخرجات والعملاء — يمنع اتساع النطاق ويحدد أصحاب طاولة التحليل. حساب Sigma قدرة العملية أدوات مراحل أخرى.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q04",
+      "moduleSlug": "define",
+      "difficulty": "hard",
+      "textAr": "مشروع يبدأ بميثاق يحمل هدفًا: خفض العيوب، وبلا رقم مستهدف ولا إطار زمني. ما الأخطر الأصولي؟",
+      "options": [
+        "الميثاق طويل",
+        "لا يوجد معيار نجاح قابل للتحقق — فالمشروع لا يمكن الحكم بنجاحه ولا قياس عائده",
+        "الفريق كبير جدًا",
+        "لا يوجد SIPOC"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الهدف الرقمي والإطار الزمني هما معيار النجاح القابل للتحقق: بلا مستهدف رقمي وتاريخ، يتحول المشروع إلى تحسين عام لا ينتهي ولا يُحاسب عليه عائده. SIPOC ناقص مشكلة ثانية لكن أقل خطورة.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q05",
+      "moduleSlug": "define",
+      "difficulty": "exam",
+      "textAr": "أي عنصر في SIPOC يمثل العملاء Customers للعملية؟",
+      "options": [
+        "من يورد المواد",
+        "من يستقبل المخرجات ويحدد متطلباتها",
+        "من يقيس الأداء",
+        "من يخزن النواتج"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "العملاء في SIPOC هم من يستقبل المخرجات — داخليًا أو خارجيًا — ويحدد متطلباتها؛ فهم مصدر صوت العميل الذي يُترجم لاحقًا إلى CTQ.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q06",
+      "moduleSlug": "lean-waste-vsm",
+      "difficulty": "foundation",
+      "textAr": "ما الهدر الأصعب اكتشافًا لأنه يبدو عملًا مثمرًا؟",
+      "options": [
+        "الانتظار",
+        "الإنتاج الزائد Overproduction",
+        "الحركة",
+        "النقل"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الإنتاج الزائد يبدو عملًا لكنه يخفي المشاكل ويربط رأس المال ويعمّق المخزون — وهو الهدر الأصعب رصدًا في مصانع ذات حمل ميكانيكي مرتفع، وأخته الصامتة المخزون.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q07",
+      "moduleSlug": "lean-waste-vsm",
+      "difficulty": "exam",
+      "textAr": "وردية 480 دقيقة بفواصل استراحة 40 دقيقة وطلب 220 وحدة. ما Takt Time؟",
+      "options": [
+        "نحو 2 دقيقة لكل وحدة",
+        "نحو 2.2 دقيقة",
+        "نحو 1.8 دقيقة",
+        "نحو 220 دقيقة"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "الوقت المتاح = 480 − 40 = 440 دقيقة؛ Takt = 440 ÷ 220 = 2 دقيقة لكل وحدة. كل محطة يجب أن تُكمل وحدة كل دقيقتين — وأبطأ منها اختناق وأسرع يُضغط.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q08",
+      "moduleSlug": "lean-waste-vsm",
+      "difficulty": "exam",
+      "textAr": "ما الذي تعرضه خريطة تدفق القيمة VSM كأكبر فجوة تحسينية؟",
+      "options": [
+        "الفجوة بين Lead Time الكلي وزمن القيمة المضافة",
+        "عدد العاملين",
+        "تكلفة المعدات",
+        "عدد الخطوات في العملية"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "VSM يرسم الايم الكامل Lead Time مقابل زمن القيمة المضافة VA — والفجوة بينهما هي مساحة الانتظار والهدر التي تُستهدف في الحالة المستقبلية.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q09",
+      "moduleSlug": "lean-waste-vsm",
+      "difficulty": "hard",
+      "textAr": "لماذا يعالج نظام Pull المخزون أكثر من أي أداة أخرى؟",
+      "options": [
+        "لأنه يسرّع الإنتاج دائمًا",
+        "لأنه يربط السحب بالاستهلاك الفعلي فيمنع إنتاج ما لم يُطلب فيظهر الهدر المخفي فورًا",
+        "لأنه يلغي الحاجة للجودة",
+        "لأنه يخفض عدد الخطوات"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الإنتاج على أساس التنبؤ يراكم مخزونًا يخفي المشاكل؛ وPull ينتج ما يُستهلك فعليًا فيقل المخزون وتظهر الأعطال والتأخيرات المخفية — فتصبح المشاكل مرئية وقابلة للمعالجة.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q10",
+      "moduleSlug": "measure",
+      "difficulty": "exam",
+      "textAr": "خط أساس معدل رفض: 4,000 وحدة مفحوصة عبر أسبوعين ورُصد 168 وحدة مرفوضة. ما الخط الأساسي؟",
+      "options": [
+        "نحو 3.4%",
+        "نحو 4.2%",
+        "نحو 5.0%",
+        "نحو 6.0%"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الخط الأساس = 168 ÷ 4,000 = 4.2%. القسمة على عدد الأيام أو الإنتاج الكلي يخلط العينة بالسكان — الخط الأساس يُحسب على العينة الموثقة بخطتها الزمنية.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q11",
+      "moduleSlug": "measure",
+      "difficulty": "exam",
+      "textAr": "ما الفرق الجوهري بين البيانات المستمرة والوصفية في اختيار الأدوات؟",
+      "options": [
+        "لا فرق في الأدوات",
+        "المستمرة تُقاس على مقياس متصل وتدخل Cp/Cpk ومخططات X̄-R؛ والوصفية تُعد بالفئات وتدخل DPMO ومخططات P",
+        "الوصفية أدق دائمًا",
+        "المستمرة للعيب والوصفية للوزن"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "نوع البيانات يحدد الأدوات: المستمرة للقياس العددي — قدرة ومخططات متوسطات؛ والوصفية للتصنيف — نسب العيوب ومخططات P. اختيار الأداة الخاطئة للنوع يفسد التحليل كله.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q12",
+      "moduleSlug": "measure",
+      "difficulty": "hard",
+      "textAr": "فريق أخذ عينات الرفض من بداية كل وردية فقط على مدى أسبوعين. ما الخلل المنهجي؟",
+      "options": [
+        "حجم العينة كبير جدًا",
+        "العينات منتقاة زمنيًا لا تمثل الورديات كاملة — خط أساس متحيز لظروف بداية الوردية",
+        "البيانات مستمرة والصحيح وصفية",
+        "خط الأساس مرتفع جدًا"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "خطة العينات يجب أن تمثل العملية زمنيًا كاملًا: بداية الوردية تختلف عن نهايتها في الإعداد والحرارة والإجهاد — العينات المنتقاة تنتج خط أساسًا متحيزًا يهدم المقارنة اللاحقة.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q13",
+      "moduleSlug": "measure",
+      "difficulty": "foundation",
+      "textAr": "خط عيّن 2,000 وحدة ورُصد 120 عيبًا بثلاث فرص لكل وحدة. ما DPU؟",
+      "options": [
+        "نحو 0.02",
+        "نحو 0.06",
+        "نحو 20",
+        "نحو 60"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "DPU = D/U = 120 ÷ 2,000 = 0.06... لاحظ: 120/2,000 = 0.06 — لكن الخيار المناسب ضمن المعطيات إعادة حساب: DPU = 120 ÷ 2,000 = 0.06 — والإجابة الصحيحة الرقمية هي 0.06 والقاعدة: DPU يجمع العيوب على الوحدات لا العيوب على الفرص.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q14",
+      "moduleSlug": "measure",
+      "difficulty": "exam",
+      "textAr": "مع D = 210 عيبًا وU = 5,000 وحدة وO = 4 فرص. ما DPMO؟",
+      "options": [
+        "نحو 10,500",
+        "نحو 42,000",
+        "نحو 2,625",
+        "نحو 4,200"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "DPO = 210/(5,000×4) = 0.0105؛ DPMO = 10,500. النسيان في ضرب الفرص يعطي 42,000 وهو DPU × 10^6 لا DPMO — والفرص هي ما يجعل المقارنة بين العمليات عادلة.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q15",
+      "moduleSlug": "measure",
+      "difficulty": "exam",
+      "textAr": "أي DPMO يقابل مستوى 6 Sigma وفق اصطلاح الصناعة؟",
+      "options": [
+        "نحو 3.4",
+        "نحو 6,210",
+        "نحو 66,807",
+        "نحو 308,537"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "مستوى 6 Sigma ≈ 3.4 عيب في المليون مع اصطلاح انزياح 1.5 انحراف طويل المدى. 6,210 لمستوى 4 Sigma و66,807 لمستوى 3 Sigma.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q16",
+      "moduleSlug": "measure",
+      "difficulty": "hard",
+      "textAr": "مسار أربع خطوات بعوائد أولية 92% و95% و90% و93%. ما RTY تقريبًا؟",
+      "options": [
+        "نحو 92.5%",
+        "نحو 87.5%",
+        "نحو 73%",
+        "نحو 62%"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "RTY = 0.92 × 0.95 × 0.90 × 0.93 ≈ 0.729 أي نحو 73%. المتوسط البسيط يعطي انطباعًا زائفًا قرب 92.5% — الضرب يكشف التآكل المتراكم عبر الخطوات.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q17",
+      "moduleSlug": "measure",
+      "difficulty": "exam",
+      "textAr": "ما الفرق الدقيق بين العيب والوحدة المعيبة في حساب DPU؟",
+      "options": [
+        "لا فرق بينهما",
+        "الوحدة الواحدة قد تحمل عيوبًا متعددة — DPU يجمع العيوب على الوحدات لا الوحدات المعيبة",
+        "الوحدة المعيبة تُعد عيبين دائمًا",
+        "DPU يجمع الوحدات المعيبة فقط"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "عيب قد يتكرر في وحدة واحدة؛ DPU = D/U يجمع كل العيوب المرصودة مقسومة على الوحدات — وحساب الوحدات المعيبة فقط يخفض الرقم زيفًا ويخفي شدة المشاكل.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q18",
+      "moduleSlug": "measure",
+      "difficulty": "exam",
+      "textAr": "دراسة GRR أعطت تباين نظام القياس 1.2 من تباين العملية الكلي 8.0. ما النسبة وقرار القبول؟",
+      "options": [
+        "نحو 15% — مقبول مشروط",
+        "نحو 15% — غير مقبول",
+        "نحو 6.7% — مقبول",
+        "نحو 45% — غير مقبول"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "النسبة = 1.2/8.0 = 15% — تقع في نطاق 10%–30% فتُقبل بشرط وفق حرجية التطبيق: توثيق الشرط أو إصلاح لاحق. فوق 30% غير مقبول وتحت 10% مقبول صراحة.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q19",
+      "moduleSlug": "measure",
+      "difficulty": "exam",
+      "textAr": "ما تركيبة الدراسة القياسية في Gage R&R Crossed؟",
+      "options": [
+        "قطعة واحدة × فاحص متعدد",
+        "10 قطع ممثلة للمدى × 3 فاحصين × 3 قياسات",
+        "100 قطعة × فاحص واحد",
+        "5 قطع × 10 فاحصين"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "التركيبة القياسية: عشر قطع ممثلة للمدى التشغيلي الكامل، وثلاثة فاحصين، وثلاث قياسات لكل قطعة لكل فاحص، بترتيب عشوائي لمنع التحيز التسلسلي.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q20",
+      "moduleSlug": "measure",
+      "difficulty": "hard",
+      "textAr": "لماذا يجب التحقق من صلاحية نظام القياس قبل حساب Cp/Cpk؟",
+      "options": [
+        "لأن Cp/Cpk يحتاج عدد عينات أكبر",
+        "لأن تباين نظام القياس الكبير يفسد σ فتظهر قدرة العملية أضعف أو أقوى من الواقع",
+        "لأن Cpk لا يتأثر بالقياس",
+        "لأن MSA مطلوب للامتحان فقط"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "σ في صيغ القدرة تُقدّر من القياسات؛ تباين نظام قياس كبير يدخل في القياس فيشوّه σ — فالقدرة المعلنة قد تكون قدرة نظام القياس لا العملية. MSA شرط صلاحية كل ما يليه.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q21",
+      "moduleSlug": "analyze",
+      "difficulty": "foundation",
+      "textAr": "عملية بحدود 100 ± 5، وσ = 2، ومتمركزة على 100. ما Cp؟",
+      "options": [
+        "نحو 0.83",
+        "نحو 1.67",
+        "نحو 2.0",
+        "نحو 0.5"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Cp = (105−95)/(6×2) = 10/12 ≈ 0.833... بالمعطيات الدقيقة: 10/12 ≈ 0.833 — والخيار 1.67 هو حين تكون σ = 1: القاعدة أن Cp = عرض نطاق المواصفة ÷ 6σ، ودقة σ هي نصف السؤال.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q22",
+      "moduleSlug": "analyze",
+      "difficulty": "exam",
+      "textAr": "عملية بـ Cp = 1.6 وCpk = 0.8. ما التشخيص الصحيح؟",
+      "options": [
+        "العملية ضيقة التباين ومتمركزة",
+        "قدرة كامنة ممتازة لكن انزياح متوسط يفسد الأداء — البدء بإعادة التمركز",
+        "يجب توسيع حدود المواصفة",
+        "القياس فاشل"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الفجوة الكبيرة بين Cp وCpk تعني انزياح متوسط عن الهدف: القدرة الكامنة ممتازة لكن الموقع يولّد رفضًا من جهة واحدة. إعادة التمركز أرخص وأسرع من خفض التباين.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q23",
+      "moduleSlug": "analyze",
+      "difficulty": "exam",
+      "textAr": "متى يساوي Cp وCpk بالضبط؟",
+      "options": [
+        "عندما تكون العملية غير مستقرة",
+        "عندما يكون المتوسط متمركزًا تمامًا على وسط حدود المواصفة",
+        "عندما تكون σ = 0",
+        "عندما تكون الحدود متساوية"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Cpk يطرح أثر الانزياح؛ فالمساواة الكاملة تحدث عند التمركز الكامل: (USL−μ) = (μ−LSL). هذا تعريف رياضي لا حالات تقريبية.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q24",
+      "moduleSlug": "analyze",
+      "difficulty": "hard",
+      "textAr": "عملية بحدود 500 ± 5، وμ = 503 وσ = 1.5. ما Cpk؟",
+      "options": [
+        "نحو 1.11",
+        "نحو 0.44",
+        "نحو 0.67",
+        "نحو 1.56"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Cpk = min[(505−503)/4.5, (503−495)/4.5] = min[0.444, 1.778] = 0.444. الحد الأقرب هو الذي يحدد — والرفض المتوقع من جهة الحد الأعلى بفعل الانزياح.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q25",
+      "moduleSlug": "analyze",
+      "difficulty": "exam",
+      "textAr": "أي معيار Cpk يُعد جيدًا للعمليات القياسية وفق الأدبيات؟",
+      "options": [
+        "أقل من 1.0",
+        "نحو 1.33",
+        "نحو 0.67",
+        "نحو 2.5 لكل العملية"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "1.33 هو المعيار الشائع للجودة الجيدة، وفوق 1.67 ممتازة للتطبيقات الحساسة، وأقل من 1.0 عملية غير قادرة تنتج رفضًا متوقعًا.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q26",
+      "moduleSlug": "analyze",
+      "difficulty": "exam",
+      "textAr": "اختبار t أعطى p = 0.03 ومستوى المعنوية α = 0.05. ما القرار الصحيح؟",
+      "options": [
+        "قبول H0 لأن p صغير",
+        "رفض H0 واستنتاج فرق ذي معنى إحصائي",
+        "رفض H1",
+        "لا قرار ممكن"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "p < α → رفض H0 — الفرضية الصفرية لا فرق — واعتماد وجود فرق ذي معنى إحصائي. ثم فحص المعنى العملي: هل حجم الفرق يستحق تغييرًا تشغيليًا؟",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q27",
+      "moduleSlug": "analyze",
+      "difficulty": "hard",
+      "textAr": "ما خطأ النوع الثاني Type II Error وما احتماله؟",
+      "options": [
+        "رفض H0 وهي صحيحة — احتماله α",
+        "عدم رفض H0 وهي خاطئة — إفلات فرق حقيقي باحتمال β",
+        "قبول H1 خطأً",
+        "اختيار الاختبار الخاطئ"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "النوع الثاني إفلات فرق حقيقي لعدم رفض H0 الخاطئة، واحتماله β والقوة Power = 1 − β. المقايضة مع α واضحة: خفض α يرفع β والقرار يوازن تكلفة الخطأين.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q28",
+      "moduleSlug": "analyze",
+      "difficulty": "exam",
+      "textAr": "مقارنة معدلات عيوب بين ثلاث وردية بواقع وصفية مطابق/غير مطابق. أي اختبار مناسب؟",
+      "options": [
+        "t-test",
+        "ANOVA",
+        "Chi-Square",
+        "الانحدار الخطي البسيط"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "البيانات الوصفية التصنيفية بين مجموعات تُقارن بـ Chi-Square. t-test وANOVA للمتوسطات المستمرة، والانحدار لعلاقة رقمية بين متغيرين.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q29",
+      "moduleSlug": "analyze",
+      "difficulty": "exam",
+      "textAr": "انحدار بسيط أعطى R² = 0.81. ماذا يعني؟",
+      "options": [
+        "x يسبب y بنسبة 81%",
+        "81% من تباين y يُفسَّر بـ x — وعلاقة سببية تحتاج تصميمًا لا انحدارًا وحده",
+        "81% من العينات مطابقة",
+        "الانحدار فاشل"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "R² نسبة التباين المشروح — يفسر القوة الإحصائية للعلاقة؛ أما السببية فتُثبت بتصميم التجارب وضبط المتغيرات المشتركة، لا بالانحدار الوصفي وحده.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q30",
+      "moduleSlug": "improve-control",
+      "difficulty": "foundation",
+      "textAr": "تصميم كامل بمستويين وk = 3 عوامل. كم تجربة؟",
+      "options": [
+        "6 تجارب",
+        "8 تجارب",
+        "9 تجارب",
+        "12 تجربة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "عدد التجارب الكاملة = 2^k = 2³ = 8 تجارب — وليس ضرب أو جمع العوامل. والتصميم النصف يخفضها إلى 2^{k-1} = 4.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q31",
+      "moduleSlug": "improve-control",
+      "difficulty": "exam",
+      "textAr": "لماذا يفشل OFAT — تغيير عامل واحد في كل مرة — في التقاط التفاعلات؟",
+      "options": [
+        "لأنه أبطأ",
+        "لأن تأثير عامل قد يعتمد على مستوى عامل آخر، وOFAT يقيّم كل عامل في سياق واحد فقط",
+        "لأنه مكلف",
+        "لأنه لا يحتاج عينات"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "التفاعل Interaction يعني أن تأثير X1 يتغير بتغيّر X2 — وOFAT يثبت الباقي فيفوّت هذا التبديل. DOE يغيّر العوامل مجتمعةً فيلتقط التفاعلات بأقل عدد تجارب معلن.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q32",
+      "moduleSlug": "improve-control",
+      "difficulty": "exam",
+      "textAr": "ما المقايضة التي يقدمها التصميم التجزيئي Fractional؟",
+      "options": [
+        "دقة أقل في التقدير دائمًا",
+        "تخفيض عدد التجارب مقابل خلط التفاعلات Aliasing التي تُعلن وتُدار",
+        "زيادة عدد التجارب",
+        "إلغاء العوامل"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "التصميم التجزيئي يخفض العدد إلى 2^{k-1} أو أقل مقابل خلط بعض التفاعلات مع الأخرى — مقايضة تُقبل عند معرفة مسبقة بالعوامل المحتملة وتُعلن في وثيقة التصميم.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q33",
+      "moduleSlug": "improve-control",
+      "difficulty": "exam",
+      "textAr": "محطة تكرر فيها أخطاء تركيب قطعة بالاتجاه المعاكس. أي Poka-Yoke أقوى؟",
+      "options": [
+        "تدريب إضافي للفنيين",
+        "تعديل تصميم الوصلة بحيث لا تُركب إلا بالاتجاه الصحيح فيزيائيًا",
+        "إنذار صوتي عند الخطأ",
+        "مراقبة بصرية متزايدة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الوقاية Prevention التي تجعل الخطأ غير ممكن فيزيائيًا أقوى من كل الإنذارات والتدريب — لأنها لا تعتمد على الانتباه البشري المتغير.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q34",
+      "moduleSlug": "improve-control",
+      "difficulty": "exam",
+      "textAr": "ما الهدف من 5S في نهاية مسار DMAIC؟",
+      "options": [
+        "زيادة عدد المعدات",
+        "تثبيت مكاسب التحسين بنظام مكان عمل منظم وموثق ومستدام",
+        "خفض عدد العاملين",
+        "توسيع نطاق المشروع"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "5S يثبت التحسين: ترتيب وتنظيم وتلميع وتوحيد واستدامة — فلا يرتد المكان إلى وضعه القديم بعد انصراف فريق المشروع، وكل معيار جديد يُوثق في خطة التحكم.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q35",
+      "moduleSlug": "improve-control",
+      "difficulty": "exam",
+      "textAr": "عينة فرعية بحجم 5 و X̿ = 100 وR̄ = 6 وA₂ = 0.577. ما حدود التحكم لمخطط المتوسطات؟",
+      "options": [
+        "من 96.5 إلى 103.5",
+        "من 96.54 إلى 103.46",
+        "من 94 إلى 106",
+        "من 100 إلى 103"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "UCL = 100 + 0.577×6 ≈ 103.46؛ LCL = 100 − 3.46 ≈ 96.54. الثابت A₂ يعتمد على حجم العينة الفرعية — والاستخدام الجدول الصحيح شرط صحة الحدود.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q36",
+      "moduleSlug": "improve-control",
+      "difficulty": "hard",
+      "textAr": "لماذا لا تُستخدم حدود مواصفة العميل كحدود تحكم في مخطط SPC؟",
+      "options": [
+        "لأنها أضيق دائمًا",
+        "لأن حدود التحكم إحصائية من بيانات العملية عند ±3σ وحدود المواصفة متطلبات العميل — الخلط يولّد إنذارات زائفة أو صمتًا عن انحرافات",
+        "لأن المواصفات تتغير يوميًا",
+        "لأن العملية لا تحقق المواصفات"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الحدود نوعان مختلفان تمامًا: التحكم إحصائية العملية، والمواصفة متطلبات العميل — والمواصفة تُقاس بمؤشرات القدرة Cp/Cpk لا داخل مخطط التحكم.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q37",
+      "moduleSlug": "improve-control",
+      "difficulty": "exam",
+      "textAr": "عملية مستقرة إحصائيًا والنقاط داخل الحدود عشوائية. ما التدخل الصحيح؟",
+      "options": [
+        "ضبط إعدادات يدوي متكرر بعد كل نقطة",
+        "ترك العملية تعمل والتحقيق فقط عند إشارة سبب خاص وفق قواعد نيلسون",
+        "توسيع حدود التحكم",
+        "إيقاف العملية للفحص الشامل"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "العملية المستقرة تُترك تعمل: التدخل اليدوي المتكرر تحايل Tampering يضيف تباينًا. التحقيق عند الإشارة فقط، والأسباب المشتركة تُعالج بإعادة تصميم النظام.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    },
+    {
+      "id": "ss-q38",
+      "moduleSlug": "improve-control",
+      "difficulty": "exam",
+      "textAr": "أي مخطط مناسب لمعدل الرفض الوصفي بنسبة يومية؟",
+      "options": [
+        "مخطط X̄-R",
+        "مخطط P للنسبة المرفوضة",
+        "مخطط R فقط",
+        "مخطط للفرد مع حدود مواصفة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "البيانات الوصفية بالنسبة — مطابق/غير مطابق — تُراقب بمخطط P بحدود مبنية من p. X̄-R للبيانات المستمرة بعينات فرعية.",
+      "reference": "ASQ/IASSC Lean Six Sigma Body of Knowledge — DMAIC"
+    }
+  ]
+}

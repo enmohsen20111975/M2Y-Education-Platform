@@ -1,0 +1,425 @@
+{
+  "flashcards": [
+    {
+      "id": "ss-fc01",
+      "moduleSlug": "define",
+      "frontAr": "ما لا يجوز في بيان المشكلة؟",
+      "backAr": "الأسباب والحلول — البيان يصف الأعراض ببيانات خط أساس فقط.",
+      "termEn": "Problem Statement"
+    },
+    {
+      "id": "ss-fc02",
+      "moduleSlug": "define",
+      "frontAr": "ما هو CTQ؟",
+      "backAr": "خصائص الجودة الحرجة: ترجمة صوت العميل إلى معيار رقمي قابل للقياس بحد قبول.",
+      "termEn": "CTQ"
+    },
+    {
+      "id": "ss-fc03",
+      "moduleSlug": "define",
+      "frontAr": "ما يمثله SIPOC؟",
+      "backAr": "الموردون والمدخلات والعملية والمخرجات والعملاء — تثبيت حدود العملية.",
+      "termEn": "SIPOC"
+    },
+    {
+      "id": "ss-fc04",
+      "moduleSlug": "define",
+      "frontAr": "بوابة الانتقال من Define إلى Measure؟",
+      "backAr": "اعتماد الراعي Sponsor للميثاق.",
+      "termEn": "Sponsor"
+    },
+    {
+      "id": "ss-fc05",
+      "moduleSlug": "lean-waste-vsm",
+      "frontAr": "الهدر الثماني في Lean؟",
+      "backAr": "زائد، انتظار، نقل، معالجة زائدة، مخزون، حركة، عيوب، مهارات مهدورة.",
+      "termEn": "8 Wastes"
+    },
+    {
+      "id": "ss-fc06",
+      "moduleSlug": "lean-waste-vsm",
+      "frontAr": "صيغة Takt Time؟",
+      "backAr": "$Takt = \\frac{\\text{الوقت المتاح}}{\\text{الطلب}}$ — إيقاع كل محطة.",
+      "termEn": "Takt"
+    },
+    {
+      "id": "ss-fc07",
+      "moduleSlug": "lean-waste-vsm",
+      "frontAr": "ما الذي تكشفه فجوة VSM؟",
+      "backAr": "الفارق بين Lead Time الكلي وزمن القيمة المضافة — مساحة الهدر.",
+      "termEn": "VSM Gap"
+    },
+    {
+      "id": "ss-fc08",
+      "moduleSlug": "measure",
+      "frontAr": "أدوات البيانات المستمرة؟",
+      "backAr": "Cp/Cpk ومخططات X̄-R — والوصفية: DPMO ومخططات P.",
+      "termEn": "Data Types"
+    },
+    {
+      "id": "ss-fc09",
+      "moduleSlug": "measure",
+      "frontAr": "ما خط الأساس Baseline؟",
+      "backAr": "نقطة الصفر الموثقة التي تُقاس عليها كل التحسينات اللاحقة.",
+      "termEn": "Baseline"
+    },
+    {
+      "id": "ss-fc10",
+      "moduleSlug": "measure",
+      "frontAr": "صيغ DPU وDPO وDPMO؟",
+      "backAr": "$DPU = D/U$، $DPO = D/(U \\times O)$، $DPMO = DPO \\times 10^6$.",
+      "termEn": "DPMO"
+    },
+    {
+      "id": "ss-fc11",
+      "moduleSlug": "measure",
+      "frontAr": "ما DPMO عند 6 Sigma؟",
+      "backAr": "نحو 3.4 عيب في المليون — مع اصطلاح انزياح 1.5 انحراف.",
+      "termEn": "6 Sigma"
+    },
+    {
+      "id": "ss-fc12",
+      "moduleSlug": "measure",
+      "frontAr": "صيغة RTY؟",
+      "backAr": "$RTY = FPY_1 \\times FPY_2 \\times \\cdots \\times FPY_n$ — العائد التراكمي عبر الخطوات.",
+      "termEn": "RTY"
+    },
+    {
+      "id": "ss-fc13",
+      "moduleSlug": "measure",
+      "frontAr": "مقاييس GRR القياسية؟",
+      "backAr": "أقل من 10% مقبول، 10–30% مشروط، فوق 30% غير مقبول.",
+      "termEn": "Gage R&R"
+    },
+    {
+      "id": "ss-fc14",
+      "moduleSlug": "measure",
+      "frontAr": "الفرق بين Repeatability وReproducibility؟",
+      "backAr": "الأولى نفس الفاحص نفس القطعة؛ الثانية بين فاحصين مختلفين.",
+      "termEn": "R&R"
+    },
+    {
+      "id": "ss-fc15",
+      "moduleSlug": "analyze",
+      "frontAr": "صيغة Cp؟",
+      "backAr": "$Cp = \\frac{USL - LSL}{6\\sigma}$ — القدرة الكامنة بافتراض التمركز.",
+      "termEn": "Cp"
+    },
+    {
+      "id": "ss-fc16",
+      "moduleSlug": "analyze",
+      "frontAr": "صيغة Cpk؟",
+      "backAr": "$Cpk = \\min\\left(\\frac{USL-\\mu}{3\\sigma}, \\frac{\\mu-LSL}{3\\sigma}\\right)$ — الحد الأقرب.",
+      "termEn": "Cpk"
+    },
+    {
+      "id": "ss-fc17",
+      "moduleSlug": "analyze",
+      "frontAr": "علاقة Cp وCpk؟",
+      "backAr": "$Cpk \\leq Cp$ دائمًا — والمساواة عند التمركز الكامل.",
+      "termEn": "Cp vs Cpk"
+    },
+    {
+      "id": "ss-fc18",
+      "moduleSlug": "analyze",
+      "frontAr": "قاعدة قرار p-value؟",
+      "backAr": "$p < \\alpha \\Rightarrow$ رفض H0 — وإلا فشل في الرفض لا إثبات له.",
+      "termEn": "p-value"
+    },
+    {
+      "id": "ss-fc19",
+      "moduleSlug": "improve-control",
+      "frontAr": "عدد تجارب التصميم الكامل بمستويين؟",
+      "backAr": "$2^k$ تجارب — والنصف Fractional = $2^{k-1}$.",
+      "termEn": "DOE"
+    },
+    {
+      "id": "ss-fc20",
+      "moduleSlug": "improve-control",
+      "frontAr": "حدود التحكم X̄-R؟",
+      "backAr": "$UCL/LCL = \\bar{\\bar{X}} \\pm A_2 \\bar{R}$ — إحصائية العملية لا مواصفة العميل.",
+      "termEn": "Control Limits"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "ss-f1",
+      "titleAr": "العيب لكل وحدة",
+      "latex": "DPU = \\frac{D}{U}",
+      "variables": [
+        {
+          "symbol": "D",
+          "meaning": "عدد العيوب المرصودة",
+          "unit": "عيب"
+        },
+        {
+          "symbol": "U",
+          "meaning": "عدد الوحدات",
+          "unit": "وحدة"
+        },
+        {
+          "symbol": "DPU",
+          "meaning": "العيب لكل وحدة",
+          "unit": "عيب/وحدة"
+        }
+      ],
+      "applicationAr": "قياس مستوى العيوب على مستوى الوحدة قبل التعميم بالفرص."
+    },
+    {
+      "id": "ss-f2",
+      "titleAr": "العيوب لكل مليون فرصة",
+      "latex": "DPMO = \\frac{D}{U \\times O} \\times 10^6",
+      "variables": [
+        {
+          "symbol": "D",
+          "meaning": "عدد العيوب",
+          "unit": "عيب"
+        },
+        {
+          "symbol": "U",
+          "meaning": "عدد الوحدات",
+          "unit": "وحدة"
+        },
+        {
+          "symbol": "O",
+          "meaning": "عدد الفرص في الوحدة",
+          "unit": "فرصة"
+        },
+        {
+          "symbol": "DPMO",
+          "meaning": "العيوب لكل مليون فرصة",
+          "unit": "عيب/مليون"
+        }
+      ],
+      "applicationAr": "المقياس المعياري لمقارنة العمليات المختلفة وربطها بمستوى Sigma."
+    },
+    {
+      "id": "ss-f3",
+      "titleAr": "العائد التراكمي عبر الخطوات",
+      "latex": "RTY = \\prod_{i=1}^{n} FPY_i",
+      "variables": [
+        {
+          "symbol": "FPY_i",
+          "meaning": "العائد الأول للخطوة i",
+          "unit": "نسبة"
+        },
+        {
+          "symbol": "n",
+          "meaning": "عدد الخطوات",
+          "unit": "خطوة"
+        },
+        {
+          "symbol": "RTY",
+          "meaning": "العائد التراكمي",
+          "unit": "نسبة"
+        }
+      ],
+      "applicationAr": "كشف التآكل المتراكم عبر المسار الذي يخفيه المتوسط البسيط."
+    },
+    {
+      "id": "ss-f4",
+      "titleAr": "إيقاع الطلب Takt",
+      "latex": "Takt = \\frac{\\text{Available Time}}{\\text{Demand}}",
+      "variables": [
+        {
+          "symbol": "Available Time",
+          "meaning": "الوقت المتاح للتشغيل",
+          "unit": "دقيقة"
+        },
+        {
+          "symbol": "Demand",
+          "meaning": "الطلب المطلوب",
+          "unit": "وحدة"
+        },
+        {
+          "symbol": "Takt",
+          "meaning": "إيقاع الإنتاج",
+          "unit": "دقيقة/وحدة"
+        }
+      ],
+      "applicationAr": "تحويل الطلب إلى إيقاع تشغيلي على كل محطة — أساس توازن الخط."
+    },
+    {
+      "id": "ss-f5",
+      "titleAr": "القدرة الكامنة Cp",
+      "latex": "Cp = \\frac{USL - LSL}{6\\sigma}",
+      "variables": [
+        {
+          "symbol": "USL",
+          "meaning": "الحد الأعلى للمواصفة",
+          "unit": "وحدة قياس"
+        },
+        {
+          "symbol": "LSL",
+          "meaning": "الحد الأدنى للمواصفة",
+          "unit": "وحدة قياس"
+        },
+        {
+          "symbol": "σ",
+          "meaning": "الانحراف المعياري للعملية",
+          "unit": "وحدة قياس"
+        },
+        {
+          "symbol": "Cp",
+          "meaning": "مؤشر القدرة الكامنة",
+          "unit": "بلا وحدة"
+        }
+      ],
+      "applicationAr": "قياس عرض العملية مقابل عرض المواصفة بافتراض التمركز الكامل على الهدف."
+    },
+    {
+      "id": "ss-f6",
+      "titleAr": "القدرة الفعلية Cpk",
+      "latex": "Cpk = \\min\\left(\\frac{USL - \\mu}{3\\sigma},\\; \\frac{\\mu - LSL}{3\\sigma}\\right)",
+      "variables": [
+        {
+          "symbol": "μ",
+          "meaning": "متوسط العملية الفعلي",
+          "unit": "وحدة قياس"
+        },
+        {
+          "symbol": "USL",
+          "meaning": "الحد الأعلى",
+          "unit": "وحدة قياس"
+        },
+        {
+          "symbol": "LSL",
+          "meaning": "الحد الأدنى",
+          "unit": "وحدة قياس"
+        },
+        {
+          "symbol": "σ",
+          "meaning": "الانحراف المعياري",
+          "unit": "وحدة قياس"
+        }
+      ],
+      "applicationAr": "قياس القدرة الفعلية بعد إدخال الانزياح — والفجوة عن Cp دليل انزياح متوسط."
+    },
+    {
+      "id": "ss-f7",
+      "titleAr": "حدود التحكم لمخطط المتوسطات",
+      "latex": "UCL/LCL = \\bar{\\bar{X}} \\pm A_2 \\bar{R}",
+      "variables": [
+        {
+          "symbol": "X̿",
+          "meaning": "متوسط متوسطات العينات",
+          "unit": "وحدة قياس"
+        },
+        {
+          "symbol": "R̄",
+          "meaning": "متوسط المدى",
+          "unit": "وحدة قياس"
+        },
+        {
+          "symbol": "A_2",
+          "meaning": "ثابت يعتمد على حجم العينة الفرعية",
+          "unit": "بلا وحدة"
+        }
+      ],
+      "applicationAr": "بناء حدود ضبط إحصائية من بيانات العملية المستقرة لمرحلة Control."
+    },
+    {
+      "id": "ss-f8",
+      "titleAr": "العائد الأول FPY",
+      "latex": "FPY = \\frac{\\text{وحدات مطابقة من أول مرة}}{\\text{إجمالي الوحدات المنتجة}}",
+      "variables": [
+        {
+          "symbol": "FPY",
+          "meaning": "العائد الأول",
+          "unit": "نسبة"
+        }
+      ],
+      "applicationAr": "قياس الجودة الحقيقية للعملية بلا احتساب إعادة العمل."
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "ss-cs1",
+      "titleAr": "خفض رفض خط تغليف من 4.2% إلى 1%",
+      "scenarioAr": "خط تغليف ثانٍ في مصنع أغذية يرفض 4.2% من الوحدات شهريًا وشكاوى العملاء متزايدة على التسريب والعُبوات المشوهة، والإدارة تطلب مشروع Six Sigma مُدار.",
+      "challengeAr": "كيف تُشغّل DMAIC كاملة من الميثاق حتى خطة التحكم لبلوغ هدف 1%؟",
+      "solutionStepsAr": [
+        "Define: ميثاق ببيان مشكلة رقمي وهدف ≤ 1% خلال 6 أشهر وSIPOC يثبت حدود الخط وCTQ للتسريب ≤ 0.5%.",
+        "Measure: خط أساس موثق 4.2% بخطة عينات تمثل الورديات، وMSA يثبت صلاحية القياس قبل التحليل، وDPMO = 10,500 يقابل ≈ 3.8 Sigma.",
+        "Analyze: Cp/Cpk يكشف انزياح متوسط التعبئة وChi-Square يربط الرفض بوردة بعينها ومورد قاب معاكس.",
+        "Improve: إعادة تمركز التعبئة وPoka-Yoke للقاب بالتصميم وDOE لضبط حرارة الختم.",
+        "Control: مخطط X̄-R بحدود من بيانات العملية الجديدة وCpk ≥ 1.33 وخطة تحكم موثقة بعدد دورات مراجعة."
+      ],
+      "keyTakeawayAr": "قوة DMAIC في تسلسله: ميثاق ضيق، قياس صالح، تحليل يربط الأسباب، تحسين بالتصميم، وضبط يمنع الارتداد."
+    },
+    {
+      "id": "ss-cs2",
+      "titleAr": "تحسين قدرة عملية ختم حراري",
+      "scenarioAr": "عملية ختم حراري بحدود سمك 2.0 ± 0.4 مم تعاني رفضًا من الحد الأعلى، والتحليل أظهر Cp = 1.5 وCpk = 0.75 مع متوسط 2.25 مم.",
+      "challengeAr": "كيف يُعاد بناء القدرة بأقل استثمار ثم يُثبَّت؟",
+      "solutionStepsAr": [
+        "تشخيص الفجوة: Cp عالٍ وCpk منخفض — انزياح متوسط +0.25 مم عن الهدف 2.0.",
+        "القرار الأول: إعادة تمركز العملية على الهدف بضبط الزمن الحراري — بلا استثمار رأسمالي.",
+        "تحقق بالقياس: بعد التمركز Cpk ≈ Cp ≈ 1.5 ورفض الحد الأعلى يكاد ينعدم.",
+        "استكمال التحسين: DOE بمتغيرات الحرارة والضغط لتوسيع الهامش التشغيلي.",
+        "الضبط: مخطط X̄-R بحدود من بيانات العملية المتمركزة وخطة تحكم بمعايرة دورية."
+      ],
+      "keyTakeawayAr": "أرخص تحسين في Six Sigma هو إعادة التمركز — وDOE يليه فقط عند الحاجة لتوسيع الهامش."
+    },
+    {
+      "id": "ss-cs3",
+      "titleAr": "بناء خط أساس وصالح قياس قبل مشروع تحسين",
+      "scenarioAr": "مصنع يحتاج مشروع تحسين للعملية الرمادية لكن سجلاته القياسية مشوشة: فاحصون مختلفون يعطون نتائج متباينة ولا خط أساس موثق.",
+      "challengeAr": "كيف تُبنى أسس القياس الصالحة قبل أي تحليل للعملية؟",
+      "solutionStepsAr": [
+        "تنفيذ Gage R&R: 10 قطع × 3 فاحصين × 3 قياسات بترتيب عشوائي.",
+        "تحليل النتائج: نسبة GRR = 24% — مقبول مشروط بالحرجية مع تدريب الفاحصين.",
+        "توحيد إجراء القياس SOP وتوثيقه بمعايرة الأداة قبل إعادة الدراسة.",
+        "إعادة الدراسة بعد التوحيد: GRR = 8% — نظام قياس مقبول.",
+        "بناء خط أساس بخطة عينات زمنية تمثل الورديات والأسبوع على مدى أسبوعين كاملين."
+      ],
+      "keyTakeawayAr": "MSA قبل التحليل وخط أساس موثق قبل التحسين — وهما أساس كل رقم لاحق في المشروع."
+    }
+  ],
+  "cheatsheets": [
+    {
+      "id": "ss-sh1",
+      "titleAr": "خريطة DMAIC الخمس مراحل بأدواتها",
+      "pointsAr": [
+        "Define: ميثاق، CTQ، SIPOC، صوت العميل، اعتماد الراعي.",
+        "Measure: خط أساس، خطة عينات، MSA/GRR، DPMO وSigma وFPY/RTY.",
+        "Analyze: Cp/Cpk، اختبارات الفرضية، الانحدار، Pareto، السبب الجذري.",
+        "Improve: DOE، Poka-Yoke، كايزن، 5S، حلول التصميم.",
+        "Control: مخططات SPC، قواعد نيلسون، خطة التحكم، توثيق المعايير."
+      ]
+    },
+    {
+      "id": "ss-sh2",
+      "titleAr": "صيغ العيوب والوقود",
+      "pointsAr": [
+        "DPU = عدد العيوب ÷ عدد الوحدات (D/U).",
+        "DPO = D/(U×O) و DPMO = DPO × 10^6.",
+        "6 Sigma ≈ 3.4 DPMO؛ 4 Sigma ≈ 6,210؛ 3 Sigma ≈ 66,807.",
+        "FPY = المطابق من أول مرة ÷ إجمالي المنتج.",
+        "RTY = FPY₁ × FPY₂ × … × FPYₙ."
+      ]
+    },
+    {
+      "id": "ss-sh3",
+      "titleAr": "القدرة والقياس الصالح",
+      "pointsAr": [
+        "Cp = (USL − LSL)/6σ — الكامنة بافتراض التمركز.",
+        "Cpk = min[(USL−μ)/3σ, (μ−LSL)/3σ] — الفعلية بالحد الأقرب.",
+        "Cpk ≤ Cp دائمًا — والفجوة دليل انزياح.",
+        "معايير: < 1 غير قادرة؛ 1.33 جيدة؛ > 1.67 ممتازة.",
+        "GRR: < 10% مقبول؛ 10–30% مشروط؛ > 30% غير مقبول."
+      ]
+    },
+    {
+      "id": "ss-sh4",
+      "titleAr": "قواعد الضبط وDOE السريعة",
+      "pointsAr": [
+        "حدود التحكم ±3σ من بيانات العملية — لا مواصفة العميل.",
+        "X̄-R: UCL/LCL = X̿ ± A₂R̄ بحجم عينة فرعية معلن.",
+        "قواعد نيلسون: نقطة خارجية، تسلسل 8 جهة واحدة، اتجاه 6 نقاط، دورية.",
+        "التحايل Tampering يضيف تباينًا — العملية المستقرة تُترك تعمل.",
+        "DOE كامل = 2^k تجارب؛ النصف = 2^{k-1} مع خلط معلن للتفاعلات."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "crl",
+  "code": "CRL",
+  "track": "reliability",
+  "titleAr": "شهادة CRL — قائد الاعتمادية المعتمد (AMP / Uptime Elements)",
+  "titleEn": "CRL — Certified Reliability Leader (AMP)",
+  "issuingBody": "AMP — Association for Maintenance Professionals",
+  "badgeColor": "#3B82F6",
+  "summaryAr": "مسار قيادة الاعتمادية وفق إطار Uptime Elements: من المنظومة الرباعية والثقافة وقضاء الحذور إلى الباد أكتورز وتكلفة الفشل، ثم إدارة الحالة بمنظور القائد والربط المالي بلغة المدير المالي والحوكمة ولوحات المؤشرات وخريطة النضج وإشراك البشر والسلامة — بصيغ KaTeX ودرجات أعمال محلولة.",
+  "summaryEn": "A Certified Reliability Leader track built on the Uptime Elements framework: the four-pillar system, culture and defect elimination, bad actors and failure cost, condition management from a leader's perspective, CFO-language financial connection, governance and KPI boards, maturity roadmaps, and engaging people with safety — with KaTeX-ready math and solved business cases.",
+  "targetAudienceAr": "مديرو وقادة الاعتمادية والصيانة العليا، وقادة التشغيل الراغبون في الانتقال من إدارة الصيانة إلى قيادة الاعتمادية بلغة الأعمال.",
+  "examInfo": {
+    "questionsCount": 100,
+    "durationMin": 120,
+    "passScore": 70,
+    "formatAr": "امتحان محوسب أسئلة متعددة الخيارات وفق إطار Uptime Elements"
+  },
+  "pricing": {
+    "displayPriceAr": "٤,٩٩٩ ج.م / 180 يوم",
+    "displayPriceEn": "EGP 4,999 / 180 days",
+    "productSlug": "CERTIFICATIONS"
+  },
+  "freePreviewLessons": 2
+}
