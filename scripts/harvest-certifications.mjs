@@ -62,7 +62,7 @@ function loadTsModule(filePath, extraRequire = {}) {
   };
   const run = new Function("exports", "module", "require", transpiled.outputText);
   run(moduleShell.exports, moduleShell, localRequire);
-  return module.exports;
+  return moduleShell.exports;
 }
 
 const contentSchemaModule = loadTsModule(path.join(ROOT, "src/domains/certifications/content-schema.ts"));
