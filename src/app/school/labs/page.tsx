@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, FlaskConical, Sigma, Rocket } from "lucide-react";
+import { ArrowLeft, Atom, Calculator, FlaskConical, Sigma, Rocket } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: "المعامل التفاعلية — رياضيات وفيزياء | M2Y Education",
   description:
-    "معامل تعلم نشط: راسم دوال تفاعلي بالمماس والجذور والمساحة، ومختبر مقذوفات بالمحوارات وشريط الطاقة اللحظي.",
+    "معامل تعلم نشط: راسم دوال تفاعلي، مختبر مقذوفات، مختبر المحاكيات العلمية والإنفوجرافيك، وحلّال المصفوفات والمحددات خطوة بخطوة.",
 };
 
 const LABS = [
@@ -27,9 +27,25 @@ const LABS = [
       "عدّل السرعة الابتدائية وزاوية الإطلاق والجاذبية والكتلة وشاهد المسار يتحدث مباشرة مع المدى وأعلى ارتفاع وزمن الطيران وشريطي الطاقة الحركية والوضعية.",
     tags: ["مقذوفات", "طاقة", "محاكاة حية"],
   },
+  {
+    href: "/school/labs/simulations",
+    icon: Atom,
+    titleAr: "مختبر المحاكيات العلمية والإنفوجرافيك",
+    descriptionAr:
+      "عشر محاكاة لفصول الثانوية: أوم وتوصيل المقاومات، كيرشوف، الحث عند فاراداي، رنين RLC، الكهروضوئي، البوابات المنطقية، المشتقة والتكامل، أرجاند، والمتجهات في الفضاء — مع إنفوجرافيك تعليمي مرتبط بكل فصل.",
+    tags: ["كهرباء وتيار", "فيزياء حديثة", "تفاضل وتكامل", "إنفوجرافيك"],
+  },
+  {
+    href: "/school/labs/matrix-solver",
+    icon: Calculator,
+    titleAr: "حلّال المصفوفات والمحددات",
+    descriptionAr:
+      "أدخل مصفوفتك 2×2 أو 3×3 وشاهد الحل خطوة بخطوة بالعربية: المحدد بتطوير الصف الأول، المعكوس بطريقة الملحق، الضرب والمنقول، وقاعدة كرامر للأنظمة الخطية مع شرح المصفوفة الشاذة.",
+    tags: ["محدد", "معكوس", "قاعدة كرامر"],
+  },
 ] as const;
 
-/** Active Learning Labs hub (Wave C2) — entry point for the two interactive labs. */
+/** Active Learning Labs hub — entry point for the four interactive labs. */
 export default function SchoolLabsPage() {
   return (
     <div className="space-y-8">
@@ -40,8 +56,8 @@ export default function SchoolLabsPage() {
         </Badge>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">المعامل التفاعلية</h1>
         <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-          استكشف مفاهيم الرياضيات والفيزياء بالتجربة المباشرة: كل مختبر مربوط بمنهج الثانوية
-          ويعمل بالكامل داخل المتصفح بأرقام دقيقة ومصادر رياضية وفيزيائية نقية قابلة للتحقق.
+          استكشف مفاهيم الرياضيات والفيزياء بالتجربة المباشرة: أربعة مختبرات مربوطة بمنهج الثانوية
+          وتعمل بالكامل داخل المتصفح بأرقام دقيقة ومصادر رياضية وفيزيائية نقية قابلة للتحقق.
         </p>
       </header>
       <ul className="grid gap-6 lg:grid-cols-2" aria-label="قائمة المعامل">
