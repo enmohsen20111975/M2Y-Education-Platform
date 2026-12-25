@@ -1,0 +1,11 @@
+[project]
+name = "m2y-education-platform-tools"
+version = "0.1.0"
+description = "Shared Python tooling manifest for M2Y Education Platform (single root .venv policy)"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.m2y]
+# Per Constitution §2: All Python scripts/utilities share a single root .venv.
+# Nested virtual environments inside modules or domains are strictly forbidden.
+single_venv = ".venv"
