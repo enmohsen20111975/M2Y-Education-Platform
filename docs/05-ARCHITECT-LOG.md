@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-25  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** `7e9f89a` (بعد دمج W7 Free Tools Suite)
+**آخر Commit على `main`:** `55d384e` (بعد دمج W8-B Landing, SEO & VPS Deploy Kit)
 
 ---
 
@@ -20,8 +20,8 @@
 | **W5+W6 UI** | واجهات `/engineering/*` (ربط `CalculatorRunner` + حفظ وتشغيل وتصدير Pro) + واجهات `/school/*` (رياضيات وفيزياء بـ `LessonViewer` وحلّالات وتدريب) | ✅ مدمج على `main` | `ef97568` (`6632553`) | 21 ملفاً، كل UI ≤ 266 سطراً، `npm run verify` ناجح (**22 ملف اختبار / 274 اختباراً** + 33 مساراً) |
 | **W7** | Free Lead-Magnet Suite (`/free-tools/*`: Data Analyzer فوق المحرك المدمج + PDF بـ `pdf-lib` + Diagram Studio بـ `@xyflow/react`) | ✅ مدمج على `main` | `7e9f89a` (`ed255d8`) | 31 ملفاً، 100% داخل المتصفح، `pdf-lib` + `@xyflow/react` فقط في `package.json`، `npm run verify` ناجح (**24 ملف اختبار / 298 اختباراً** + 37 مساراً) |
 | **W8-A** | Admin Content Studio (إدارة الدورات والدروس وأسئلة الامتحانات داخل `/admin` + مسارات `/api/v1/admin/courses/**` محمية بـ `requireSuperAdmin`) | 🔄 قيد التنفيذ (مبرمج سحابي) | `wave/w8-admin-content-studio` | ننتظر الدفع للمراجعة والدمج |
-| **W8-B** | Commercial Landing Page (`/`) + SEO (`sitemap`/`robots`/`manifest`) + Security Headers & Rate Limiter + حزمة النشر الخفيفة على VPS (`deploy/`) | 🔄 قيد التنفيذ (مبرمج سحابي) | `wave/w8-landing-seo-deploy` | ننتظر الدفع للمراجعة والدمج |
-| **W8-C** | Engineering Simulators (`/engineering/simulators`: Electrical Circuit & Hydraulic Flow فوق `@xyflow/react` المدمج) + توسعة حاسبات/كنوز المعرفة | 🚀 جاهز للإسناد (غير محجوز الآن لأن `@xyflow/react` أصبح على `main`) | `wave/w8-engineering-simulators` | معزول 100% عن W8-A و W8-B |
+| **W8-B** | Commercial Landing Page (`/`) + SEO (`sitemap`/`robots`/`manifest`) + Security Headers & Rate Limiter + حزمة النشر الخفيفة على VPS (`deploy/`) | ✅ مدمج على `main` | `55d384e` (`704b010`) | 20 ملفاً، صفر أسرار مضمنة، `npm run verify` ناجح (**25 ملف اختبار / 320 اختباراً** + 40 مساراً) |
+| **W8-C** | Engineering Simulators (`/engineering/simulators`: Electrical Circuit & Hydraulic Flow فوق `@xyflow/react` المدمج) | 🔄 قيد التنفيذ (مبرمج سحابي) | `wave/w8-engineering-simulators` | ننتظر الدفع للمراجعة والدمج |
 | **W9** | Hardening & Launch Gate (PostgreSQL الإنتاجي + مراجعة أمنية + النشر على VPS بجانب `GLMinvestment` + 301 Redirect من `EngiSuite-Analytics`) | ⏳ المرحلة الأخيرة | — | بعد دمج W8-A/B/C |
 
 ---
