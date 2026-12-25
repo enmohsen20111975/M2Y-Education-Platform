@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { ContentCache, type ContentCacheStats } from "@/core/cache/content-cache";
 import type { LessonBlock } from "./content-schema";
 import {
   multiCertExamBankSchema,
@@ -174,7 +175,17 @@ export function validatePackInvariants(pack: MultiCertLoadedPack): void {
 
 // ─────────────────────────── Public loader (cached) ───────────────────────────
 
-const cache = new Map<string, MultiCertLoadedPack>();
+/**
+ * Bounded LRU content cache (Wave W9): validated packs are heavy JSON trees —
+ * under concurrent traffic the disk read + Zod validation runs once per pack
+ * per TTL window, then everything is served from RAM. Only "ready" packs are
+ * cached; missing directories stay a live coming-soon check so newly
+ * published packs appear without a deploy.
+ */
+const packCache = new ContentCache<MultiCertLoadedPack>({
+  name: "multi-cert-packs",
+  maxEntries: 16,
+});
 
 /**
  * Loads a pack for a registered certification slug. Missing directory →
@@ -182,19 +193,21 @@ const cache = new Map<string, MultiCertLoadedPack>();
  * experience and never enters this cache.
  */
 export function getMultiCertPack(slug: string): MultiCertPackResult {
-  const cached = cache.get(slug);
-  if (cached) return { status: "ready", pack: cached };
   if (!isPackDirectoryPresent(slug)) {
     return { status: "coming-soon" };
   }
-  const pack = loadPackFromDisk(slug);
-  cache.set(slug, pack);
+  const pack = packCache.getOrLoad(slug, () => loadPackFromDisk(slug));
   return { status: "ready", pack };
 }
 
 /** Test-only escape hatch so content changes are picked up. */
 export function resetMultiCertContentCacheForTests(): void {
-  cache.clear();
+  packCache.clear();
+}
+
+/** Observable cache diagnostics (bounded size / TTL / hit rate) for tests & ops. */
+export function multiCertContentCacheStats(): ContentCacheStats {
+  return packCache.stats();
 }
 
 // ─────────────────────────── Derived lookups ───────────────────────────

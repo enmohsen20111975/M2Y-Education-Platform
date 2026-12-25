@@ -50,7 +50,15 @@ export async function GET(request: Request) {
           definitions.some((definition) => definition.slug === summary.slug),
         );
 
-    return NextResponse.json({ tools, count: tools.length }, { status: 200 });
+    return NextResponse.json(
+      { tools, count: tools.length },
+      {
+        status: 200,
+        // Strictly public registry data (no session, no entitlements) →
+        // CDN-cacheable (Wave W9).
+        headers: { "cache-control": "public, s-maxage=300, stale-while-revalidate=3600" },
+      },
+    );
   } catch (error) {
     return apiErrorToResponse(error);
   }

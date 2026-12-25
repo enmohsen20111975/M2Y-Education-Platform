@@ -7,11 +7,13 @@ import modernPhysicsJson from "../../../../content/school/physics/modern-physics
 import {
   CURRICULUM_INVARIANTS,
   CurriculumFileSchema,
+  SCHOOL_SUBJECTS,
   type CurriculumFile,
   type PracticeGradingResult,
   type SchoolSubject,
   type SchoolUnit,
 } from "./types";
+import { ContentCache, type ContentCacheStats } from "@/core/cache/content-cache";
 
 /**
  * Canonical school curriculum service (Wave W6). Loads the six modular JSON
@@ -86,10 +88,20 @@ for (const { file, json } of RAW_FILES) {
 
 /**
  * Merged canonical view per subject: units from all modular files of the
- * subject, with cross-file unit-slug uniqueness enforced (fail fast).
+ * subject, with cross-file unit-slug uniqueness enforced (fail fast). The
+ * merge runs once per subject through the shared bounded LRU ContentCache
+ * (Wave W9) — heavy concurrent traffic never re-merges or re-reads files.
  */
-const MERGED_BY_SUBJECT = new Map<SchoolSubject, CurriculumFile>();
-for (const [subject, files] of FILES_BY_SUBJECT) {
+const curriculumCache = new ContentCache<CurriculumFile>({
+  name: "school-curriculum",
+  maxEntries: 4,
+});
+
+function mergeSubjectFiles(subject: SchoolSubject): CurriculumFile {
+  const files = FILES_BY_SUBJECT.get(subject);
+  if (!files || files.length === 0) {
+    throw new Error(`No curriculum loaded for subject: ${subject}`);
+  }
   const unitSlugs = new Set<string>();
   for (const file of files) {
     for (const unit of file.units) {
@@ -99,19 +111,20 @@ for (const [subject, files] of FILES_BY_SUBJECT) {
       unitSlugs.add(unit.slug);
     }
   }
-  MERGED_BY_SUBJECT.set(subject, {
+  return {
     subject,
     gradeLabelAr: files[0].gradeLabelAr,
     units: files.flatMap((file) => file.units),
-  });
+  };
 }
 
 export function getSubjectCurriculum(subject: SchoolSubject): CurriculumFile {
-  const curriculum = MERGED_BY_SUBJECT.get(subject);
-  if (!curriculum) {
-    throw new Error(`No curriculum loaded for subject: ${subject}`);
-  }
-  return curriculum;
+  return curriculumCache.getOrLoad(`subject:${subject}`, () => mergeSubjectFiles(subject));
+}
+
+/** Observable cache diagnostics (bounded size / TTL / hit rate) for tests & ops. */
+export function curriculumCacheStats(): ContentCacheStats {
+  return curriculumCache.stats();
 }
 
 export function getUnit(subject: SchoolSubject, unitSlug: string): SchoolUnit | null {
@@ -137,7 +150,8 @@ export function getSchoolOverview(): {
   totalPractice: number;
 } {
   const subjects: SubjectOverview[] = [];
-  for (const curriculum of MERGED_BY_SUBJECT.values()) {
+  for (const subject of SCHOOL_SUBJECTS) {
+    const curriculum = getSubjectCurriculum(subject);
     subjects.push({
       subject: curriculum.subject,
       gradeLabelAr: curriculum.gradeLabelAr,

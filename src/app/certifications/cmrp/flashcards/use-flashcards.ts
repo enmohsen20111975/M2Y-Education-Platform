@@ -1,6 +1,12 @@
 "use client";
 
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
+import {
+  createCardState,
+  getMasteryStats,
+  reviewCard,
+  type CardSrsState,
+} from "@/domains/certifications/spaced-repetition";
 import type { Flashcard } from "./flashcards-content";
 
 /**
@@ -10,8 +16,11 @@ import type { Flashcard } from "./flashcards-content";
  * no setState inside effects (react-hooks/set-state-in-effect), hydration
  * reads the server snapshot then adopts persisted mastery after mount.
  * Cards marked "Mastered" leave the study cycle; "Review Again" re-enters the
- * card at the back of the queue (simple spaced-repetition loop). Storage
- * failures degrade gracefully to an in-memory session.
+ * card at the back of the queue. Storage failures degrade gracefully to an
+ * in-memory session. Wave W9: every verdict also advances the authentic
+ * FSRS-4.5 schedule — "Mastered" grades Good (3), "Review Again" grades
+ * Again (1) — so due dates, stability/difficulty and mastery stats are real
+ * spaced-repetition data. Existing API/props unchanged (additive fields only).
  */
 
 const STORAGE_KEY = "m2y-cmrp-flashcards-progress";
@@ -19,12 +28,15 @@ const STORAGE_KEY = "m2y-cmrp-flashcards-progress";
 export interface FlashcardsProgress {
   mastered: string[];
   review: string[];
+  /** FSRS-4.5 scheduling state per card id (Wave W9). */
+  srs?: Record<string, CardSrsState>;
   updatedAt: string;
 }
 
 interface FlashcardsStore {
   mastered: Set<string>;
   review: Set<string>;
+  srs: Record<string, CardSrsState>;
   /** Session-only counter of cards the learner has judged (any verdict). */
   reviewed: number;
 }
@@ -35,7 +47,8 @@ function readProgress(): FlashcardsProgress | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<FlashcardsProgress>;
     if (!Array.isArray(parsed.mastered) || !Array.isArray(parsed.review)) return null;
-    return { mastered: parsed.mastered, review: parsed.review, updatedAt: parsed.updatedAt ?? "" };
+    const srs = parsed.srs && typeof parsed.srs === "object" ? parsed.srs : undefined;
+    return { mastered: parsed.mastered, review: parsed.review, srs, updatedAt: parsed.updatedAt ?? "" };
   } catch {
     return null; // private mode / corrupted storage → fresh session.
   }
@@ -51,7 +64,7 @@ function writeProgress(progress: FlashcardsProgress): void {
 
 // ── External store (module-level, referentially stable between commits) ──
 
-const EMPTY_STORE: FlashcardsStore = { mastered: new Set(), review: new Set(), reviewed: 0 };
+const EMPTY_STORE: FlashcardsStore = { mastered: new Set(), review: new Set(), srs: {}, reviewed: 0 };
 let store: FlashcardsStore = EMPTY_STORE;
 let hydrated = false;
 const listeners = new Set<() => void>();
@@ -66,7 +79,7 @@ function subscribe(listener: () => void): () => void {
     hydrated = true;
     const stored = readProgress();
     if (stored) {
-      store = { mastered: new Set(stored.mastered), review: new Set(stored.review), reviewed: 0 };
+      store = { mastered: new Set(stored.mastered), review: new Set(stored.review), srs: stored.srs ?? {}, reviewed: 0 };
     }
   }
   listeners.add(listener);
@@ -74,8 +87,8 @@ function subscribe(listener: () => void): () => void {
   const onStorage = (): void => {
     const stored = readProgress();
     store = stored
-      ? { mastered: new Set(stored.mastered), review: new Set(stored.review), reviewed: store.reviewed }
-      : { mastered: new Set(), review: new Set(), reviewed: store.reviewed };
+      ? { mastered: new Set(stored.mastered), review: new Set(stored.review), srs: stored.srs ?? {}, reviewed: store.reviewed }
+      : { mastered: new Set(), review: new Set(), srs: {}, reviewed: store.reviewed };
     notify();
   };
   window.addEventListener("storage", onStorage);
@@ -99,6 +112,7 @@ function commitStore(next: Partial<FlashcardsStore>, persist: boolean): void {
     writeProgress({
       mastered: [...store.mastered],
       review: [...store.review],
+      srs: store.srs,
       updatedAt: new Date().toISOString(),
     });
   }
@@ -125,6 +139,12 @@ export interface UseFlashcardsResult {
   masteredIds: Set<string>;
   reviewIds: Set<string>;
   reviewedCount: number;
+  /** FSRS-4.5 scheduling state per graded card (Wave W9, additive). */
+  srsStates: Record<string, CardSrsState>;
+  /** Cards whose FSRS due date has arrived (additive). */
+  dueTodayCount: number;
+  /** 0-100 mastery percentage from the canonical FSRS mastery stats (additive). */
+  masteryPercent: number;
   pillarFilter: PillarFilter;
   categoryFilter: CategoryFilter;
   setPillarFilter: (filter: PillarFilter) => void;
@@ -194,8 +214,15 @@ export function useFlashcards(cards: readonly Flashcard[]): UseFlashcardsResult 
     nextMastered.add(id);
     const nextReview = new Set(mastery.review);
     nextReview.delete(id);
+    // FSRS-4.5: confident recall → grade Good (3).
+    const graded = reviewCard(mastery.srs[id] ?? createCardState(), 3);
     commitStore(
-      { mastered: nextMastered, review: nextReview, reviewed: mastery.reviewed + 1 },
+      {
+        mastered: nextMastered,
+        review: nextReview,
+        srs: { ...mastery.srs, [id]: graded },
+        reviewed: mastery.reviewed + 1,
+      },
       true,
     );
     setQueue((previous) => previous.filter((queuedId) => queuedId !== id));
@@ -206,7 +233,12 @@ export function useFlashcards(cards: readonly Flashcard[]): UseFlashcardsResult 
     const { id } = current;
     const nextReview = new Set(mastery.review);
     nextReview.add(id);
-    commitStore({ review: nextReview, reviewed: mastery.reviewed + 1 }, true);
+    // FSRS-4.5: forgotten card → grade Again (1).
+    const graded = reviewCard(mastery.srs[id] ?? createCardState(), 1);
+    commitStore(
+      { review: nextReview, srs: { ...mastery.srs, [id]: graded }, reviewed: mastery.reviewed + 1 },
+      true,
+    );
     // Re-enter at the back of the queue (spaced repetition loop).
     setQueue((previous) => [...previous.filter((queuedId) => queuedId !== id), id]);
   }, [current, mastery]);
@@ -224,7 +256,7 @@ export function useFlashcards(cards: readonly Flashcard[]): UseFlashcardsResult 
     } catch {
       // ignore storage failure; store reset still applies.
     }
-    commitStore({ mastered: new Set(), review: new Set(), reviewed: 0 }, false);
+    commitStore({ mastered: new Set(), review: new Set(), srs: {}, reviewed: 0 }, false);
     rebuildQueue();
   }, [rebuildQueue]);
 
@@ -232,12 +264,22 @@ export function useFlashcards(cards: readonly Flashcard[]): UseFlashcardsResult 
     setQueue((previous) => shuffle(previous));
   }, []);
 
+  // FSRS-4.5 additive analytics (Wave W9): due-today counter + mastery %.
+  const fsrs = useMemo(() => {
+    const now = new Date();
+    const stats = getMasteryStats(cards, now, (card) => mastery.srs[card.id] ?? createCardState(now));
+    return { srsStates: mastery.srs, dueTodayCount: stats.dueCount, masteryPercent: stats.masteryPercent };
+  }, [cards, mastery.srs]);
+
   return {
     remainingCount: visibleQueue.length,
     current,
     masteredIds: mastery.mastered,
     reviewIds: mastery.review,
     reviewedCount: mastery.reviewed,
+    srsStates: fsrs.srsStates,
+    dueTodayCount: fsrs.dueTodayCount,
+    masteryPercent: fsrs.masteryPercent,
     pillarFilter,
     categoryFilter,
     setPillarFilter,
