@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { GraduationCap } from "lucide-react";
 import { useLocale } from "./locale-provider";
 import { portalCopyOf, type PortalCopyExtension } from "@/lib/i18n-copy-ar";
 import { cn } from "@/lib/utils";
@@ -91,8 +91,14 @@ export function ShellFooter() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
           <div className="space-y-3 lg:col-span-2">
-            <p className="flex items-center gap-2 font-bold text-primary">
-              <GraduationCap className="h-6 w-6" aria-hidden="true" />
+            <p className="flex items-center gap-2.5 font-bold text-primary">
+              <Image
+                src="/m2y-logo.jpg"
+                alt="M2Y"
+                width={36}
+                height={36}
+                className="h-9 w-9 rounded-lg object-cover ring-1 ring-border"
+              />
               <span>{copy.brand}</span>
             </p>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">{ext.portals.footerTagline}</p>

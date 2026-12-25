@@ -1,9 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { GraduationCap } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -67,8 +67,15 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-6">
-      <div className="flex flex-col items-center gap-2 text-center">
-        <GraduationCap className="h-10 w-10 text-primary" aria-hidden="true" />
+      <div className="flex flex-col items-center gap-3 text-center">
+        <Image
+          src="/m2y-logo.jpg"
+          alt="M2Y"
+          width={64}
+          height={64}
+          priority
+          className="h-16 w-16 rounded-2xl object-cover shadow-sm ring-1 ring-border"
+        />
         <h1 className="text-2xl font-bold tracking-tight">{isLogin ? auth.loginTitle : auth.registerTitle}</h1>
         <p className="text-sm text-muted-foreground">{isLogin ? auth.loginSubtitle : auth.registerSubtitle}</p>
       </div>

@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  GraduationCap,
   Languages,
   LayoutDashboard,
   Menu,
@@ -98,8 +98,15 @@ export function NavBar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex shrink-0 items-center gap-2 font-bold text-primary">
-          <GraduationCap className="h-6 w-6" aria-hidden="true" />
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 font-bold text-primary">
+          <Image
+            src="/m2y-logo.jpg"
+            alt="M2Y"
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9 rounded-lg object-cover ring-1 ring-border"
+          />
           <span>{copy.brand}</span>
         </Link>
         <nav aria-label={ext.portals.primaryNav} className="hidden items-center gap-0.5 lg:flex">

@@ -26,5 +26,13 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#ffffff",
     theme_color: THEME_COLOR,
     categories: ["education", "productivity"],
+    icons: [
+      {
+        src: "/m2y-logo.jpg",
+        sizes: "1024x1024",
+        type: "image/jpeg",
+        purpose: "any",
+      },
+    ],
   };
 }
