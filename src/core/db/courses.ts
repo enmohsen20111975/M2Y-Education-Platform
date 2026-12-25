@@ -196,3 +196,101 @@ export async function createContentAsset(input: {
   });
   return { id: row.id, kind: row.kind, url: row.url };
 }
+
+// ─────────────────────────── W4 additive helpers ───────────────────────────
+// Idempotent upserts keyed by the canonical unique constraints so content
+// seeding can run any number of times without duplicating rows. Existing W2
+// create* contracts above are untouched.
+
+/** Upserts a course by its canonical (productSlug, slug) unique pair. */
+export async function upsertCourseBySlug(input: {
+  productSlug: CanonicalProductSlug;
+  slug: string;
+  titleAr: string;
+  titleEn?: string | null;
+  description?: string | null;
+  isPublished?: boolean;
+}): Promise<CourseDto> {
+  const product = await db.product.findUnique({ where: { slug: input.productSlug } });
+  if (!product) {
+    throw new ApiError("NOT_FOUND", 404, `Unknown product slug: ${input.productSlug}`);
+  }
+  const row = await db.course.upsert({
+    where: { productId_slug: { productId: product.id, slug: input.slug } },
+    update: {
+      titleAr: input.titleAr,
+      titleEn: input.titleEn ?? null,
+      description: input.description ?? null,
+      isPublished: input.isPublished ?? false,
+    },
+    create: {
+      productId: product.id,
+      slug: input.slug,
+      titleAr: input.titleAr,
+      titleEn: input.titleEn ?? null,
+      description: input.description ?? null,
+      isPublished: input.isPublished ?? false,
+    },
+  });
+  return row;
+}
+
+/** Upserts a module by its canonical (courseId, position) unique pair. */
+export async function upsertModuleByPosition(input: {
+  courseId: string;
+  position: number;
+  titleAr: string;
+  titleEn?: string | null;
+  isPublished?: boolean;
+}): Promise<{ id: string; position: number }> {
+  const course = await db.course.findUnique({ where: { id: input.courseId } });
+  if (!course) {
+    throw new ApiError("NOT_FOUND", 404, `Unknown course id: ${input.courseId}`);
+  }
+  const row = await db.module.upsert({
+    where: { courseId_position: { courseId: input.courseId, position: input.position } },
+    update: {
+      titleAr: input.titleAr,
+      titleEn: input.titleEn ?? null,
+      isPublished: input.isPublished ?? false,
+    },
+    create: {
+      courseId: input.courseId,
+      position: input.position,
+      titleAr: input.titleAr,
+      titleEn: input.titleEn ?? null,
+      isPublished: input.isPublished ?? false,
+    },
+  });
+  return { id: row.id, position: row.position };
+}
+
+/** Upserts a lesson by its canonical (moduleId, position) unique pair. */
+export async function upsertLessonByPosition(input: {
+  moduleId: string;
+  position: number;
+  titleAr: string;
+  titleEn?: string | null;
+  isPublished?: boolean;
+}): Promise<{ id: string; position: number }> {
+  const moduleRow = await db.module.findUnique({ where: { id: input.moduleId } });
+  if (!moduleRow) {
+    throw new ApiError("NOT_FOUND", 404, `Unknown module id: ${input.moduleId}`);
+  }
+  const row = await db.lesson.upsert({
+    where: { moduleId_position: { moduleId: input.moduleId, position: input.position } },
+    update: {
+      titleAr: input.titleAr,
+      titleEn: input.titleEn ?? null,
+      isPublished: input.isPublished ?? false,
+    },
+    create: {
+      moduleId: input.moduleId,
+      position: input.position,
+      titleAr: input.titleAr,
+      titleEn: input.titleEn ?? null,
+      isPublished: input.isPublished ?? false,
+    },
+  });
+  return { id: row.id, position: row.position };
+}

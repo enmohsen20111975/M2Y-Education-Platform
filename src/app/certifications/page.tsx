@@ -1,16 +1,12 @@
-import { SectionState } from "@/components/shared/section-state";
+import type { Metadata } from "next";
+import { CmrpOverviewView } from "./cmrp/overview-view";
 
+export const metadata: Metadata = {
+  title: "الشهادات المهنية (CMRP) — M2Y Education",
+  description: "المسار التجاري الأول: تحضير شهادة CMRP عبر محاور SMRP الخمسة.",
+};
+
+/** Certifications product landing — the CMRP commercial overview (public). */
 export default function CertificationsPage() {
-  return (
-    <SectionState
-      waveLabel="Wave 4 — First Commercial Vertical"
-      title="الشهادات المهنية (CMRP)"
-      description="المسار التجاري الأول للمنصة. سيتم استخراج وتنقية بنك أسئلة CMRP والمحتوى المرجعي بدون تكرار وربطه بالمحرك الموحد."
-      plannedItems={[
-        "صفحة تعريف وبيع CMRP والاشتراك المحدد المدة",
-        "وحدات التعلم وبنك الأسئلة المصفى من EngiSuite-Analytics وeng_Educations وport-prime-cmrp",
-        "الامتحانات التجريبية وتحليل الأداء والتقدم عبر Learning/Exam Core الموحد",
-      ]}
-    />
-  );
+  return <CmrpOverviewView />;
 }
