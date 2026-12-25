@@ -141,14 +141,21 @@ describe("Content services hit the in-memory cache", () => {
     expect(stats.size).toBe(2);
   });
 
-  it("multi-cert-content: coming-soon slugs never enter the cache (bounded stats)", () => {
+  it("multi-cert-content: coming-soon slugs bypass cache while published packs hit ContentCache", () => {
     resetMultiCertContentCacheForTests();
     const spy = vi.spyOn(ContentCache.prototype, "getOrLoad");
-    const result = getMultiCertPack("pmp");
-    expect(result.status).toBe("coming-soon"); // no pack published yet
+    const missing = getMultiCertPack("__unpublished_pack__");
+    expect(missing.status).toBe("coming-soon");
     expect(spy).not.toHaveBeenCalled(); // missing packs bypass the cache entirely
+    expect(multiCertContentCacheStats().size).toBe(0);
+
+    const first = getMultiCertPack("pmp");
+    expect(first.status).toBe("ready");
+    const second = getMultiCertPack("pmp");
+    expect(second.status).toBe("ready");
     const stats = multiCertContentCacheStats();
-    expect(stats.size).toBe(0);
+    expect(stats.size).toBe(1);
+    expect(stats.hits).toBeGreaterThanOrEqual(1);
     expect(stats.maxEntries).toBe(16);
     expect(stats.ttlMs).toBe(300_000);
     spy.mockRestore();

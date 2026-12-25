@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-25  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** بعد دمج W8-A, C1, C2, C3, UX-1, UX-2, CERT-ALL-CORE (**35 ملف اختبار / 541 اختباراً + 59 مساراً**)
+**آخر Commit على `main`:** بعد دمج جميع موجات W1→W9-PERF + الشهادات الـ 7 + تقارير وشهادات PDF (**38 ملف اختبار / 618 اختباراً + 60 مساراً**)
 
 ---
 
@@ -28,9 +28,11 @@
 | **UX-1** | محرك المعادلات بـ **`KaTeX`** (صفر LaTeX خام) + عزل BiDi (`<bdi dir="ltr">`) + 5 كتل للمدرس المحترف (`formula`, `worked-example`, `mind-map`, `diagram`, `exam-tip`) + ترقية `QuizRunner` | ✅ مدمج على `main` | `e08d292` | 16 ملفاً، `katex` فقط في `package.json`، 22 اختباراً ناجحاً |
 | **UX-2** | الهوية البصرية الحيّة (`globals.css`) + فصل بوابة المهندسين والشهادات عن بوابة الثانوية في Navbar/Footer/Home + إخفاء `/admin` عن غير `SUPER_ADMIN` | ✅ مدمج على `main` | `e4998c1` | 20 ملفاً، 14 اختباراً ناجحاً |
 | **CERT-ALL-CORE** | كاتالوج ومنصة الشهادات الدولية الـ 7 الموحدة (`/certifications` + `/certifications/[slug]` + APIs محمية server-side) | ✅ مدمج على `main` | `3f1a02a` | 28 ملفاً (+3,185 سطراً)، 20 اختباراً ناجحاً، `npm run verify` ناجح (**35 ملف اختبار / 541 اختباراً + 59 مساراً**) |
-| **CERT-ALL-CONTENT** | حزم المحتوى الـ 6 الإضافية (`CAMA, CRE, PMP, Six Sigma, MLT, CRL`) تحت `content/certifications/<slug>/` | ⏳ متاح للمبرمجين الـ 3 المتبقين | — | صفر تداخل مع أي ملف كود |
-| **TURBO-OSS** | ترقية المختبرات والأدوات المجانية والمحاكيات بمحركات GitHub العالمية (`mafs`, `matter-js`, `@excalidraw/excalidraw`, `pdfjs-dist`, `ts-fsrs`, `mermaid`, `echarts`) | ⏳ بالتوازي مع CERT-ALL-CONTENT | — | قفزة سوقية 10x |
-| **W9** | Hardening, Performance Gate & Launch (حجم الحزم، كاش الكاتالوج، `loading.tsx`، الإطلاق على `smarteducation.sbs` مع حماية الـ VPS لـ `invist.m2y.net` + 301 Redirect من `engisuite.m2y.net` + ترقية بوابة `m2y.net`) | ⏳ المرحلة الأخيرة | — | بعد CERT-ALL-CONTENT و TURBO-OSS |
+| **CERT-ALL-CONTENT** | حزم المحتوى الـ 6 الإضافية (`CAMA, CRE, PMP, Six Sigma, MLT, CRL`) تحت `content/certifications/<slug>/` (+10,220 سطراً / ~1.05 MB إجمالاً مع CMRP) | ✅ مدمج على `main` | `2ebc684` | 25 ملفاً، 43 اختباراً ناجحاً، الشهادات الـ 7 كلها حيّة الآن |
+| **PRO-CERTIFICATES-AND-REPORTS** | شهادات إتمام PDF رسمية (`/api/v1/certifications/certificate`) + تقارير هندسية PDF Pro في `/engineering/[slug]` + ترقية `/dashboard` | ✅ مدمج على `main` | `a2f44f6` | 8 ملفات، يستخدم `pdf-lib` الموجود، صفر `PrismaClient` خارج DAL |
+| **W9-PERF-CACHE-AND-SRS** | كاش المحتوى `ContentCache` LRU + ترويسات `Cache-Control` للـ CDN + 6 شاشات `loading.tsx` + `error.tsx` + محرك التكرار المتباعد FSRS-4.5 | ✅ مدمج على `main` | `ed58fce` | 18 ملفاً، `npm run verify` ناجح (**38 ملف اختبار / 618 اختباراً**) |
+| **SCHOOL-MASTER + TURBO-OSS** | تعميق مناهج الثانوية العامة الحقيقية (فرعاً فرعاً من `_sources/education/external-data/` + المنهج الرسمي الكامل) + ترقية المختبرات والأدوات بـ `mafs`, `matter-js`, `papaparse`, `pdfjs-dist` | ⏳ المرحلة القادمة فوراً | — | أولوية المالك لجودة المحتوى الدراسي |
+| **W9 Launch** | الإطلاق على `smarteducation.sbs` مع حماية الـ VPS لـ `invist.m2y.net` + 301 Redirect من `engisuite.m2y.net` + ترقية بوابة `m2y.net` لكل قطاعات M2Y | ⏳ المرحلة الأخيرة | — | بقرار صريح من المالك فقط |
 
 ---
 

@@ -167,6 +167,10 @@ vi.mock("@/domains/certifications/multi-cert-content", async (importOriginal) =>
           },
         };
       }
+      if (slug === "cama") {
+        // Simulates an unpublished pack deterministically even after CERT-ALL-CONTENT ships.
+        return { status: "coming-soon" as const };
+      }
       return actual.getMultiCertPack(slug);
     },
   };
