@@ -1,0 +1,171 @@
+{
+  "subject": "math",
+  "gradeLabelAr": "الثانوية العامة — علمي رياضة",
+  "units": [
+    {
+      "slug": "derivatives",
+      "titleAr": "التفاضل",
+      "titleEn": "Differentiation",
+      "summaryAr": "قواعد الاشتقاق، ميل المماس، وقاعدة السلسلة.",
+      "lessons": [
+        {
+          "slug": "derivative-rules",
+          "titleAr": "قواعد الاشتقاق الأساسية",
+          "titleEn": "Basic Derivative Rules",
+          "objectivesAr": [
+            "اشتقاق كثيرات الحدود بقاعدة القوة.",
+            "استخدام قاعدة الضرب وقاعدة السلسلة.",
+            "حساب ميل المماس عند نقطة محددة."
+          ],
+          "formulasLatex": [
+            "\\frac{d}{dx}(x^{n}) = n\\,x^{n-1}",
+            "(uv)' = u'v + uv'",
+            "\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx}",
+            "\\frac{d}{dx}(\\sin x) = \\cos x"
+          ],
+          "workedExamples": [
+            {
+              "problemAr": "أوجد مشتقة الدالة: f(x) = 3x² − 5x + 2",
+              "stepsAr": [
+                "مشتقة 3x² بقاعدة القوة: 2×3x = 6x.",
+                "مشتقة −5x: −5، ومشتقة الثابت 2: صفر.",
+                "الجمع: f'(x) = 6x − 5."
+              ],
+              "finalAnswerAr": "f'(x) = 6x − 5"
+            },
+            {
+              "problemAr": "أوجد مشتقة الدالة: f(x) = x·sin(x)",
+              "stepsAr": [
+                "نطبق قاعدة الضرب: (uv)' = u'v + uv' حيث u = x و v = sin x.",
+                "u' = 1 و v' = cos x.",
+                "إذن f'(x) = sin x + x·cos x."
+              ],
+              "finalAnswerAr": "f'(x) = sin x + x cos x"
+            }
+          ],
+          "keyNotesAr": [
+            "مشتقة الدالة عند نقطة تمثل ميل مماس المنحنى عند تلك النقطة.",
+            "قاعدة السلسلة تُستخدم عند وجود دالة داخل دالة مثل sin(2x)."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "cal-der-1",
+          "promptAr": "مشتقة الدالة: f(x) = x³",
+          "optionsAr": ["3x²", "x²", "3x", "x³/3"],
+          "correctIndex": 0,
+          "explanationStepsAr": [
+            "نطبق قاعدة القوة: (xⁿ)' = n·xⁿ⁻¹.",
+            "هنا n = 3 إذن المشتقة 3x².",
+            "الناتج 3x²."
+          ]
+        },
+        {
+          "id": "cal-der-2",
+          "promptAr": "ميل المماس لمنحنى y = x² عند النقطة x = 3",
+          "optionsAr": ["9", "3", "6", "5"],
+          "correctIndex": 2,
+          "explanationStepsAr": [
+            "المشتقة: y' = 2x.",
+            "عند x = 3: y' = 2×3 = 6.",
+            "إذن الميل = 6."
+          ]
+        },
+        {
+          "id": "cal-der-3",
+          "promptAr": "مشتقة الدالة: f(x) = sin(2x)",
+          "optionsAr": ["2cos(2x)", "cos(2x)", "−2cos(2x)", "sin(2x)"],
+          "correctIndex": 0,
+          "explanationStepsAr": [
+            "بقاعدة السلسلة: مشتقة الدالة الخارجية × مشتقة الدالة الداخلية.",
+            "مشتقة sin(u) هي cos(u) حيث u = 2x، ومشتقة u هي 2.",
+            "إذن f'(x) = 2cos(2x)."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "integration",
+      "titleAr": "التكامل",
+      "titleEn": "Integration",
+      "summaryAr": "التكامل غير المحدود والمحدود والنظرية الأساسية للتفاضل والتكامل.",
+      "lessons": [
+        {
+          "slug": "integral-basics",
+          "titleAr": "أساسيات التكامل",
+          "titleEn": "Integral Basics",
+          "objectivesAr": [
+            "تكامل دوال القوى مع ثابت التكامل C.",
+            "حساب التكامل المحدود بالنظرية الأساسية.",
+            "ربط التكامل بالمساحة تحت المنحنى والقيم الفيزيائية."
+          ],
+          "formulasLatex": [
+            "\\int x^{n}\\,dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\neq -1)",
+            "\\int \\frac{1}{x}\\,dx = \\ln|x| + C",
+            "\\int_a^b F'(x)\\,dx = F(b) - F(a)"
+          ],
+          "workedExamples": [
+            {
+              "problemAr": "احسب التكامل المحدود: ∫₀² 2x dx",
+              "stepsAr": [
+                "الدالة الأصلية: F(x) = x² (لأن مشتقتها 2x).",
+                "نطبق النظرية الأساسية: F(2) − F(0) = 4 − 0.",
+                "إذن قيمة التكامل 4."
+              ],
+              "finalAnswerAr": "4"
+            },
+            {
+              "problemAr": "احسب: ∫₀^π sin x dx",
+              "stepsAr": [
+                "الدالة الأصلية لـ sin x هي −cos x.",
+                "التطبيق: [−cos x]₀^π = (−cos π) − (−cos 0).",
+                "= (−(−1)) − (−1) = 1 + 1 = 2."
+              ],
+              "finalAnswerAr": "2"
+            }
+          ],
+          "keyNotesAr": [
+            "التكامل المحدود يعطي المساحة الموجبة بين المنحنى والمحور الأفقي عند المنطقة الموجبة.",
+            "لا تنسَ ثابت التكامل C في التكامل غير المحدود."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "cal-int-1",
+          "promptAr": "احسب التكامل: ∫ 6x² dx",
+          "optionsAr": ["2x³ + C", "3x³ + C", "6x³ + C", "x³ + C"],
+          "correctIndex": 0,
+          "explanationStepsAr": [
+            "∫xⁿ dx = xⁿ⁺¹/(n+1).",
+            "∫6x² dx = 6×x³/3 = 2x³.",
+            "نضيف ثابت التكامل: 2x³ + C."
+          ]
+        },
+        {
+          "id": "cal-int-2",
+          "promptAr": "قيمة التكامل: ∫₁^e (1/x) dx",
+          "optionsAr": ["e", "e − 1", "1", "2"],
+          "correctIndex": 2,
+          "explanationStepsAr": [
+            "∫(1/x)dx = ln|x|.",
+            "التطبيق: ln(e) − ln(1) = 1 − 0.",
+            "إذن الناتج 1."
+          ]
+        },
+        {
+          "id": "cal-int-3",
+          "promptAr": "تكامل دالة السرعة بالنسبة للزمن يعطي:",
+          "optionsAr": ["التسارع", "المسافة المقطوعة", "القوة", "الزمن"],
+          "correctIndex": 1,
+          "explanationStepsAr": [
+            "السرعة هي مشتقة المسافة بالنسبة للزمن.",
+            "إذن المسافة هي تكامل السرعة (العملية العكسية).",
+            "والتسارع هو مشتقة السرعة لا تكاملها."
+          ]
+        }
+      ]
+    }
+  ]
+}
