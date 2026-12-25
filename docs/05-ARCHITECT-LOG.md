@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-25  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** `1692bb8` (بعد دمج W3+W4 و W5+W6 Core)
+**آخر Commit على `main`:** `ef97568` (بعد دمج W5+W6 UI)
 
 ---
 
@@ -17,9 +17,10 @@
 | **Docs 03 & 04** | خريطة الـ 48 مستودعاً + استراتيجية المصادر المفتوحة العالمية | ✅ مدمج على `main` | `598cb43`, `f10091c` | ملزمة لكل المبرمجين من W5 فصاعداً |
 | **W3+W4** | Shared Design System + Auth UI + Dashboard + منتج CMRP الربحي كامل + تفعيل الدفع الإداري | ✅ مدمج على `main` | `ce5c398` (`9d42d26`) | مراجعة أمنية ومعمارية ناجحة: صفر `PrismaClient` خارج DAL، تفعيل الدفع يدوي `SUPER_ADMIN` فقط، `seed-cmrp` idempotent، `CalculatorRunner` جاهز |
 | **W5+W6 Core** | محرك الحاسبات الهندسية الموحد (8 حاسبات مرجعية بدون wirerope/LCT) + نواة ومحتوى الثانوية (رياضيات/فيزياء) + محرك تحليل CSV المجاني | ✅ مدمج على `main` | `1692bb8` (`0bcca1e`) | صفر تداخل مع W3+W4، جميع اختبارات `npm run verify` ناجحة (**19 ملف اختبار / 233 اختبار** + Next.js build) |
-| **W5+W6 UI** | واجهات `/engineering/*` (ربط `CalculatorRunner` + حفظ وتشغيل وتصدير Pro) + واجهات `/school/*` (رياضيات وفيزياء بـ `LessonViewer` وحلّالات وتدريب) | 🚀 جاهز للإسناد (مبرمج سحابي #1) | `wave/w5-w6-engineering-school-ui` | معزول 100% — لا يلمس `package.json` ولا `src/components/` |
-| **W7** | Free Lead-Magnet Suite (`/free-tools/*`: Data Analyzer فوق المحرك المدمج + PDF بـ `pdf-lib` + Diagram Studio بـ `@xyflow/react`) | 🚀 جاهز للإسناد (مبرمج سحابي #2 بالتوازي) | `wave/w7-free-tools-suite` | يملك `package.json` و`nav-bar.tsx` حصرياً؛ كل أداة تنتهي بـ Conversion CTA |
-| **W8** | Simulators (`@xyflow/react`) + Admin Course Builder (`@tiptap/react`) + استخراج كنوز CMRP/المعادلات + Hardening & Launch | ⏳ مجدول بعد W5+W6 UI و W7 | — | مراجعة أمنية + E2E + ترقية PostgreSQL + نشر واحد |
+| **W5+W6 UI** | واجهات `/engineering/*` (ربط `CalculatorRunner` + حفظ وتشغيل وتصدير Pro) + واجهات `/school/*` (رياضيات وفيزياء بـ `LessonViewer` وحلّالات وتدريب) | ✅ مدمج على `main` | `ef97568` (`6632553`) | 21 ملفاً، كل UI ≤ 266 سطراً، `npm run verify` ناجح (**22 ملف اختبار / 274 اختباراً** + 33 مساراً) |
+| **W7** | Free Lead-Magnet Suite (`/free-tools/*`: Data Analyzer فوق المحرك المدمج + PDF بـ `pdf-lib` + Diagram Studio بـ `@xyflow/react`) | 🔄 قيد التنفيذ (مبرمج سحابي #2) | `wave/w7-free-tools-suite` | ننتظر الدفع للمراجعة والدمج |
+| **W8-A** | Admin Content Studio (إدارة الدورات والدروس وأسئلة الامتحانات داخل `/admin` + مسارات `/api/v1/admin/courses/**` محمية بـ `requireSuperAdmin`) | 🚀 جاهز للإسناد (مبرمج سحابي #1 بالتوازي مع W7) | `wave/w8-admin-content-studio` | معزول 100% عن W7 — لا يلمس `package.json` ولا `free-tools` ولا `nav-bar` |
+| **W8-B** | Simulators (`@xyflow/react`) + استخراج كنوز المعرفة من `_sources/` + Hardening & PostgreSQL Launch | ⏳ مجدول بعد W7 و W8-A | — | مراجعة أمنية + E2E + ترقية PostgreSQL + نشر واحد |
 
 ---
 
