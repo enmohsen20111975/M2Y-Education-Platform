@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { ArrowLeftRight, Gauge, MoveHorizontal, ShieldAlert, SlidersHorizontal, Minus } from "lucide-react";
 import {
   cloneHydraulicPreset,
@@ -13,10 +14,11 @@ import {
   type HydraulicComponentKind,
   type HydraulicSolveResult,
 } from "@/domains/engineering/simulators/hydraulic";
-import { HydraulicCanvas } from "./hydraulic-canvas";
 import { HydraulicParamsPanel } from "./hydraulic-params";
 import { HydraulicResults } from "./hydraulic-results";
 import { SimulatorShell } from "../shared/simulator-shell";
+
+const HydraulicCanvas = dynamic(() => import("./hydraulic-canvas").then((m) => m.HydraulicCanvas), { ssr: false });
 
 /**
  * Hydraulic simulator page state (Wave W8-C): owns the canonical model,
@@ -52,19 +54,22 @@ const ID_PREFIX: Record<HydraulicComponentKind, string> = {
 
 export function HydraulicSimulatorView() {
   const [doc, setDoc] = React.useState(() => ({ model: cloneHydraulicPreset("basic-press"), version: 0 }));
+  /** Free-edit model (drags/wires) tracked by ref — structural edits bump doc (W7 pattern). */
+  const latestModelRef = React.useRef<HydraulicCircuitModel>(doc.model);
   const [presetKey, setPresetKey] = React.useState("basic-press");
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
   const [result, setResult] = React.useState<HydraulicSolveResult | null>(null);
   const [error, setError] = React.useState<string | null>(null);
 
   const bump = React.useCallback((model: HydraulicCircuitModel) => {
+    latestModelRef.current = model;
     setDoc((current) => ({ model, version: current.version + 1 }));
     setResult(null);
     setError(null);
   }, []);
 
   const handleModelChange = React.useCallback((model: HydraulicCircuitModel) => {
-    setDoc((current) => ({ model, version: current.version }));
+    latestModelRef.current = model;
   }, []);
 
   const handlePresetChange = React.useCallback(
@@ -134,23 +139,23 @@ export function HydraulicSimulatorView() {
 
   const handleRun = React.useCallback(() => {
     try {
-      setResult(solveHydraulicCircuit(doc.model));
+      setResult(solveHydraulicCircuit(latestModelRef.current));
       setError(null);
     } catch (caught: unknown) {
       setResult(null);
       setError(caught instanceof Error ? caught.message : "خطأ غير متوقع أثناء الحل");
     }
-  }, [doc.model]);
+  }, []);
 
   const handleExport = React.useCallback(() => {
-    const blob = new Blob([serializeHydraulicCircuit(doc.model)], { type: "application/json" });
+    const blob = new Blob([serializeHydraulicCircuit(latestModelRef.current)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = "m2y-hydraulic-circuit.json";
     anchor.click();
     URL.revokeObjectURL(url);
-  }, [doc.model]);
+  }, []);
 
   const badges = React.useMemo(() => {
     if (result) {

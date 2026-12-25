@@ -1,7 +1,7 @@
 "use client";
 
 import "@xyflow/react/dist/style.css";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import {
   Background,
   BackgroundVariant,
@@ -43,11 +43,29 @@ export function ElectricalCanvas({ doc, badges, onModelChange, onSelectionChange
   const [nodes, setNodes] = useNodesState<ElectricalFlowNode>(initial.nodes);
   const [edges, setEdges] = useEdgesState<ElectricalFlowEdge>(initial.edges);
 
+  // Latest badges by ref so the structural sync below does not re-run (and
+  // wipe node measurement) whenever results refresh.
+  const badgesRef = useRef(badges);
   useEffect(() => {
-    const flow = modelToFlow(doc.model, badges);
+    badgesRef.current = badges;
+  }, [badges]);
+
+  // Structural reloads (preset / add / edit / delete) — doc bumps only here.
+  useEffect(() => {
+    const flow = modelToFlow(doc.model, badgesRef.current);
     setNodes(flow.nodes);
     setEdges(flow.edges);
-  }, [doc, badges, setNodes, setEdges]);
+  }, [doc, setNodes, setEdges]);
+
+  // Badge-only updates patch node data in place — never resets measurement.
+  useEffect(() => {
+    setNodes((current) =>
+      current.map((node) => {
+        const badge = badges[node.id] ?? null;
+        return node.data.badge === badge ? node : { ...node, data: { ...node.data, badge } };
+      }),
+    );
+  }, [badges, setNodes]);
 
   const report = useCallback(
     (nextNodes: readonly ElectricalFlowNode[], nextEdges: readonly ElectricalFlowEdge[]) => {
