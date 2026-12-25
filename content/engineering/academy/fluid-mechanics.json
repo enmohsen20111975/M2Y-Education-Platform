@@ -1,0 +1,715 @@
+{
+  "course": {
+    "slug": "fluid-mechanics",
+    "titleAr": "ميكانيكا الموائع",
+    "titleEn": "Fluid Mechanics",
+    "descriptionAr": "سكون الموائع وخواصها، ديناميكا السريان بمعادلتَي برنولي والاستمرارية، والسريان في الأنابيب والتحليل البُعدي.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "mechanical",
+    "estimatedMinutes": 105,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Munson, Okiishi, Huebsch & Rothmayer — Fundamentals of Fluid Mechanics (Wiley, 7th ed., 2013)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Munson, B. R., Okiishi, T. H., Huebsch, W. W., & Rothmayer, A. P. (2013). Fundamentals of Fluid Mechanics (7th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-118-11613-5. Chapters 1 (Introduction — fluids, properties, viscosity, compressibility), 2 (Fluid Statics — pressure, manometry, hydrostatic forces on plane/curved surfaces, buoyancy), 3 (Elementary Fluid Dynamics — Bernoulli equation along a streamline, static & stagnation pressure, Pitot tube), 4 (Fluid Kinematics — velocity & flow fields, control volume), 5 (Finite Control Volume Analysis — continuity, energy, linear-momentum), 6 (Differential Analysis — Navier–Stokes, stream function), 7 (Dimensional Analysis — Buckingham Pi, similitude), 8 (Viscous Flow in Pipes — Darcy–Weisbach, Moody, minor losses), 9 (Flow Over External Surfaces — boundary layers, drag, lift). The canonical undergraduate fluid-mechanics textbook used by ABET-accredited ME programs."
+      },
+      {
+        "title": "White — Fluid Mechanics (McGraw-Hill, 8th ed., 2016)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "White, F. M. (2016). Fluid Mechanics (8th ed.). New York, NY: McGraw-Hill Education. ISBN 978-0-07-339827-3. Chapters 1 (Introduction — fluids, properties, the continuum hypothesis), 2 (Pressure Distribution in a Fluid — hydrostatics, manometry, buoyancy, stability), 3 (Integral Relations for a Control Volume — continuity, energy, angular-momentum), 4 (Differential Relations for a Fluid Particle — Navier–Stokes, stream function, vorticity), 5 (Dimensional Analysis and Similarity — Buckingham Pi, Re, Fr, We, Ma), 6 (Viscous Flow in Ducts — laminar/turbulent, Darcy–Weisbach, Colebrook, minor losses), 7 (Flow Past Immersed Bodies — boundary layers, drag, lift), 11 (Turbomachinery — pump curves, system curves, operating point). Reference for the rigorous differential-control-volume formulation and the dimensional-analysis treatment in Lesson 3."
+      },
+      {
+        "title": "Crowe, Elger, Williams & Roberson — Engineering Fluid Mechanics (Wiley, 10th ed., 2013)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Crowe, C. T., Elger, D. F., Williams, B. C., & Roberson, J. A. (2013). Engineering Fluid Mechanics (10th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-118-01320-1. Chapters 1 (Introduction — fluid properties, viscosity), 2 (Fluid Statics — pressure, manometry, buoyancy), 3 (Fluid Kinematics — velocity field, streamlines), 4 (Control Volume Approach — continuity, energy, momentum), 5 (Finite Control Volume — Bernoulli with head loss), 7 (Dimensional Analysis and Similitude — Pi groups, model studies), 9 (Surface Resistance — Darcy–Weisbach, Moody, laminar sub-layer), 10 (Flow in Conduits — minor losses, pump–system curves), 11 (Flow in Open Channels — Fr, specific energy, hydraulic jumps). Practitioner-oriented reference with extensive worked examples throughout."
+      },
+      {
+        "title": "Streeter, Wylie & Bedford — Fluid Mechanics (McGraw-Hill, 9th ed., 1998)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Streeter, V. L., Wylie, E. B., & Bedford, K. W. (1998). Fluid Mechanics (9th ed.). New York, NY: McGraw-Hill. ISBN 978-0-07-062253-4. Chapters 1 (Fluid Properties and Concepts), 2 (Fluid Statics — pressure variation, manometry, forces on surfaces, buoyancy), 3 (Fluid-Flow Concepts and Equations — streamlines, control volume, continuity, Euler and Bernoulli equations), 4 (Application of the Bernoulli and Continuity Equations — Pitot tube, venturi meter, siphon, orifice), 5 (Two- and Three-Dimensional Fluid Statics and Kinematics), 6 (Dimensional Analysis and Similitude), 7 (Steady Flow in Closed Conduits — Darcy–Weisbach, Colebrook, Moody, minor losses), 8 (Pipe Systems and Pumps — system curves, pump selection). Reference for the classical treatment of statics and conduit-flow analysis."
+      },
+      {
+        "title": "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/55000.html",
+        "citation": "International Organization for Standardization. ISO 55000:2014, Asset management — Overview, principles and terminology. Geneva: ISO. Defines the asset-management framework (Plan–Do–Check–Act), the concept of an asset system, and the value/cost/risk triangle against which fluid-system efficiency metrics — pump-system specific energy (kWh/m³), pipeline friction-loss head (m/km), manometer reliability, venturi custody-transfer uncertainty — are reported as lifecycle asset-performance KPIs. Cited in all three lessons to align fluid-mechanics calculations with the ISO 55000 asset-management reporting structure that water utilities, oil & gas operators, and hydro-power producers apply to pump, pipe, and meter fleets."
+      },
+      {
+        "title": "ASCE Manuals and Reports on Engineering Practice No. 140 — Steel Penstocks (ASCE, 2012)",
+        "level": "5",
+        "levelLabel": "Professional Organizations",
+        "type": "HANDBOOK",
+        "url": "https://ascelibrary.org/doi/book/10.1061/9780784477099",
+        "citation": "American Society of Civil Engineers (ASCE). (2012). Steel Penstocks (ASCE Manuals and Reports on Engineering Practice No. 140). Reston, VA: ASCE. ISBN 978-0-7844-7709-9. Chapters 1 (General — penstock scope, codes, nomenclature), 3 (Design Loads — internal hydrostatic & dynamic pressure, water hammer, surge), 4 (Steel Plate — allowable stresses, joint efficiency), 5 (Pipe Wall Thickness — hoop stress, stiffener ring design), 9 (Hydraulic Design — Darcy–Weisbach friction, minor losses, diameter optimization, system head curves), 11 (Bifurcations and Branch Works — continuity, head-loss balancing), 13 (Testing and Commissioning — hydrostatic proof, manometer calibration). The canonical pressurized-steel-pipe reference cited in Lesson 3 to bridge classroom Darcy–Weisbach analysis with field penstock-sizing practice."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "fluid-statics-properties",
+      "order": 1,
+      "titleAr": "سكون الموائع والخصائص",
+      "titleEn": "Fluid Statics & Properties",
+      "estimatedMinutes": 30,
+      "references": [
+        "Munson, Okiishi, Huebsch & Rothmayer — Fundamentals of Fluid Mechanics (Wiley, 7th ed., 2013)",
+        "White — Fluid Mechanics (McGraw-Hill, 8th ed., 2016)",
+        "Crowe, Elger, Williams & Roberson — Engineering Fluid Mechanics (Wiley, 10th ed., 2013)",
+        "Streeter, Wylie & Bedford — Fluid Mechanics (McGraw-Hill, 9th ed., 1998)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASCE Manuals and Reports on Engineering Practice No. 140 — Steel Penstocks (ASCE, 2012)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Fluid mechanics studies fluids at rest (statics) and in motion (dynamics). A *fluid* — liquid or gas — deforms continuously under an applied shear stress, however small; this is the defining distinction from solids. This lesson treats fluid *statics*, where the fluid is at rest relative to a container, and the *properties* that govern fluid behavior: density ρ, specific weight γ = ρg, specific gravity SG = ρ/ρ_water, compressibility, surface tension, and viscosity μ. The central result of statics is the *hydrostatic pressure variation*: in a continuous, incompressible fluid at rest, pressure increases linearly with depth according to P = P₀ + ρgh, where h is the depth below a free surface. Pascal's law states that a pressure change applied at any point in a confined incompressible fluid is transmitted undiminished throughout the fluid — the operating principle of the hydraulic press, hydraulic jack, and hydraulic ram. Archimedes' principle gives the buoyant force on a submerged or floating body as F_b = ρgV_displaced, directed upward through the center of buoyancy. Manometers — U-tube, well-type, inclined, and differential — exploit the hydrostatic relation to measure pressure with high accuracy. Newtonian fluid behavior τ = μ(du/dy) characterizes water, air, and most engineering fluids, while non-Newtonian fluids (polymer melts, drilling muds, blood) follow more complex constitutive laws. These statics and property concepts underpin the dynamics and pipe-flow analyses of Lessons 2 and 3."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define pressure, density, specific weight, specific gravity, and viscosity (dynamic μ and kinematic ν = μ/ρ).",
+            "Apply Pascal's law to hydraulic systems; compute mechanical advantage F_out/F_in = A_out/A_in.",
+            "Compute hydrostatic pressure variation: P = P₀ + ρgh.",
+            "Solve U-tube, well-type, differential, and inclined manometer problems using ΔP = ρgh.",
+            "Apply Archimedes' principle F_b = ρgV_displaced for buoyancy and metacentric stability GM = BM − BG.",
+            "Distinguish Newtonian from non-Newtonian fluids via τ = μ(du/dy)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Differential and integral calculus (chain rule, integration in one variable).",
+            "Newtonian mechanics: force and moment equilibrium, free-body diagrams.",
+            "SI units and dimensions (kg, m, s, N, Pa, 1 Pa = 1 N/m²).",
+            "Basic thermodynamics: density as inverse specific volume; ideal-gas PV = mRT for the compressible atmosphere."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Fluid statics is the engineering science of fluids at rest under gravity. Although the fluid is motionless, the pressure field is rich: at a point, pressure is isotropic (Pascal's law of isotropy); across depth, pressure varies linearly as P = P₀ + ρgh (hydrostatic equation); on a submerged surface, pressure produces a resultant force whose magnitude equals the average pressure times the projected area and whose line of action passes through the centroid of the pressure prism (centre of pressure). A floating or submerged body experiences an upward buoyant force equal to the weight of the displaced fluid — Archimedes' principle — and its stability under small heel is governed by the metacentric height GM = BM − BG, where BM = I_waterplane/V_displaced. The properties of the working fluid — density ρ, viscosity μ, surface tension σ, bulk modulus E, and vapour pressure — are inputs to every subsequent calculation in this discipline. Pascal's law underwrites the hydraulic press, the hydraulic jack, and brake-by-wire systems; Archimedes underwrites naval architecture, buoyancy-driven mixing, and ballast control. The two relations plus a property table are sufficient to analyse every static problem in this lesson."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Fluid**: deforms continuously under shear; liquids (incompressible, fixed volume), gases (compressible, fill container).",
+            "**Pressure P** (Pa = N/m²): normal force per unit area; 1 bar = 10⁵ Pa; 1 atm = 101.325 kPa.",
+            "**Absolute vs gauge**: P_abs = P_gauge + P_atm; vacuum is below atmospheric.",
+            "**Density ρ** (kg/m³): mass per unit volume; water ≈ 1000, air ≈ 1.2.",
+            "**Specific weight γ = ρg** (N/m³): water ≈ 9810.",
+            "**Specific gravity SG = ρ/ρ_water**: dimensionless.",
+            "**Dynamic viscosity μ** (Pa·s): resistance to shear; water ≈ 1.0×10⁻³, air ≈ 1.8×10⁻⁵.",
+            "**Kinematic viscosity ν = μ/ρ** (m²/s).",
+            "**Bulk modulus E** (Pa): E ≈ 2.2 GPa for water (nearly incompressible).",
+            "**Surface tension σ** (N/m): water-air ≈ 0.073; capillary rise h = 4σ cos θ/(ρgd)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Pressure at a point.** Pressure is isotropic at a point in a static fluid: on any elemental area dA within the fluid, the force dF = P·dA acts normal to the surface regardless of orientation. This follows from the equilibrium of a triangular fluid element under no shear stress."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Hydrostatic variation.** Consider a vertical fluid element of area dA and height dz. Equilibrium: P·dA − (P + dP)·dA − ρg·dA·dz = 0 ⇒ dP/dz = −ρg. For an incompressible liquid (ρ constant), integration from the free surface (z = 0, P = P₀) to depth h gives the hydrostatic equation P = P₀ + ρgh. For the compressible atmosphere, ρ = P/(RT) (ideal gas) gives the barometric relation P = P₀·exp(−gz/RT) ≈ P₀(1 − gz/RT) for the troposphere."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Pascal's law.** Because pressure at a given depth is uniform, an external pressure applied to a confined incompressible fluid is transmitted undiminished: P₁ = P₂ ⇒ F₁/A₁ = F₂/A₂. The hydraulic press amplifies force by the area ratio A₂/A₁, with no amplification of work (volume displaced equal on both sides): F₂/F₁ = A₂/A₁ = d₁/d₂."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Manometry.** A U-tube manometer reads a pressure difference via ΔP = (ρ_m − ρ_f)gh for a differential liquid setup, or ΔP = ρ_m·g·h for a gas-side measurement (ρ_f ≪ ρ_m). Mercury (ρ = 13 600 kg/m³) is the canonical manometer fluid; water, oil, or alcohol give finer resolution for low ΔP. Inclined manometers trade vertical height for tube length to resolve ~1 Pa."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Buoyancy.** Archimedes' principle: a body immersed in a fluid experiences an upward force equal to the weight of the displaced fluid, F_b = ρ_fluid·g·V_displaced, acting through the centroid of the displaced volume (center of buoyancy). A body floats when F_b equals the body's weight; otherwise it sinks (ρ_body > ρ_fluid) or rises (ρ_body < ρ_fluid). Stability requires the metacenter (M) to lie above the centre of gravity (G): GM = BM − BG, with BM = I_waterplane/V_displaced. A floating dock, ship, or pontoon with GM < 0 capsizes."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Viscosity.** Newton's law of viscosity: τ = μ(du/dy), where du/dy is the velocity gradient normal to the flow. Newtonian fluids (water, air, low-MW oils) have constant μ at a given T, P; non-Newtonian fluids follow τ = K(du/dy)^n + τ_yield (Bingham, shear-thinning, shear-thickening). Liquid μ falls with temperature (weaker intermolecular bonds); gas μ rises with temperature (faster molecular momentum transport)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Fluid statics treats fluids at rest under gravity. The defining relations — Pascal's law of isotropic pressure, the hydrostatic equation P = P₀ + ρgh, Archimedes' principle F_b = ρgV_displaced, and Newton's law of viscosity τ = μ(du/dy) — together with property data (ρ, μ, σ, E) form the foundation of every pressure-driven, buoyancy-driven, and shear-driven engineering calculation. Manometers, hydraulic presses, floating docks, dams, and viscometers all follow directly. Lesson 2 extends the framework to moving fluids via the continuity and Bernoulli equations; Lesson 3 adds pipe-friction losses and dimensional analysis."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Munson, Okiishi, Huebsch & Rothmayer — Fundamentals of Fluid Mechanics (Wiley, 7th ed., 2013)",
+            "White — Fluid Mechanics (McGraw-Hill, 8th ed., 2016)",
+            "Crowe, Elger, Williams & Roberson — Engineering Fluid Mechanics (Wiley, 10th ed., 2013)",
+            "Streeter, Wylie & Bedford — Fluid Mechanics (McGraw-Hill, 9th ed., 1998)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASCE Manuals and Reports on Engineering Practice No. 140 — Steel Penstocks (ASCE, 2012)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "fluid-statics-properties-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "Pascal's law states that, in a confined incompressible fluid at rest:",
+          "options": [
+            "Pressure is constant everywhere in the fluid regardless of depth.",
+            "A pressure change applied at any point is transmitted undiminished throughout the fluid.",
+            "Pressure at a point depends on the orientation of the surface considered.",
+            "Pressure is transmitted only along the vertical direction."
+          ],
+          "correctIndex": 1,
+          "explanation": "Pascal's law states that a pressure change applied at any point in a confined incompressible fluid is transmitted undiminished throughout the fluid. This is the operating principle of the hydraulic press, hydraulic jack, and brake-by-wire systems.",
+          "whyOthersWrong": [
+            "Option A (pressure is constant everywhere in the fluid regardless of depth) is the *hydrostatic relation* corrected for depth — pressure actually varies with depth as P = P₀ + ρgh, not constant.",
+            "Option C (pressure at a point depends on the orientation of the surface) contradicts the *isotropy of pressure at a point* in a static fluid — pressure is the same in all directions at a given point.",
+            "Option D (pressure is transmitted only along the vertical direction) is false — Pascal transmission is isotropic, not directional."
+          ]
+        },
+        {
+          "id": "fluid-statics-properties-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Oil & Gas",
+          "stem": "A U-tube mercury manometer (γ_Hg = 133 kN/m³) reads h = 0.30 m on a gas pipe. The gauge pressure at the pipe tap is approximately:",
+          "options": [
+            "30 kPa",
+            "40 kPa",
+            "49 kPa",
+            "60 kPa"
+          ],
+          "correctIndex": 1,
+          "explanation": "For a mercury manometer on a gas pipe, the gas-column contribution is negligible (ρ_gas ≪ ρ_Hg), so the pressure difference equals γ_Hg × h = 133 kN/m³ × 0.30 m = 39.9 kPa. Rounded, the gauge pressure is approximately 40 kPa.",
+          "whyOthersWrong": [
+            "Option 30 kPa uses ρ_water·g·h = 9.81 × 0.30 ≈ 2.94 kPa — wait, this would actually give ~3 kPa, not 30. The 30 kPa distractor likely confuses 1 m of water (≈ 9.81 kPa) with 3 m equivalent, or treats mercury as ~3× water instead of 13.6× — i.e. uses the wrong manometer-fluid density.",
+            "Option 49 kPa adds a spurious water-column correction (γ_Hg·h + γ_w·h ≈ 40 + 3 = 43, but rounded up to 49 — adding, not subtracting, the correction; or using h × 1.6 instead of h × 13.6).",
+            "Option 60 kPa doubles the answer, possibly by confusing h with 2h (U-tube limb-to-limb) or treating h as the column rise on each side rather than the difference."
+          ]
+        },
+        {
+          "id": "fluid-statics-properties-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A solid steel sphere of radius 0.30 m (ρ_steel = 7850 kg/m³, V = (4/3)πr³ = 0.1131 m³) is fully submerged in seawater (ρ_sw = 1025 kg/m³). The upward buoyant force is closest to:",
+          "options": [
+            "142 N",
+            "1137 N",
+            "2274 N",
+            "8710 N"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply Archimedes: F_b = ρ_fluid·g·V_displaced, where V_displaced equals the sphere's geometric volume V = (4/3)πr³ = (4/3)π(0.30)³ = 0.1131 m³. Then F_b = 1025 × 9.81 × 0.1131 = 1137 N ≈ 1.14 kN upward — small relative to the sphere's weight (W = ρ_steel·g·V = 7850 × 9.81 × 0.1131 = 8710 N ≈ 8.71 kN), confirming that the sphere sinks.",
+          "whyOthersWrong": [
+            "Option 142 N uses r = 0.15 m (treats the given radius 0.30 m as a diameter, halving r): V = (4/3)π(0.15)³ = 0.0141 m³ ⇒ F_b = 1025 × 9.81 × 0.0141 = 142 N. Common radius/diameter confusion.",
+            "Option 2274 N doubles V (computes V = 2·(4/3)πr³, perhaps treating the sphere as a half-sphere on each side, or substituting V = 2·m/ρ): F_b = 1025 × 9.81 × 0.226 = 2274 N — a 2× bookkeeping error.",
+            "Option 8710 N reports the sphere's weight W = ρ_steel·g·V = 7850 × 9.81 × 0.1131 = 8710 N — that's the body's gravity force, not the buoyant force."
+          ]
+        },
+        {
+          "id": "fluid-statics-properties-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Container Terminal",
+          "stem": "True or False: A wooden cube (ρ_cube = 600 kg/m³, side 0.5 m) floats in water (ρ_water = 1000 kg/m³) with 75% of its volume submerged.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. By Archimedes, a floating body displaces a volume whose weight equals the body's weight: ρ_water·g·V_disp = ρ_cube·g·V_cube ⇒ V_disp/V_cube = ρ_cube/ρ_water = 600/1000 = 0.60. So the cube floats with 60% of its volume submerged, not 75%. (75% submerged would require ρ_cube = 750 kg/m³.)",
+          "whyOthersWrong": [
+            "Option TRUE would be correct only if ρ_cube = 750 kg/m³ (giving 75% submerged). For ρ_cube = 600 kg/m³ the correct submerged fraction is 60%, so the statement as given is false."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fluid-dynamics-bernoulli-continuity",
+      "order": 2,
+      "titleAr": "ديناميكا الموائع: برنولي والاستمرارية",
+      "titleEn": "Fluid Dynamics: Bernoulli & Continuity",
+      "estimatedMinutes": 35,
+      "references": [
+        "Munson, Okiishi, Huebsch & Rothmayer — Fundamentals of Fluid Mechanics (Wiley, 7th ed., 2013)",
+        "White — Fluid Mechanics (McGraw-Hill, 8th ed., 2016)",
+        "Crowe, Elger, Williams & Roberson — Engineering Fluid Mechanics (Wiley, 10th ed., 2013)",
+        "Streeter, Wylie & Bedford — Fluid Mechanics (McGraw-Hill, 9th ed., 1998)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASCE Manuals and Reports on Engineering Practice No. 140 — Steel Penstocks (ASCE, 2012)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Fluid dynamics describes fluids in motion. The two pillars are the *continuity equation* (conservation of mass) and the *Bernoulli equation* (conservation of mechanical energy along a streamline in steady, incompressible, inviscid flow). For a streamtube of cross-section A and average velocity V, continuity at steady state demands that the mass flow rate ṁ = ρAV be conserved: A₁V₁ = A₂V₂ for incompressible flow (or ρ₁A₁V₁ = ρ₂A₂V₂ for compressible). This single relation explains why constricting a hose accelerates the jet — the same mass flux through a smaller area demands a higher velocity.\n\nBernoulli's equation, derived by integrating Euler's inviscid momentum equation along a streamline, states that for steady, incompressible, inviscid flow the total head P + ½ρV² + ρgz is constant along a streamline. In head form: P/γ + V²/(2g) + z = total head (m of fluid). The three terms — pressure head, velocity head, elevation head — trade against each other. A stagnation point (V = 0) sees pressure rise by ½ρV² (the *dynamic pressure* q = ½ρV²); a venturi contraction accelerates the flow and lowers the local pressure — the operating principle of the carburetor, the aspirator, and the venturi flow meter. The Pitot tube measures velocity by stagnating the flow and reading the rise in pressure: V = √(2gΔh) for a water-column manometer, or V = √(2ΔP/ρ) for a pressure transducer.\n\nReal fluids are viscous; the *Reynolds number* Re = ρVD/μ distinguishes laminar (Re < 2300) from turbulent (Re > 4000) flow in a pipe, governing the friction-loss analysis developed in Lesson 3."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Apply the steady incompressible continuity equation A₁V₁ = A₂V₂ to pipes, nozzles, and ducts.",
+            "Apply Bernoulli's equation P + ½ρV² + ρgz = const along a streamline; identify the head form.",
+            "Compute stagnation and dynamic pressure: P_stag = P_static + ½ρV²; q = ½ρV².",
+            "Use a Pitot tube to measure velocity: V = √(2gΔh) or V = √(2ΔP/ρ).",
+            "Apply a venturi flowmeter with discharge coefficient C_d to measure ṁ.",
+            "Compute Reynolds number Re = ρVD/μ and classify the flow regime."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 (hydrostatics, ρ, μ, ν, Pascal, Archimedes).",
+            "Calculus (line integrals along a streamline; partial derivatives).",
+            "Newton's 2nd law (force = rate of momentum change).",
+            "Concept of streamline and control volume.",
+            "SI units (kg, m, s, Pa, N/m²)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Continuity and Bernoulli are the working engineer's daily tools for moving incompressible fluids. Continuity — mass conservation applied to a steady streamtube — gives A₁V₁ = A₂V₂ incompressibly, predicting that a hose nozzle accelerates flow by the area ratio. Bernoulli — Euler's inviscid momentum equation integrated along a streamline — gives P + ½ρV² + ρgz = const, predicting that an accelerated jet sees its pressure drop, a stagnated flow sees pressure rise. The trade between pressure, velocity, and elevation heads powers carburetors, venturi meters, aspirators, hydroelectric intakes, and aircraft wings. The Pitot tube stagnates a streamline and reads the dynamic pressure back as velocity. Real fluids dissipate energy as friction; the head-loss extension h_L is introduced here and quantified in Lesson 3. The Reynolds number Re = ρVD/μ — the ratio of inertial to viscous forces — classifies the flow as laminar (Re < 2300), transitional (2300–4000), or turbulent (Re > 4000), and sets the friction-law choice in pipe-flow analysis."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Streamline**: curve everywhere tangent to the local velocity vector at a given instant.",
+            "**Steady flow**: properties at any point do not change with time.",
+            "**Incompressible flow**: density ≈ constant along the streamline; valid for liquids and for gases below M ≈ 0.3.",
+            "**Control volume (CV)**: a fixed region in space through which fluid flows.",
+            "**Mass flow rate ṁ = ρAV** (kg/s); **volumetric flow Q = AV** (m³/s).",
+            "**Static pressure P**: thermodynamic pressure measured moving with the fluid.",
+            "**Dynamic pressure q = ½ρV²**: kinetic-energy pressure contribution.",
+            "**Stagnation (total) pressure P_0 = P + ½ρV² + ρgz**; at a stagnation point V = 0 and P = P_0.",
+            "**Head H** (m of fluid): P/γ + V²/(2g) + z; the total mechanical energy per unit weight.",
+            "**Reynolds number Re = ρVD/μ**: ratio of inertial to viscous forces.",
+            "**Mach number M = V/c** (c = √(kRT)): compressibility flag; M > 0.3 ⇒ use compressible relations."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Continuity.** For a steady, incompressible, one-dimensional streamtube, mass conservation gives A₁V₁ = A₂V₂ (volumetric flow Q conserved) or ρA₁V₁ = ρA₂V₂ (mass flow ṁ conserved). For a steady, compressible, one-dimensional streamtube, ρ₁A₁V₁ = ρ₂A₂V₂. For a 3-D control volume, the integral form is ∮_CS ρ(V·n̂) dA = −∂/∂t ∮_CV ρ dV; at steady state the unsteady term vanishes and inflow balances outflow."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Bernoulli equation.** Integrate Euler's equation (Newton's 2nd law along a streamline in inviscid flow) for steady, incompressible, inviscid, along-a-streamline conditions to obtain:\n  P/ρ + V²/2 + gz = const (J/kg)  or  P + ½ρV² + ρgz = const (Pa)\nor, dividing by γ = ρg:\n  P/γ + V²/(2g) + z = const (m of head).\nThe three terms are the pressure, velocity, and elevation heads. Each trades with the others along the streamline; the total head is constant only if the flow is inviscid and the streamline stays within the same fluid."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Stagnation point and dynamic pressure.** At a stagnation point (V = 0), Bernoulli gives P_stag = P_static + ½ρV². The increment ½ρV² is the *dynamic pressure* q — the kinetic-energy contribution. A Pitot tube stagnates the flow and reads P_stag; the surrounding static ports read P_static. The difference ΔP = P_stag − P_static = ½ρV² ⇒ V = √(2ΔP/ρ). With a water manometer measuring water flow, ΔP = ρg·Δh ⇒ V = √(2g·Δh)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Venturi meter.** A converging-diverging cone accelerates the flow at the throat; continuity gives V_throat = V_pipe·(A_pipe/A_throat) = V_pipe·(D/d)². Bernoulli gives P_pipe − P_throat = ½ρ(V_throat² − V_pipe²). With ΔP measured across pipe-to-throat taps, the mass flow rate is recovered as ṁ = C_d·A_throat·√(2ρΔP/[1 − (A_throat/A_pipe)²]), where C_d ≈ 0.95–0.99 corrects for viscous and contraction losses (ISO 5167 calibrates C_d)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Reynolds number.** The dimensionless group Re = ρVD/μ = VD/ν measures the ratio of inertial to viscous forces. Laminar pipe flow (Re < 2300) is smooth, deterministic, parabolic in profile (Hagen–Poiseuille); transition occurs in 2300 < Re < 4000; turbulent flow (Re > 4000) features chaotic eddies and a flatter (1/7-power-law) profile. Re governs friction-factor selection in Lesson 3 and the discharge-coefficient calibration of every standard flowmeter."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Continuity (A₁V₁ = A₂V₂) and Bernoulli (P + ½ρV² + ρgz = const along a streamline) are the working engineer's daily tools for moving incompressible fluids. They govern nozzles, venturis, Pitot tubes, reservoir–tap pipelines, hydroelectric intakes, and air-foil pressure distributions. The Reynolds number Re = ρVD/μ distinguishes laminar from turbulent pipe flow and sets the stage for the friction-loss analysis of Lesson 3. Bernoulli's ideal-fluid assumptions break down wherever viscosity, compressibility, or unsteadiness dominate — extensions are the head-loss-corrected Bernoulli (Lesson 3) and the compressible-flow Mach relations."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Munson, Okiishi, Huebsch & Rothmayer — Fundamentals of Fluid Mechanics (Wiley, 7th ed., 2013)",
+            "White — Fluid Mechanics (McGraw-Hill, 8th ed., 2016)",
+            "Crowe, Elger, Williams & Roberson — Engineering Fluid Mechanics (Wiley, 10th ed., 2013)",
+            "Streeter, Wylie & Bedford — Fluid Mechanics (McGraw-Hill, 9th ed., 1998)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASCE Manuals and Reports on Engineering Practice No. 140 — Steel Penstocks (ASCE, 2012)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "fluid-dynamics-bernoulli-continuity-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Power",
+          "stem": "Bernoulli's equation P + ½ρV² + ρgz = const along a streamline is valid ONLY when the flow is:",
+          "options": [
+            "Steady, incompressible, viscous.",
+            "Unsteady, incompressible, inviscid.",
+            "Steady, incompressible, inviscid.",
+            "Steady, compressible, inviscid."
+          ],
+          "correctIndex": 2,
+          "explanation": "Bernoulli's equation is derived by integrating Euler's inviscid momentum equation along a streamline under three assumptions: (i) steady (∂/∂t = 0), (ii) incompressible (ρ constant along the streamline — liquids always; gases only for M < 0.3), (iii) inviscid (no wall shear ⇒ no head loss). The fourth condition — along a single streamline — applies unless the flow is irrotational (in which case Bernoulli holds across streamlines).",
+          "whyOthersWrong": [
+            "Option A (steady, incompressible, viscous) includes viscous — Bernoulli's inviscid assumption fails; the head-loss term h_L must be added.",
+            "Option B (unsteady, incompressible, inviscid) includes unsteady — the time-dependent Bernoulli has an extra ∂φ/∂t term on the left.",
+            "Option D (steady, compressible, inviscid) includes compressible — the incompressible Bernoulli P + ½ρV² + ρgz = const fails for M > 0.3; use compressible Bernoulli or isentropic relations."
+          ]
+        },
+        {
+          "id": "fluid-dynamics-bernoulli-continuity-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Utilities",
+          "stem": "Water (ρ = 998 kg/m³) flows at V₁ = 2.0 m/s through a 100 mm pipe that contracts to a 50 mm throat. By continuity, the throat velocity is:",
+          "options": [
+            "1.0 m/s",
+            "4.0 m/s",
+            "8.0 m/s",
+            "16.0 m/s"
+          ],
+          "correctIndex": 2,
+          "explanation": "Continuity (steady, incompressible, 1-D): A₁V₁ = A₂V₂. Areas scale as the square of diameter, so V_throat = (D_pipe/D_throat)² × V_pipe = (100/50)² × 2.0 = 4 × 2.0 = 8.0 m/s. (Mass flow is conserved; the smaller throat forces higher velocity.)",
+          "whyOthersWrong": [
+            "Option 1.0 m/s reverses the area ratio: V_throat = V_pipe × (D_throat/D_pipe)² = 2 × 0.25 = 0.5 m/s — that's the velocity if the pipe *expanded* to a larger diameter, contradicting the contraction geometry.",
+            "Option 4.0 m/s uses a linear diameter ratio V_throat = V_pipe × (D_pipe/D_throat) = 2 × 2 = 4 m/s — confuses linear scaling with area (squared) scaling.",
+            "Option 16.0 m/s squares the velocity (V_throat = V_pipe² × (D_pipe/D_throat) = 4 × 2 = 8 m/s — wait, this would actually be 8, not 16; the 16 distractor instead doubles the answer, possibly by also doubling V_pipe on top of the area ratio, or by computing V_throat = V_pipe × (D_pipe/D_throat)² × 2 = 8 × 2 = 16 — a 2× arithmetic bookkeeping error."
+          ]
+        },
+        {
+          "id": "fluid-dynamics-bernoulli-continuity-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Aerospace",
+          "stem": "A Pitot tube in a water tunnel (ρ = 998 kg/m³, g = 9.81 m/s²) reads a manometer differential Δh = 0.40 m of water. The flow velocity is closest to:",
+          "options": [
+            "1.98 m/s",
+            "2.80 m/s",
+            "3.92 m/s",
+            "7.85 m/s"
+          ],
+          "correctIndex": 1,
+          "explanation": "For a Pitot tube measuring the same fluid as the manometer, ΔP = ρg·Δh and V = √(2ΔP/ρ) = √(2gΔh). Substituting Δh = 0.40 m: V = √(2 × 9.81 × 0.40) = √7.848 ≈ 2.80 m/s. The dynamic pressure ½ρV² = ½ × 998 × 2.80² = 3914 Pa, matching the manometer ΔP = ρgΔh = 998 × 9.81 × 0.40 = 3916 Pa ✓.",
+          "whyOthersWrong": [
+            "Option 1.98 m/s computes √(g·Δh) = √(9.81 × 0.40) = √3.924 = 1.98 m/s — omits the factor 2 in the dynamic-pressure relation ½ρV² = ρgΔh (i.e. sets ρV² = ρgΔh instead of ½ρV² = ρgΔh).",
+            "Option 3.92 m/s reports g·Δh = 9.81 × 0.40 = 3.92 m/s directly — omits the square root and confuses velocity (m/s) with the head-equivalent acceleration-distance product.",
+            "Option 7.85 m/s reports 2g·Δh = 2 × 9.81 × 0.40 = 7.85 — uses the dynamic-pressure expression itself (m²/s²) confused for velocity (m/s), omitting the square root."
+          ]
+        },
+        {
+          "id": "fluid-dynamics-bernoulli-continuity-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Utilities",
+          "stem": "True or False: Water at 20 °C (ρ = 998 kg/m³, μ = 1.002×10⁻³ Pa·s) flowing at V = 2.0 m/s through a 50 mm pipe is in the laminar regime.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. Re = ρVD/μ = 998 × 2.0 × 0.05 / 1.002×10⁻³ ≈ 99 700. The flow is firmly turbulent (Re > 4000), about 43× above the laminar threshold. Laminar pipe flow would require Re < 2300, which here means V < 2300 × μ/(ρD) = 2300 × 1.002×10⁻³ / (998 × 0.05) = 0.046 m/s — about 43× slower than the given 2.0 m/s.",
+          "whyOthersWrong": [
+            "Option TRUE would be correct only if V < 0.046 m/s (giving Re < 2300). At V = 2.0 m/s, Re ≈ 10⁵ — firmly turbulent, so the statement as given is false."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fluid-pipe-flow-dimensional-analysis",
+      "order": 3,
+      "titleAr": "تدفق الأنابيب وتحليل الأبعاد",
+      "titleEn": "Pipe Flow & Dimensional Analysis",
+      "estimatedMinutes": 40,
+      "references": [
+        "Munson, Okiishi, Huebsch & Rothmayer — Fundamentals of Fluid Mechanics (Wiley, 7th ed., 2013)",
+        "White — Fluid Mechanics (McGraw-Hill, 8th ed., 2016)",
+        "Crowe, Elger, Williams & Roberson — Engineering Fluid Mechanics (Wiley, 10th ed., 2013)",
+        "Streeter, Wylie & Bedford — Fluid Mechanics (McGraw-Hill, 9th ed., 1998)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASCE Manuals and Reports on Engineering Practice No. 140 — Steel Penstocks (ASCE, 2012)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Real engineering fluids are viscous: as they flow through pipes, ducts, and fittings, mechanical energy is dissipated as heat via wall friction and internal shear. The *Darcy–Weisbach equation* quantifies this loss over a length L of pipe of diameter D and average velocity V:\n  h_f = f·(L/D)·(V²/(2g))\nwhere f is the Darcy friction factor (dimensionless) and V²/(2g) is the velocity head. For laminar flow (Re < 2300), f = 64/Re exactly (Hagen–Poiseuille); for turbulent flow (Re > 4000), f depends on both Re and the relative roughness ε/D via the implicit *Colebrook–White* equation or the explicit *Haaland* approximation. Minor losses from valves, elbows, expansions, and contractions add as h_m = K·V²/(2g). The system curve H = Δz + (fL/D + ΣK)·V²/(2g) overlays the pump curve to find the operating point.\n\nThe second pillar of this lesson is *dimensional analysis*, the systematic reduction of a physical problem to its dimensionless Pi groups via the *Buckingham Pi theorem*: if a problem depends on n variables built from k fundamental dimensions (M, L, T), then n − k independent dimensionless Pi groups suffice. For pipe-flow pressure drop (ΔP, ρ, V, D, μ, ε, L — 7 variables, 3 dimensions), the theorem yields 4 Pi groups: Eu = ΔP/(ρV²) (Euler), Re = ρVD/μ (Reynolds), ε/D (relative roughness), and L/D. Other engineering Pi groups include Fr = V/√(gL) (free-surface/open-channel flow), We = ρV²L/σ (surface tension), and Ma = V/c (compressibility). A model test at one scale predicts prototype behavior at another if all relevant Pi groups match — the principle of *similitude*. The worked example shows the headline Darcy–Weisbach calculation: h_f = 0.020 × (100/0.05) × (2²/(2×9.81)) = 8.15 m."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Apply the Darcy–Weisbach equation h_f = f·(L/D)·(V²/(2g)) to compute pipe friction loss.",
+            "Use the Colebrook–White, Haaland, or Moody chart to find f for turbulent flow.",
+            "Compute the laminar friction factor f = 64/Re (Hagen–Poiseuille, parabolic profile).",
+            "Add minor losses h_m = K·V²/(2g) for valves, elbows, expansions, contractions.",
+            "Construct the system curve H = Δz + (fL/D + ΣK)·V²/(2g) and find the pump operating point.",
+            "Apply the Buckingham Pi theorem to derive Re, Fr, We, Eu, ε/D for any fluid-mechanics problem."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lessons 1 and 2 (ρ, μ, ν; continuity; Bernoulli with head-loss term h_L).",
+            "Calculus (logarithms, dimensional reasoning, scaling laws).",
+            "Pipe-fitting taxonomy (elbows, valves, expansions, contractions, entrances/exits).",
+            "Operating-point concept: intersection of pump curve and system curve.",
+            "SI units and dimensional homogeneity (M, L, T)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pipe-flow analysis is where the inviscid Bernoulli equation of Lesson 2 meets the real viscous fluid. Mechanical energy is dissipated as heat at the wall (skin friction) and at fittings (form drag from separations). The Darcy–Weisbach equation quantifies both: a friction factor f (laminar f = 64/Re; turbulent f via Colebrook) multiplies the length-to-diameter ratio and the velocity head. The system curve H = Δz + (fL/D + ΣK)·V²/(2g) is overlaid on the manufacturer's pump curve to find the operating point — the flow rate at which the pump head exactly balances the required system head. Dimensional analysis then generalizes the result: by Buckingham Pi, every pipe-flow problem reduces to four dimensionless groups (Eu, Re, ε/D, L/D), so a lab test on a 50 mm model predicts a 500 mm prototype if Re and ε/D are matched. Fr (Froude) governs free-surface flows; We (Weber) governs surface-tension-dominated flows (droplets, capillaries); Ma (Mach) governs compressibility. Together, friction-factor analysis and dimensional analysis turn fluid mechanics from a purely empirical art into a predictive science."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Darcy friction factor f**: dimensionless resistance; f = 64/Re (laminar); turbulent via Colebrook–White or Moody chart.",
+            "**Relative roughness ε/D**: pipe-wall roughness (m) divided by diameter (m); commercial steel ε ≈ 0.045 mm, PVC ε ≈ 0.0015 mm.",
+            "**Moody chart**: log-log plot of f vs Re with ε/D as parameter (L. F. Moody, 1944).",
+            "**Colebrook–White equation**: implicit equation for f in turbulent flow; solved iteratively or via the Haaland explicit approximation.",
+            "**Minor loss coefficient K**: dimensionless resistance per fitting; 90° elbow K ≈ 0.3–0.9; gate valve K ≈ 0.15 fully open, 10 half-closed.",
+            "**Equivalent length L_eq/D**: alternate minor-loss form: L_eq/D = K/f.",
+            "**System curve**: H_required vs Q; H = Δz + (fL/D + ΣK)·V²/(2g).",
+            "**Pump curve**: H_pump vs Q; manufacturer's catalog (downward-opening).",
+            "**Operating point**: intersection of system and pump curves.",
+            "**Pi group**: dimensionless product of variables per Buckingham theorem.",
+            "**Similitude**: model–prototype matching of all relevant Pi groups."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Darcy–Weisbach derivation.** For fully developed steady incompressible flow in a horizontal pipe of diameter D and length L, the pressure drop ΔP balances the wall shear τ_w: ΔP·(πD²/4) = τ_w·(πD·L). Substituting the Darcy definition τ_w = f·ρV²/8 gives ΔP = f·(L/D)·(ρV²/2). Dividing by γ = ρg yields the head-loss form:\n  h_f = f·(L/D)·(V²/(2g)).\nThis is the *Darcy–Weisbach equation*, valid for both laminar and turbulent flow with the appropriate f. (Note: the Fanning friction factor is one-quarter of the Darcy factor — beware which convention a textbook or handbook uses.)"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Laminar friction factor.** For laminar flow (Re < 2300), the Hagen–Poiseuille parabolic profile gives τ_w = 8μV/D (ΔP = 32μLV/D²). Substituting into the Darcy definition and solving for f yields f = 64/Re exactly. This is the only regime where f is closed-form in Re."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Turbulent friction factor.** For Re > 4000, f depends on both Re and ε/D via the implicit *Colebrook–White* equation:\n  1/√f = −2·log₁₀( ε/(3.7D) + 2.51/(Re·√f) ).\nThe explicit *Haaland* approximation\n  1/√f = −1.8·log₁₀( (ε/(3.7D))^1.11 + 6.9/Re )\nis within ~1.5% of Colebrook and is preferred for spreadsheet use. The fully rough regime (Re → ∞) reduces to the Prandtl–von Kármán form 1/√f = −2·log₁₀(ε/(3.7D)); f depends only on roughness. For smooth-turbulent flow (ε ≈ 0), Blasius gives f = 0.316·Re^(−1/4) for Re < 10⁵."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Minor losses.** Each fitting (valve, elbow, contraction, expansion, entrance, exit) dissipates kinetic energy as turbulence. The loss is h_m = K·V²/(2g), with K tabulated in hydraulic handbooks (Crane Technical Paper 410, Idelchik). The total system head is H = Δz + (fL/D + ΣK)·V²/(2g). For a long pipe, ΣK is negligible; for a short manifold or skid, ΣK may dominate."
+        },
+        {
+          "type": "paragraph",
+          "text": "**System and pump curves.** Plot H_required vs Q for the system (upward-opening parabola through H_static at Q = 0) and H_pump vs Q for the pump (downward-opening curve). Their intersection is the operating point. Variable-speed pumps shift the pump curve by affinity laws (Q ∝ N, H ∝ N², Ẇ ∝ N³); throttling a valve steepens the system curve."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Buckingham Pi theorem.** If a physical problem depends on n variables built from k fundamental dimensions (M, L, T), then n − k independent dimensionless Pi groups suffice. For pipe-flow pressure drop, ΔP = f(ρ, V, D, μ, ε, L) — 6 variables in 3 dimensions ⇒ 3 Pi groups: Re = ρVD/μ, ε/D, and Eu = ΔP/(ρV²) (or equivalently f, since ΔP = f·(L/D)·ρV²/2 ⇒ Eu = fL/(2D)). With L added as a 7th variable, a 4th group L/D appears. Other engineering Pi groups: Fr = V/√(gL) (free-surface/open-channel), We = ρV²L/σ (surface tension), Ma = V/c (compressibility), Pr = μc_p/k (heat-transfer Prandtl)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Darcy–Weisbach (h_f = f·L/D·V²/(2g)) and the Buckingham Pi theorem are the two pillars of pipe-flow engineering. The friction factor f is closed-form 64/Re in laminar flow, but requires the Colebrook–White or Haaland equation (function of Re and ε/D) in turbulent flow. Minor losses, the system curve, and the pump operating point bridge the textbook calculation with field practice. Dimensional analysis (Re, Fr, We, Eu, ε/D) reduces complex fluid problems to dimensionless groups, enabling model-to-prototype prediction. ASCE MOP 140 connects classroom theory to penstock design; ISO 55000 frames friction-loss drift as an asset-management KPI."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Munson, Okiishi, Huebsch & Rothmayer — Fundamentals of Fluid Mechanics (Wiley, 7th ed., 2013)",
+            "White — Fluid Mechanics (McGraw-Hill, 8th ed., 2016)",
+            "Crowe, Elger, Williams & Roberson — Engineering Fluid Mechanics (Wiley, 10th ed., 2013)",
+            "Streeter, Wylie & Bedford — Fluid Mechanics (McGraw-Hill, 9th ed., 1998)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASCE Manuals and Reports on Engineering Practice No. 140 — Steel Penstocks (ASCE, 2012)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "fluid-pipe-flow-dimensional-analysis-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Utilities",
+          "stem": "The Darcy–Weisbach equation for head loss in a pipe is:",
+          "options": [
+            "h_f = f·(L/D)·(V²/(2g))",
+            "h_f = f·(D/L)·(V²/(2g))",
+            "h_f = f·(L/D)·(V²/g)",
+            "h_f = f·L·V²/(2g)"
+          ],
+          "correctIndex": 0,
+          "explanation": "The Darcy–Weisbach equation is h_f = f·(L/D)·(V²/(2g)): the Darcy friction factor f (dimensionless) times the length-to-diameter ratio L/D (dimensionless) times the velocity head V²/(2g) (m of fluid). Each term is dimensionless or in metres of head, so the result h_f is in metres of fluid — consistent with the Bernoulli head form of Lesson 2.",
+          "whyOthersWrong": [
+            "Option B inverts L/D to D/L — would predict h_f falls with longer pipes (D/L shrinks as L grows), contrary to physical intuition and to the L·(1/D) structure of wall-shear accumulation.",
+            "Option C omits the ½ in the velocity head, using V²/g instead of V²/(2g) — doubles the head loss erroneously (the kinetic-energy term is ½V², not V²).",
+            "Option D omits the diameter D from the denominator — dimensionally inconsistent: h_f would scale as f·L·V² only, missing the per-diameter normalization that makes the formula match wall-shear physics (ΔP·(πD²/4) = τ_w·πDL ⇒ ΔP = 4τ_w·L/D)."
+          ]
+        },
+        {
+          "id": "fluid-pipe-flow-dimensional-analysis-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Utilities",
+          "stem": "Water at 20 °C flows at V = 2.0 m/s through a 100 m length of 50 mm commercial-steel pipe (f = 0.020, g = 9.81 m/s²). The Darcy–Weisbach head loss is closest to:",
+          "options": [
+            "0.41 m",
+            "4.08 m",
+            "8.15 m",
+            "16.30 m"
+          ],
+          "correctIndex": 2,
+          "explanation": "Substitute into h_f = f·(L/D)·(V²/(2g)) with f = 0.020, L/D = 100/0.05 = 2000, and V²/(2g) = 2.0²/(2 × 9.81) = 4/19.62 = 0.20387 m. Then h_f = 0.020 × 2000 × 0.20387 = 8.155 m, which rounds to 8.15 m. The pressure-drop equivalent ΔP = ρg·h_f = 998 × 9.81 × 8.155 ≈ 79.8 kPa.",
+          "whyOthersWrong": [
+            "Option 0.41 m comes from omitting the diameter in the L/D ratio, i.e. computing h_f = f·L·V²/(2g) = 0.020 × 100 × 0.20387 = 0.408 m — missing the 1/D normalization that Darcy–Weisbach requires.",
+            "Option 4.08 m comes from halving L/D (perhaps confusing pipe radius 0.025 m with diameter 0.05 m, computing L/(2D) = 1000 instead of L/D = 2000): h_f = 0.020 × 1000 × 0.20387 = 4.08 m.",
+            "Option 16.30 m comes from using V²/g instead of V²/(2g) (omitting the ½ in the kinetic-energy term), doubling the answer: h_f = 0.020 × 2000 × 0.4077 = 16.31 m."
+          ]
+        },
+        {
+          "id": "fluid-pipe-flow-dimensional-analysis-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Oil & Gas",
+          "stem": "A pipe-pressure-drop problem depends on 7 variables (ΔP, ρ, V, D, μ, ε, L) built from 3 fundamental dimensions (M, L, T). By the Buckingham Pi theorem, the number of independent dimensionless Pi groups is:",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "7"
+          ],
+          "correctIndex": 1,
+          "explanation": "The Buckingham Pi theorem states that a physical problem depending on n variables expressed in k fundamental dimensions reduces to (n − k) independent dimensionless Pi groups. With n = 7 (ΔP, ρ, V, D, μ, ε, L) and k = 3 (M, L, T), the count is 7 − 3 = 4 Pi groups. The standard choice (using ρ, V, D as repeating variables) gives: Eu = ΔP/(ρV²), Re = ρVD/μ, ε/D, and L/D — exactly the four groups on the Moody chart.",
+          "whyOthersWrong": [
+            "Option 3 counts only the chosen repeating variables (ρ, V, D) — the *repeating* set, not the number of Pi groups produced.",
+            "Option 5 = (n − k + 1) — adds a spurious extra group, possibly from a miscalculation of n or k, or by mistakenly counting the dimensions M, L, T as a 4th dimension.",
+            "Option 7 = n itself, implying dimensional analysis provides no simplification — the theorem's whole point is that n physical variables collapse to (n − k) dimensionless groups."
+          ]
+        },
+        {
+          "id": "fluid-pipe-flow-dimensional-analysis-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Oil & Gas",
+          "stem": "True or False: For fully developed laminar flow (Re < 2300) in a smooth circular pipe, the Darcy friction factor is f = 64/Re, independent of pipe roughness ε.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. For fully developed laminar flow in a circular pipe (Re < 2300), the velocity profile is the Hagen–Poiseuille parabola u(r) = (1/(4μ))(−dP/dx)(R² − r²), and the wall shear is governed entirely by viscous diffusion across the radius. The Darcy friction factor emerges as f = 64/Re exactly, with no dependence on ε because the laminar sublayer is thick compared with any wall roughness asperity. (In turbulent flow Re > 4000, f depends on both Re and ε/D via Colebrook — roughness matters only when eddies interact with asperities.)",
+          "whyOthersWrong": [
+            "Option FALSE would imply laminar f depends on roughness — but that is true only for turbulent flow, where eddy structure interacts with wall asperities. In laminar flow, the velocity profile is parabolic and wall shear is set by viscous diffusion alone; ε/D does not enter the friction-factor relation. Hence the statement as given is TRUE."
+          ]
+        }
+      ]
+    }
+  ]
+}

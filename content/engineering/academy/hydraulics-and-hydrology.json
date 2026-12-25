@@ -54,7 +54,8 @@
         "url": "https://www.iso.org/standard/37572.html",
         "citation": "International Organization for Standardization. ISO 748:2007, Hydrometry — Measurement of liquid flow in open channels using current-meters or floats. Geneva: ISO. Defines the velocity-area method for measuring open-channel discharge Q = ∫v(y,z)·dA using point-velocity measurements at 0.2, 0.6, and 0.8 of depth from the surface (the two-point 0.2 + 0.8 method, the 0.6-depth method for shallow channels), the segmentation of the cross-section into verticals at 0.1 m to 0.3 m spacing, and the correction for oblique-flow angle. Cited in Lesson 2 as the canonical reference for the discharge measurement Q = 12.5 m³/s worked example and for the velocity-area method that anchors the Froude-number and specific-energy analyses of natural and engineered channels."
       }
-    ]
+    ],
+    "discipline": "civil"
   },
   "lessons": [
     {

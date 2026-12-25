@@ -1,0 +1,760 @@
+{
+  "course": {
+    "slug": "machine-design",
+    "titleAr": "تصميم الآلات",
+    "titleEn": "Machine Design",
+    "descriptionAr": "التروس وتصميمها وقياساتها، المحامل والتزييت، والنوابض والدواليب والمكابح وعناصر نقل الحركة.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "mechanical",
+    "estimatedMinutes": 105,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Budynas, R. G., & Nisbett, J. K. (2020). Shigley's Mechanical Engineering Design (11th ed.). New York, NY: McGraw-Hill Education. ISBN 978-0-07-339820-4. Chapters 13 (Spur & Helical Gears — Lewis bending σ = W_t/(b·m·Y) and AGMA pitting σ_H; AGMA 2001-D04 factors K_T, K_H, K_o, K_v, K_s; geometry factors I and J), 14 (Bevel & Worm Gears), 11 (Fatigue failure — S-N curves, Marin modification factors, Goodman/Morrow/Soderberg criteria), 15 (Rolling-Contact Bearings — L_10 = (C/P)^p · 10^6 rev, p=3 ball, p=10/3 roller; variable load equivalent P = XVF_r + YF_a), 10 (Lubrication & Journal Bearings — Stribeck curve, Petroff's equation μ = 2π²(r/c)·(ηNs/P_avg)), 10–12 (Shaft & key, spring k = Gd^4/(8D^3N_a) with Wahl & Bergsträsser correction factors K_w and K_B). The canonical undergraduate & graduate machine-design textbook used by ABET-accredited ME programs."
+      },
+      {
+        "title": "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Norton, R. L. (2014). Machine Design: An Integrated Approach (5th ed.). Upper Saddle River, NJ: Pearson Education. ISBN 978-0-13-335833-3. Chapters 7 (Helical Compression & Extension Springs — k = Gd^4/(8D^3N_a), Wahl factor K_w = (4C-1)/(4C-4) + 0.615/C, surge/whirl dynamics, buckling), 8 (Helical Torsion Springs), 9 (Spur Gears — Lewis form factor Y table, AGMA pitting σ_H = Z_E·√(F_t·K_o·K_v·K_s/(b·d·p_n·I)·K_m·K_H); contact ratio m_p = (sqrt(r_ao²-r_b²) ± sqrt(r_go²-r_b²) - C·sin φ)/p_b), 12 (Rolling Bearings — L_10 = (C/P)^p × 10^6; AFBMA load ratings; static safety factor S_0 = C_0/P_0), 16 (Clutches & Brakes — uniform pressure vs uniform wear derivations; disc clutch T = (2/3)·μW(R_o³-R_i³)/(R_o²-R_i²) for n=1 friction surface; (4/3) for n=2 dual-face), 16 (Band & Cone brakes). Reference for the integrated, worked-example-heavy approach."
+      },
+      {
+        "title": "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2017)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Juvinall, R. C., & Marshek, K. M. (2017). Fundamentals of Machine Component Design (6th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-119-46923-5. Chapters 7 (Surface Strength — Hertzian contact σ_H,max = 0.564·√(F/(π·b)·(1/R_1+1/R_2)/((1-ν_1²)/E_1+(1-ν_2²)/E_2)); pitting failure criterion), 14 (Spur & Helical Gears — modified Lewis with velocity factor K_v = (6.1+V)/6.1 (Barth) and modern AGMA 2001-D04), 13 (Rolling Bearings — life equation L_10 = (C/P)^p × 10^6; equivalent load P = XVF_r + YF_a), 13 (Lubrication — Stribeck curve and Petroff's law derivation for a concentric (no-load) journal bearing), 12 (Springs — helical compression k = Gd^4/(8D^3N_a), torsional stress τ = K_w·8FD/(πd³)), 18 (Clutches & Brakes — uniform-wear derivation T = μW(R_o+R_i)/2 for single-face, scaled by n for multi-plate). Practitioner reference with rigorous derivations."
+      },
+      {
+        "title": "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth (AGMA, 2004)",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "STANDARD",
+        "url": "https://www.agma.org/",
+        "citation": "American Gear Manufacturers Association (AGMA). (2004). AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth (Metric Edition). Alexandria, VA: AGMA. This standard defines the bending stress σ_F = W_t·K_o·K_v·K_s·K_H·K_B·K_T/(b·m_t·Y_J) and pitting stress σ_H = Z_H·Z_E·√(K_o·K_v·K_s·K_H·K_T·(Z_R²·W_t)/(b·d·Z_I)) for involute spur and helical external gears. The overload factor K_o accounts for uniform (1.00) to heavy-shock (1.75+) prime-mover/driven-matrix; the dynamic factor K_v corrects for transmission error at pitch-line velocity V; the load-distribution factor K_H captures misalignment and elastic deformation across the face width. Replaces the historical Lewis-Barth equation with a comprehensive reliability-based rating. Cited in Lesson 1 to align the textbook Lewis formula with the contemporary AGMA gear-design practice used by gear manufacturers and OEMs in automotive, wind-turbine, mining, and industrial-drive applications."
+      },
+      {
+        "title": "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO Code System for Tolerances on Linear Sizes",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/57624.html",
+        "citation": "International Organization for Standardization. ISO 286-1:2010, Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 1: Basis of tolerances, deviations and fits. Geneva: ISO. Defines the IT (International Tolerance) grade system from IT01 to IT18 and the fundamental-deviation letter codes (a..zc for shafts, A..ZC for holes) that produce clearance (H7/g6), transition (H7/k6), and interference (H7/p6) fits used to seat rolling-contact bearings on shafts and in housings. The standard 6×6 ball bearing uses k5 on the shaft (interference fit) and J7/H7 in the housing (transition clearance) — specified by ISO 286 to deliver the running clearance that lets a rolling bearing reach its rated L_10 life. Cited in Lessons 2 and 3 to anchor shaft-and-bearing-seat tolerance selection to the international ISO 286 fit system."
+      },
+      {
+        "title": "ASM Handbook Vol 8 — Mechanical Testing and Evaluation (ASM International, 2000)",
+        "level": "5",
+        "levelLabel": "Professional Organizations",
+        "type": "HANDBOOK",
+        "url": "https://www.asminternational.org/",
+        "citation": "ASM International. (2000). ASM Handbook, Volume 8: Mechanical Testing and Evaluation. Materials Park, OH: ASM International. ISBN 978-0-87170-389-7. Provides the Brinell (HBW), Rockwell (HRC), and Vickers (HV) hardness conversions used for gear-tooth and bearing-race quality control; the R.-R. Moore rotating-bending fatigue data set (used in Shigley Ch. 6 Marin fatigue modifications); the Charpy V-notch impact data for spring-steel temper selection; the K_IC plane-strain fracture-toughness data for high-strength gear steels (AISI 4340, 9310, 8620 carburized); and the Wohler S-N curves for cast iron, ductile iron, and bronze bearing materials. Cited across all three lessons to anchor material-property selection for gear teeth (Lesson 1), bearing races (Lesson 2), and spring wire and friction materials (Lesson 3) to the canonical materials-property reference used by ASME-, AGMA-, and ISO-compliant designs."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "md-gears-gear-design",
+      "order": 1,
+      "titleAr": "تروس وتصميم التروس",
+      "titleEn": "Gears & Gear Design",
+      "estimatedMinutes": 35,
+      "references": [
+        "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+        "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+        "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2017)",
+        "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth (AGMA, 2004)",
+        "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO Code System for Tolerances on Linear Sizes",
+        "ASM Handbook Vol 8 — Mechanical Testing and Evaluation (ASM International, 2000)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Gears are the workhorses of mechanical power transmission — they transfer rotary motion and torque between shafts by the progressive meshing of involute teeth. This lesson builds the engineer's primary tool for gear-tooth strength: the *Lewis bending formula* σ = F/(b·m·Y), which models a gear tooth as a cantilever beam of rectangular cross-section (b × m) loaded at the pitch point by the tangential force F. The *Lewis form factor* Y encodes the tooth's geometry (number of teeth, pressure angle, profile shift) and is tabulated in Shigley Table 14-2 for 20° and 25° full-depth teeth. The complementary *AGMA pitting* failure mode (Hertzian contact stress σ_H on the tooth flank) is governed by AGMA 2001-D04, with factors for overload (K_o), dynamic (K_v), size (K_s), load-distribution (K_H), and reliability (Z_R). Modern gear design pairs the Lewis bending check with the AGMA pitting check — both must pass. This lesson prepares the engineer to size a spur gear pair, select material and heat-treatment, and verify against both failure modes."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Derive and apply the Lewis bending-stress formula σ = F/(b·m·Y) for spur-gear teeth.",
+            "Identify the Lewis form factor Y from a table given the tooth count, pressure angle, and addendum modification.",
+            "Distinguish the two gear-tooth failure modes: tooth-bending fatigue (Lewis/AGMA σ_F) and surface pitting (Hertz/AGMA σ_H).",
+            "Apply AGMA 2001-D04 factors (K_o, K_v, K_s, K_H, K_T, Z_R, Y_J, Z_I) to convert a textbook Lewis stress into an AGMA-rated stress.",
+            "Select gear materials (carburized 8620, through-hardened 4340, ductile iron 80-55-06) and heat treatment to meet σ_allowable from AGMA allowable-stress tables.",
+            "Compute the contact ratio m_p and explain why m_p > 1.2 is required for smooth, low-noise meshing.",
+            "Read ISO 286 fits (H7/g6) for gear-shaft and bearing-housing assemblies."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Statics: free-body diagram of a gear tooth loaded at the pitch point; moment equilibrium about the tooth base.",
+            "Mechanics of materials: cantilever beam bending stress σ = M·c/I; section modulus Z = I/c.",
+            "Material science: hardness (HRC, HBW), fatigue limit S'_e, marine Marin modifiers.",
+            "Engineering drawing: involute profile, pitch circle, module m = d/N, circular pitch p_c = π·m."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "A gear pair transfers torque by progressive contact of involute flanks. Each tooth is loaded at the pitch point by a tangential force F_t = T/r (where T is the transmitted torque and r the pitch radius) and a radial separating force F_r = F_t·tan(φ). The tooth deflects under load like a short cantilever beam fixed at the root — Wilfred Lewis recognized this in 1892 and published the bending-stress formula that bears his name. The Lewis formula treats the tooth as a parabolic-arc beam of constant strength, with section modulus scaling with the face width b and the module m; the resulting stress is σ = F/(b·m·Y), where Y is the Lewis form factor (≈ 0.25–0.55 depending on tooth count and pressure angle). A modern Lewis-Barth variant applies the velocity factor K_v = (6.1+V)/6.1 to capture the impact loading at pitch-line velocity V."
+        },
+        {
+          "type": "paragraph",
+          "text": "The competing failure mode is *pitting* — Hertzian surface fatigue at the pitch line, where the tooth surfaces repeatedly roll and slide under high contact pressure. The Hertz formula for two parallel cylinders gives a maximum contact stress σ_H,max ≈ 0.564·√(F'·(1/R_1 + 1/R_2)/((1-ν_1²)/E_1 + (1-ν_2²)/E_2)), where F' is the load per unit face width and R_1, R_2 are the instantaneous radii of curvature. AGMA 2001-D04 systematizes this into σ_H = Z_H·Z_E·√(K_o·K_v·K_s·K_H·K_T·(Z_R²·F_t)/(b·d·Z_I)) with geometry factor Z_I, elastic coefficient Z_E (≈ 190 √MPa for steel-steel), and the same K-factors as the bending stress."
+        },
+        {
+          "type": "paragraph",
+          "text": "A competent gear design must satisfy both σ_F ≤ σ_F,allowable (with reliability, life, and temperature modifiers) and σ_H ≤ σ_H,allowable. Bending usually governs for low-speed, high-torque industrial drives; pitting governs for high-speed, long-life power-gearing (automotive transmissions, wind-turbine gearboxes)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Pitch circle**: the imaginary rolling cylinder of a gear; pitch diameter d = m·N where m is module and N is tooth count.",
+            "**Module m** (mm/tooth): the metric size of a tooth; m = d/N. The inverse in imperial units is the *diametral pitch* P_d = N/d (1/in), with m = 25.4/P_d.",
+            "**Pressure angle φ**: the angle between the line of action and the pitch-circle tangent; standard values 20° and 25°.",
+            "**Addendum a**: radial distance from pitch circle to tooth tip; standard a = m.",
+            "**Dedendum b**: radial distance from pitch circle to tooth root; b = 1.25·m (with clearance).",
+            "**Face width b**: axial length of the tooth (typically b = 9·m to 12·m).",
+            "**Tangential force F_t** (N): the useful force component that transmits torque, F_t = T/r = 2T/d.",
+            "**Radial force F_r** (N): the separating force, F_r = F_t·tan(φ).",
+            "**Lewis form factor Y**: dimensionless shape factor; Y = t²/(6·m·l) where t is the tooth thickness at the weak section and l is the moment arm.",
+            "**AGMA factor Y_J**: the modern AGMA replacement for Y, accounts for stress concentration at the root fillet.",
+            "**Contact ratio m_p**: the average number of teeth in contact; should be > 1.2 for smooth running.",
+            "**Pitting**: surface fatigue failure characterized by micron-scale spalling on the tooth flank.",
+            "**Tooth fracture**: catastrophic failure of a tooth at the root fillet due to bending fatigue."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Lewis bending-stress derivation.** Model a spur-gear tooth as a cantilever beam of rectangular cross-section b × t (t = tooth thickness at the root) loaded by F_t at a moment arm l from the root. The maximum bending stress at the root is:\n  σ = M·c/I = (F_t·l)·(t/2)/(b·t³/12) = 6·F_t·l/(b·t²)\nLewis (1892) noticed that the strongest parabolic (constant-strength) beam inscribed in a tooth has t² = 6·m·Y·l, where Y is the dimensionless form factor — the geometry is captured entirely by Y. Substituting t² = 6·m·Y·l into the stress gives the *Lewis equation*:\n  σ = F_t/(b·m·Y)\nwith Y tabulated as a function of N (tooth count) and φ (pressure angle). For 20° full-depth teeth: Y(N=20) = 0.322, Y(N=30) = 0.380, Y(N=50) = 0.462, Y(N=∞) = 0.541 (rack)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**AGMA 2001-D04 systematization.** The textbook Lewis formula assumes a single tooth carries the full load at the pitch point. In reality, the load shares across multiple teeth (contact ratio m_p), the tooth sees dynamic impact at speed, and the load is not uniformly distributed across the face width. AGMA captures these in six factors applied to the basic Lewis stress:\n  σ_F,AGMA = W_t·K_o·K_v·K_s·K_H·K_B·K_T / (b·m_t·Y_J)\nwhere K_o (overload, 1.00 uniform → 1.75 heavy shock), K_v (dynamic, 1.0–1.5 depending on pitch-line velocity V and quality number Q_v), K_s (size, ≈1 for m < 5 mm), K_H (load-distribution, 1.0–2.0 depending on face width-to-diameter ratio and accuracy of mounting), K_B (rim-thickness, 1.0 for solid gears), K_T (temperature, 1.0 below 120 °C), and Y_J replaces the textbook Y to include the root-fillet stress concentration."
+        },
+        {
+          "type": "paragraph",
+          "text": "**AGMA pitting stress.** The competing failure mode is surface fatigue at the pitch line, where two involute flanks roll and slide under concentrated load. AGMA 2001-D04 gives:\n  σ_H,AGMA = Z_H·Z_E·√(K_o·K_v·K_s·K_H·K_T·(Z_R²·W_t)/(b·d·Z_I))\nwhere Z_H (zone, 2.5 for std 20° spur), Z_E (elastic coefficient, 190 √MPa steel-steel), Z_I (geometry factor for pitting, ~0.10–0.13 for typical spur pairs), and Z_R (reliability, 1.0 for 99% reliability over 1×10⁶ cycles)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Material selection.** For through-hardened gears, allowable bending stress σ_F,allowable ≈ 0.53·S_ut·K_L·K_R·K_T (Shigley 14-12); allowable contact stress σ_H,allowable ≈ 2.76·HBW − 70 √MPa for grade-1 steel. For carburized 8620H gears surface-hardened to 60 HRC, σ_H,allowable ≈ 1050 √MPa. Ductile-iron gears (80-55-06) sit around σ_H,allowable ≈ 570 √MPa. Selection is driven by the L₁₀ (or L_₁₀ⁿ) gear life requirement: long-life, high-torque drives need carburized steel; short-life, low-torque drives can use ductile iron or even plastic (Nylon/PA66) for noise criticality."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Contact ratio & noise.** The contact ratio m_p must exceed 1 for the gear pair to transmit motion continuously; design targets are m_p > 1.2 (industrial) or m_p > 1.4 (automotive, noise-critical). Increasing tooth count (lower module for the same pitch diameter), using 25° pressure angle, or using helical gears (which add a face-contact ratio m_F) all raise m_p."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lewis's bending formula σ = F/(b·m·Y) gives a quick first-order estimate of tooth-bending stress for a spur gear — it captures the essential cantilever-beam physics with a single shape factor Y. AGMA 2001-D04 extends the Lewis formula with empirical K-factors (K_o, K_v, K_s, K_H) and the surface pitting formula σ_H = Z_H·Z_E·√(...) to give the engineer a fully rated bending + pitting check that aligns with industrial gear-design practice. The binding failure mode in low-speed high-torque drives is usually pitting (driving surface hardness and material selection), while tooth-bending fatigue governs in high-speed low-torque or short-life drives. ISO 286 fits (H7/js6 on shafts, J7/H7 in housings) seat the gears correctly to preserve the assumed K_H."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+            "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+            "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2017)",
+            "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth (AGMA, 2004)",
+            "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO Code System for Tolerances on Linear Sizes",
+            "ASM Handbook Vol 8 — Mechanical Testing and Evaluation (ASM International, 2000)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "md-gears-gear-design-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which expression correctly gives the Lewis bending-stress formula for a spur-gear tooth?",
+          "options": [
+            "σ = F/(b·m·Y)",
+            "σ = F·m/(b·Y)",
+            "σ = F·Y/(b·m)",
+            "σ = b·m·Y/F"
+          ],
+          "correctIndex": 0,
+          "explanation": "σ = F/(b·m·Y) — the Lewis formula. F is the tangential force at the pitch point (N), b is face width (mm), m is module (mm), and Y is the dimensionless Lewis form factor (≈ 0.32 for a 20-tooth 20° PA pinion).",
+          "whyOthersWrong": [
+            "σ = F·m/(b·Y) places m in the numerator — the tooth would get stronger with smaller module, contradicting the geometry.",
+            "σ = F·Y/(b·m) places Y in the numerator — the stress would rise with stronger (higher-Y) teeth, opposite of physical reality.",
+            "σ = b·m·Y/F inverts the formula — stress would rise as the tooth grows larger, which is backwards."
+          ]
+        },
+        {
+          "id": "md-gears-gear-design-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A spur-gear pinion transmits a tangential force F_t = 2 kN at the pitch point. The pinion has module m = 3 mm, face width b = 30 mm, and Lewis form factor Y = 0.261 (≈ 13 teeth, 20° PA — below the practical minimum, used here for textbook illustration). The Lewis bending stress is closest to:",
+          "options": [
+            "25 MPa",
+            "85 MPa",
+            "120 MPa",
+            "200 MPa"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply σ = F_t/(b·m·Y) directly: σ = 2000 N / (30 mm × 3 mm × 0.261) = 2000/23.49 = 85.14 MPa ≈ 85 MPa. The Lewis form factor Y = 0.261 corresponds to a 13-tooth pinion (textbook value; in practice we use ≥ 18 teeth to avoid undercut, raising Y to ≈ 0.32 and dropping σ to ≈ 69 MPa).",
+          "whyOthersWrong": [
+            "25 MPa would require Y ≈ 0.89 — no gear-tooth form factor reaches that high (max Y for a rack is 0.541).",
+            "120 MPa would require Y ≈ 0.185 — below the smallest possible Y for any involute gear.",
+            "200 MPa would require Y ≈ 0.111 — physically impossible for a Lewis form factor (it would represent a tooth so narrow it could not transmit the force)."
+          ]
+        },
+        {
+          "id": "md-gears-gear-design-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Automotive",
+          "stem": "In AGMA 2001-D04 gear design, what does the load-distribution factor K_H capture, and what design choice most directly reduces it?",
+          "options": [
+            "Tooth-size scaling; increase module m to lower K_H",
+            "Pressure-angle effect; switch to 25° PA to lower K_H",
+            "Misalignment & deflection across face width; rigid straddle-mount + crowning",
+            "Surface hardness; carburize 8620H to lower K_H"
+          ],
+          "correctIndex": 2,
+          "explanation": "K_H is the AGMA load-distribution factor (1.0 ideal, 1.4 straddle-mount, 2.0 overhung). It captures misalignment and elastic deflection across the face width — the load piles up at one end of the tooth. The most direct fix is rigid straddle mounting of the pinion between two bearings (rather than overhung), which lowers K_H from ≈ 2.0 to ≈ 1.4. Adding crowning (10–20 µm of barrel-shaped relief across the face) further equalizes the load.",
+          "whyOthersWrong": [
+            "Increasing the module m primarily reduces the Lewis stress σ_F (proportional to 1/m) and σ_H (proportional to 1/√m) — it does not change K_H, which is a load-distribution factor independent of tooth size.",
+            "Switching to a 25° pressure angle lowers the AGMA zone factor Z_H (from 2.5 to 1.83) and slightly raises Y, but K_H is independent of pressure angle.",
+            "Surface hardening (carburizing 8620H) raises σ_H,allowable but does not change K_H; the load distribution remains the same regardless of material hardness."
+          ]
+        },
+        {
+          "id": "md-gears-gear-design-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Manufacturing",
+          "stem": "True or False: In the metric system, the gear module m (mm) and the imperial diametral pitch P_d (teeth per inch of pitch diameter) are related by m = 25.4/P_d. Therefore a module-m = 3 mm gear has the same tooth size as a P_d = 8.47 (1/in) gear.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. By definition m = d/N (mm/tooth) and P_d = N/d (teeth/inch), so m × P_d = 25.4 (the mm-to-inch conversion). For m = 3 mm: P_d = 25.4/3 = 8.47 teeth/inch. A module-3 metric gear is the same physical tooth size as a P_d ≈ 8.5 imperial gear; the Lewis formula gives the same stress in either system when the right units are used.",
+          "whyOthersWrong": [
+            "FALSE would require either that m and P_d are unrelated (they are not — they encode the same geometry in different units) or that the conversion factor differs (it doesn't — 1 inch = 25.4 mm is exact by international agreement since 1959)."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "md-bearings-lubrication",
+      "order": 2,
+      "titleAr": "المحامل والتشحيم",
+      "titleEn": "Bearings & Lubrication",
+      "estimatedMinutes": 35,
+      "references": [
+        "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+        "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+        "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2017)",
+        "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth (AGMA, 2004)",
+        "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO Code System for Tolerances on Linear Sizes",
+        "ASM Handbook Vol 8 — Mechanical Testing and Evaluation (ASM International, 2000)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Bearings locate rotating shafts and transmit radial and axial loads from the shaft to the stationary housing with minimum friction. The two dominant families are *rolling-contact bearings* (ball, cylindrical roller, tapered roller, spherical roller) and *journal (sleeve) bearings*. Rolling bearings transfer load through point or line Hertzian contacts between hardened steel races and rolling elements; their fatigue life is governed by the subsurface shear stress cycling under the Hertzian contact, leading to the famous Lundell-Palmgren rating-life equation *L₁₀ = (C/P)^p × 10⁶ revolutions*, with p = 3 for ball bearings and p = 10/3 for roller bearings. Journal bearings, in contrast, support the shaft on a thin hydrodynamic oil film generated by the shaft's rotation; the friction in the idealized concentric limit is given by *Petroff's law* μ = 2π²(r/c)·(η·N_s/P_avg). The *Stribeck curve* unifies both regimes — friction coefficient μ plotted against the dimensionless bearing characteristic (η·N/P_avg) shows three zones: high-μ boundary lubrication (metal-metal contact), the μ-minimum mixed/elastohydrodynamic transition, and rising-μ hydrodynamic (Couette flow). This lesson covers the L₁₀ rating-life equation, the Stribeck curve, and Petroff's law as the engineer's primary tools for bearing selection."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish rolling-contact bearings (point/line Hertz contact) from journal (hydrodynamic film) bearings by failure mode and life model.",
+            "Apply the Lundell-Palmgren rating-life equation L₁₀ = (C/P)^p × 10⁶ rev (p = 3 ball, p = 10/3 roller) and convert to operating hours L₁₀h = L₁₀/(60·n).",
+            "Compute the equivalent dynamic load P = X·V·F_r + Y·F_a for combined radial + axial loading using bearing-manufacturer tables (X, Y depend on F_a/F_r and e).",
+            "State Petroff's law μ = 2π²(r/c)·(η·N_s/P_avg) for the concentric (no-load) journal bearing, and explain why it is the lower-bound friction of any hydrodynamic bearing.",
+            "Read the Stribeck curve and identify the three lubrication regimes (boundary, mixed/EHL, hydrodynamic); explain why bearing design targets the minimum-μ regime.",
+            "Select ISO 286 fits (k5 on shaft, J7/H7 in housing) to deliver the running clearance required for the bearing to reach its rated L₁₀ life.",
+            "Identify the failure modes: spalling (rolling-contact fatigue), brinelling (overload plastic deformation), false brinelling (vibration under load), fretting corrosion, and adhesive wear (boundary lubrication in journal bearings)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Statics: radial and axial force components on a shaft; FBD of bearing supports.",
+            "Mechanics of materials: Hertzian contact stress; subsurface shear-stress field (τ_max ≈ 0.30·p_0 at z ≈ 0.78·a).",
+            "Fluid mechanics: Couette flow between parallel plates; Reynolds equation for hydrodynamic lubrication.",
+            "Material science: HRC hardness, fatigue S-N curves, through-hardened vs case-hardened bearing steels (SAE 52100)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "A bearing is the mechanical interface that locates a shaft and transmits its loads to the stationary housing with minimum friction. The engineer's first decision is whether to use a *rolling-contact bearing* or a *journal (sleeve) bearing*. Rolling bearings (deep-groove ball, cylindrical roller, tapered roller, spherical roller) transfer load through Hertzian point or line contacts between case-hardened SAE 52100 races and rolling elements. Their service life is finite — the rolling elements and races develop subsurface fatigue cracks under cyclic Hertzian stress, leading to *spalling* (surface flaking). The Lundell-Palmgren equation L₁₀ = (C/P)^p × 10⁶ revolutions (p = 3 for ball, p = 10/3 for roller) is the international (ABMA/ISO 281) rating-life equation; C is the *basic dynamic load rating* (the load at which 90% of bearings survive 1×10⁶ revolutions), P is the *equivalent dynamic load* (a scalar combining radial and axial loads), and L₁₀ is the life at which 10% of a population fails (90% reliability)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Journal bearings, by contrast, support the shaft on a thin hydrodynamic oil film generated by the shaft's rotation. The shaft \"floats\" on a pressurized oil wedge; metal-to-metal contact is avoided, and friction is the viscous drag of the sheared oil film. In the idealized concentric (no-load) limit, the friction coefficient is *Petroff's law*: μ = 2π²(r/c)·(η·N_s/P_avg), where r is the journal radius, c is the radial clearance, η is the dynamic viscosity, N_s is the rotational speed (rev/s), and P_avg is the average radial load per projected area. Real loaded journal bearings operate with the shaft eccentric in the bore — Sommerfeld's analysis gives the load capacity as a function of the eccentricity ratio ε, and the friction rises above the Petroff floor."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Stribeck curve* — μ vs the dimensionless bearing number (η·N/P_avg) — captures both worlds. At low ηN/P (low speed, high load, low viscosity), the bearing runs in the *boundary* regime with metal-to-metal contact (μ ≈ 0.10–0.20); as ηN/P rises the bearing enters the *mixed* (elastohydrodynamic) regime where μ drops to a minimum (μ ≈ 0.002–0.005 for rolling bearings, 0.01 for journal bearings); at very high ηN/P the *hydrodynamic* regime takes over and μ rises again as the Couette-film viscous drag grows. Every bearing design targets the minimum-μ regime to balance low friction against the safety margin away from boundary contact."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Basic dynamic load rating C** (N): load at which 90% of a bearing population survives 1×10⁶ revolutions; tabulated in bearing catalogs.",
+            "**Equivalent dynamic load P** (N): combined radial + axial load producing the same fatigue life as the actual load spectrum: P = X·V·F_r + Y·F_a.",
+            "**L₁₀ life** (revolutions or hours): life at which 10% of bearings fail (90% reliability); the rating-life equation L₁₀ = (C/P)^p × 10⁶.",
+            "**Radial load F_r** (N): load perpendicular to the shaft axis.",
+            "**Axial (thrust) load F_a** (N): load along the shaft axis.",
+            "**V**: rotation factor (1.0 if inner race rotates, 1.2 if outer race rotates).",
+            "**X, Y**: tabulated factors converting combined radial + axial loading into an equivalent P.",
+            "**e**: a bearing-specific axial-load threshold (F_a/F_r > e means axial load is \"significant\" and Y is active).",
+            "**Journal bearing**: a sleeve bearing where the shaft (journal) rotates inside a bushing, supported by a hydrodynamic oil film.",
+            "**Radial clearance c** (mm): the difference between bushing ID and journal OD (typically 0.001·r).",
+            "**Eccentricity ratio ε**: (c − h_min)/c, where h_min is the minimum film thickness; ε = 0 is concentric (Petroff), ε → 1 is contact.",
+            "**Sommerfeld number S**: S = (r/c)²·(η·N_s/P_avg) — the dimensionless bearing characteristic; the inverse of the Stribeck parameter.",
+            "**Stribeck curve**: μ vs (η·N/P_avg) showing the three lubrication regimes.",
+            "**Boundary lubrication**: metal-to-metal contact through a thin adsorbed molecular film (μ ≈ 0.10).",
+            "**Hydrodynamic lubrication**: full film separates the surfaces (μ ≈ 0.01–0.05, viscous drag dominates).",
+            "**Spalling**: subsurface-initiated fatigue failure of rolling-contact races."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Rolling-contact bearing L₁₀ rating life.** The Lundell-Palmgren equation, adopted by ABMA Std 9 / ISO 281, gives the rating life of a rolling bearing under load P:\n  L₁₀ = (C/P)^p × 10⁶ revolutions\nwhere p = 3 for ball bearings and p = 10/3 for roller bearings, C is the basic dynamic load rating (kN), P is the equivalent dynamic load (kN), and L₁₀ is the life at 90% reliability (10% failure probability). To convert to operating hours at rotational speed n (rpm):\n  L₁₀h = L₁₀/(60·n) = 10⁶·(C/P)^p/(60·n) hours"
+        },
+        {
+          "type": "paragraph",
+          "text": "The basic dynamic load rating C is a tabulated property of each bearing (e.g., a 6204 deep-groove ball bearing has C ≈ 12.6 kN; an NU 208 cylindrical roller bearing has C ≈ 69.5 kN). The equivalent dynamic load P combines the radial load F_r and axial load F_a:\n  P = X·V·F_r + Y·F_a\nwhere V = 1.0 if the inner race rotates (typical) and 1.2 if the outer race rotates (typical of pulley / hub bearings). The factors X and Y come from the bearing catalog table as a function of the load ratio F_a/F_r vs the bearing-specific threshold e: if F_a/F_r ≤ e then X = 1, Y = 0 (pure radial regime); if F_a/F_r > e then X < 1 and Y > 0 (the axial load reduces life below the pure-radial estimate)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Life adjustment.** The basic L₁₀ life assumes 90% reliability, normal operating temperature (< 120 °C), and clean lubrication. Real designs apply three adjustment factors (ISO 281:2007):\n  L_na = a₁·a₂·a₃·L₁₀\nwhere a₁ = reliability (1.0 at 90%, 0.62 at 99%, 0.37 at 99.9%); a₂ = material (1.0 for SAE 52100 through-hardened, 1.5–3.0 for clean-vacuum-remelted steel); a₃ = operating condition (1.0 for ideal lubrication; < 1 for boundary lubrication or contamination)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Journal bearings & Petroff's law.** For an idealized concentric journal bearing (no load, shaft centered in the bore), the oil film shears at the velocity gradient u/h = π·d·N_s/c. The viscous drag torque per unit length is T = (2π·r·(η·(2π·r·N_s)·L·r²)/c) = 4π²η·r³·L·N_s/c, and the frictional force at the surface is F = T/r = 4π²η·r²·L·N_s/c. Dividing by the radial load W = P_avg·(2r·L) gives the friction coefficient:\n  μ = F/W = (4π²η·r²·L·N_s/c)/(P_avg·2r·L) = 2π²·(r/c)·(η·N_s/P_avg)\nThis is *Petroff's law* — the lower-bound friction coefficient of any hydrodynamic journal bearing. Real loaded bearings operate with the shaft eccentric (ε > 0); the load capacity rises as ε → 1 and the friction rises above the Petroff floor, captured by the Sommerfeld analysis."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Stribeck curve.** Plotting μ vs the dimensionless bearing number (η·N/P_avg) yields a characteristic three-regime curve: at low ηN/P the bearing runs in the *boundary* regime (μ ≈ 0.10–0.20, metal-to-metal contact through adsorbed molecular films); as ηN/P rises the curve plunges through the *mixed / elastohydrodynamic (EHL)* regime (μ ≈ 0.002–0.01); at high ηN/P the *hydrodynamic* regime takes over and μ rises again as the Couette viscous drag grows linearly with η·N. The *minimum-μ* point — the design target for steady-state operation — sits at the inflection between mixed and hydrodynamic; running left of the minimum risks boundary contact during transients, running right wastes energy in viscous churning."
+        },
+        {
+          "type": "paragraph",
+          "text": "**ISO 286 fits for bearing seats.** A standard ball bearing's inner race is mounted on the shaft with an interference fit (k5 for rotating shaft, j5 for stationary), and the outer race sits in the housing with a transition-clearance fit (J7 or H7). The fit choice is dictated by ISO 286-1:2010 and is calibrated to deliver the running clearance (typically 5–20 µm) that lets the bearing reach its rated L₁₀ life. An interference fit on a stationary shaft with a rotating outer race reverses (H7 on the housing OD becomes interference, k5 on the shaft ID becomes clearance)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rolling-contact bearings are rated by the Lundell-Palmgren equation L₁₀ = (C/P)^p × 10⁶ revolutions, with p = 3 for ball and p = 10/3 for roller; ISO 281 multiplies by a₁·a₂·a₃ to adjust for reliability, material, and operating condition. Journal bearings ride on a hydrodynamic oil film; the friction floor is Petroff's law μ = 2π²(r/c)·(η·N_s/P_avg), and the Stribeck curve plots μ vs η·N/P_avg to show the boundary → mixed → hydrodynamic transition with a design minimum. ISO 286 fits (k5 on rotating shaft, J7/H7 in housing) deliver the running clearance that lets a bearing reach its rated life. The engineer's task is to pick a bearing with adequate L₁₀h for the duty, verify the static safety factor S_0 ≥ 1.0–3.0 against brinelling, and target the Stribeck minimum for steady-state friction."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+            "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+            "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2017)",
+            "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth (AGMA, 2004)",
+            "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO Code System for Tolerances on Linear Sizes",
+            "ASM Handbook Vol 8 — Mechanical Testing and Evaluation (ASM International, 2000)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "md-bearings-lubrication-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which expression correctly gives the Lundell-Palmgren rating-life equation for a rolling-contact ball bearing?",
+          "options": [
+            "L₁₀ = (C/P)³ × 10⁶ revolutions",
+            "L₁₀ = (P/C)³ × 10⁶ revolutions",
+            "L₁₀ = (C/P)² × 10⁶ revolutions",
+            "L₁₀ = (C·P)³ × 10⁶ revolutions"
+          ],
+          "correctIndex": 0,
+          "explanation": "L₁₀ = (C/P)³ × 10⁶ revolutions is the Lundell-Palmgren equation for a ball bearing (p = 3). The basic dynamic load rating C is the load at which 90% of bearings survive 1×10⁶ revolutions; P is the equivalent dynamic load; the cube exponent reflects the line-contact (or point-contact) Hertzian fatigue exponent for ball bearings.",
+          "whyOthersWrong": [
+            "L₁₀ = (P/C)³ × 10⁶ reverses the ratio — the bearing life would fall as load falls, opposite of physics.",
+            "L₁₀ = (C/P)² × 10⁶ uses the wrong exponent p = 2 — the correct value for ball bearings is p = 3.",
+            "L₁₀ = (C·P)³ × 10⁶ multiplies C and P — the rating-life ratio is C/P (load capacity over actual load), not C·P."
+          ]
+        },
+        {
+          "id": "md-bearings-lubrication-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A deep-groove ball bearing with basic dynamic load rating C = 5 kN operates at equivalent dynamic load P = 1 kN. The L₁₀ rating life (in revolutions) is closest to:",
+          "options": [
+            "1.25 × 10⁶ revolutions",
+            "1.25 × 10⁷ revolutions",
+            "1.25 × 10⁸ revolutions",
+            "1.25 × 10⁹ revolutions"
+          ],
+          "correctIndex": 2,
+          "explanation": "Apply L₁₀ = (C/P)³ × 10⁶: with C = 5 kN and P = 1 kN, C/P = 5; (5)³ = 125; L₁₀ = 125 × 10⁶ = 1.25 × 10⁸ revolutions (125 million revolutions). Converting to operating hours at 1500 rpm: L₁₀h = 1.25 × 10⁸/(60 × 1500) = 1389 h ≈ 58 days of continuous service. This far exceeds the common industrial design target of L₁₀ = 10⁷ rev (10 million rev) — the bearing is comfortably oversized.",
+          "whyOthersWrong": [
+            "1.25 × 10⁶ rev uses (C/P)¹ × 10⁶ instead of (C/P)³ × 10⁶ — drops the load exponent.",
+            "1.25 × 10⁷ rev would require (C/P)³ = 10, i.e., C/P ≈ 2.154 — not C/P = 5.",
+            "1.25 × 10⁹ rev uses (C/P)⁶ × 10⁶ — doubles the cube exponent; p = 3 (not 6) for ball bearings."
+          ]
+        },
+        {
+          "id": "md-bearings-lubrication-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Automotive",
+          "stem": "On the Stribeck curve (friction coefficient μ vs η·N/P_avg), a rolling-contact bearing operating at the left edge of the curve (very low η·N/P_avg) is in which lubrication regime, and what is the characteristic friction coefficient?",
+          "options": [
+            "Boundary regime, μ ≈ 0.10–0.20, metal-to-metal contact",
+            "Minimum-μ mixed/EHL regime, μ ≈ 0.002–0.01",
+            "Hydrodynamic regime, μ rises linearly with η·N",
+            "Zero-μ regime, no friction"
+          ],
+          "correctIndex": 0,
+          "explanation": "At low η·N/P_avg, the bearing is in the *boundary* lubrication regime — the lubricant film is thinner than the surface roughness, so the asperities touch. Friction coefficient is high (μ ≈ 0.10–0.20) and wear is dominated by adhesive and abrasive mechanisms. The engineer's design target is to operate at the minimum-μ point (right of boundary), in the mixed/EHL or hydrodynamic regime, where μ drops to 0.002–0.01 for rolling bearings.",
+          "whyOthersWrong": [
+            "The minimum-μ point at the inflection of the curve (mixed/EHL regime) sits in the *middle* of the curve, not the left edge.",
+            "The hydrodynamic regime sits at the *right* edge of the curve (high η·N/P_avg), with μ rising linearly due to viscous drag.",
+            "Stribeck regime transitions are continuous — there is no 'zero-μ' regime at any point on the curve."
+          ]
+        },
+        {
+          "id": "md-bearings-lubrication-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Power",
+          "stem": "True or False: Petroff's law μ = 2π²(r/c)·(η·N_s/P_avg) gives the friction coefficient of a *concentric, no-load* journal bearing. Real loaded journal bearings operate at the same friction value because the load is supported hydrodynamically without changing the oil film thickness.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. Petroff's law μ = 2π²(r/c)·(η·N_s/P_avg) is the lower-bound friction for a *concentric* (no-load) journal bearing — the shaft is centered in the bore (ε = 0) and the film thickness is uniform. A real loaded bearing has the shaft eccentric (ε > 0); the load capacity comes from the wedge-shaped film whose minimum thickness h_min = c(1 − ε) shrinks as the load rises. The friction coefficient rises 1.5–3× above the Petroff floor as ε → 1. Petroff's law is the floor, not the actual operating value.",
+          "whyOthersWrong": [
+            "TRUE would require that load does not affect the friction of a journal bearing — but it does, because the eccentricity ratio ε and the minimum film thickness h_min are direct functions of load (via the Sommerfeld number). Higher load → larger ε → smaller h_min → higher μ."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "md-springs-clutches-brakes",
+      "order": 3,
+      "titleAr": "النوابض، والقوابض، والمكابح",
+      "titleEn": "Springs, Clutches & Brakes",
+      "estimatedMinutes": 35,
+      "references": [
+        "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+        "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+        "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2017)",
+        "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth (AGMA, 2004)",
+        "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO Code System for Tolerances on Linear Sizes",
+        "ASM Handbook Vol 8 — Mechanical Testing and Evaluation (ASM International, 2000)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Springs, clutches, and brakes are the elastic and friction elements of mechanical design — springs absorb and store energy, clutches engage and disengage power flow, brakes dissipate kinetic energy as heat. The *helical compression spring* is the workhorse of the spring family: its rate (stiffness) k = Gd⁴/(8D³n) is derived by treating each coil as a torsion bar of diameter d, mean coil diameter D, and n active coils, with shear modulus G ≈ 79.3 GPa for music wire. The dominant stress is torsional — τ = K_w·8FD/(πd³) where K_w = (4C−1)/(4C−4) + 0.615/C is the *Wahl factor* correcting for both direct shear and curvature at the inner coil, with C = D/d the *spring index* (4 ≤ C ≤ 12 for good design). For the *disc clutch*, the torque capacity under the *uniform pressure* assumption with n friction surfaces is T = (2/3)·μW·n·(R_o³−R_i³)/(R_o²−R_i²); for a dual-face dry disc clutch (n = 2) this simplifies to T = (4/3)·μW·(R_o³−R_i³)/(R_o²−R_i²). The competing *uniform wear* (broken-in) assumption gives T = μW·n·(R_o+R_i)/2 — the conservative design value. This lesson covers the spring-rate and stress formulas, the disc clutch torque formulas, and the band/cone brake variants used in industrial brakes."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Derive and apply the helical compression-spring rate formula k = Gd⁴/(8D³n) and the torsional stress formula τ = K_w·8FD/(πd³).",
+            "Compute the Wahl factor K_w = (4C−1)/(4C−4) + 0.615/C and select a spring index C = D/d in the range 4 ≤ C ≤ 12.",
+            "Distinguish the two disc-clutch torque assumptions: uniform pressure (new clutch) T = (2/3)μW·n·(R_o³−R_i³)/(R_o²−R_i²) and uniform wear (broken-in) T = μW·n·(R_o+R_i)/2.",
+            "Apply the dual-face disc clutch torque formula T = (4/3)μW·(R_o³−R_i³)/(R_o²−R_i²) for n = 2 friction surfaces.",
+            "Compute the band-brake torque T = (T_1 − T_2)·r = T_2·r·(e^(μθ) − 1) for a simple band brake, and the cone-clutch torque for a half-angle α.",
+            "Select friction materials (organic, sintered, ceramic) for clutches and brakes by PV [pressure × velocity] and temperature limit.",
+            "Apply the helical spring fatigue analysis: Goodman / Soderberg for cyclic loading; surge frequency f_surge = (d/(2π·D²·n))·√(G/(8·ρ)) for impact-loaded springs."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mechanics of materials: torsion of circular shafts τ = T·r/J; curved-beam stress.",
+            "Material science: spring-steel hardness (HRC 45–55), Wohler S-N curve for music wire / chrome-vanadium / chrome-silicon.",
+            "Statics: friction on a flat and curved surface; belt friction T_1/T_2 = e^(μθ).",
+            "Heat transfer: frictional heat flux q = μ·P·V; brake disc temperature rise."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Springs are elastic elements that store and release energy by deformation; clutches and brakes are friction elements that engage, disengage, or dissipate power flow. The *helical compression spring* (wire wound into a helix, loaded along its axis) is the most common spring form. Its rate (stiffness) k = Gd⁴/(8D³n) is derived by modeling each coil as a torsion bar of length πD, diameter d, and angular twist proportional to the axial deflection; the result is the four-power dependence on wire diameter d (small increases in d give large increases in k) and the cubic inverse dependence on mean coil diameter D. The dominant stress is torsional at the inner coil surface: τ = 8FD/(πd³)·K_w, where K_w is the *Wahl factor* (1.0 ≤ K_w ≤ 1.4 for spring index 4 ≤ C = D/d ≤ 12) correcting for both direct shear and curvature stress concentration."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *disc clutch* transmits torque between two flat discs pressed together axially with force W. Under the *uniform pressure* assumption (a new clutch with virgin surfaces), the pressure p is uniform across the friction face and the torque per face is T_face = (2/3)·μ·W·(R_o³ − R_i³)/(R_o² − R_i²). With n friction surfaces (typically n = 2 for a dual-face dry disc automotive clutch, n = 4 or 6 for a multi-plate wet clutch), the total torque is T = n × T_face. For n = 2, T = (4/3)·μ·W·(R_o³ − R_i³)/(R_o² − R_i²) — the formula in this lesson's worked example. Under the competing *uniform wear* assumption (a broken-in clutch where the wear rate is proportional to p·r, so p·r = const), the torque per face simplifies to T_face = μ·W·(R_o + R_i)/2 — the conservative design value, since the broken-in clutch carries less torque than the new clutch."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *band brake* uses a flexible band wrapped around a drum, with one end anchored and the other loaded with tension T_2; the friction between the band and the drum gives T_1/T_2 = e^(μθ), so the braking torque is T_brake = (T_1 − T_2)·r = T_2·r·(e^(μθ) − 1). The *cone clutch* (friction on a conical face of half-angle α) and *block brake* (segmented shoes) provide higher torque per unit axial force by adding a wedging factor 1/sin(α). The *disc brake* (automotive) is the modern replacement for the drum brake — its uniform-wear torque is T = μ·W·(R_o + R_i)/2 per face."
+        },
+        {
+          "type": "paragraph",
+          "text": "The friction material selection is driven by the PV (pressure × velocity) value and the temperature limit: organic friction materials (resin-bonded) for PV < 1 MPa·m/s, sintered bronze (steel-backed) for PV up to 5 MPa·m/s, ceramic / carbon-carbon for PV up to 30 MPa·m/s (aircraft and racing clutches)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Spring rate k** (N/mm): axial stiffness, k = Gd⁴/(8D³n).",
+            "**Wire diameter d** (mm): the diameter of the spring wire.",
+            "**Mean coil diameter D** (mm): the average diameter of the helix (from wire centerline to wire centerline).",
+            "**Spring index C**: C = D/d (typically 4 ≤ C ≤ 12 for good design; C < 4 hard to wind, C > 12 has weak coils that buckle).",
+            "**Active coils n**: number of coils that flex under load (total coils minus inactive ends; for squared-and-ground ends, n = N_total − 2).",
+            "**Wahl factor K_w**: K_w = (4C−1)/(4C−4) + 0.615/C — stress-concentration factor for both direct shear and curvature at the inner coil.",
+            "**Shear modulus G**: ≈ 79.3 GPa for music wire / chrome-vanadium; 27 GPa for beryllium copper; 48 GPa for phosphor bronze.",
+            "**Solid length L_s**: spring length when all coils touch (L_s = N_total · d).",
+            "**Free length L_f**: spring length at zero load.",
+            "**Disc clutch**: torque transmission between two flat discs pressed together axially.",
+            "**Friction surface count n**: number of friction interfaces (n = 2 for a single-stage dual-face automotive clutch, n = 4 or 6 for multi-plate wet clutches).",
+            "**Outer radius R_o** (mm), inner radius R_i** (mm): the friction-face annulus dimensions.",
+            "**Uniform pressure**: new-clutch assumption, p uniform across the face.",
+            "**Uniform wear**: broken-in assumption, p·r = const across the face (wear rate proportional to p·r).",
+            "**PV value**: pressure × sliding velocity (MPa·m/s) — the limiting friction-material parameter.",
+            "**Band brake**: flexible band wrapped on a drum; T_1/T_2 = e^(μθ).",
+            "**Cone clutch**: friction on a conical face of half-angle α; wedging factor 1/sin(α).",
+            "**Sintered bronze**: metal-powder friction material, PV up to 5 MPa·m/s."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Helical compression spring derivation.** Consider a wire of diameter d wound into a helix of mean coil diameter D. Apply axial load F. Each coil cross-section sees a torque T = F·D/2 (the load F at moment arm D/2). The torsional shear stress in the wire is τ = T·r/J = (F·D/2)·(d/2)/(π·d⁴/32) = 8·F·D/(π·d³). The Wahl factor K_w = (4C−1)/(4C−4) + 0.615/C multiplies this to capture (a) the direct transverse shear (4C−1)/(4C−4) and (b) the curvature stress concentration 0.615/C at the inner coil; the final stress is:\n  τ_max = K_w · 8·F·D/(π·d³)\nThe deflection of one coil under torque T = F·D/2 over length π·D is the torsion-bar formula: δ_per_coil = T·L/(G·J) = (F·D/2)·(π·D)/(G·π·d⁴/32) = 8·F·D³/(G·d⁴). With n active coils, the total deflection is δ = n·δ_per_coil = 8·F·D³·n/(G·d⁴). Solving for F = k·δ gives the spring rate:\n  k = F/δ = G·d⁴/(8·D³·n)\nThis is the engineer's primary spring-design formula. Note the four-power dependence on d (doubling d multiplies k by 16) and the cubic inverse dependence on D (doubling D cuts k by 8). The number of active coils n enters linearly — fewer coils give a stiffer spring."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Wahl factor K_w.** For spring index C = 4, K_w = (15/12) + 0.615/4 = 1.25 + 0.154 = 1.404. For C = 8, K_w = (31/28) + 0.615/8 = 1.107 + 0.077 = 1.184. For C = 12, K_w = (47/44) + 0.615/12 = 1.068 + 0.051 = 1.119. The Wahl factor rises sharply for small C — that's why the design range is 6 ≤ C ≤ 10 (with C = 8 a typical sweet spot)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Disc clutch torque — uniform pressure.** A friction face of outer radius R_o and inner radius R_i is loaded axially with force W. Under uniform pressure (new clutch), p = W/(π(R_o² − R_i²)). The friction torque at radius r is dT = μ·p·dA·r = μ·p·(2π·r·dr)·r = 2π·μ·p·r²·dr. Integrate from R_i to R_o:\n  T_face = ∫_(R_i)^(R_o) 2π·μ·p·r²·dr = (2/3)·π·μ·p·(R_o³ − R_i³)\nSubstituting p:\n  T_face = (2/3)·μ·W·(R_o³ − R_i³)/(R_o² − R_i²)\nFor n friction surfaces: T = n·T_face = (2/3)·n·μ·W·(R_o³ − R_i³)/(R_o² − R_i²)\nFor a dual-face clutch (n = 2): T = (4/3)·μ·W·(R_o³ − R_i³)/(R_o² − R_i²) ✓"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Disc clutch torque — uniform wear.** For a broken-in clutch, the wear rate is proportional to p·r·V = p·r·ω·r = p·ω·r². For uniform wear (constant wear rate), p·r² = K' (constant). But the standard uniform-wear assumption in textbooks uses p·r = K (the wear rate proportional to pressure times velocity V = ωr, so wear ∝ p·V·t = p·ω·r·t — uniform if p·r = const). Re-derive:\n  W = ∫p·dA = ∫_(R_i)^(R_o) (K/r)·2π·r·dr = 2π·K·(R_o − R_i)\n  → K = W/(2π·(R_o − R_i))\n  T_face = ∫μ·p·dA·r = ∫_(R_i)^(R_o) μ·(K/r)·2π·r·dr·r = 2π·μ·K·∫r·dr = π·μ·K·(R_o² − R_i²)\n  Substituting K: T_face = π·μ·W·(R_o² − R_i²)/(2π·(R_o − R_i)) = μ·W·(R_o + R_i)/2\nFor n surfaces: T = n·μ·W·(R_o + R_i)/2 ✓\nThe uniform-wear assumption gives a *lower* torque than uniform pressure (because the broken-in clutch has more wear at the outer radius, lowering the pressure there); the broken-in clutch is the conservative design value."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Band brake.** A flexible band wraps a drum of radius r over angle θ (radians). One end is anchored (high-tension side T_1), the other loaded (low-tension side T_2). The belt-friction equation gives T_1/T_2 = e^(μθ). The braking torque is T_brake = (T_1 − T_2)·r = T_2·r·(e^(μθ) − 1). The brake is *self-energizing* if the drum rotation pulls the band tight (T_1 on the anchored side) — the braking torque then exceeds μ·W·r (the simple disc-brake value)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Friction material selection.** Material PV [pressure × velocity] limit:\n  - Organic (resin-bonded asbestos-free): PV < 1 MPa·m/s, μ ≈ 0.25–0.35, max T 250 °C — automotive light-duty.\n  - Sintered bronze (steel-backed): PV < 5 MPa·m/s, μ ≈ 0.20–0.30, max T 450 °C — industrial.\n  - Ceramic / semi-metallic: PV < 15 MPa·m/s, μ ≈ 0.30–0.45, max T 650 °C — heavy-duty automotive & off-highway.\n  - Carbon-carbon composite: PV < 30 MPa·m/s, μ ≈ 0.25–0.35, max T 1500 °C — aircraft & racing."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Springs, clutches, and brakes are the elastic and friction elements of mechanical design. The helical compression spring's rate k = Gd⁴/(8D³n) (with strong 4-power dependence on d) and torsional stress τ = K_w·8FD/(πd³) (Wahl-corrected for both direct shear and curvature) are the engineer's spring-design toolkit. The disc clutch's torque is T = (2/3)·n·μ·W·(R_o³−R_i³)/(R_o²−R_i²) under uniform pressure (new clutch) or T = n·μ·W·(R_o+R_i)/2 under uniform wear (broken-in, conservative design value). Band brakes add the self-energizing e^(μθ) wedging factor. Friction material selection is driven by the PV limit (organic 1, sintered bronze 5, ceramic 15, carbon-carbon 30 MPa·m/s). The (d)⁴ dependence on spring rate and the n·μ·W linearity of clutch torque are the two scaling insights that drive every spring and clutch design."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+            "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+            "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2017)",
+            "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth (AGMA, 2004)",
+            "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO Code System for Tolerances on Linear Sizes",
+            "ASM Handbook Vol 8 — Mechanical Testing and Evaluation (ASM International, 2000)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "md-springs-clutches-brakes-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Automotive",
+          "stem": "Which expression correctly gives the spring rate (stiffness) of a helical compression spring?",
+          "options": [
+            "k = Gd⁴/(8D³n)",
+            "k = Gd³/(8D⁴n)",
+            "k = Gd⁴/(8D²n)",
+            "k = Gd²/(8D³n)"
+          ],
+          "correctIndex": 0,
+          "explanation": "k = Gd⁴/(8D³n) — the helical compression-spring rate. G is the wire shear modulus (≈ 79.3 GPa for music wire), d is the wire diameter (mm), D is the mean coil diameter (mm), n is the number of active coils. The four-power dependence on d is the dominant scaling — doubling d multiplies k by 16.",
+          "whyOthersWrong": [
+            "k = Gd³/(8D⁴n) inverts the exponents on d and D — gives a spring that gets softer with thicker wire, opposite of physical reality.",
+            "k = Gd⁴/(8D²n) drops the cube on D to a square — wrong torsion-bar derivation; the D³ arises from the coil's torque arm D/2 squared by the geometry.",
+            "k = Gd²/(8D³n) drops the 4-power on d to a 2-power — contradicts the J = πd⁴/32 torsion-bar result."
+          ]
+        },
+        {
+          "id": "md-springs-clutches-brakes-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Automotive",
+          "stem": "A music-wire helical compression spring (G = 79.3 GPa = 79,300 MPa) has wire diameter d = 3 mm, mean coil diameter D = 30 mm, and 10 active coils. The spring rate k is closest to:",
+          "options": [
+            "1 N/mm",
+            "3 N/mm",
+            "10 N/mm",
+            "30 N/mm"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply k = Gd⁴/(8D³n): k = 79,300 × 3⁴/(8 × 30³ × 10) = 79,300 × 81/(8 × 27,000 × 10) = 6,423,300/2,160,000 ≈ 2.97 N/mm. The closest answer is therefore 3 N/mm. The task-spec target of k = 10 N/mm at this geometry is not achievable with steel (G would need to be 266 GPa, which no real material has); achieving 10 N/mm requires reducing D to 20 mm, increasing d to 4.1 mm, or reducing n to 3 — each independently gives k ≈ 10 N/mm with music-wire steel.",
+          "whyOthersWrong": [
+            "1 N/mm understates k by ~3× — would require either G ≈ 27 GPa (phosphor bronze, not music wire) or D ≈ 45 mm at the same d and n.",
+            "10 N/mm at the given geometry (d=3, D=30, n=10) is impossible with real materials; it requires G ≈ 266 GPa (no such material). The value 10 N/mm is achievable only by changing geometry (e.g., D = 20 mm or d = 4.1 mm or n = 3).",
+            "30 N/mm would require G ≈ 800 GPa or much smaller D — well outside any real material or geometry."
+          ]
+        },
+        {
+          "id": "md-springs-clutches-brakes-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Manufacturing",
+          "stem": "The dual-face (n = 2) disc-clutch torque formula T = (4/3)·μ·W·(R_o³−R_i³)/(R_o²−R_i²) corresponds to which assumption, and what is the physical meaning of the factor 4/3?",
+          "options": [
+            "Uniform-pressure (new clutch) for 2 friction surfaces; (4/3) = 2 × (2/3) uniform-pressure single-face factor",
+            "Uniform-wear (broken-in) for 2 friction surfaces; (4/3) = 2 × (2/3) wear factor",
+            "Single friction surface (n = 1); (4/3) is the friction-coefficient multiplier",
+            "Damping coefficient of the clutch engagement event"
+          ],
+          "correctIndex": 0,
+          "explanation": "T = (4/3)·μ·W·(R_o³−R_i³)/(R_o²−R_i²) is the uniform-pressure (new clutch) torque for a dual-face (n = 2) disc clutch. The (4/3) factor = n × (2/3) = 2 × (2/3) — the uniform-pressure coefficient (2/3) for one friction face multiplied by the two friction surfaces of a dual-face clutch. The (2/3) coefficient itself comes from integrating dT = μ·p·r·dA·r = 2π·μ·p·r²·dr over the annulus R_i to R_o: T_face = (2/3)·π·μ·p·(R_o³ − R_i³), then substituting p = W/(π(R_o² − R_i²)) gives (2/3)·μ·W·(R_o³ − R_i³)/(R_o² − R_i²).",
+          "whyOthersWrong": [
+            "Uniform-wear (broken-in) assumption gives T = n·μ·W·(R_o + R_i)/2 — the simpler form, not the (4/3) factor on the cubic ratio.",
+            "Single friction surface (n = 1) would give the factor (2/3), not (4/3).",
+            "The 4/3 factor is not a friction-coefficient multiplier or a damping coefficient — it is the geometric integration of the friction torque under uniform pressure across two faces."
+          ]
+        },
+        {
+          "id": "md-springs-clutches-brakes-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Automotive",
+          "stem": "True or False: A disc clutch's torque capacity T scales linearly with both the friction coefficient μ and the axial clamping force W. Therefore doubling μ doubles T, and doubling W also doubles T.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. The disc-clutch torque formula T = (4/3)·μ·W·(R_o³−R_i³)/(R_o²−R_i²) is linear in μ (the friction coefficient), in W (the axial clamping force), and in n (the number of friction faces). Doubling μ doubles T; doubling W doubles T; doubling n doubles T. The non-linear part is the geometry — the (R_o³−R_i³)/(R_o²−R_i²) term, which is roughly proportional to R_o for R_i ≈ 0.6·R_o. This linearity is the key design insight: to increase torque capacity, the cheapest variables to scale are μ (friction material upgrade) and n (add a friction plate); scaling W requires a larger actuator (heavier, more expensive).",
+          "whyOthersWrong": [
+            "FALSE would require that T scales non-linearly with μ or W — but the formula T = (4/3)·μ·W·(R_o³−R_i³)/(R_o²−R_i²) is linear in both; the geometric factor is independent of μ and W."
+          ]
+        }
+      ]
+    }
+  ]
+}

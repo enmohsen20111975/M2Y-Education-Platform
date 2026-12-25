@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, BookOpen, GraduationCap } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { listAcademyCourses } from "@/domains/engineering/academy/academy-service";
+import { listAcademySummaries } from "@/domains/engineering/academy/academy-service";
+import { AcademyExplorer } from "./academy-explorer";
 
 export const metadata: Metadata = {
-  title: "أكاديمية الأسس الهندسية | M2Y Education",
+  title: "أكاديمية الأسس الهندسية — 22 دورة | M2Y Education",
   description:
-    "خمس دورات أكاديمية عميقة بمصادر جامعية حقيقية: ديناميكا حرارية، هيدروليكا وهيدرولوجيا، دوائر كهربائية، منطق رقمي، كيمياء هندسية.",
+    "22 دورة أكاديمية عميقة بمصادر جامعية حقيقية تغطي الكهرباء والتحكم، الميكانيكا والحرارة، المدني والإنشاءات، الكيمياء والمواد، وأساسيات الهندسة — بحث فوري وفلاتر تخصص.",
 };
 
 /**
- * Engineering foundation academy index (ENG-PIPELINES-AND-ACADEMY): the five
- * harvested courses as static, validated server-rendered cards.
+ * Engineering foundation academy index (P2-Academy-22): the full 22-course
+ * curriculum behind an instant search + discipline explorer (client filter
+ * over a light summaries payload; course pages render the canonical
+ * LessonViewer with KaTeX + BiDi).
  */
 export default function EngineeringAcademyPage() {
-  const courses = listAcademyCourses();
-  const totalLessons = courses.reduce((sum, course) => sum + course.lessonCount, 0);
-  const totalQuestions = courses.reduce((sum, course) => sum + course.questionCount, 0);
+  const summaries = listAcademySummaries();
+  const totalLessons = summaries.reduce((sum, item) => sum + item.course.lessonCount, 0);
+  const totalQuestions = summaries.reduce((sum, item) => sum + item.course.questionCount, 0);
 
   return (
     <div className="space-y-8">
@@ -29,49 +29,19 @@ export default function EngineeringAcademyPage() {
             <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
             أكاديمية الأسس الهندسية
           </Badge>
-          <Badge variant="outline">{courses.length} دورات</Badge>
+          <Badge variant="outline">{summaries.length} دورات</Badge>
           <Badge variant="outline">{totalLessons} دروس</Badge>
           <Badge variant="outline">{totalQuestions} سؤال تقييمي</Badge>
         </div>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">أكاديمية الأسس الهندسية</h1>
         <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-          دورات تأسيسية عميقة مستحصلة من مراجع جامعية موثقة (٦ مراجع لكل دورة) — كل درس يعرض عبر محرك الدروس الموحد
-          (KaTeX + BiDi) مع اختبار قصير مقيّم، لتدعم فهم خطوات السلاسل الحسابية في /engineering/pipelines.
+          Curriculum هندسي كامل من 22 دورة تأسيسية مستحصلة من مراجع جامعية موثقة (٦ مراجع لكل دورة) — كل درس
+          يعرض عبر محرك الدروس الموحد (KaTeX + BiDi) مع اختبار قصير مقيّم، لتدعم فهم خطوات السلاسل الحسابية في
+          /engineering/pipelines. ابحث بالعربية أو الإنجليزية وصفّ حسب التخصص.
         </p>
       </header>
 
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="قائمة الدورات">
-        {courses.map((course) => (
-          <li key={course.slug}>
-            <Card className="h-full transition-shadow hover:shadow-md">
-              <CardHeader className="space-y-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="secondary">{course.levelLabel}</Badge>
-                  <Badge variant="outline">{course.lessonCount} دروس</Badge>
-                  <Badge variant="outline">{course.questionCount} سؤال</Badge>
-                </div>
-                <CardTitle className="text-lg leading-snug">{course.titleAr}</CardTitle>
-                <CardDescription dir="ltr" className="text-xs">
-                  {course.titleEn}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm leading-7 text-muted-foreground">{course.descriptionAr}</p>
-                <p className="text-xs text-muted-foreground">
-                  <BookOpen className="me-1 inline h-3 w-3" aria-hidden="true" />
-                  {Math.round(course.estimatedMinutes / 60)} ساعات تقريباً • {course.sources.length} مراجع أكاديمية
-                </p>
-                <Button asChild size="sm" className="w-full">
-                  <Link href={`/engineering/academy/${course.slug}`}>
-                    افتح الدورة
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-          </li>
-        ))}
-      </ul>
+      <AcademyExplorer summaries={summaries} />
     </div>
   );
 }

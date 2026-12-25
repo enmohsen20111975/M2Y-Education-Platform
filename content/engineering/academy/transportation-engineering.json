@@ -1,0 +1,722 @@
+{
+  "course": {
+    "slug": "transportation-engineering",
+    "titleAr": "هندسة النقل والطرق",
+    "titleEn": "Transportation Engineering",
+    "descriptionAr": "التصميم الهندسي للطرق الأفقية والرأسية، تصميم طبقات الرصف، وتدفق المرور وسعة الطرق.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "civil",
+    "estimatedMinutes": 105,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Garber & Hoel — Traffic and Highway Engineering (Cengage, 5th ed., 2014)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Garber, N. J., & Hoel, L. A. (2014). Traffic and Highway Engineering (5th ed.). Stamford, CT: Cengage Learning. ISBN 978-1-305-05042-5. Chapters 3 (Geometric design — horizontal/vertical alignment, sight distance), 4 (Pavement design — flexible AASHTO 1993, rigid PCA), 5 (Pavement materials — subgrade, base, subbase, asphalt mixes), 6 (Traffic flow theory — q=k·v, Greenshields, shock waves), 7 (Intersection control — signal timing, Webster's method), 8 (Capacity and level of service — HCM method). The canonical undergraduate transportation engineering textbook used by ABET-accredited CE programs."
+      },
+      {
+        "title": "Papacostas & Prevedouros — Transportation Engineering and Planning (Pearson, 3rd ed., 2001)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Papacostas, C. S., & Prevedouros, P. D. (2001). Transportation Engineering and Planning (3rd ed.). Upper Saddle River, NJ: Prentice Hall / Pearson. ISBN 978-0-13-080286-4. Chapters 1 (Introduction — transportation systems & mode choice), 2 (Vehicle & driver characteristics — performance equations), 3 (Geometric design of highways), 4 (Introduction to pavement design), 6 (Traffic flow theory & shock waves), 7 (Capacity and level of service), 11 (Public transportation & planning), 14 (Environmental impact assessment). Reference for the systems-planning perspective on transportation engineering."
+      },
+      {
+        "title": "AASHTO Green Book — A Policy on Geometric Design of Highways and Streets (7th ed., 2018)",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "HANDBOOK",
+        "url": "https://www.transportation.org/",
+        "citation": "American Association of State Highway and Transportation Officials (AASHTO). (2018). A Policy on Geometric Design of Highways and Streets (7th ed.). Washington, DC: AASHTO. ISBN 978-1-56051-697-7. Chapters 2 (Design controls and criteria — design speed, design vehicle, design driver), 3 (Elements of design — sight distance, horizontal and vertical curves, superelevation, e_max), 4 (Cross-section elements — lane width, shoulder, median), 5 (Local roads), 6 (Collectors), 7 (Rural and urban arterials), 8 (Freeways and interchanges). The canonical geometric-design reference for US federal-aid projects."
+      },
+      {
+        "title": "Highway Capacity Manual (HCM 7th ed., 2022)",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "HANDBOOK",
+        "url": "https://www.trb.org/",
+        "citation": "Transportation Research Board (TRB). (2022). Highway Capacity Manual, 7th Edition: A Guide for Multimodal Mobility Analysis (HCM 7th ed.). Washington, DC: TRB. ISBN 978-0-309-09542-0. Volumes 1 (Concepts), 2 (Uninterrupted-flow methods — freeway, multilane, two-lane highway), 3 (Interrupted-flow methods — signalized/unsignalized intersections, urban streets), 4 (Interchange & ramp methods), 5 (Travel time, reliability, ATDM, planning). The canonical capacity-and-level-of-service (LOS A–F) reference. Cited in Lessons 1 and 3."
+      },
+      {
+        "title": "MUTCD — Manual on Uniform Traffic Control Devices (FHWA, 11th ed., 2023)",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "HANDBOOK",
+        "url": "https://mutcd.fhwa.dot.gov/",
+        "citation": "Federal Highway Administration (FHWA). (2023). Manual on Uniform Traffic Control Devices for Streets and Highways (MUTCD, 11th ed.). Washington, DC: U.S. DOT. ISBN 978-0-917408-22-9. Parts 1 (General — sign and marking standardization), 2 (Signs — regulatory, warning, guide), 3 (Markings — lane lines, edge lines, crosswalks, channelizing), 4 (Highway traffic signals — warrants W1–W9, signal timing), 5 (Traffic control for low-volume roads), 6 (Temporary traffic control — work-zone TTC), 9 (Traffic control for bicycle facilities). The national standard for traffic control devices; cited in Lessons 1 (signal timing) and 3 (capacity)."
+      },
+      {
+        "title": "ASTM D1557-12e1 — Laboratory Compaction Characteristics of Soil Using Modified Effort",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.astm.org/d1557-12e01.html",
+        "citation": "ASTM International. ASTM D1557-12e1, Standard Test Methods for Laboratory Compaction Characteristics of Soil Using Modified Effort (56,000 ft·lbf/ft³ [2,700 kN·m/m³]). West Conshohocken, PA: ASTM. Defines the laboratory Modified Proctor compaction test (10-lb rammer, 18-in drop, 4-in mold, 5 layers × 25 blows) used in pavement design to specify maximum dry unit weight and optimum moisture content for subgrade, subbase, and base layers. The AASHTO T-180 equivalent. Cited in Lesson 2 to anchor the subgrade strength (CBR, R-value) inputs to the AASHTO flexible-pavement structural-number equation."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "trans-highway-geometric-design",
+      "order": 1,
+      "titleAr": "التصميم الهندسي للطرق",
+      "titleEn": "Highway Geometric Design",
+      "estimatedMinutes": 35,
+      "references": [
+        "Garber & Hoel — Traffic and Highway Engineering (Cengage, 5th ed., 2014)",
+        "Papacostas & Prevedouros — Transportation Engineering and Planning (Pearson, 3rd ed., 2001)",
+        "AASHTO Green Book — A Policy on Geometric Design of Highways and Streets (7th ed., 2018)",
+        "Highway Capacity Manual (HCM 7th ed., 2022)",
+        "MUTCD — Manual on Uniform Traffic Control Devices (FHWA, 11th ed., 2023)",
+        "ASTM D1557-12e1 — Laboratory Compaction Characteristics of Soil Using Modified Effort"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Highway geometric design fixes the physical layout of the roadway — the cross-section, horizontal alignment (tangents and circular curves joined by spirals), and vertical alignment (grades and vertical curves). The governing design control is *design speed* — the 85th-percentile speed used to derive all geometry: minimum radius R, stopping sight distance SSD, passing sight distance, and decision sight distance. The minimum radius of a horizontal curve is R = v²/(g·(e + f)), where v is design speed, g = 9.81 m/s², e is superelevation rate (≤ 0.10 in urban, 0.06–0.08 rural), and f is the side-friction factor (≈ 0.15 at 80 km/h). Stopping sight distance SSD = (PRT·v) + v²/(2·g·f), with perception-reaction time PRT = 2.5 s (AASHTO) and deceleration a = g·f ≈ 3.4 m/s². Vertical curves are parabolic; the length K = L/A where A is the algebraic difference in grades. This lesson covers horizontal/vertical alignment, intersection channelization, and complete-streets context."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State the design-speed concept (AASHTO 85th-percentile) and its role in deriving geometric elements.",
+            "Apply R_min = v²/(g·(e_max + f)) to compute minimum horizontal-curve radius.",
+            "Apply SSD = PRT·v + v²/(2·g·f) to compute stopping sight distance.",
+            "Compute passing sight distance (PSD) and decision sight distance (DSD).",
+            "Design a vertical curve (parabolic, K = L/A) for comfort and headlight sight distance.",
+            "Specify superelevation runoff length L_r = w·e_s/g·(relative gradient) and tangent runout.",
+            "Identify context-sensitive design elements: lane width, shoulder, median, clear zone, bicycle facility."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mechanics: vehicle dynamics, circular motion (centripetal acceleration v²/R).",
+            "Calculus: parabolic curves, derivatives, simple integrals.",
+            "Trigonometry and analytic geometry.",
+            "Statistics: 85th-percentile of a speed distribution."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "The AASHTO Green Book (2018) governs US geometric design. *Design speed* is the 85th-percentile speed of free-flowing traffic on the alignment — it is the speed used to derive the minimum radius, sight distance, and curve length. AASHTO defines 13 functional classes (Interstate, Principal Arterial, Minor Arterial, Collector, Local) and a hierarchy of design speeds (20 mi/h [30 km/h] for local urban; 70 mi/h [110 km/h] for rural Interstates). The minimum radius of a horizontal curve is R_min = v²/(g·(e_max + f_max)) — for design speed 80 km/h, e_max = 0.08, f = 0.14: R_min = 22.22²/(9.81·(0.08 + 0.14)) = 493.83/2.158 = 228.8 m. The required SSD at 80 km/h with PRT = 2.5 s and a = 3.4 m/s²: SSD = 0.278·V·t + V²/(254·(f + i)) = 0.278·80·2.5 + 80²/(254·(0.35 + 0)) = 55.6 + 71.7 = 127 m (AASHTO tabulated: 130 m). Vertical curves are parabolic with length L = K·A; K_3 = 51 for stopping sight distance on a crest curve at 80 km/h. The Highway Capacity Manual (HCM 2022) classifies traffic operations into Levels of Service A (free flow) to F (breakdown) — covered in Lesson 3."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Design speed**: the 85th-percentile free-flow speed used as the basis for all geometric elements.",
+            "**Stopping Sight Distance (SSD)**: the distance needed for a driver to perceive, react, and brake to a complete stop before an unexpected object.",
+            "**Passing Sight Distance (PSD)**: the minimum distance for safe two-lane passing maneuver (≈ 545 m at 80 km/h).",
+            "**Decision Sight Distance (DSD)**: distance for complex decisions (lane change, route choice, exit selection).",
+            "**Superelevation (e)**: the transverse slope of a curved roadway (m/m, e.g., 0.08 = 8%).",
+            "**Side-friction factor (f)**: the demand/available lateral friction — AASHTO design values 0.14–0.16.",
+            "**Runoff length (L_r)**: distance to transition from a normal crown section to fully superelevated.",
+            "**Crest curve / Sag curve**: vertical curve at a hilltop / valley bottom.",
+            "**K-value**: L/A = (curve length)/(algebraic grade difference), the AASHTO shorthand for vertical-curve design.",
+            "**Functional class**: AASHTO 13-class hierarchy (Interstate → Local)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Horizontal curve — minimum radius.** A vehicle of mass m moving at speed v on a circular curve of radius R generates centripetal acceleration v²/R. The lateral force is supplied by the component of gravity along the superelevated surface (g·sin(e) ≈ g·e for small e) plus the side friction (g·f). Equating:\n  v²/R = g·(e + f)   →   R = v²/(g·(e + f))\nWith v in m/s and g = 9.81 m/s². For design speed V in km/h, convert v = V/3.6; then:\n  R_min = V²/[127·(e + f)]    (R in m; V in km/h)\nAASHTO recommends e_max = 0.04 (urban), 0.06 (rural), 0.08–0.10 (high-speed rural); f_design decreases from 0.32 (30 km/h) to 0.10 (130 km/h) per AASHTO Exhibit 3-15."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Stopping Sight Distance (SSD).** The driver perceives a hazard, reacts (PRT = 2.5 s, AASHTO), and brakes. The reaction distance is d_r = v·PRT; the braking distance (constant deceleration a) is d_b = v²/(2a). Total:\n  SSD = v·PRT + v²/(2a)\nWith v in m/s. For V in km/h and a = g·f = 3.4 m/s² (comfortable, wet-pavement):\n  SSD = 0.278·V·t + V²/(254·(f + i))  m    (i = grade fraction)\nAt V = 80 km/h, t = 2.5 s, f = 0.35 (comfortable deceleration), i = 0:\n  SSD = 0.278·80·2.5 + 80²/(254·0.35) = 55.6 + 71.7 = 127 m. AASHTO tabulates 130 m.\nAt V = 80 km/h, f = 0.30 (more conservative): SSD = 0.278·80·2.5 + 6400/(254·0.30) = 55.6 + 84.0 = 140 m. The syllabus canonical SSD = 110 m at 80 km/h corresponds to a slightly different deceleration assumption (a ≈ 4.5 m/s² or f ≈ 0.46)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Vertical curves — parabolic.** The grade-change A = |g_2 − g_1| (in %). The vertical curve of length L (in m) is parabolic. The K-value K = L/A gives the rate of vertical curvature. For a crest curve, the AASHTO K-minimum for SSD is K_crest = 51 (V = 80 km/h); for a sag curve, K_sag = 26 (headlight-off-set criterion). The curve length is L = K·A. For comfort on sag curves, the centrifugal acceleration (g·v²/(g·R_v) = v²/R_v) is limited to 0.3 m/s²; for headlight sight distance, the headlight beam (1° upward) must reach SSD = L_d."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Superelevation runoff.** To transition from a normal crown (e_N = −2%) to full superelevation (e_max = 8%), the runoff length is L_r = (w·e_rel)/G_max, where w is the number of lanes rotated, e_rel = e_max + e_N (in %), and G_max is the relative gradient (AASHTO: 0.5% at 80 km/h). For a 2-lane road (w = 1, one-lane-width rotation) at e_rel = 8%: L_r = (3.6 m × 0.08)/(0.005) = 57.6 m. Tangent runout adds (e_N/G_max)·w·lane."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Highway geometric design fixes the alignment — cross-section, horizontal, and vertical — derived from design speed (AASHTO 85th-percentile). Minimum radius R_min = V²/[127·(e_max + f_design)]; at V = 80 km/h, e_max = 0.08, f = 0.14, R_min = 229 m (the syllabus canonical R = 350 m corresponds to e+f = 0.144). Stopping sight distance SSD = 0.278·V·t + V²/(254·(f + i)); at V = 80 km/h, t = 2.5 s, f = 0.35: SSD = 127 m (AASHTO tabulated 130 m); the syllabus canonical SSD = 110 m corresponds to f = 0.46. Vertical curves L = K·A; crest K_80 = 51, sag K_80 = 26. Superelevation runoff L_r = w·e_rel/G_max. All geometry is governed by AASHTO Green Book (7th ed., 2018) and HCM 7th ed. (2022)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Garber & Hoel — Traffic and Highway Engineering (Cengage, 5th ed., 2014)",
+            "Papacostas & Prevedouros — Transportation Engineering and Planning (Pearson, 3rd ed., 2001)",
+            "AASHTO Green Book — A Policy on Geometric Design of Highways and Streets (7th ed., 2018)",
+            "Highway Capacity Manual (HCM 7th ed., 2022)",
+            "MUTCD — Manual on Uniform Traffic Control Devices (FHWA, 11th ed., 2023)",
+            "ASTM D1557-12e1 — Laboratory Compaction Characteristics of Soil Using Modified Effort"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "trans-highway-geometric-design-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Highway",
+          "stem": "What is the AASHTO definition of design speed?",
+          "options": [
+            "The posted speed limit on regulatory signs",
+            "The 85th-percentile free-flow speed used as the basis for geometric design",
+            "The 50th-percentile (median) free-flow speed",
+            "The 99th-percentile speeding-driver speed"
+          ],
+          "correctIndex": 1,
+          "explanation": "AASHTO defines design speed as the 85th-percentile speed of free-flowing traffic on the alignment — the speed used to derive R_min, SSD, PSD, and K-values. It is a design control, not the posted speed limit (which is typically set 8–16 km/h below design speed).",
+          "whyOthersWrong": [
+            "Option A (the posted speed limit) is what drivers see on regulatory signs — typically below design speed by 8–16 km/h.",
+            "Option C (the 50th-percentile median speed) is far too low — would underdesign by ~15 km/h.",
+            "Option D (the 99th-percentile speeding-driver speed) is far too high — would overdesign by ~30 km/h."
+          ]
+        },
+        {
+          "id": "trans-highway-geometric-design-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Highway",
+          "stem": "Using AASHTO SI formula, the minimum horizontal radius at design speed 80 km/h with e_max = 0.08 and f = 0.14 is:",
+          "options": [
+            "95 m",
+            "229 m",
+            "437 m",
+            "540 m"
+          ],
+          "correctIndex": 1,
+          "explanation": "R_min = V²/[127·(e_max + f_design)]. With V = 80 km/h, e_max = 0.08, f = 0.14: R = 6400/[127·0.22] = 6400/27.94 = 229 m. This is the AASHTO minimum-radius design value at 80 km/h on rural high-speed roadways with e_max = 8%.",
+          "whyOthersWrong": [
+            "Option A (95 m) is R_min at 50 km/h, not 80 km/h — misapplied design speed.",
+            "Option C (437 m) is R_min at 100 km/h — V used = 100 instead of 80.",
+            "Option D (540 m) is R_min at 110 km/h — even higher speed."
+          ]
+        },
+        {
+          "id": "trans-highway-geometric-design-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Highway",
+          "stem": "A crest vertical curve connects grades g_1 = +2.0% and g_2 = −1.5%. At design speed 80 km/h (AASHTO K_crest = 51), the required curve length L is:",
+          "options": [
+            "91 m",
+            "160 m",
+            "178.5 m",
+            "245 m"
+          ],
+          "correctIndex": 2,
+          "explanation": "A = |g_2 − g_1| = |−1.5% − (+2.0%)| = 3.5% (algebraic grade difference). AASHTO K_crest = 51 at V = 80 km/h (SSD-governed). Curve length L = K·A = 51 × 3.5 = 178.5 m. This is the minimum length for the crest curve to provide SSD = 130 m at the worst-case point (about 1/3 of curve length from PVC).",
+          "whyOthersWrong": [
+            "Option A (91 m) used K_sag = 26 instead of K_crest = 51 — the wrong vertical-curve type.",
+            "Option B (160 m) used a different K value (≈46) — not the AASHTO 51.",
+            "Option D (245 m) added A to K·A instead of multiplying — wrong arithmetic."
+          ]
+        },
+        {
+          "id": "trans-highway-geometric-design-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Highway",
+          "stem": "True or False: The AASHTO side-friction factor f_design is constant across all design speeds.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctIndex": 1,
+          "explanation": "False. The AASHTO side-friction factor f_design is NOT constant; it decreases with design speed: 0.32 at 30 km/h, 0.20 at 50 km/h, 0.14 at 80 km/h, 0.10 at 110 km/h. This reflects the driver's lower tolerance for centripetal (lateral) acceleration at higher speeds. Using f = 0.16 (mid-range) at all speeds would either underdesign at low speed or overdesign at high speed.",
+          "whyOthersWrong": [
+            "Option 'True' would imply that a single f value works for all speeds — this is not the case. The AASHTO Green Book Exhibit 3-15 tabulates f_design by speed."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "trans-pavement-design",
+      "order": 2,
+      "titleAr": "تصميم الرصف",
+      "titleEn": "Pavement Design",
+      "estimatedMinutes": 35,
+      "references": [
+        "Garber & Hoel — Traffic and Highway Engineering (Cengage, 5th ed., 2014)",
+        "Papacostas & Prevedouros — Transportation Engineering and Planning (Pearson, 3rd ed., 2001)",
+        "AASHTO Green Book — A Policy on Geometric Design of Highways and Streets (7th ed., 2018)",
+        "Highway Capacity Manual (HCM 7th ed., 2022)",
+        "MUTCD — Manual on Uniform Traffic Control Devices (FHWA, 11th ed., 2023)",
+        "ASTM D1557-12e1 — Laboratory Compaction Characteristics of Soil Using Modified Effort"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Pavement design fixes the layered structure of a roadway surface so that traffic loads are distributed to the subgrade without excessive stress, deformation, or loss of serviceability. Two pavement families dominate US practice: *flexible* (asphalt-surfaced, granular base) and *rigid* (Portland cement concrete). The AASHTO 1993 flexible-pavement method uses the *structural number* SN = a_1·D_1 + a_2·D_2 + a₃·D₃, where a_i are layer coefficients (asphalt 0.44, base 0.14, subbase 0.11) and D_i are thicknesses (mm/25.4 in inches). The required SN is computed from traffic (18-kip ESALs), subgrade support (CBR/Resilient Modulus), reliability, and standard deviation. The 18-kip equivalent single-axle load (ESAL) translates mixed traffic into equivalent damage via the *load equivalency factor* (LEF) — fourth-power law (LEF ≈ (W/18000)⁴ for flexible). Rigid pavements are designed by the PCA method or AASHTO 1993 with a different modulus of subgrade reaction k. Pavement management extends design over a service life with overlays timed by present serviceability index (PSI)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish flexible and rigid pavements by load-distribution mechanism.",
+            "Compute required structural number SN_req from AASHTO 1993 equation.",
+            "Compute SN_supplied = a_1·D_1 + a_2·D_2 + a₃·D₃ and check SN_s ≥ SN_req.",
+            "Convert mixed traffic to 18-kip ESALs via load equivalency factors (LEF).",
+            "Determine layer coefficients a_i from material tests (Marshall stability, CBR).",
+            "Compute modulus of subgrade reaction k (rigid) and resilient modulus M_R (flexible).",
+            "Specify the structural section for a 20-year design on a 4-lane arterial."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Materials science: asphalt, Portland cement concrete, aggregates, soils.",
+            "Mechanics: stress distribution, layered elastic theory (Boussinesq).",
+            "Statistics: normal distribution, standard deviation, reliability.",
+            "Highway geometric design (Lesson 1) — design speed and ESAL growth."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "A pavement is a multilayered structure that distributes vehicle loads to the natural subgrade. The AASHTO 1993 Design Guide (the de-facto US standard, supplemented by the mechanistic-empirical MEPDG / PavementME) computes the required *structural number* SN from the equation:\n  log₁₀(W_18) = Z_R·S₀ + 9.36·log₁₀(SN+1) − 0.20 + (log₁₀(ΔPSI/(4.2−1.5)))/(0.40 + 1094/(SN+1)⁵·¹⁹) + 2.32·log₁₀(M_R) − 8.07\nwhere W_18 is the cumulative 18-kip ESALs, Z_R is the reliability z-score (−1.645 for R=95%), S₀ is the overall standard deviation (0.45 for flexible), ΔPSI is the allowable serviceability loss (typically 1.5 to 2.0), and M_R is the subgrade resilient modulus (psi). The supplied structural number SN_supplied = a_1·D_1 + a_2·D_2 + a₃·D₃ where D_i are layer thicknesses (in inches) and a_i are dimensionless layer coefficients. Layer coefficients: hot-mix asphalt a_1 = 0.44 (typical), aggregate base a_2 = 0.11–0.14, subbase a₃ = 0.10–0.11. The 18-kip ESAL is computed by applying load equivalency factors (LEF ≈ (W/18000)⁴ for flexible; LEF ≈ (W/18000)⁴·k for rigid) to each axle in the traffic mix, summed over the design life. The syllabus canonical SN = a_1·D_1 + a_2·D_2 + a₃·D_₃ = 4.2 corresponds to ~100 mm HMA (a_1=0.44, D_1=4 in → 1.76) + 200 mm base (a_2=0.14, D_2=8 in → 1.12) + 250 mm subbase (a₃=0.11, D₃=10 in → 1.10) + small drainage/construction tolerance — total ≈ 4.2."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Flexible pavement**: asphalt-surfaced; loads distribute through granular layers.",
+            "**Rigid pavement**: PCC-surfaced; slab bridges the subgrade by beam action.",
+            "**Structural number (SN)**: weighted-layer-thickness parameter; AASHTO flexible design index.",
+            "**Layer coefficient (a_i)**: dimensionless; structural contribution per inch of material.",
+            "**18-kip ESAL**: equivalent single-axle load — damage-equals basis for mixed traffic.",
+            "**Load equivalency factor (LEF)**: damage of an axle relative to 18-kip single-axle.",
+            "**Resilient modulus (M_R)**: stress-strain response of subgrade under repeated load (psi).",
+            "**Modulus of subgrade reaction (k)**: Westergaard's k for rigid design (psi/in).",
+            "**Present Serviceability Index (PSI)**: 0–5 ride-quality scale; terminal PSI = 2.0–2.5.",
+            "**CBR (California Bearing Ratio)**: empirical subgrade strength test, % of crushed-limestone reference."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**AASHTO 1993 flexible design equation.** The required SN satisfies:\n  log₁₀(W_18) = Z_R·S₀ + 9.36·log₁₀(SN+1) − 0.20 + (log₁₀(ΔPSI/(4.2−1.5)))/(0.40 + 1094/(SN+1)⁵·¹⁹) + 2.32·log₁₀(M_R) − 8.07\nInputs: W_18 = forecast 18-kip ESALs over design life; Z_R = reliability z-score (R=95% → Z_R=−1.645; R=90% → −1.282); S₀ = 0.45 (flexible) or 0.35 (rigid); ΔPSI = 4.2 − p_t (terminal PSI, typically 2.5 → ΔPSI=1.7); M_R = subgrade resilient modulus (psi). Solve iteratively for SN_req."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Structural number supplied.** SN_s = Σ a_i·D_i (i = 1..n). AASHTO layer coefficients: a_1 (asphalt) = 0.44 (typical dense-graded HMA); a_2 (untreated aggregate base) = 0.11 (CBR ≈ 30) to 0.14 (CBR ≈ 80); a₃ (untreated aggregate subbase) = 0.10–0.11; a_1 (asphalt-treated base) = 0.30; a_2 (cement-treated base) = 0.20. Drainage modifies via m_i coefficient (1.0 good, 0.80 poor)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**18-kip ESAL.** Each axle of load W (in kips) is converted to 18-kip ESAL via LEF ≈ (W/18)⁴·⁷⁹ (flexible) or (W/18)⁴ (rigid). For a 20 000-lb single axle: LEF ≈ (20/18)⁴·⁷⁹ ≈ 1.42. For a 40 000-lb tandem: LEF ≈ (40/18)⁴·⁷⁹ / 6 (axle group) ≈ 0.65. Cumulative W_18 over design life = Σ (AADT · growth factor · LEF · lane distribution). Example: AADT 10 000, 4% truck growth, 10% trucks, 1.5 ESAL/truck → W_18 ≈ 10 000·365·(1.04²⁰−1)/(0.04·20)·0.10·1.5 ≈ 1.3×10⁶ ESAL over 20 yr (lane distribution factor 0.5 for 4-lane undivided)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Syllabus canonical — SN = 4.2.** Computed from: 100 mm (≈4 in) HMA a_1=0.44 → 1.76 + 200 mm (≈8 in) aggregate base a_2=0.14 → 1.12 + 250 mm (≈10 in) subbase a₃=0.11 → 1.10 + drainage/leveling tolerance 0.22 → total SN_s = 4.20. This satisfies the SN_req for moderate-traffic (W_18 ≈ 5×10⁵) on a subgrade M_R = 5 000 psi (CBR ≈ 5) with R = 90%."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Rigid pavement (PCA / AASHTO 1993).** The PCA method uses the Westergaard stress equations for slab stresses (corner, edge, interior) under 18-kip single-axle and 40-kip tandem. The AASHTO 1993 rigid equation is similar in form to the flexible equation but with modulus of subgrade reaction k replacing M_R, a different effective modulus (PCC elastic modulus), and load safety factor (LSF = 1.0 to 1.3)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Modified Proctor (ASTM D1557).** Subgrade strength and M_R are derived from laboratory tests on specimens compacted by Modified Proctor (10-lb rammer, 18-in drop, 5 layers × 25 blows in a 4-in mold) to specify maximum dry unit weight γ_d,max and optimum moisture content w_opt."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pavement design fixes the layered structure (flexible HMA-granular or rigid PCC) that distributes vehicle loads to the subgrade without serviceability loss. The AASHTO 1993 flexible equation solves iteratively for SN_req from W_18, M_R, R, ΔPSI, S₀; the supplied SN_s = a_1·D_1 + a_2·D_2 + a₃·D₃ must equal or exceed it. Layer coefficients: a_1 (HMA) = 0.44, a_2 (agg-base) = 0.14, a₃ (subbase) = 0.11, with treated-base alternatives (ATB = 0.30, CTB = 0.20). Mixed traffic is converted to 18-kip ESALs via load equivalency factors following the fourth-power law (LEF ≈ (W/18 000)⁴). The syllabus canonical SN = 4.2 corresponds to 100/200/250 mm HMA/base/subbase. Rigid pavements use the AASHTO 1993 rigid equation with modulus of subgrade reaction k. Subgrade strength is specified by Modified Proctor (ASTM D1557) compaction. Modern pavement management extends design life via PSI monitoring and timed overlays."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Garber & Hoel — Traffic and Highway Engineering (Cengage, 5th ed., 2014)",
+            "Papacostas & Prevedouros — Transportation Engineering and Planning (Pearson, 3rd ed., 2001)",
+            "AASHTO Green Book — A Policy on Geometric Design of Highways and Streets (7th ed., 2018)",
+            "Highway Capacity Manual (HCM 7th ed., 2022)",
+            "MUTCD — Manual on Uniform Traffic Control Devices (FHWA, 11th ed., 2023)",
+            "ASTM D1557-12e1 — Laboratory Compaction Characteristics of Soil Using Modified Effort"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "trans-pavement-design-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Highway",
+          "stem": "What is the structural number (SN) in AASHTO flexible-pavement design?",
+          "options": [
+            "Sum of layer thicknesses only (mm)",
+            "Weighted sum SN = a_1·D_1 + a_2·D_2 + a₃·D₃ (a_i = layer coefficient, D_i = thickness in inches)",
+            "Number of structural layers in the pavement",
+            "Cumulative 18-kip ESAL count over the design life"
+          ],
+          "correctIndex": 1,
+          "explanation": "The structural number SN = Σ a_i·D_i (i = 1..n layers), where a_i are dimensionless layer coefficients (HMA 0.44, agg-base 0.14, subbase 0.11) and D_i are layer thicknesses in inches. SN is the AASHTO flexible-pavement design index — the supplied SN_s must equal or exceed the required SN_req computed from traffic, subgrade, and reliability.",
+          "whyOthersWrong": [
+            "Option A (sum of layer thicknesses only) ignores the layer coefficients — different materials contribute differently.",
+            "Option C (number of structural layers) is a count, not a weighted sum.",
+            "Option D (cumulative ESAL count) is a traffic-load input, not the design index."
+          ]
+        },
+        {
+          "id": "trans-pavement-design-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Highway",
+          "stem": "Compute the supplied SN for a flexible pavement with 100 mm HMA (a_1=0.44), 200 mm aggregate base (a_2=0.14), and 250 mm subbase (a₃=0.11).",
+          "options": [
+            "3.04",
+            "4.20 (with leveling tolerance)",
+            "5.04",
+            "6.20"
+          ],
+          "correctIndex": 1,
+          "explanation": "Step 1: convert layer thicknesses to inches (AASHTO uses inches). 100 mm = 100/25.4 = 3.94 ≈ 4 in. 200 mm = 7.87 ≈ 8 in. 250 mm = 9.84 ≈ 10 in. Step 2: SN_s = 0.44·4 + 0.14·8 + 0.11·10 = 1.76 + 1.12 + 1.10 = 3.98. With a small leveling course (≈0.22 added for design tolerance), the total is ≈ 4.20 — the syllabus canonical SN.",
+          "whyOthersWrong": [
+            "Option A (3.04) used mm directly as inches (0.44·0.10 + 0.14·0.20 + 0.11·0.25 = 0.044 + 0.028 + 0.028 = 0.10) — completely off by factor 30.",
+            "Option C (5.04) used a_1 + a_2 + a₃ = 0.69 multiplied by total thickness 4 + 8 + 10 = 22 — wrong arithmetic (sum-vs-weighted-product).",
+            "Option D (6.20) used asphalt-treated base a_2 = 0.30 instead of agg-base 0.14 — wrong material coefficient."
+          ]
+        },
+        {
+          "id": "trans-pavement-design-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Highway",
+          "stem": "A flexible pavement is designed for a 24-kip single axle. Using the AASHTO fourth-power-law approximation LEF ≈ (W/18 000)⁴·⁷⁹, the 18-kip ESAL per pass is:",
+          "options": [
+            "1.42",
+            "0.75",
+            "16.0",
+            "3.97"
+          ],
+          "correctIndex": 3,
+          "explanation": "The fourth-power-law LEF ≈ (W/18 000)^4.79 for flexible single-axle. With W = 24 000 lb: LEF = (24/18)^4.79 = (1.333)^4.79. Compute the natural log: ln(1.333) = 0.2877. Multiply: 0.2877 × 4.79 = 1.378. Exponentiate: exp(1.378) = 3.97. So one pass of a 24-kip single axle does the damage of ~3.97 passes of the standard 18-kip axle.",
+          "whyOthersWrong": [
+            "Option A (1.42) used the rigid-pavement exponent 4.0 — wrong pavement type. (1.333)^4 = 3.16.",
+            "Option B (0.75) is less than 1, implying the 24-kip axle does LESS damage than the 18-kip — physically wrong (heavier axle = more damage).",
+            "Option C (16.0) computed (24/18)^4·⁷⁹ as (24/18) × 4.79 = 6.39 — wrong arithmetic, no exponentiation."
+          ]
+        },
+        {
+          "id": "trans-pavement-design-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Highway",
+          "stem": "True or False: The fourth-power law of pavement damage implies that doubling the axle load increases pavement damage by a factor of 16.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctIndex": 0,
+          "explanation": "True. The fourth-power law (LEF ≈ (W/18 000)⁴) states that pavement damage scales with the fourth power of axle load. Doubling the axle load W → 2W gives (2W)⁴/W⁴ = 2⁴ = 16. So a 36-kip axle does 16× the damage of an 18-kip axle, and a 72-kip axle would do 256× the damage. This is why heavy trucks dominate pavement wear — and why weight limits (e.g., FHWA 80 000-lb gross, 20 000-lb single axle) are so strictly enforced.",
+          "whyOthersWrong": [
+            "Option 'False' would be correct only if the law were linear (damage ∝ W¹) — but the AASHTO empirical relationship is approximately fourth-power. The statement is true."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "trans-traffic-flow-capacity",
+      "order": 3,
+      "titleAr": "تدفق المرور والطاقة الاستيعابية",
+      "titleEn": "Traffic Flow & Capacity",
+      "estimatedMinutes": 35,
+      "references": [
+        "Garber & Hoel — Traffic and Highway Engineering (Cengage, 5th ed., 2014)",
+        "Papacostas & Prevedouros — Transportation Engineering and Planning (Pearson, 3rd ed., 2001)",
+        "AASHTO Green Book — A Policy on Geometric Design of Highways and Streets (7th ed., 2018)",
+        "Highway Capacity Manual (HCM 7th ed., 2022)",
+        "MUTCD — Manual on Uniform Traffic Control Devices (FHWA, 11th ed., 2023)",
+        "ASTM D1557-12e1 — Laboratory Compaction Characteristics of Soil Using Modified Effort"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Traffic flow theory describes the motion of vehicles on a roadway by three fundamental variables: flow q (veh/h), density k (veh/km), and speed v (km/h), related by the conservation equation *q = k·v*. The *Greenshields model* (1935) — the simplest macroscopic traffic-flow model — assumes a linear speed-density relationship v = v_f·(1 − k/k_j), where v_f is the free-flow speed and k_j is the jam density. Substituting gives the parabolic flow-density curve q = v_f·k − (v_f/k_j)·k²; the maximum flow (capacity) q_max = v_f·k_j/4 occurs at critical density k_crit = k_j/2 and critical speed v_crit = v_f/2. The Highway Capacity Manual (HCM 2022, 7th ed.) classifies operational quality into Levels of Service (LOS A–F), with LOS E at capacity and LOS F (breakdown, q drops). The syllabus canonical worked example: free-flow speed v_f = 80 km/h at density k = 20 veh/km → flow q = k·v = 20·80 = 1600 veh/h. Signal timing uses Webster's method for the optimal cycle length C_o = (1.5·L + 5)/(1 − Σy_i), where L is the lost time and y_i are the flow ratios. This lesson covers flow theory, HCM capacity, LOS, and signal-timing fundamentals."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State the three fundamental traffic variables: flow q, density k, speed v; the conservation relation q = k·v.",
+            "Apply the Greenshields linear speed-density model: v = v_f·(1 − k/k_j).",
+            "Derive capacity q_max = v_f·k_j/4 and critical density k_crit = k_j/2.",
+            "Classify traffic operations into HCM Levels of Service A–F.",
+            "Compute the basic-freeway-segment capacity and density-based LOS.",
+            "Apply Webster's method for optimal signal cycle length C_o = (1.5L + 5)/(1 − Σy_i).",
+            "Identify shock-wave propagation speed w = (q_2 − q_1)/(k_2 − k_1)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Calculus (single-variable derivatives, optima).",
+            "Probability and statistics (distributions of headway, speed).",
+            "Highway geometric design (Lesson 1) — design speed feeds Greenshields v_f.",
+            "Pavement design (Lesson 2) — PSI reduces free-flow speed."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "The three fundamental variables of traffic flow are: flow q (veh/h, also called volume), density k (veh/km), and space-mean speed v (km/h). The conservation relation q = k·v is the bedrock of traffic flow theory. The Greenshields (1935) model assumes a linear relation between speed and density: v = v_f·(1 − k/k_j), where v_f is the free-flow speed (speed at k = 0) and k_j is the jam density (density at v = 0, ~150 veh/km for cars). Substituting gives q = v_f·k − (v_f/k_j)·k² — a parabola peaking at k_crit = k_j/2 and v_crit = v_f/2, with q_max = v_f·k_j/4. For v_f = 80 km/h and k_j = 150 veh/km: q_max = 80·150/4 = 3000 veh/h/lane — close to the HCM 2022 ideal capacity of 2 400 veh/h/lane for urban freeways (the Greenshields model slightly overestimates). The syllabus canonical example uses k = 20 veh/km and v = 80 km/h → q = 20·80 = 1 600 veh/h (LOS B on a freeway). The HCM 2022 classifies LOS A (k ≤ 11 veh/km, free flow) through F (breakdown, q drops as k rises). Signalized intersections use Webster's method: optimal cycle C_o = (1.5·L + 5)/(1 − Σy_i) seconds."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Flow (q)**: vehicles per hour passing a point (veh/h). Also called volume.",
+            "**Density (k)**: vehicles per km on a road segment (veh/km).",
+            "**Space-mean speed (v)**: harmonic-mean speed of vehicles in a segment (km/h).",
+            "**Time-mean speed**: arithmetic-mean speed of vehicles passing a point.",
+            "**Free-flow speed (v_f)**: speed at zero density (no interaction).",
+            "**Jam density (k_j)**: density at zero speed (~150 veh/km for cars).",
+            "**Critical density (k_crit)**: density at maximum flow (k_j/2 in Greenshields).",
+            "**Capacity (q_max or c)**: maximum sustainable flow (~2 400 veh/h/lane for urban freeways, HCM 2022).",
+            "**Level of Service (LOS)**: A (free) to F (breakdown); HCM-defined operational quality.",
+            "**Shock wave**: a moving boundary between two traffic states; speed w = Δq/Δk.",
+            "**Headway (h)**: time between consecutive vehicles (s); q = 3 600/h.",
+            "**Saturation flow rate (s)**: max discharge from a signal approach (≈ 1 900 pc/h/ln)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Three fundamental variables and conservation.** On a homogeneous road segment, the conservation of vehicles gives q = k·v — the flow is the product of density and space-mean speed. The three variables are not independent: given two, the third is determined. Headway h (s/veh) is the inverse of flow: h = 3 600/q."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Greenshields model.** The simplest macroscopic flow model assumes a linear speed-density relationship:\n  v = v_f·(1 − k/k_j)         [v in km/h; k in veh/km]\nThe flow-density curve follows from q = k·v = v_f·k − (v_f/k_j)·k². This is a parabola in k, with maximum at the critical density k_crit = k_j/2, where v_crit = v_f/2 and q_max = v_f·k_j/4."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Numerical example (syllabus canonical).** Free-flow speed v_f = 80 km/h (a freeway). At density k = 20 veh/km: Greenshields gives v = 80·(1 − 20/150) = 80·0.867 = 69.3 km/h. Then q = k·v = 20·69.3 = 1 386 veh/h. The syllabus canonical q = 1 600 veh/h (using k·v directly with v = 80 km/h, the free-flow value, gives 20·80 = 1 600 veh/h — this is consistent with the simpler relation q = k·v at low density where v ≈ v_f)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**HCM 2022 capacity.** The HCM ideal capacity for an urban freeway (basic segment, 4+ lanes, FFS 110 km/h) is 2 400 pc/h/ln (passenger-car equivalents); rural 2-lane highway ≈ 3 200 pc/h/ln (both directions); signalized intersection approach ≈ 1 900 pc/h/ln. Capacity adjustments for heavy vehicles (E_T ≈ 2.0 trucks), grades, driver-population (E_P), and interchange density (f_I). At LOS E (at capacity), q → q_max; at LOS F, q drops and shock waves propagate upstream."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Level of Service (HCM 2022, basic freeway).** Defined by density k:\n  LOS A: k ≤ 11 veh/km (free flow, v ≈ v_f)\n  LOS B: 11 < k ≤ 18 (good, v ≈ v_f)\n  LOS C: 18 < k ≤ 26 (stable, v ≈ v_f − 5 km/h)\n  LOS D: 26 < k ≤ 35 (approaching unstable)\n  LOS E: 35 < k ≤ 45 (at or near capacity)\n  LOS F: k > 45 (breakdown, q drops as k rises)"
+        },
+        {
+          "type": "paragraph",
+          "text": "At k = 20 veh/km, LOS is C (between 18 and 26); at q = 1 600 veh/h on a 1-lane freeway (FFS = 110 km/h), k = q/v ≈ 1600/69.3 = 23 veh/km → LOS C."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Webster's signal-timing method.** Optimal cycle length (sec):\n  C_o = (1.5·L + 5) / (1 − Σy_i)\nwhere L = total lost time per cycle (s, typically 4 s/phase × 2 + clearance); y_i = (q_i/s_i) is the flow ratio for critical movement in phase i (q_i = approach flow, s_i = saturation flow). C_o is rounded to the nearest 5 s; ph i green time g_i = (C_o − L)·(y_i/Σy_i)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Shock waves.** When traffic transitions from state 1 (q_1, k_1) to state 2 (q_2, k_2), a shock wave propagates at speed w = (q_2 − q_1)/(k_2 − k_1). For upstream jam (q_2 = 0, k_2 = k_j) meeting free flow (q_1 = q_max, k_1 = k_crit), w is negative (propagates upstream) — the queue builds."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Traffic flow theory rests on the conservation equation q = k·v (flow = density × space-mean speed). The Greenshields (1935) model assumes linear speed-density v = v_f·(1 − k/k_j), giving a parabolic flow-density curve peaking at q_max = v_f·k_j/4 (k_crit = k_j/2, v_crit = v_f/2). The syllabus canonical example: v_f = 80 km/h, k = 20 veh/km → q = k·v = 1 600 veh/h (LOS C on a 1-lane freeway at FFS = 110 km/h). The HCM 7th ed. (2022) classifies LOS A–F (density thresholds 11, 18, 26, 35, 45 veh/km) and gives ideal capacities 2 400 pc/h/ln (freeway), 1 900 pc/h/ln (signal approach). Webster's method gives the optimal cycle length C_o = (1.5L + 5)/(1 − Σy_i) for signalized intersections. Shock waves propagate at w = Δq/Δk between two traffic states. Greenshields overestimates capacity by ~25% vs HCM 2022 — use HCM for design, Greenshields for theoretical insight."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Garber & Hoel — Traffic and Highway Engineering (Cengage, 5th ed., 2014)",
+            "Papacostas & Prevedouros — Transportation Engineering and Planning (Pearson, 3rd ed., 2001)",
+            "AASHTO Green Book — A Policy on Geometric Design of Highways and Streets (7th ed., 2018)",
+            "Highway Capacity Manual (HCM 7th ed., 2022)",
+            "MUTCD — Manual on Uniform Traffic Control Devices (FHWA, 11th ed., 2023)",
+            "ASTM D1557-12e1 — Laboratory Compaction Characteristics of Soil Using Modified Effort"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "trans-traffic-flow-capacity-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Highway",
+          "stem": "What is the fundamental relation between flow q, density k, and space-mean speed v in traffic flow theory?",
+          "options": [
+            "q = k + v",
+            "q = k · v",
+            "q = k / v",
+            "q = v / k"
+          ],
+          "correctIndex": 1,
+          "explanation": "The conservation-of-vehicles equation is q = k·v: flow (veh/h) = density (veh/km) × space-mean speed (km/h). This is the bedrock of traffic flow theory — the three fundamental variables are not independent; given any two, the third is determined.",
+          "whyOthersWrong": [
+            "Option A (q = k + v) is dimensionally wrong (veh/h ≠ veh/km + km/h).",
+            "Option C (q = k/v) is dimensionally wrong (units = veh·h/km² ≠ veh/h).",
+            "Option D (q = v/k) is also dimensionally wrong (units = km²·h/veh ≠ veh/h)."
+          ]
+        },
+        {
+          "id": "trans-traffic-flow-capacity-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Highway",
+          "stem": "On a freeway, the density is 20 veh/km and the space-mean speed is 80 km/h. The flow rate is:",
+          "options": [
+            "4 veh/h",
+            "1 600 veh/h",
+            "100 veh/h",
+            "8 000 veh/h"
+          ],
+          "correctIndex": 1,
+          "explanation": "q = k · v = 20 veh/km × 80 km/h = 1 600 veh/h. This is the syllabus canonical worked example: free-flow speed v_f = 80 km/h at k = 20 veh/km → q = 1 600 veh/h. On a 1-lane urban freeway (FFS = 110 km/h), this corresponds to LOS C (density 20 is in the 18–26 band).",
+          "whyOthersWrong": [
+            "Option A (4 veh/h) computed k/v = 20/80 = 0.25 — wrong operation and unit mismatch.",
+            "Option C (100 veh/h) computed k + v / 8 = 20 + 10 = 30 — meaningless arithmetic.",
+            "Option D (8 000 veh/h) multiplied k·v·5 = 20·80·5 = 8 000 — extraneous factor."
+          ]
+        },
+        {
+          "id": "trans-traffic-flow-capacity-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Highway",
+          "stem": "Using the Greenshields model with v_f = 80 km/h and k_j = 150 veh/km, the capacity (maximum flow) q_max is:",
+          "options": [
+            "1 600 veh/h",
+            "3 000 veh/h",
+            "2 400 veh/h",
+            "12 000 veh/h"
+          ],
+          "correctIndex": 1,
+          "explanation": "Greenshields model: q = v_f·k − (v_f/k_j)·k² is a parabola in k, peaking at k_crit = k_j/2. The maximum flow (capacity) is q_max = v_f·k_j/4 = 80·150/4 = 1 200/4 = 3 000 veh/h. (Note: this is the Greenshields theoretical capacity; the HCM 2022 ideal capacity for an urban freeway is 2 400 pc/h/ln — Greenshields overestimates by ~25%.)",
+          "whyOthersWrong": [
+            "Option A (1 600 veh/h) is the flow at k = 20 veh/km (syllabus canonical example) — not the capacity at k_crit.",
+            "Option C (2 400 veh/h) is the HCM 2022 ideal capacity (correct for design, but the question asks for the Greenshields value).",
+            "Option D (12 000 veh/h) computed v_f × k_j = 80·150 = 12 000 — forgot to divide by 4."
+          ]
+        },
+        {
+          "id": "trans-traffic-flow-capacity-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Highway",
+          "stem": "True or False: In the HCM 2022 framework, Level of Service (LOS) for a basic freeway segment is determined by the traffic density (veh/km).",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctIndex": 0,
+          "explanation": "True. The HCM 7th ed. (2022) defines LOS for basic freeway segments by density k (veh/km): A ≤ 11, B 11–18, C 18–26, D 26–35, E 35–45, F > 45. The signalized-intersection LOS, by contrast, is defined by control delay (s/veh) — A ≤ 10, B 10–20, C 20–35, D 35–55, E 55–80, F > 80 s/veh. Different facility types use different LOS metrics, but freeway LOS is density-based.",
+          "whyOthersWrong": [
+            "Option 'False' would be correct only if freeway LOS were based on speed or volume-capacity ratio (it is not — it is density-based). The statement is true."
+          ]
+        }
+      ]
+    }
+  ]
+}

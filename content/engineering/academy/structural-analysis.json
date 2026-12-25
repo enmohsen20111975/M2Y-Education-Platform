@@ -1,0 +1,724 @@
+{
+  "course": {
+    "slug": "structural-analysis",
+    "titleAr": "تحليل المنشآت",
+    "titleEn": "Structural Analysis",
+    "descriptionAr": "تحليل الجمالونات بالطرق الكلاسيكية، البوار والمخططات الحيلة، وتحليل الإطارات والكابلات المعلقة.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "civil",
+    "estimatedMinutes": 105,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Hibbeler — Structural Analysis (Pearson, 10th ed., 2018)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Hibbeler, R. C. (2018). Structural Analysis (10th ed.). Hoboken, NJ: Pearson Education. ISBN 978-0-13-461208-7. Chapters 1 (Types of Structures & Loads — ASCE 7 load categories), 2 (Analysis of Statically Determinate Structures — reactions by equilibrium), 3 (Determination of Trusses — method of joints, method of sections, zero-force members), 4 (Cables — parabolic & catenary), 5 (Internal Loadings in Beams — shear & moment diagrams), 6 (Influence Lines for Statically Determinate Structures — moving loads), 7 (Approximate Analysis of Statically Indeterminate Structures — portal & cantilever methods), 9 (Deflections — virtual work & Castigliano's theorem), 10 (Deflections — moment-area & conjugate-beam). The canonical undergraduate structural-analysis textbook used by ABET-accredited CE programs."
+      },
+      {
+        "title": "Kassimali — Structural Analysis (Cengage, 6th ed., 2020)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Kassimali, A. (2020). Structural Analysis (6th ed.). Boston, MA: Cengage Learning. ISBN 978-0-357-13727-4. Chapters 1 (Introduction — types of structures, loads), 2 (Loads on Buildings & Bridges — ASCE 7 dead, live, wind, seismic), 3 (Equilibrium & Reactions — determinate structures), 4 (Trusses — method of joints/sections, determinacy & stability), 5 (Beams & Frames — shear & moment diagrams), 6 (Cables — parabolic under UDL; catenary under self-weight), 7 (Influence Lines — qualitative & quantitative), 9 (Deflections — virtual work), 10 (Influence Lines for Indeterminate Structures — Müller-Breslau), 11 (Force Method / Consistency), 12 (Displacement Method / Slope-Deflection), 13 (Moment Distribution). Reference for the rigorous determinacy criterion m+r=2j and the modern matrix-stiffness formulation."
+      },
+      {
+        "title": "McCormac — Structural Steel Design (Pearson, 5th ed., 2014)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "McCormac, J. C., & Csernak, S. F. (2014). Structural Steel Design (5th ed.). Upper Saddle River, NJ: Pearson. ISBN 978-0-13-273618-9. Chapters 1 (Introduction to Steel Design — AISC 360 LRFD vs. ASD), 2 (Tension Members — gross & net area, block shear), 3 (Columns — flexural buckling, AISC E3), 4 (Beams — flexural & lateral-torsional buckling, AISC F-chapters), 5 (Plate Girders — stiffeners, tension-field action), 6 (Beam-Columns — AISC H1 interaction), 9 (Composite Construction — AISC I-chapters). Practitioner-friendly reference linking hand-analysis methods to AISC specification checks; cited in Lessons 1 and 2 for steel beam/column sizing."
+      },
+      {
+        "title": "AISC Steel Construction Manual (15th ed., 2017)",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "HANDBOOK",
+        "url": "https://www.aisc.org/publications/steel-construction-manual/",
+        "citation": "American Institute of Steel Construction. (2017). Steel Construction Manual (15th ed.). Chicago, IL: AISC. ISBN 978-1-56424-113-3. Part 2 (General Design Considerations — LRFD φ factors and ASD Ω factors), Part 3 (Design of Flexural Members — AISC 360-16 Chapter F, M_p = F_y·Z_x, M_n with L_b limits), Part 4 (Design of Compression Members — AISC 360-16 Chapter E, column curves with K·L/r and Fe = π²E/(K·L/r)²), Part 5 (Design of Tension Members — yielding, fracture, block shear), Part 6 (Design of Members Subject to Combined Loading — AISC H1 interaction), Part 7 (Bolts & Welded Joints — RCSC 2014 spec). Tabulated beam tables (W-shapes) used in Lesson 2 for selecting a steel beam to satisfy M_u ≤ φ·M_n."
+      },
+      {
+        "title": "ASCE 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.asce.org/asce-7",
+        "citation": "American Society of Civil Engineers. (2022). ASCE/SEI 7-22, Minimum Design Loads and Associated Criteria for Buildings and Other Structures. Reston, VA: ASCE. ISBN 978-0-7844-1571-1. Chapters 1 (General Requirements — LRFD φ and ASD Ω load combinations; 1.4·D for the D-only case; 1.2·D + 1.6·L + 0.5(L_r or S or R) for the principal load case), 2 (Combination of Loads — primary, alternate, and extraordinary combinations), 3 (Dead & Live Loads — floor live-load reductions R = √(A_I·k_LL) ≤ 0.6 for members with K_LL·A_T ≥ 400 ft²), 4 (Snow Loads — p_s = 0.7·C_s·C_e·C_t·I_s·p_g), 26–32 (Wind & Tornado — V_Risk-Category maps, directional & envelope procedures), 11–22 (Seismic — S_DS = (2/3)·F_a·S_s; R, Ω_0, C_d system coefficients). Cited in all three lessons for the load-source definitions feeding truss, beam, and frame analyses."
+      },
+      {
+        "title": "ACI 318-19 — Building Code Requirements for Structural Concrete",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "STANDARD",
+        "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=31819",
+        "citation": "American Concrete Institute. (2019). ACI 318-19, Building Code Requirements for Structural Concrete and Commentary. Farmington Hills, MI: ACI. ISBN 978-1-64195-057-8. Chapters 9 (Beams — detailing, ρ_min = 3√f'_c/f_y ≥ 200/f_y, maximum and minimum steel), 10 (Columns — short-column strength φ·P_n,max = 0.65·[0.85·f'_c·(A_g−A_st)+f_y·A_st] for tied), 11 (Shear & Torsion — V_n = V_c + V_s, V_c = 2·λ·√f'_c·b_w·d), 13 (Two-Way Slabs), 14 (Walls), 17 (Anchorage), 18 (Earthquake-Resistant Design), 22 (Strength Design — φ = 0.90 flexure, 0.65 compression, 0.75 shear). Cited in Lesson 2 for the reinforced-concrete beam shear/moment strength envelope and in Lesson 3 for frame members of mixed construction."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "struct-truss-analysis",
+      "order": 1,
+      "titleAr": "تحليل الجمالونات",
+      "titleEn": "Truss Analysis",
+      "estimatedMinutes": 35,
+      "references": [
+        "Hibbeler — Structural Analysis (Pearson, 10th ed., 2018)",
+        "Kassimali — Structural Analysis (Cengage, 6th ed., 2020)",
+        "McCormac — Structural Steel Design (Pearson, 5th ed., 2014)",
+        "AISC Steel Construction Manual (15th ed., 2017)",
+        "ASCE 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures",
+        "ACI 318-19 — Building Code Requirements for Structural Concrete"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A truss is a structural system of straight members connected at frictionless pins, loaded only at the joints, and carrying axial force (tension or compression) — never bending. These three idealizations (pin joints, joint loading, axial members) collectively distinguish a \"truss\" from a frame and reduce the statics of a determinate truss to two equations per joint, ΣFx=0 and ΣFy=0. The fundamental determinacy criterion is m + r = 2j, where m is the number of members, r the number of external reactions, and j the number of joints; if the count holds and the geometry is stable (no collinear members, no mechanism), the truss is statically determinate and solvable by equilibrium alone. Two methods solve all determinate trusses: the *method of joints* (ΣFx=0, ΣFy=0 at each joint, proceeding from the supports) and the *method of sections* (cut the truss through the members of interest, take either side as a free body, and apply ΣM = 0 to a chosen pivot to solve one unknown at a time). *Zero-force members* — identified by the two-joint rule (if three members meet at an unloaded joint, two of them collinear, the third is a zero-force member) — are essential for stability under load reversal and for bracing slender compression members against buckling. This lesson builds the toolkit (equilibrium, determinacy, method of joints, method of sections, zero-force) that every later structural topic — beams, frames, cables, deflections — extends."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define a truss and state the three idealizations (pin joints, joint loading, axial members) and their physical implications.",
+            "Apply the determinacy criterion m + r = 2j; classify trusses as determinate, indeterminate (m+r>2j), or unstable (m+r<2j or unstable geometry).",
+            "Solve a determinate truss by the method of joints — apply ΣFx=0, ΣFy=0 at every joint, proceeding from supports inward.",
+            "Solve a determinate truss by the method of sections — cut through three or fewer unknown members and apply ΣM = 0 about a chosen pivot.",
+            "Identify zero-force members using the two-joint rule and explain their role in stability under load reversal and in bracing compression members against buckling.",
+            "Distinguish tension members (pulled, F_t > 0) from compression members (pushed, F_c < 0; sign convention per Hibbeler §3).",
+            "Apply ASCE 7-22 Chapter 2 load combinations (1.2·D + 1.6·L) and the AISC 360-16 φ factors (φ_t = 0.90 tension yielding; φ_c = 0.90 flexural buckling) to a steel truss member."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Statics: equilibrium ΣFx = 0, ΣFy = 0, ΣM = 0; free-body diagrams; vector components of a force.",
+            "Trigonometry: sin, cos of a right triangle; slope-to-angle conversion; the Pythagorean theorem for member lengths.",
+            "Properties of materials: yield stress F_y (A36 steel F_y = 250 MPa ≈ 36 ksi), modulus E = 200 GPa, and the buckling intuition that compression in long slender members reduces capacity."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Trusses emerged in the early 19th century as the first structures engineered for predictable axial-force flow — the Burr-arch (1817), Town lattice (1820), Pratt (1844), Howe, and Warren trusses responded to the new railroad loads with geometric members sized only for tension or compression. The *Pratt truss* (Caleb Pratt, 1844) places diagonals in tension and verticals in compression under gravity load — a critical advantage with the wrought-iron tensile members of the era, and still preferred today for spans 18–60 m. The *Howe truss* reverses this (verticals tension, diagonals compression), favoring short wood-compression members. The *Warren truss* (James Warren, 1848) uses equilateral triangles so that every member carries comparable magnitude, and the *K-truss* subdivides the panels to halve compression-member unbraced length for railroad bridges. The engineering model unifying all of them: pin-jointed, joint-loaded, axial-only members. Real trusses have welded/bolted gusset plates with finite rotational stiffness, so a \"truss\" with rigid joints becomes a frame (Lesson 3) — but the truss idealization is conservative (it ignores bending that would only *add* stress) and remains the design starting point. Determinacy is decided by the count m + r = 2j: a Pratt truss with 13 members, 3 reactions, and 8 joints satisfies 13 + 3 = 16 = 2·8 → determinate. The method of joints proceeds joint-by-joint from the supports; the method of sections cuts the truss and applies moment equilibrium to a chosen pivot to isolate a single unknown — the practitioner's tool when only one member force is needed."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Truss**: a structure of straight members connected at frictionless pins, loaded only at joints, with members in axial tension or compression.",
+            "**Joint (node)**: the pin connecting two or more members; loaded externally or by member forces only.",
+            "**Member**: a straight two-force member (axial only) between two joints.",
+            "**Panel**: the horizontal distance between adjacent vertical members in a Pratt/Howe truss.",
+            "**Bottom chord / Top chord**: the lower and upper longitudinal members of a bridge truss; chords carry the bending-equivalent force couple.",
+            "**Vertical / Diagonal**: secondary members transferring shear between the chords.",
+            "**Tension member (F > 0)**: pulled apart; AISC 360-16 Chapter D governs (gross yielding F_y·A_g and net-section fracture F_u·A_e with φ_t = 0.90).",
+            "**Compression member (F < 0)**: pushed together; AISC 360-16 Chapter E governs (flexural buckling with Fe = π²E/(K·L/r)² and φ_c = 0.90).",
+            "**Statically determinate**: m + r = 2j (and stable geometry) — solvable by equilibrium alone.",
+            "**Statically indeterminate**: m + r > 2j — needs compatibility (deflection) equations.",
+            "**Unstable**: m + r < 2j, or a mechanism with infinite instantaneous centers (e.g., a row of three pins on a straight line)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Determinacy and stability.** For a planar truss the count m + r = 2j is necessary but not sufficient: a truss with three members forming a straight line at an interior joint is geometrically unstable even if the count balances. The standard test for geometric stability is the \"build-up\" rule: start with a stable triangular arrangement of three members (a rigid \"truss element\"), and add two members per new joint — every determinate truss can be built this way. If geometry introduces a mechanism (a \"critical form\"), the truss collapses under infinitesimal load; this is rare in practical bridges but common in falsework during construction."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Method of joints.** At each joint, the member forces are vectors along the member axes. For a joint with members A and B at known angles and one external reaction (or a previously solved member force), ΣFx = 0 and ΣFy = 0 give a 2×2 linear system. Convention: assume every unknown member pulls away from the joint (tension positive); if the solution is negative, the member is in compression. Move from the support joints (where reactions are known) inward; never tackle a joint with more than two unknowns. The method of joints is exhaustive — it solves every determinate truss — but tedious for the lone interior member needed."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Method of sections.** Cut through the truss, slicing not more than three unknown members; take either side as a free body (three equilibrium equations ΣFx, ΣFy, ΣM are available). To solve a single member quickly, choose the pivot at the intersection of the other two cut members (so their moments vanish) and apply ΣM_pivot = 0. The method of sections is the standard tool for bottom-chord or diagonal force under moving load — even when the full truss has 30+ members."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Zero-force members.** Rule 1: at an unloaded joint with three members, two of them collinear, the third is zero-force (its ΣFy component has nothing to balance). Rule 2: at a joint with two members, neither collinear, and no external load, both members are zero-force. Zero-force members are *not useless*: they brace the compression members against buckling, transmit alternate load paths under wind/snow reversal, and stabilize the geometry during construction. Removing them from a Pratt roof truss to \"save weight\" invites buckling of the diagonal."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Load paths.** Under a downward joint load at panel point n, the load flows through the two diagonals of the adjacent panels as axial shear, into the verticals as axial load, into the top chord as compression, and into the bottom chord as tension. The maximum chord force occurs at midspan (Perry's paradox: truss chords are beams-in-disguise — the chord couple C·h = M_external, with h the truss depth, gives C = M/h). Doubling the truss depth halves the chord force; halving it doubles."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Trusses carry load through axial force alone — the idealization (pin joints, joint loads, axial members) reduces statics to 2 equations per joint and 3 per cut free body. The determinacy criterion m + r = 2j (with stability) is necessary and sufficient for a planar truss to be solvable by statics. The method of joints (ΣFx, ΣFy per joint) and the method of sections (cut, then ΣM about a chosen pivot) solve every determinate truss — sections for one interior member, joints for the full survey. Zero-force members (identified by the two-joint rules) stabilize the geometry under load reversal and brace compression members against buckling. AISC 360-16 Chapters D and E convert axial forces to design strengths (φ_t·P_n tension yielding, φ_c·P_n compression buckling); ASCE 7-22 supplies the load combinations 1.2D+1.6L+0.5W. Lessons 2 and 3 extend these equilibrium methods to beams (where bending replaces axial) and frames/cables (where bending and axial coexist)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hibbeler — Structural Analysis (Pearson, 10th ed., 2018)",
+            "Kassimali — Structural Analysis (Cengage, 6th ed., 2020)",
+            "McCormac — Structural Steel Design (Pearson, 5th ed., 2014)",
+            "AISC Steel Construction Manual (15th ed., 2017)",
+            "ASCE 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures",
+            "ACI 318-19 — Building Code Requirements for Structural Concrete"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "struct-truss-analysis-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "A planar truss has 13 members, 8 joints, and 3 external support reactions. Under the truss determinacy criterion, this truss is:",
+          "options": [
+            "Unstable (mechanism)",
+            "Statically determinate",
+            "Statically indeterminate to the 1st degree",
+            "Statically indeterminate to the 2nd degree"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply the determinacy formula m + r = 2j: 13 + 3 = 16 = 2 × 8 = 2j. The equality holds, so the truss is statically determinate — solvable by equilibrium alone (no compatibility equations needed).",
+          "whyOthersWrong": [
+            "Option 'unstable' is wrong: m+r=2j, the count is balanced; instability would require m+r<2j or a geometric mechanism.",
+            "Option 'indeterminate to 1st degree' is wrong: that requires m+r>2j by exactly 2 (one redundant member or reaction), e.g., m+r=18, j=8.",
+            "Option 'indeterminate to 2nd degree' is wrong: that requires m+r>2j by 4 (two redundant members or reactions)."
+          ]
+        },
+        {
+          "id": "struct-truss-analysis-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A simply-supported Pratt truss (span 24 m, depth 3 m, 6 panels of 4 m) carries a 60-kN downward load at each of 5 interior bottom-chord joints. Using the method of sections cutting through the central panel (cutting top chord, bottom chord, and diagonal) and taking moments about the top-chord joint above the cut, the bottom-chord force F_BC is most nearly:",
+          "options": [
+            "120 kN T",
+            "360 kN T",
+            "540 kN T",
+            "1,080 kN T"
+          ],
+          "correctIndex": 1,
+          "explanation": "Compute reactions (R_A = R_B = 5·60/2 = 150 kN by symmetry). Cut the truss between panels 3 and 4 (12 m from support). Take the left FBD. ΣM about the top-chord pivot (above joint 3): clockwise = R_A·12 = 150×12 = 1,800 kN·m; counter-clockwise (the three panel loads P_1, P_2, P_3 at 8, 4, 0 m from pivot) = 60×8 + 60×4 + 0 = 720 kN·m; net = 1,080 kN·m must be balanced by F_BC·(moment arm = truss depth = 3 m). So F_BC = 1,080/3 = 360 kN (T). Method of sections isolates one unknown with a single ΣM equation — the practitioner's tool for an interior member.",
+          "whyOthersWrong": [
+            "Option 120 kN uses (R_A − ΣP_left) × 1 (neglects the moment arm of F_BC = 3 m) — confuses F_BC with a vertical shear.",
+            "Option 540 kN uses (R_A × 12 − ΣP × 4) = 1,800 − 60·3·4 = 1,080 kN·m, then divides by 2 m (wrong depth) — uses the panel length instead of truss depth as the moment arm.",
+            "Option 1,080 kN forgets to divide by the moment arm (3 m) — reports the net moment instead of the force."
+          ]
+        },
+        {
+          "id": "struct-truss-analysis-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Construction",
+          "stem": "In a Pratt roof truss under gravity (snow) load, the diagonals are designed as tension members and the verticals as compression members. Why must the zero-force members (e.g., the diagonal at mid-span under symmetric load) NOT be removed during 'value engineering'?",
+          "options": [
+            "They transfer shear between the chords under gravity load.",
+            "They brace compression members against buckling and stabilize geometry under load reversal.",
+            "They reduce the dead weight of the truss (an AISC requirement).",
+            "They are required by AISC 360-16 Chapter D for tension yielding."
+          ],
+          "correctIndex": 1,
+          "explanation": "Zero-force members are zero only under the specific current load case. They serve three essential functions: (1) brace the slender compression members (verticals/chords) by reducing the unbraced length L (and K·L/r — directly raising AISC E3 capacity F_cr); (2) stabilize the truss geometry during erection before the deck is in place; (3) become load-carrying under reversed (wind uplift, seismic) or asymmetric (snow drift) loads — the diagonal that is zero under symmetric gravity may carry full shear under wind uplift. Removing them during value engineering typically drops the compression capacity by 30–50% and may trigger buckling under alternate load cases not analyzed.",
+          "whyOthersWrong": [
+            "Option 'they transfer shear between the chords under gravity load' is wrong: a zero-force member by definition carries zero shear in the current load case — they brace and stabilize, not shear-transfer, under this load.",
+            "Option 'they reduce the dead weight of the truss' is the opposite: removing them WOULD reduce dead weight (a slight pro), but that is not why they exist — they exist for buckling and stability.",
+            "Option 'they are required by AISC 360-16 Chapter D for tension yielding' is wrong: AISC Ch. D is for tension members; zero-force members carry zero tension and are governed by Ch. E (compression buckling) only when load reversal activates them."
+          ]
+        },
+        {
+          "id": "struct-truss-analysis-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Construction",
+          "stem": "True or False: In the truss idealization, members carry axial force only because the joints are frictionless pins; if the same geometry were welded (rigid joints) with the same loads at the panel points, every member would still carry axial force equal to the pin-jointed-truss solution.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. The truss idealization's axial-only result depends on the frictionless-pin assumption: a pin allows each member-end to rotate freely, so no moment is transmitted between members and only axial force develops. A welded (rigid) joint forces the member-end rotations to be equal, introducing a moment-resisting couple; even with joint-only loads, the differential shortening of members framing at a joint (e.g., the top chord in compression, the bottom chord in tension — both elongating/shortening at different rates) imposes a rotation on the joint that the rigid connection must resist by bending the members. The axial force in the rigid-jointed version is approximately equal to the pin-jointed solution (within ~5%), but additional bending stresses of 10–15% of axial appear in the chords — this is the 'secondary bending' that designers either explicitly analyze (frame model) or implicitly allow for (increased safety factor). AISC's treatment of 'trusses with HSS welded connections' (Section K) explicitly checks for this secondary bending.",
+          "whyOthersWrong": [
+            "Option TRUE conflates the axial-only pin-jointed result with the rigid-jointed case — the latter has additional bending moment, by definition (rigid joints transmit moment). The truss idealization is a real, conservative approximation, but its exact solution does not equal the rigid-jointed solution."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "struct-beam-analysis",
+      "order": 2,
+      "titleAr": "تحليل الكمرات",
+      "titleEn": "Beam Analysis",
+      "estimatedMinutes": 35,
+      "references": [
+        "Hibbeler — Structural Analysis (Pearson, 10th ed., 2018)",
+        "Kassimali — Structural Analysis (Cengage, 6th ed., 2020)",
+        "McCormac — Structural Steel Design (Pearson, 5th ed., 2014)",
+        "AISC Steel Construction Manual (15th ed., 2017)",
+        "ASCE 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures",
+        "ACI 318-19 — Building Code Requirements for Structural Concrete"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A beam is a structural member loaded transverse to its longitudinal axis, developing internal bending moment M and shear V along its length. The bending moment produces a linear elastic stress distribution σ_x = M·y/I across the depth, where I is the second moment of area about the neutral axis and y is the distance from that axis; the maximum fiber stress σ_max = M·c/I = M/S (with section modulus S = I/c) governs the design against yielding (AISC 360-16 Chapter F for steel, ACI 318-19 Chapter 21 for reinforced concrete). The shear produces a parabolic stress τ = V·Q/(I·b) in a rectangular section, peaking at τ_max = 1.5·V/A — the basis of AISC Chapter G and ACI Chapter 22 shear design. The shear-and-moment diagrams are the engineer's map of the beam's internal state: each cut along the beam, with the left side taken as a free body, yields a (V, M) pair, and the diagram traces how these vary with x. Three load types cover 90% of practice: (i) concentrated loads (P at x=a) producing rectangular shear and triangular moment; (ii) uniformly distributed loads (w over the full span) producing linearly varying shear and parabolic moment with M_max = wL²/8 at midspan; (iii) linearly varying (triangular) loads producing parabolic shear and cubic moment. Deflection is governed by the Euler–Bernoulli beam equation EI·d²v/dx² = M(x); integrating twice with the boundary conditions gives the elastic curve v(x). For a simply-supported beam under midspan concentrated load P, the central deflection is δ_max = PL³/(48·EI); for a uniformly loaded cantilever, δ_max = wL⁴/(8·EI) at the free end. This lesson builds the shear/moment diagram + bending stress + deflection toolkit that every structural design — steel beam, concrete beam, composite girder, bridge girder — uses."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Construct shear (V) and bending-moment (M) diagrams for simply-supported, cantilever, and overhanging beams under concentrated, uniformly-distributed, and triangular loads.",
+            "Apply the differential relations dV/dx = −w, dM/dx = V, and d²M/dx² = −w to draw diagrams by inspection and to identify V=0 (M_max) locations.",
+            "Compute the maximum bending stress σ_max = M·c/I = M/S and the maximum shear stress τ_max = 1.5·V/A (rectangular) or V·Q/(I·b) (general section).",
+            "Apply AISC 360-16 Chapter F (φ_b·M_n = 0.90·F_y·Z_x for compact, L_b ≤ L_p) and Chapter G (φ_v·V_n = 0.90·0.6·F_y·A_w for steel webs) to select a steel W-shape.",
+            "Apply ACI 318-19 Chapter 22 (φ·M_n = 0.90·[f'_c·b·d²·0.59·ρ/d·(1−0.59·ρ/f'_c·d)]) for a singly-reinforced rectangular RC beam and Chapter 22 shear (V_c = 2·λ·√f'_c·b_w·d, V_s = A_v·f_yt·d/s).",
+            "Integrate the Euler–Bernoulli beam equation EI·v'''' = w(x) (or EI·v'' = M) to obtain deflections v(x) for common load cases (δ_max = PL³/(48EI) for SS + midspan P; δ_max = 5wL⁴/(384EI) for SS + UDL; δ_max = wL⁴/(8EI) for cantilever + UDL).",
+            "Verify deflection limits per IBC 1604.3: Δ_live ≤ L/360 (steel floor), L/240 (steel roof); Δ_total ≤ L/240, L/180 respectively."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Statics: equilibrium ΣF=0, ΣM=0; free-body diagrams; equivalent force systems.",
+            "Calculus: differentiation and integration of polynomials; the differential relations dV/dx = −w, dM/dx = V.",
+            "Section properties: second moment of area I = ∫y²·dA about the neutral axis; section modulus S = I/c; rectangular section I = b·h³/12, S = b·h²/6."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Beams are the most common structural element — every floor joist, every bridge girder, every lintel over a window is a beam, distinguished from an arch (which carries load primarily in compression) by its primary action: bending. The Euler–Bernoulli theory (1750) established the linear distribution of bending stress across the depth: σ_x = −(M·y/I), with the extreme fibers carrying the maximum compression (top, under positive sagging moment) and tension (bottom). The neutral axis (where σ = 0) coincides with the centroidal axis for homogeneous, symmetric sections (steel W-shape). The elastic curve v(x) follows from the moment-curvature relation EI·d²v/dx² = M(x), integrated with the boundary conditions (deflection = 0 or slope = 0 at supports). The design framework for steel beams (AISC 360-16 Chapter F) treats yielding (φ_b·M_n = 0.90·F_y·Z_x for compact sections with adequate lateral bracing), lateral-torsional buckling (LTB, when the unbraced length L_b exceeds L_p), and flange local buckling — three failure modes interacting through the F-chapter formulas. For reinforced concrete (ACI 318-19 Chapter 22), the moment capacity φ·M_n = 0.90·[0.85·f'_c·b·(a)·(d−a/2)] where a = A_s·f_y/(0.85·f'_c·b), and the steel ratio ρ = A_s/(b·d) must satisfy ρ_min ≤ ρ ≤ ρ_max. The shear strength of a steel beam (AISC G) is φ_v·V_n = 0.90·0.6·F_y·(A_w + 0.6·h·t_w) ≈ 0.90·0.6·F_y·d·t_w — usually not governing for short beams but critical for heavy girders. For concrete, V_c = 2·λ·√f'_c·b_w·d (ACI 22.5.5) and ties (stirrups) supply V_s = A_v·f_yt·(d/s)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Beam**: a structural member loaded transversely, carrying bending moment M and shear V.",
+            "**Bending moment M** [kN·m]: the internal couple ΣM about the section's neutral axis from external loads on one side.",
+            "**Shear V** [kN]: the internal transverse force ΣFy on one side of the cut.",
+            "**Neutral axis (NA)**: the fiber where σ_x = 0; coincides with centroidal axis for homogeneous symmetric sections.",
+            "**Section modulus S = I/c** [mm³ or cm³]: stress-convenience property; σ_max = M/S.",
+            "**Plastic modulus Z** [mm³ or cm³]: AISC's plastic-section property for fully-yielded sections; M_p = F_y·Z.",
+            "**Yield moment M_y = F_y·S** and **plastic moment M_p = F_y·Z**: the elastic-first-yield and fully-plastic moment capacities; their ratio Z/S is the *shape factor* (1.12 for I-beam, 1.5 for rectangle).",
+            "**Lateral-torsional buckling (LTB)**: a failure mode where the compression flange buckles sideways while the section twists — controls when unbraced length L_b exceeds L_p (AISC F4).",
+            "**Euler–Bernoulli beam equation**: EI·v'''' = w(x); or equivalently EI·v'' = M(x); v(x) is the elastic curve.",
+            "**Deflection limit**: IBC 1604.3 mandates Δ_live ≤ L/360 for floors (steel), L/240 for roofs; Δ_total ≤ L/240 and L/180 respectively."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Shear and moment diagrams via differential relations.** For a beam with distributed load w(x) (positive downward), statics at a differential element give:\n  dV/dx = −w(x)\n  dM/dx = V\n  d²M/dx² = −w(x)\nThese relations are the analytical backbone: (i) the slope of the V diagram equals −w; (ii) the slope of the M diagram equals V; (iii) the curvature of M equals −w. At a concentrated load P, w is a Dirac delta ⇒ V jumps by −P (discontinuity in V diagram); M has a kink (slope change). At a concentrated moment M_0, V is continuous and M jumps by +M_0. M_max occurs where dM/dx = 0 ⇒ V = 0; for UDL on a SS beam, V = w(L/2 − x) = 0 at x = L/2 (midspan)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Bending stress σ_x = −M·y/I.** For positive (sagging) moment, the section curves concave-up (smile); top fibers (y > 0 above NA) are in compression, bottom fibers in tension. For a steel W-shape (S_x = I_x/c), the maximum stress σ_max = M/S_x. When σ_max reaches F_y, the extreme fiber yields (M_y = F_y·S_x); when the entire section yields, the plastic moment M_p = F_y·Z_x. For an I-beam the shape factor Z/S ≈ 1.12; for a rectangle, 1.5."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Shear stress τ = V·Q/(I·b).** For a rectangular section b × h, Q at the NA = b·(h/2)·(h/4) = b·h²/4 and I = b·h³/12, giving τ_NA = V·(b·h²/4)/((b·h³/12)·b) = 1.5·V/(b·h) = 1.5·V/A. For a steel I-beam, nearly all the shear is carried by the web: τ_web ≈ V/(d·t_w) — and AISC Chapter G uses V_n = 0.6·F_y·A_w (with A_w = d·t_w for an I-beam) and φ_v = 0.90 (or 1.0 for stocky webs)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Euler–Bernoulli deflection.** Integrate EI·v'' = M(x) twice with the boundary conditions (v=0 at pins; v'=0 at fixed ends; v and v' continuous at interior supports). For simply-supported with midspan P: δ_max = PL³/(48·E·I). For simply-supported with full UDL: δ_max = 5·w·L⁴/(384·E·I). For a cantilever with UDL: δ_max = w·L⁴/(8·E·I) at the free end. These three formulas cover most design checks; the deflection limit Δ ≤ L/360 (steel floor live load) typically governs the section size for spans > 6 m, not the bending stress."
+        },
+        {
+          "type": "paragraph",
+          "text": "**AISC 360-16 design.** Chapter F gives the flexural strength φ_b·M_n (with φ_b = 0.90) as the minimum of three limit states: (F2) yielding — M_n = M_p = F_y·Z_x (compact, L_b ≤ L_p); (F4) lateral-torsional buckling — M_n = C_b·[M_p − (M_p − 0.7·F_y·S_x)·(L_b − L_p)/(L_r − L_p)] ≤ M_p for L_p < L_b ≤ L_r, and M_n = F_cr·S_x for L_b > L_r; (F5) flange local buckling for non-compact sections. Chapter G gives shear φ_v·V_n = 0.90·0.6·F_y·A_w for webs with h/t_w ≤ 2.24·√(E/F_y); higher slenderness uses a reduced post-buckling strength. The interaction check for beams with axial load is Chapter H1: PR = P_r/(φ·P_n) + 8(M_ry/(φ·M_ny) + M_rz/(φ·M_nz))/9 ≤ 1.0 (or the linear form when PR > 0.2)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**ACI 318-19 design.** For a singly-reinforced rectangular beam b × d (effective depth) with tension steel A_s:\n  a = A_s·f_y / (0.85·f'_c·b)\n  φ·M_n = 0.90·A_s·f_y·(d − a/2)   [tension-controlled, ε_t ≥ 0.005]\nFor doubly-reinforced or T-beams the formulas extend with compression steel and effective flange width. Shear: V_n = V_c + V_s, where V_c = 2·λ·√f'_c·b_w·d (with λ = 1.0 for normal-weight, 0.85 sand-lightweight, 0.75 all-lightweight) and V_s = A_v·f_yt·(d/s) for vertical ties. φ = 0.75 for shear."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Beams carry transverse load through bending moment M and shear V; the differential relations dV/dx = −w and dM/dx = V are the analytical backbone for diagram construction, with M_max occurring where V = 0. Bending stress σ = M·y/I peaks at the extreme fibers; shear stress τ = V·Q/(I·b) peaks at the neutral axis (1.5·V/A for rectangles). AISC 360-16 F-chapter gives flexural strength φ_b·M_n = 0.90·F_y·Z_x (compact, L_b ≤ L_p), reduced for LTB and local buckling; ACI 318-19 Ch. 22 gives φ·M_n = 0.90·A_s·f_y·(d − a/2) for RC. The Euler–Bernoulli equation EI·v'' = M(x) gives deflections — δ_max = PL³/(48EI) for SS+midspan P; δ_max = 5wL⁴/(384EI) for SS+UDL; δ_max = wL⁴/(8EI) for cantilever+UDL. Deflection (L/360 live, L/240 total) typically governs steel floor beams for L > 6 m, not strength."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hibbeler — Structural Analysis (Pearson, 10th ed., 2018)",
+            "Kassimali — Structural Analysis (Cengage, 6th ed., 2020)",
+            "McCormac — Structural Steel Design (Pearson, 5th ed., 2014)",
+            "AISC Steel Construction Manual (15th ed., 2017)",
+            "ASCE 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures",
+            "ACI 318-19 — Building Code Requirements for Structural Concrete"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "struct-beam-analysis-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "For a beam under distributed load w(x), the differential relations between the load w(x), the internal shear V(x), and the bending moment M(x) are:",
+          "options": [
+            "dV/dx = w; dM/dx = V; d²M/dx² = w",
+            "dV/dx = −w; dM/dx = V; d²M/dx² = −w",
+            "dV/dx = −V; dM/dx = w; d²M/dx² = −w",
+            "dV/dx = M; dM/dx = V; d²M/dx² = −V"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply equilibrium to a differential beam element of length dx under downward load w per unit length: ΣFy = V − (V + dV) − w·dx = 0 ⇒ dV/dx = −w (load reduces shear with positive x). ΣM about the right face = M − (M + dM) + V·dx − w·dx·(dx/2) = 0 ⇒ dM/dx = V (neglecting the O(dx²) term). Differentiating once more: d²M/dx² = dV/dx = −w. These three relations are the analytical backbone of every shear-and-moment diagram: slope of V = −w, slope of M = V, curvature of M = −w.",
+          "whyOthersWrong": [
+            "Option 'dV/dx = w; dM/dx = V; d²M/dx² = w' has the wrong sign on the load — a downward load REDUCES V moving in the +x direction (dV/dx = −w), not increases.",
+            "Option 'dV/dx = −V; dM/dx = w; d²M/dx² = −w' confuses variables — dV/dx is the spatial derivative (the load), not the shear; dM/dx = V (shear), not the load.",
+            "Option 'dV/dx = M; dM/dx = V; d²M/dx² = −V' uses M for the shear slope, which is dimensionally wrong (V is force per length, M is force·length)."
+          ]
+        },
+        {
+          "id": "struct-beam-analysis-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A simply-supported steel beam (W460×68, A992 F_y = 345 MPa, Z_x = 1,330 cm³, I_x = 31,400 cm⁴) spans L = 6 m and carries a factored midspan load P_u = 96 kN (live) plus factored uniform dead load w_u = 9.6 kN/m. The maximum factored moment M_u, design flexural strength φ_b·M_n (compact, L_b ≤ L_p), and demand-to-capacity ratio DCR are most nearly:",
+          "options": [
+            "M_u=144, φ_b·M_n=413, DCR=0.35",
+            "M_u=187, φ_b·M_n=413, DCR=0.45",
+            "M_u=216, φ_b·M_n=413, DCR=0.52",
+            "M_u=187, φ_b·M_n=459, DCR=0.41"
+          ],
+          "correctIndex": 1,
+          "explanation": "Combine load effects by superposition: midspan concentrated load P_u at L/4 ⇒ M_p,center = P_u·L/4 = 96·6/4 = 144 kN·m; uniform dead load w_u over the full span ⇒ M_w,center = w_u·L²/8 = 9.6·36/8 = 43.2 kN·m. Total M_u = 144 + 43.2 = 187.2 kN·m. The design flexural strength for a compact section braced at L_b ≤ L_p (AISC 360-16 F2) is φ_b·M_n = 0.90·M_p = 0.90·F_y·Z_x = 0.90·345·1,330·10⁻⁶·10⁶ = 413 kN·m. Demand-to-capacity ratio DCR = M_u/(φ_b·M_n) = 187.2/413 = 0.45 — the beam is selected with ~2.2× margin, typical of steel-beam design where serviceability (deflection) rather than strength governs.",
+          "whyOthersWrong": [
+            "Option (M_u = 144 kN·m, φ_b·M_n = 413 kN·m, DCR = 0.35) computes only the midspan-load moment (omits the dead-load UDL contribution of 43.2 kN·m) — DCR is understated.",
+            "Option (M_u = 216 kN·m, φ_b·M_n = 413 kN·m, DCR = 0.52) uses 1.6·60·6/4 = 144 (correct) + 1.6·8·36/8 = 57.6 (wrongly factors the dead load by 1.6 instead of 1.2 — confuses LRFD with ASD-like combination).",
+            "Option (M_u = 187 kN·m, φ_b·M_n = 459 kN·m, DCR = 0.41) uses φ_b = 1.0 instead of 0.90 — AISC LRFD requires φ_b = 0.90 for flexure."
+          ]
+        },
+        {
+          "id": "struct-beam-analysis-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Construction",
+          "stem": "A simply-supported steel floor beam (W410×60, A992 F_y = 345 MPa, I_x = 21,600 cm⁴ = 2.16·10⁻⁴ m⁴) spans L = 7.5 m and supports a service live load w_L = 10.8 kN/m and service dead load w_D = 29.3 kN/m (all loads in kN/m). Using the IBC 1604.3 deflection limits (Δ_live ≤ L/360, Δ_total ≤ L/240), what is the maximum total deflection and does the beam satisfy the limit? (E = 200 GPa.)",
+          "options": [
+            "Δ_live=10.3 mm ≤ L/360; Δ_total=38.3 mm > L/240 — FAILS total",
+            "Δ_live=10.3 mm, Δ_total=38.3 mm — both satisfy",
+            "Δ_live=20.6 mm, Δ_total=76.6 mm — both fail",
+            "Δ_live=5.2 mm, Δ_total=19.1 mm — both satisfy"
+          ],
+          "correctIndex": 0,
+          "explanation": "Compute the deflections using the SS+UDL formula δ_max = 5·w·L⁴/(384·E·I). Live-only: w_L = 10,800 N/m, L = 7.5 m, E = 200·10⁹ Pa, I = 2.16·10⁻⁴ m⁴ ⇒ δ_live = 5·10,800·7.5⁴/(384·200·10⁹·2.16·10⁻⁴) = 5·10,800·3,164/(384·4.32·10⁷) = 1.71·10⁸/1.66·10¹⁰ = 10.3·10⁻³ m = 10.3 mm. Limit L/360 = 7,500/360 = 20.8 mm ⇒ Δ_live = 10.3 ≤ 20.8 ✓. Total: w_total = 10.8 + 29.3 = 40.1 kN/m ⇒ δ_total = 5·40,100·3,164/1.66·10¹⁰ = 6.35·10⁸/1.66·10¹⁰ = 38.3 mm. Limit L/240 = 7,500/240 = 31.3 mm ⇒ Δ_total = 38.3 > 31.3 — FAILS; either upgrade to W410×85 (I = 26,300 cm⁴, Δ_total ≈ 31 mm) or add 5 mm camber to bring Δ_total under limit. This is the typical case where serviceability — not strength — governs long-span steel floor beams.",
+          "whyOthersWrong": [
+            "Option 'Δ_live = 10.3 mm, Δ_total = 38.3 mm, both satisfy' is wrong on the second part: Δ_total = 38.3 mm > L/240 = 31.3 mm — fails the total-deflection limit; only the live-load limit is satisfied.",
+            "Option 'Δ_live = 20.6 mm, Δ_total = 76.6 mm, both fail' doubles the load (uses w_L = 21.6 kN/m and w_total = 80.2 kN/m — twice the actual) — a units slip (treats kN/m as N/m without dividing by 1000 or vice versa).",
+            "Option 'Δ_live = 5.2 mm, Δ_total = 19.1 mm, both satisfy' halves the deflection (uses I = 2·I_actual = 4.32·10⁻⁴ m⁴) — likely confusion with composite-action I_comp ≈ 2.5·I_steel but this is a non-composite beam."
+          ]
+        },
+        {
+          "id": "struct-beam-analysis-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Construction",
+          "stem": "True or False: For a compact steel I-beam braced laterally at L_b ≤ L_p, the AISC 360-16 design flexural strength φ_b·M_n equals 0.90·F_y·Z_x (the plastic moment), where Z_x is the plastic section modulus — not 0.90·F_y·S_x (which would be the first-yield moment).",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. AISC 360-16 Chapter F2 governs compact I-shaped members with L_b ≤ L_p (the limit beyond which LTB initiates): φ_b·M_n = 0.90·M_p = 0.90·F_y·Z_x. The plastic modulus Z_x is the integral of |y|·dA (the first moment of half-area above and below the NA), which assumes the entire section has yielded at F_y (compression above the NA, tension below at F_y). This plastic stress block delivers the full plastic moment M_p = F_y·Z_x, which exceeds the elastic first-yield moment M_y = F_y·S_x by the shape factor Z/S = 1.12 for an I-beam (1.5 for a rectangle). The plastic reserve between M_y and M_p is one of the explicit strength gains that the AISC LRFD framework allows for compact, well-braced sections — using S_x where Z_x is permitted would understate capacity by ~12%.",
+          "whyOthersWrong": [
+            "Option FALSE would imply that AISC F2 uses the elastic first-yield moment M_y = F_y·S_x — this is incorrect. The plastic moment M_p = F_y·Z_x is the explicit capacity for compact braced sections; S_x is used only for elastic stress checks (ASD-style) or for non-compact/LTB-limited cases in F4 and F5."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "struct-frame-cable-analysis",
+      "order": 3,
+      "titleAr": "تحليل الأطر والكوابل",
+      "titleEn": "Frame & Cable Analysis",
+      "estimatedMinutes": 35,
+      "references": [
+        "Hibbeler — Structural Analysis (Pearson, 10th ed., 2018)",
+        "Kassimali — Structural Analysis (Cengage, 6th ed., 2020)",
+        "McCormac — Structural Steel Design (Pearson, 5th ed., 2014)",
+        "AISC Steel Construction Manual (15th ed., 2017)",
+        "ASCE 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures",
+        "ACI 318-19 — Building Code Requirements for Structural Concrete"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A frame is a structural system of members connected by rigid (moment-resisting) joints — distinct from a truss (pin joints, axial only) and from a beam (which has only one rigid segment between two simple supports). Rigid joints transmit axial force, shear, AND bending moment between members; the analysis therefore requires three equilibrium equations per joint (ΣFx, ΣFy, ΣM) — and most practical frames are statically indeterminate, requiring compatibility (deflection) equations. The slope-deflection method (George Endrikat, 1915; refined by Maney) and the moment-distribution method (Hardy Cross, 1932) are the two classical hand-calculation tools; modern practice uses the direct stiffness method (matrix structural analysis) implemented in SAP2000, ETABS, RISA-3D, and OpenSees. A *three-hinged arch* — two rigid ribs joined by a central hinge with two end hinges — is a special determinate frame: the central hinge provides one extra equilibrium equation (M_hinge = 0), making m + r − 2j = 0 even though the geometry suggests one degree of indeterminacy. Cables form a third category: flexible members that carry tension only and adopt a shape dictated by the load — *parabolic* under uniformly distributed load (the deck-suspension case) and *catenary* under self-weight alone (the cosh(y) curve, named by Huygens, 1673). Both cable shapes share the property that the horizontal component H of cable tension is constant (no transverse load on a horizontal element), so the maximum tension T_max = H/cos θ occurs at the steepest section (the supports) and the sag-to-span ratio governs the design. This lesson builds the frame, arch, and cable toolkit — extending the equilibrium methods of Lessons 1–2 to structures that resist bending AND axial."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish truss (pin joints, axial only) from frame (rigid joints, axial + shear + moment) and from cable (flexible, tension only).",
+            "Apply the determinacy criterion m + r = 2j (axial only, truss) vs the frame criterion (m + r = 3j for moment-resisting frames with 3 equations per joint).",
+            "Solve a three-hinged arch for reactions by treating the central hinge as a free body (M_hinge = 0) — the determinate exception to the rigid-frame rule.",
+            "Solve a rigid frame by the slope-deflection method (write M_AB = 2EI/L·(2θ_A + θ_B − 3ψ) + FEM_AB; apply joint equilibrium ΣM = 0) or moment distribution (distribute unbalanced moments by stiffness ratio K = 4EI/L for far-end fixed).",
+            "Derive the parabolic cable shape y = (w·x²)/(2·H) under UDL and the catenary y = a·cosh(x/a) − a under self-weight; compute H, T_max, and cable length L_c.",
+            "Apply AISC 360-16 Chapter H1 (beam-column interaction) to combine axial + flexure: PR = P_u/(φ_c·P_n) + 8/9·[M_ux/(φ_b·M_nx) + M_uy/(φ_b·M_ny)] ≤ 1.0 (or the linear form when PR > 0.2).",
+            "Apply ACI 318-19 Chapter 10 to a reinforced-concrete column in a frame under combined axial + flexure using the interaction diagram."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Statics: equilibrium ΣFx, ΣFy, ΣM; free-body diagrams; equivalent force-couple systems.",
+            "Beam analysis (Lesson 2): shear/moment diagrams, Euler–Bernoulli deflection, AISC F & ACI 22 strength.",
+            "Trigonometry and the catenary function cosh(x/a) = (e^(x/a) + e^(−x/a))/2; derivative d(cosh)/dx = sinh.",
+            "Matrix algebra for the direct stiffness method (reference, not hand-calc)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Frames are the structural workhorse of buildings, stadiums, and bridges — a moment-resisting steel frame (SMRF) supports gravity + lateral loads through the bending stiffness of its beam-column joints, while a braced frame relies on diagonal braces (axial). Cable structures — suspension bridges (Golden Gate, Akashi Kaikyo), cable-stayed bridges (Millau, Stonecutters), and roof canopies (Yoyogi Stadium, Munich Olympic Stadium) — exploit the tensile efficiency of high-strength steel rope (F_u up to 1,860 MPa). The three-hinged arch is a special determinate case widely used for pedestrian bridges and roofs (the hinge permits thermal expansion without secondary stress). Hardy Cross's 1932 moment-distribution method, before the computer age, made tall rigid-frame buildings practicable — the 22-story PSFS building in Philadelphia (1932) was the first tall moment-frame skyscraper. Modern practice uses the direct stiffness method (matrix structural analysis): each member is a 6×6 (2D) or 12×12 (3D) stiffness matrix, assembled into a global [K]{Δ} = {P} system solved by Gaussian elimination. AISC 360-16 Chapter C requires second-order analysis (P-Δ) for moment frames — the geometric-stiffness matrix is updated to capture the destabilizing moment from axial load × lateral deflection. The interaction check for combined axial + flexure (AISC H1) is the most common design equation in frame design."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Frame**: members connected by rigid (moment-resisting) joints carrying axial + shear + moment.",
+            "**Rigid joint**: a connection that transmits moment between members (full-penetration weld, bolted moment end-plate, or AISC 341 prequalified SMF/RMF detail).",
+            "**Pin joint**: a frictionless hinge transmitting axial and shear but no moment (truss idealization).",
+            "**Three-hinged arch**: two rigid ribs joined by a central hinge and supported by two end hinges — statically determinate despite the rigid-frame geometry.",
+            "**Tie-rod**: a tension-only member connecting the two springings of an arch to absorb the horizontal thrust.",
+            "**Cable**: a flexible tension-only member; carries no bending or compression.",
+            "**Parabolic cable**: shape under UDL (e.g., deck weight on a suspension bridge); y = (w·x²)/(2·H).",
+            "**Catenary cable**: shape under self-weight alone; y = a·cosh(x/a) − a, with a = H/w.",
+            "**Sag (rise)**: the vertical distance between the cable low point and the supports; controls H = w·L²/(8·sag).",
+            "**Slope-deflection method**: classical hand-calculation for indeterminate frames; M_AB = 2EI/L·(2θ_A + θ_B − 3ψ) + FEM_AB.",
+            "**Moment-distribution method (Hardy Cross)**: iterative distribution of unbalanced moments by stiffness ratio K = 4EI/L (far-end fixed) or 3EI/L (far-end pinned).",
+            "**Direct stiffness method**: matrix structural analysis; member k (6×6 in 2D) assembled into global K, solve [K]{Δ} = {P}."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Frame determinacy.** For a planar frame with rigid joints, each joint provides 3 equilibrium equations (ΣFx, ΣFy, ΣM); the determinacy criterion is m + r = 3j (where m is the number of members and r the number of external reactions). Most practical frames (rigid steel frame with fixed bases) are indeterminate to several degrees; the slope-deflection or direct-stiffness method is required. A three-hinged arch is a special determinate case: the central hinge provides the extra equation M_hinge = 0, so the count becomes m + r − 1 = 3·(j − 1) — solvable by equilibrium alone."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Three-hinged arch.** Take a symmetric parabolic arch of span L and rise h, with a hinge at each springing and one at the crown, loaded by a vertical UDL w per horizontal unit (the deck-load case). The reactions are vertical R_A = R_B = wL/2 (by symmetry), and the horizontal thrust H is found by cutting at the crown hinge (where M = 0) and applying ΣM_hinge = 0 to either half:\n  ΣM_crown = 0:  R_A·(L/2) − w·(L/2)·(L/4) − H·h = 0\n  H = [R_A·(L/2) − w·L²/8] / h = [wL²/4 − wL²/8] / h = (w·L²)/(8·h)\nThe thrust H is inversely proportional to the rise h — doubling the rise halves the thrust. For L = 50 m, h = 5 m, w = 20 kN/m ⇒ H = 20·2,500/(8·5) = 1,250 kN. The axial force at the springing is the resultant of R and H: N_spring = √(R_A² + H²) = √(500² + 1,250²) = 1,346 kN."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Parabolic cable.** Under a UDL w per horizontal unit (deck weight on a suspension bridge), cable tension T(x) = √(H² + V(x)²), where H is the constant horizontal component and V(x) = w·(L/2 − x) is the vertical shear. The shape y(x) = (w·x²)/(2·H) is parabolic with vertex at midspan. At the supports the slope is dy/dx|_support = w·(L/2)/H = w·L/(2·H), and the support tension T_max = H·√(1 + (w·L/(2·H))²) = H·√(1 + (4·sag/L)²·(L/2sag)²) = H·√(1 + 4·(sag/L)·(L/2sag)) — let's just compute T_max = √(H² + V_max²) = √(H² + (wL/2)²). For H = w·L²/(8·sag): with sag = L/10, H = w·L²/(0.8L) = 1.25·w·L, V_max = w·L/2, so T_max = √(1.25² + 0.5²)·w·L = 1.346·w·L."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Catenary cable.** Under self-weight w_c per cable length, the shape y = a·cosh(x/a) − a with a = H/w_c. The sag at midspan = a·(cosh(L/(2a)) − 1) and the total cable length L_c = 2·a·sinh(L/(2a)). For L = 100 m, sag = 5 m, solve iteratively: a ≈ 250 m, L_c ≈ 100.4 m (sag-to-span 1:20 gives length increase of only 0.4% — small). T_max at the supports = H·cosh(L/(2a)) = w_c·a·cosh(L/(2a))."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Slope-deflection method.** For each member AB of length L and stiffness EI, write the end moments as functions of the end rotations θ_A, θ_B, and the chord rotation ψ (the rigid-body rotation of the member, e.g., from support settlement):\n  M_AB = (2·EI/L)·(2·θ_A + θ_B − 3·ψ) + FEM_AB\n  M_BA = (2·EI/L)·(θ_A + 2·θ_B − 3·ψ) + FEM_BA\nwhere FEM_AB and FEM_BA are the fixed-end moments from transverse loads (e.g., UDL gives FEM = w·L²/12 at each end with opposite signs). At each free joint, write ΣM = 0; this gives as many equations as unknown rotations. Solve the linear system; back-substitute to get the end moments; then compute the member end shears by statics."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Moment distribution (Cross).** Iterative alternative: at each free joint, compute the unbalanced moment M_unbal = ΣFEM − ΣM_applied; distribute to each connecting member by K_i/ΣK_i (the distribution factor, where K = 4EI/L far-end fixed, 3EI/L far-end pinned); carry over half the distributed moment to the far end (the carry-over factor 0.5 for far-end fixed); repeat until unbalanced moments are negligible. Converges in 3–5 cycles for typical frames."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Direct stiffness method.** Assemble each member's 6×6 stiffness matrix k = (E·I/L³)·[12, 6L, 0; −6L, 4L², 0; 0, 0, L²/A·I...]; the global matrix [K] = Σk_local-to-global; solve [K]{Δ} = {P} for displacements, then back-substitute to recover member forces. Standard implementations: SAP2000, ETABS, RISA-3D, OpenSees (research). For second-order (P-Δ), update the geometric stiffness K_g = P/L·[0, 1, 0; 1, 0, 0; 0, 0, 0] at each iteration."
+        },
+        {
+          "type": "paragraph",
+          "text": "**AISC H1 beam-column interaction.** For a member with axial P_u and moments M_ux, M_uy:\n  If P_r/(φ_c·P_n) ≥ 0.2:  PR = P_r/(φ_c·P_n) + 8/9·[M_rx/(φ_b·M_nx) + M_ry/(φ_b·M_ny)] ≤ 1.0\n  If P_r/(φ_c·P_n) < 0.2:  PR = P_r/(2·φ_c·P_n) + [M_rx/(φ_b·M_nx) + M_ry/(φ_b·M_ny)] ≤ 1.0\nThe axial capacity φ_c·P_n comes from Chapter E (flexural buckling, with K from the alignment chart for the frame's effective length); the flexural capacity φ_b·M_n from Chapter F."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Frames, arches, and cables extend the equilibrium methods of trusses and beams to structures that resist axial AND flexural (frames), pure axial in a funicular curve (three-hinged arch), or pure tension (cables). The determinacy criterion m+r=3j for rigid frames makes most practical frames indeterminate, requiring the slope-deflection, moment-distribution, or direct-stiffness method. The three-hinged arch is the determinate exception — the central hinge provides M=0, the extra equation that lets H = w·L²/(8·h) be solved by equilibrium alone. Cables adopt the parabolic shape y = w·x²/(2·H) under UDL and the catenary y = a·cosh(x/a) under self-weight; the horizontal component H = w·L²/(8·sag) is constant along the cable, and T_max = √(H² + V_max²) occurs at the steepest section (the supports). AISC 360-16 H1 beam-column interaction (PR = P/(φ_c·P_n) + 8/9·Σ[M/(φ_b·M_n)] ≤ 1.0) is the most common design equation in frame design; AISC Ch. C requires second-order (P-Δ) analysis for moment frames."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hibbeler — Structural Analysis (Pearson, 10th ed., 2018)",
+            "Kassimali — Structural Analysis (Cengage, 6th ed., 2020)",
+            "McCormac — Structural Steel Design (Pearson, 5th ed., 2014)",
+            "AISC Steel Construction Manual (15th ed., 2017)",
+            "ASCE 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures",
+            "ACI 318-19 — Building Code Requirements for Structural Concrete"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "struct-frame-cable-analysis-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "A symmetric parabolic three-hinged arch of span L and rise h carries a uniformly distributed vertical load w (per horizontal unit length) over the full span. The horizontal thrust H at each springing is:",
+          "options": [
+            "H = w·L²/(8·h)",
+            "H = w·L²·h/4",
+            "H = w·h/L²",
+            "H = w·L·h/8"
+          ],
+          "correctIndex": 0,
+          "explanation": "By symmetry the vertical reactions are R_A = R_B = wL/2. To find the horizontal thrust H, cut at the crown hinge C (where M = 0 by definition of a hinge) and take either half as the free body. Apply ΣM_C = 0 about C: R_A·(L/2) [the moment arm of the left reaction, distance L/2 horizontally from C] − w·(L/2)·(L/4) [the moment of the half-span UDL, resultant wL/2 acting at centroid L/4 from C] − H·h [the moment arm of H is the rise h] = 0. Substitute R_A = wL/2: (wL/2)·(L/2) − w·L²/8 − H·h = 0 ⇒ wL²/4 − wL²/8 = H·h ⇒ H = (wL²/8)/h = w·L²/(8·h). The thrust is INVERSELY proportional to the rise h — doubling the rise halves the thrust, which is why shallower arches develop huge horizontal thrusts.",
+          "whyOthersWrong": [
+            "Option H = w·L²/4·h multiplies by h instead of dividing — would give a thrust that GROWS with rise h, the opposite of physics.",
+            "Option H = w·h/L² inverts both L and h — has the wrong dimensions (N/m × m / m² = N/m², not N).",
+            "Option H = w·L·h/8 has the wrong dimensions (N/m × m × m = N·m, not N) and wrong functional form (H should scale with L², not L)."
+          ]
+        },
+        {
+          "id": "struct-frame-cable-analysis-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Construction",
+          "stem": "A cable carrying a uniformly distributed load w per horizontal unit (e.g., a suspension bridge deck weight) adopts a parabolic shape y = w·x²/(2·H), while the same cable carrying only its own self-weight w_c per unit cable length adopts a catenary y = a·cosh(x/a) − a. Under what condition does the catenary reduce to the parabolic shape, making the two formulas interchangeable?",
+          "options": [
+            "When the sag-to-span ratio is small (sag/L < 1:8, cable nearly horizontal).",
+            "When the cable is horizontal at midspan.",
+            "When the cable self-weight is zero (only deck weight).",
+            "When the sag equals the span (sag = L)."
+          ],
+          "correctIndex": 0,
+          "explanation": "The catenary y = a·cosh(x/a) − a has the Taylor expansion y ≈ x²/(2·a) + x⁴/(24·a³) + ... — the first term is the parabola y = w·x²/(2·H) when we identify a = H/w (so 1/(2a) = w/(2H)). The x⁴ correction term is (x/a)²/12 times the leading term; it is negligible when x/a = L/(2a) is small, i.e., when sag/L is small. Quantitatively: at sag/L = 1:8, the correction is ~0.5%; at sag/L = 1:5, ~1.5%; at sag/L = 1:3, ~5%. So for shallow-sag cables (typical of suspension bridges with sag/L = 1:10 to 1:12) the parabolic and catenary formulas give essentially identical results (within 0.5%). For deeper-sag cables (anchor cables, hoisting cables) the catenary must be used. This is the standard engineering rule: 'for sag/L < 1:8, the parabola is a good approximation to the catenary.'",
+          "whyOthersWrong": [
+            "Option 'when the cable is horizontal at midspan' is wrong — both the catenary and the parabola have zero slope at midspan; this is not the condition for interchangeability.",
+            "Option 'when the cable weight is zero (only deck weight)' describes a parabolic-cable case but is wrong as the condition for INTERCHANGEABILITY — interchangeability requires the SHAPE to coincide, which only happens at small sag/L, not just any deck-weight case.",
+            "Option 'when the sag equals the span (sag = L)' is the opposite of the truth — at sag = L the catenary departs maximally from the parabola; the two are interchangeable only at sag/L → 0 (small sag)."
+          ]
+        },
+        {
+          "id": "struct-frame-cable-analysis-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A W310×158 steel column in a moment frame (A992, F_y = 345 MPa, A_g = 20,200 mm², Z_x = 2,530 cm³, K·L/r = 60) carries a factored axial load P_u = 1,200 kN and a factored moment M_ux = 250 kN·m. With φ_c·P_n = 4,943 kN (computed from AISC E3) and φ_b·M_n = 785 kN·m (AISC F2, compact, L_b ≤ L_p), the AISC 360-16 H1 interaction ratio PR is most nearly:",
+          "options": [
+            "0.40",
+            "0.53",
+            "0.71",
+            "0.92"
+          ],
+          "correctIndex": 1,
+          "explanation": "Step 1: Compute the axial ratio P_r/(φ_c·P_n) = 1,200/4,943 = 0.243 — this is ≥ 0.20, so we use the AISC 360-16 H1 'high-axial' form (the 8/9 multiplier on the moment terms). Step 2: Compute the moment ratio M_rx/(φ_b·M_nx) = 250/785 = 0.318. Step 3: Apply AISC H1 (Eq. H1-1): PR = P_r/(φ_c·P_n) + (8/9)·[M_rx/(φ_b·M_nx) + M_ry/(φ_b·M_ny)] = 0.243 + (8/9)·0.318 = 0.243 + 0.283 = 0.526. The column satisfies PR ≤ 1.0 with ~2× margin — typical for a SMRF column sized to drift limits rather than strength (drift governs for most SMRF columns; this strength check is usually non-governing but is required).",
+          "whyOthersWrong": [
+            "Option PR = 0.40 (P_r/(φ_c·P_n) = 0.243, plus M_r/(φ_b·M_n) = 0.318 without the 8/9 multiplier) — uses the linear form for both terms; that form is reserved for the LOW-axial case (P/φP_n < 0.20); here the high-axial 8/9 form applies.",
+            "Option PR = 0.71 (P_r/(φ_c·P_n) = 0.243 + (8/9)·(2·250/785)) — uses 2·M_u (a 'wind two-direction' factor); AISC H1 uses the maximum moment from the governing load combination, not 2×.",
+            "Option PR = 0.92 (P_r/(φ_c·P_n) + M_r/(φ_b·M_n) = 0.243 + 0.677, no 8/9 and overestimates moment) — omits the 8/9 multiplier AND uses the wrong (linear, no-8/9) moment term; the correct form has 8/9 for high-axial."
+          ]
+        },
+        {
+          "id": "struct-frame-cable-analysis-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Construction",
+          "stem": "True or False: For a steel special moment-resisting frame (SMRF), AISC 360-16 Chapter C REQUIRES a second-order (P-Δ) analysis — a first-order elastic analysis is NOT permitted for the design of moment-frame columns, regardless of frame height or column axial stress ratio.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. AISC 360-16 Appendix 7-C (formerly Chapter C) permits three methods of stability analysis: (1) the Direct Analysis Method (DM) — the modern default, requires an additional notional load (0.002·Y) and second-order (P-Δ) analysis with reduced flexural stiffness (τ_b factor for column inelasticity); (2) the Effective Length Method (ELM) — uses K from the alignment chart (Fig. C-A-7.1) and requires second-order analysis for frames with B2 > 1.05; (3) the First-Order Analysis Method (FOM) — explicitly PERMITS a first-order elastic analysis when two conditions are met: (a) P_u/(φ_c·P_n) ≤ 0.5 for ALL members whose axial stress contributes to lateral stability, and (b) the design inter-story drift ratio Δ/L ≤ 1.5/(14·C_p) for the design story (C_p = story stiffness ratio). For SMRF in seismic design category C and above, the AISC 341 Seismic Provisions impose additional requirements (RBS, panel zone, etc.) that effectively mandate the DM. But the absolute statement 'first-order never permitted' is technically incorrect — small/low frames satisfying FOM conditions may use first-order. The practical rule for the EOR: assume DM for any SMRF over 2 stories (drift usually exceeds the FOM limit); for 1–2 story frames with low axial load, FOM may be acceptable.",
+          "whyOthersWrong": [
+            "Option TRUE conflates 'de facto standard' with 'always required'. The Direct Analysis Method (with second-order P-Δ) is the modern default for any moderately tall moment frame because the FOM drift limit (Δ/L ≤ 1.5/(14·Cp) ≈ 0.005 for typical Cp) is exceeded for almost any SMRF over 2 stories. But the FOM remains in the spec for low-rise, low-axial frames; the absolute statement is incorrect."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -53,7 +53,8 @@
         "url": "https://www.nfpa.org/codes-and-standards/all-codes-and-standards/list-of-codes-and-standards/detail?code=70",
         "citation": "National Fire Protection Association. NFPA 70, National Electrical Code (NEC), 2023 ed. Quincy, MA: NFPA. ISBN 978-1455925673. Articles 100 (Definitions — ampacity, branch circuit, feeder, service), 110 (Requirements for Electrical Installations — conductor sizing, voltage-drop, workmanship), 200 (Wiring & Protection — grounding & bonding, the equipment-grounding conductor path), 210 (Branch Circuits — 15 A / 20 A / 30 A ratings, receptacle ratings, the 80 % continuous-load rule; Ohm's law drives conductor sizing for I_rms load current), 220 (Branch-Circuit, Feeder & Service Load Calculations — demand factors, neutral-load reduction), 240 (Overcurrent Protection — fuse/breaker rating vs ampacity, the I²t let-through; KCL on the load side of a breaker must equal the upstream service current), 250 (Grounding & Bonding — bonding jumper sizing, ground-fault current path; KCL on the equipment-grounding conductor carries I_fault back to source), 310 (Conductors for General Wiring — ampacity tables, temperature correction, the 75 °C termination rule), 430 (Motors — FLC tables, motor branch-circuit short-circuit & ground-fault protection, the 125 % conductor sizing rule), 460 (Capacitors — PF-correction capacitor installations, discharge-resistor sizing, the RC discharge transient τ=RC of Lesson 3 in practice). Cited throughout as the legal-requirements baseline for every conductor sizing, breaker rating, and grounding design touched on in the worked examples and decision scenarios."
       }
-    ]
+    ],
+    "discipline": "electrical"
   },
   "lessons": [
     {

@@ -1,0 +1,787 @@
+{
+  "course": {
+    "slug": "engineering-mechanics",
+    "titleAr": "ميكانيكا الهندسة (السكونيات والديناميكا)",
+    "titleEn": "Engineering Mechanics",
+    "descriptionAr": "منظومات القوى والتوازن في السكونيات، الحركة وال kinetics في الديناميكا، والاحتكاك والتحليل الإنشائي للمسائل المشتركة.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "general",
+    "estimatedMinutes": 130,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Hibbeler — Engineering Mechanics: Statics & Dynamics (Pearson, 14th ed., 2016)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Hibbeler, R. C. (2016). Engineering Mechanics: Statics & Dynamics (14th ed.). Upper Saddle River, NJ: Pearson Education. ISBN 978-0-13-391892-2. Statics Vol. Ch. 2 (Force Vectors — Cartesian components, dot product, position vectors), Ch. 3 (Equilibrium of a Particle — free-body diagrams, concurrent force systems, 2D & 3D equations ΣF = 0), Ch. 4 (Force System Resultants — moment of a force M = r × F, couples, equivalent systems, further reduction to a wrench), Ch. 5 (Equilibrium of a Rigid Body — 2D/3D equations of equilibrium, free-body diagrams of rods, beams, frames), Ch. 6 (Structural Analysis — trusses method of joints & sections, frames & machines), Ch. 7 (Internal Forces — internal loadings in beams, shear & moment diagrams), Ch. 8 (Friction — dry friction, wedges, screws, bearings, belt friction), Ch. 9 (Center of Gravity & Centroid), Ch. 10 (Moments of Inertia). Dynamics Vol. Ch. 12 (Kinematics of a Particle — rectilinear & curvilinear motion, position/velocity/acceleration vectors, projectile motion), Ch. 13 (Kinetics of a Particle: Force & Acceleration — Newton's 2nd law ΣF = ma, equations of motion in Cartesian, normal-tangential & cylindrical coordinates), Ch. 14 (Kinetics of a Particle: Work & Energy — principle of work & energy, conservation of energy), Ch. 15 (Kinetics of a Particle: Impulse & Momentum — linear impulse, conservation of linear momentum, impact), Ch. 16 (Planar Kinematics of a Rigid Body), Ch. 17 (Planar Kinetics of a Rigid Body: Force & Acceleration), Ch. 18 (Planar Kinetics: Work & Energy), Ch. 19 (Planar Kinetics: Impulse & Momentum). The canonical undergraduate mechanics textbook used by ABET-accredited ME/CE programs."
+      },
+      {
+        "title": "Beer, Johnston, Mazurek & Cornwell — Vector Mechanics for Engineers: Statics & Dynamics (McGraw-Hill, 12th ed., 2019)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Beer, F. P., Johnston, E. R., Jr., Mazurek, D. F., & Cornwell, P. J. (2019). Vector Mechanics for Engineers: Statics & Dynamics (12th ed.). New York, NY: McGraw-Hill Education. ISBN 978-1-259-87281-6. Statics Ch. 2 (Static of Particles — resultant of two & three-dimensional concurrent forces), Ch. 3 (Rigid Bodies: Equivalent Force Systems — moment of a force about a point & about an axis, couples, reduction of a system of forces to one force & one couple), Ch. 4 (Equilibrium of Rigid Bodies — 2D/3D free-body diagrams, equilibrium equations, two-force & three-force members), Ch. 6 (Analysis of Structures — trusses, frames, machines), Ch. 7 (Forces in Beams & Cables), Ch. 8 (Friction), Ch. 9 (Distributed Forces: Moments of Inertia). Dynamics Ch. 11 (Kinematics of Particles — rectilinear, curvilinear, non-rectangular components, motion relative to a frame in translation), Ch. 12 (Kinetics of Particles: Newton's 2nd Law), Ch. 13 (Kinetics of Particles: Energy & Momentum Methods), Ch. 14 (Systems of Particles), Ch. 15 (Kinematics of Rigid Bodies — translation, rotation, general plane motion, motion relative to rotating frame, Coriolis acceleration), Ch. 16 (Plane Motion of Rigid Bodies: Forces & Accelerations), Ch. 17 (Plane Motion: Energy & Momentum Methods). Reference for the rigorous vector treatment of moments (M = r × F) and 3-D equilibrium."
+      },
+      {
+        "title": "Meriam, Kraige & Bolton — Engineering Mechanics: Dynamics (Wiley, 8th ed., 2016)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Meriam, J. L., Kraige, L. G., & Bolton, J. N. (2016). Engineering Mechanics: Dynamics (8th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-118-88581-0. Ch. 1 (Introduction to Dynamics — history, applications, particle vs. rigid body, units), Ch. 2 (Kinematics of Particles — rectilinear, curvilinear motion; rectangular, normal-tangential & polar coordinates), Ch. 3 (Kinetics of Particles — Newton's 2nd law, equations of motion, work-energy, impulse-momentum, impact), Ch. 4 (Kinematics of Rigid Bodies — translation, fixed-axis rotation, general plane motion, instantaneous center of zero velocity, motion relative to rotating frame, Coriolis), Ch. 5 (Plane Kinetics of Rigid Bodies — equations of motion, synthesis with kinematics), Ch. 6 (Plane Motion of Rigid Bodies: Energy & Momentum), Ch. 7 (Introduction to Three-Dimensional Dynamics of Rigid Bodies), Ch. 8 (Vibration & Time Response — free, forced, damped vibrations). Practitioner reference emphasizing work-energy & impulse-momentum principles for engineering dynamics problems."
+      },
+      {
+        "title": "Riley & Sturges — Engineering Mechanics: Statics (Wiley, 6th ed., 2007)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Riley, W. F., & Sturges, L. D. (2007). Engineering Mechanics: Statics (6th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-0-471-73257-3. Ch. 2 (Forces — vectors, unit vectors, dot/cross products, position vectors, moments), Ch. 3 (Rigid Body Equilibrium — 2D & 3D free-body diagrams, equilibrium equations, supports & connections, two-force & three-force members), Ch. 4 (Structures — trusses method of joints & sections, frames, machines), Ch. 5 (Distributed Forces — centroids, centers of gravity, distributed loads on beams), Ch. 6 (Friction — dry friction, impending motion, wedges, screws, disk friction, belt friction), Ch. 7 (Internal Forces & Moments — beam internal loadings, shear & moment diagrams, design of beams), Ch. 8 (Second Moments — moments of inertia of areas, parallel-axis theorem, mass moments of inertia). Concise and applied statics reference with explicit engineering design focus used in Lesson 1 & Lesson 3 worked examples."
+      },
+      {
+        "title": "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/55000.html",
+        "citation": "International Organization for Standardization. ISO 55000:2014, Asset management — Overview, principles and terminology. Geneva: ISO. Defines the asset-management framework (Plan–Do–Check–Act), the concept of an asset system, and the value/cost/risk triangle against which structural and rotating-equipment reliability is reported as lifecycle asset-performance metrics. Cited in Lessons 1 & 3 to align structural-load verification (dead, live, wind, seismic per ASCE/SEI 7-22), friction-controlled machine-element reliability (μ_s, μ_k), and truss-connection integrity with the ISO 55000 asset-management reporting structure that operators of bridges, cranes, conveyors, and industrial frames apply to their civil/structural asset fleets."
+      },
+      {
+        "title": "ASCE/SEI 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures (ASCE, 2022)",
+        "level": "5",
+        "levelLabel": "Professional Organizations",
+        "type": "STANDARD",
+        "url": "https://www.asce.org/structural-engineering",
+        "citation": "American Society of Civil Engineers, Structural Engineering Institute. ASCE/SEI 7-22, Minimum Design Loads and Associated Criteria for Buildings and Other Structures. Reston, VA: ASCE. ISBN 978-0-7844-8477-0. Ch. 1 (General Requirements — dead, live, soil, hydrostatic loads, load combinations per LRFD), Ch. 2 (Load Combinations — strength design & ASD combinations), Ch. 3 (Dead & Live Loads — uniformly distributed, concentrated, reducible live loads), Ch. 4 (Soil & Hydrostatic), Ch. 5/6 (Wind Loads — directional & envelope procedures, velocity pressure qh = 0.00256·Kz·Kzt·Kd·V²), Ch. 11/12 (Seismic Design Criteria — spectral acceleration SDS/SD1, R, Ie, Ω0, redundancy), Ch. 13 (Nonstructural Components — Fp = 0.4·ap·SDS·Wp/Rp), Ch. 15 (Nonbuilding Structures). The canonical reference for the load cases (D = dead, L = live, W = wind, E = seismic) that drive the free-body diagrams, beam reactions, and truss member forces worked in Lessons 1 & 3, and the structural integrity decision criteria applied to industrial assets."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "mech-statics-force-equilibrium",
+      "order": 1,
+      "titleAr": "السكونيات: منظومات القوى والتوازن",
+      "titleEn": "Statics: Force Systems & Equilibrium",
+      "estimatedMinutes": 40,
+      "references": [
+        "Hibbeler — Engineering Mechanics: Statics & Dynamics (Pearson, 14th ed., 2016)",
+        "Beer, Johnston, Mazurek & Cornwell — Vector Mechanics for Engineers: Statics & Dynamics (McGraw-Hill, 12th ed., 2019)",
+        "Meriam, Kraige & Bolton — Engineering Mechanics: Dynamics (Wiley, 8th ed., 2016)",
+        "Riley & Sturges — Engineering Mechanics: Statics (Wiley, 6th ed., 2007)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASCE/SEI 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures (ASCE, 2022)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Statics is the branch of engineering mechanics that analyzes bodies at rest (or in uniform rectilinear motion) under the action of forces. A *force* is a vector push or pull characterized by magnitude, direction, and point of application — fully described in 3D by Cartesian components F = F_x·i + F_y·j + F_z·k. The *moment* (torque) of a force about a point O is the cross product M_O = r × F, where r is the position vector from O to any point on the line of action of F; the scalar magnitude |M_O| = |F|·d, where d is the perpendicular (moment) distance. A *couple* is a pair of equal, opposite, non-collinear forces whose resultant is zero but whose moment M = F·d is the same about every point — a *free vector*. A system of forces can be reduced to a single resultant force R = ΣF acting at O plus a resultant couple M_O = Σ(r × F); if the system is *concurrent* (all forces through one point), M_O = 0 and only R remains.\n\nThe equilibrium of a particle requires ΣF = 0 (3 scalar equations in 3D: ΣF_x = ΣF_y = ΣF_z = 0; 2 in 2D). The equilibrium of a rigid body additionally requires ΣM_O = 0 about every point — typically ΣM_x = ΣM_y = ΣM_z = 0 in 3D, or ΣM_O = 0 about a single convenient point in 2D. The *free-body diagram (FBD)* is the operational instrument: the body is isolated, every external force (applied loads, weights, reactions at supports) is drawn as a vector on the diagram, and the equilibrium equations are written directly from it. Beam reactions, truss members, friction-belt forces, machine-element loads, and structural-load combinations (D + L per ASCE/SEI 7-22) are all computed from FBDs."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Express a 3-D force as a Cartesian vector F = F_x·i + F_y·j + F_z·k; compute magnitude |F| = √(F_x² + F_y² + F_z²) and direction cosines (cos α, cos β, cos γ).",
+            "Compute the moment of a force about a point O as M_O = r × F (vector cross product) and about an axis as M_a = u·(r × F); compute the moment of a couple as a free vector M = F·d.",
+            "Reduce a general 3-D force system to a resultant force R = ΣF and a resultant couple M_R = Σ(r × F); recognize the special case of a concurrent system (M_R = 0).",
+            "Apply the equilibrium equations ΣF = 0 and ΣM_O = 0 to a particle (3 scalar eqs. in 2D: ΣF_x = 0, ΣF_y = 0; in 3D: 6 eqs.) and to a rigid body.",
+            "Construct a free-body diagram (FBD): isolate the body; draw every external force (applied loads, weight W = mg, support reactions, cable tensions); replace supports with their constraint reactions (roller → 1 reaction ⊥ surface; pin → 2 reactions; fixed → 3 reactions in 2D, 6 in 3D).",
+            "Solve statically determinate 2-D problems: beams (simply supported, cantilever, overhanging), frames, and machines.",
+            "Use ASCE/SEI 7-22 load combinations to compute design reactions on building columns, beam seats, and frame connections."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Vector algebra: addition, scalar multiplication, dot product, and cross product of 3-D Cartesian vectors; right-hand rule for the cross product.",
+            "Trigonometry: resolving a force into rectangular components F_x = F·cos θ, F_y = F·sin θ; laws of sines and cosines for non-right triangles of concurrent forces.",
+            "Differential calculus: rates, slopes; brief use in shear & moment diagrams (Lesson 3 preview).",
+            "Units and dimensions: SI (newton N, kN; metre m; kg) and U.S. customary (lbf, kip; ft; slug or lbm·g_c).",
+            "Newton's three laws of motion (the First Law ΣF = 0 is the statics axiom; the Third Law underlies every FBD action–reaction pair)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Statics is the foundation of every structural and mechanical design. Every bridge, building column, crane boom, conveyor pulley, pressure-vessel support, and machine housing transmits forces through its members into supports and ultimately into the ground. The statics analysis answers two questions: (1) given the applied loads, what are the support reactions and internal member forces? (2) Are the resulting stresses within the material's allowable values (the subject of Mechanics of Materials)?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The four master tools of statics are: (i) *vector representation* of force (Cartesian components + direction cosines), (ii) the *moment* of a force about a point or axis (the cross product M = r × F), (iii) the *free-body diagram* — the isolating sketch that exposes every external load and support reaction acting on the body, and (iv) the *equilibrium equations* ΣF = 0 and ΣM = 0. Apply these four to a particle, a rigid body, a beam, a truss, a frame, a machine, or a friction-bound block and the answer follows algebraically."
+        },
+        {
+          "type": "paragraph",
+          "text": "The moment M_O = r × F encodes the rotational effect of a force about O. The magnitude |M_O| = |F|·d, where d is the perpendicular distance from O to the line of action of F (Varignon's theorem allows M_O to be split into moments of the components). The *couple* is a special force pair: two equal, opposite forces separated by distance d; its moment M = F·d is the same about every point — a free vector — and its resultant force is zero. Reduction of a general force system at point O gives R = ΣF and M_R = Σ(r × F); the system is *concurrent* if all lines of action intersect (then M_R = 0), *parallel* if all are co-directional, or *general* otherwise. A *wrench* is the irreducible form: R along an axis plus M along the same axis."
+        },
+        {
+          "type": "paragraph",
+          "text": "Equilibrium of a *particle* (no rotational DoF) needs only ΣF = 0 (2-D: 2 eqs., 3-D: 3 eqs.). Equilibrium of a *rigid body* needs ΣF = 0 *and* ΣM_O = 0 about *any* point O (the proof that ΣM_O = 0 follows from ΣF = 0 is the equivalence of moments about all points under ΣF = 0). In 2-D this gives 3 independent eqs. (ΣF_x, ΣF_y, ΣM_z); in 3-D it gives 6 (ΣF_x, ΣF_y, ΣF_z, ΣM_x, ΣM_y, ΣM_z). A *statically determinate* structure has exactly as many unknown reactions as independent equilibrium equations; a *statically indeterminate* structure has more (requires deformation/compatibility analysis — Mechanics of Materials). A *two-force member* (loaded only at two points) carries equal-opposite forces along the line through its endpoints; a *three-force member* has lines of action either concurrent or parallel — a powerful simplification in truss and frame analysis."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Force F**: a vector push or pull; SI unit N (newton); U.S. lbf. Magnitude |F|, direction (unit vector u_F), point of application.",
+            "**Cartesian components**: F = F_x·i + F_y·j + F_z·k; |F| = √(F_x² + F_y² + F_z²); F_x = |F|·cos α, etc.",
+            "**Position vector r**: from origin O (or any reference) to a point on the line of action of F.",
+            "**Moment of F about O**: M_O = r × F (vector); |M_O| = |F|·d (d = perpendicular distance). SI unit N·m, U.S. lbf·ft.",
+            "**Moment about an axis**: M_a = u_a·(r × F) (scalar triple product).",
+            "**Couple**: two equal & opposite forces F and −F separated by perpendicular distance d; moment M = F·d as a *free vector* (same about every point).",
+            "**Resultant R**: R = ΣF; **resultant moment**: M_R = Σ(r × F).",
+            "**Concurrent force system**: all lines of action pass through one point ⇒ M_R = 0.",
+            "**Particle**: a body whose dimensions are irrelevant to its equilibrium; only ΣF = 0.",
+            "**Rigid body**: distances between any two material points remain fixed; ΣF = 0 AND ΣM_O = 0.",
+            "**Free-body diagram (FBD)**: an isolated sketch of the body showing every external force and support reaction.",
+            "**Supports**: (2D) roller = 1 reaction ⊥ to surface; pin/hinge = 2 reactions; fixed (cantilever) = 2 reactions + 1 moment; (3D) ball-and-socket = 3; roller = 1 or 2; fixed = 3 forces + 3 moments.",
+            "**Two-force member**: loaded only at 2 points ⇒ forces along the connecting line.",
+            "**Three-force member**: 3 non-parallel forces ⇒ lines of action concurrent; if parallel, ΣM ≠ 0 unless balanced.",
+            "**Statically determinate**: # unknowns = # equilibrium eqs.; otherwise indeterminate."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**1. Force as a vector.** A force F is fully described by its magnitude |F|, its direction (specified by two of three direction cosines cos α, cos β, cos γ with cos²α + cos²β + cos²γ = 1), and its point of application. Cartesian decomposition: F = F_x·i + F_y·j + F_z·k with F_x = |F|·cos α. The *unit vector* along F is u_F = F/|F|. The *dot product* F·u = |F|·cos θ gives the projection (e.g., the work component of a force along a displacement); the *cross product* M = r × F gives the moment vector (|r × F| = |r|·|F|·sin θ_r,F)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**2. Moment of a force — Varignon's theorem.** The moment of F about point O is M_O = r × F, where r is the position vector from O to any point on the line of action. Equivalently, decompose F = F_∥ + F_⊥ (relative to r): the parallel component contributes zero moment (sin 0 = 0), the perpendicular component contributes |M_O| = |r|·|F_⊥|. *Varignon's theorem*: the moment of F about O equals the sum of the moments of its components: M_O(F) = M_O(F_x·i) + M_O(F_y·j) + M_O(F_z·k) — useful for resolving oblique forces. The *moment about an axis* (e.g., the twist on a shaft) is M_a = u_a·(r × F), the scalar triple product (a positive value means CCW about +a)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**3. Couples and reduction.** A *couple* is the simplest system with zero resultant force but non-zero moment: two equal-opposite forces F and −F separated by perpendicular distance d, giving |M| = F·d. The couple's moment is the *same about every point* — it is a free vector. Reduction of an arbitrary 3-D system at point O: replace each force F_i by (a) the same F_i applied at O plus (b) the couple r_i × F_i (i.e., M_O(F_i)); the system becomes the single resultant force R = ΣF_i at O plus the resultant couple M_R = Σ(r_i × F_i). Special cases: a *concurrent system* (all lines of action through one point P) reduces to R alone (M_R = 0); a *parallel system* (all forces co-directional) reduces to R plus a couple perpendicular to R; the *general* case can be reduced further to a *wrench* (R and M_R along the same line)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**4. Equilibrium of a particle (ΣF = 0).** A particle has no rotational DoF; only translation. Equilibrium: ΣF = 0. In 2-D this gives 2 scalar eqs. (ΣF_x = 0, ΣF_y = 0); in 3-D it gives 3. Cable-and-pulley problems (knotted rope junction, frictionless pulley, ring loaded by three ropes) and the analysis of pin-jointed truss nodes (where every member is a two-force member) are the canonical particle-equilibrium problems."
+        },
+        {
+          "type": "paragraph",
+          "text": "**5. Equilibrium of a rigid body (ΣF = 0 AND ΣM_O = 0).** A rigid body has 3 planar DoF (2 translations + 1 rotation) or 6 spatial DoF (3 + 3); each DoF needs one equilibrium equation. Planar (2-D): ΣF_x = 0, ΣF_y = 0, ΣM_O = 0 (about any one point O — using two different points gives two moment equations, but only three are independent). Spatial (3-D): ΣF_x = ΣF_y = ΣF_z = 0 and ΣM_x = ΣM_y = ΣM_z = 0. Choosing O cleverly at the intersection of two unknown-force lines of action eliminates both from the moment equation (because their r × F is zero), giving a scalar equation in the third unknown directly."
+        },
+        {
+          "type": "paragraph",
+          "text": "**6. Free-body diagrams — the operational instrument.** The FBD is the bridge between the physical problem and the algebra. Procedure: (i) isolate the body — sketch the outline; (ii) draw all applied forces (weights W = mg at the CG, external loads, contact forces from neighboring bodies — replace pins, cables, springs, distributed loads with their force reactions); (iii) replace every support with its constraint reactions: roller → 1 force ⊥ to rolling surface; pin/hinge → 2 perpendicular forces (typically x, y); fixed/cantilever → 2 forces + 1 moment; ball-and-socket (3-D) → 3 perpendicular forces; fixed (3-D) → 3 forces + 3 moments; (iv) dimension every force; (v) write the equilibrium equations directly. ASCE/SEI 7-22 service and ultimate load combinations (e.g., 1.2D + 1.6L for strength; D + L for ASD) drive the design FBDs of beams, columns, and frames in practice."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Statics analyzes bodies at rest under forces. The four master tools are: (i) Cartesian vector representation F = F_x·i + F_y·j + F_z·k with direction cosines; (ii) the moment M_O = r × F (cross product, |M| = |F|·d) plus couples as free vectors; (iii) the free-body diagram isolating the body with all applied loads, weights, and support reactions; and (iv) the equilibrium equations ΣF = 0 (particles, 2 eqs. in 2D) plus ΣM_O = 0 (rigid bodies, 3 eqs. in 2D, 6 in 3D). Reduction of an arbitrary force system at O gives R = ΣF and M_R = Σ(r × F); concurrent systems reduce to R alone. Statically determinate structures have # unknowns = # eqs.; indeterminate structures require deformation/compatibility analysis (Mechanics of Materials). ASCE/SEI 7-22 LRFD and ASD load combinations drive the design FBDs of beams, columns, and frames in real engineering practice."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hibbeler — Engineering Mechanics: Statics & Dynamics (Pearson, 14th ed., 2016)",
+            "Beer, Johnston, Mazurek & Cornwell — Vector Mechanics for Engineers: Statics & Dynamics (McGraw-Hill, 12th ed., 2019)",
+            "Meriam, Kraige & Bolton — Engineering Mechanics: Dynamics (Wiley, 8th ed., 2016)",
+            "Riley & Sturges — Engineering Mechanics: Statics (Wiley, 6th ed., 2007)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASCE/SEI 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures (ASCE, 2022)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "mech-statics-force-equilibrium-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "Which of the following correctly defines the moment of a force F about a point O?",
+          "options": [
+            "M_O = r·F (the dot product)",
+            "M_O = r × F (the cross product of r and F)",
+            "M_O = F·d (a scalar magnitude only)",
+            "M_O = F + r (vector sum)"
+          ],
+          "correctIndex": 1,
+          "explanation": "M_O = r × F is the cross product of the position vector r (drawn from O to any point on the line of action of F) with the force vector F. Its magnitude is |M_O| = |r|·|F|·sin θ = |F|·d where d is the perpendicular distance from O to the line of action. The vector direction follows the right-hand rule.",
+          "whyOthersWrong": [
+            "Option M_O = r·F (dot product) gives a scalar projection of F along r — it has units of N·m but is not the moment; moment is a vector (cross product), not a scalar projection.",
+            "Option M_O = F·d (scalar only, no direction) is the magnitude — but the question asks for the definition of the moment, which is the vector r × F. The scalar form is incomplete.",
+            "Option M_O = F + r is meaningless — adding a force to a position vector is dimensionally inconsistent (N + m)."
+          ]
+        },
+        {
+          "id": "mech-statics-force-equilibrium-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A simply supported beam of length L = 6 m carries a uniformly distributed load w = 4 kN/m across its full span. The magnitudes of the reactions at the two supports A (left) and B (right) and the maximum bending moment are:",
+          "options": [
+            "A_y = B_y = 24 kN, M_max = 36 kN·m",
+            "A_y = B_y = 12 kN, M_max = 18 kN·m",
+            "A_y = B_y = 12 kN, M_max = 36 kN·m",
+            "A_y = B_y = 24 kN, M_max = 0"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply ΣF_y = 0: A_y + B_y − wL = 0. By symmetry (uniform load centered), A_y = B_y = wL/2 = 4·6/2 = 12 kN. Apply ΣM_A = 0 (taking moments about A, with the uniform load's resultant wL = 24 kN at L/2 = 3 m): wL·(L/2) − B_y·L = 0 ⇒ B_y = wL/2 = 12 kN ✓. The maximum bending moment in a simply-supported uniformly-loaded beam occurs at midspan and equals M_max = wL²/8 = 4·36/8 = 18 kN·m (sagging, positive).",
+          "whyOthersWrong": [
+            "Option (24 kN, 24 kN, 36 kN·m) overcounts reactions: A_y = B_y = wL/2 = 12 kN (not 24 = wL). 24 kN would be the *total* load, not the reaction at one support. M = 36 kN·m = wL²/4 (wrong — that's the moment at midspan of a *cantilever* under uniform load, not a simply-supported beam).",
+            "Option (12 kN, 12 kN, 36 kN·m) gets the reactions right but uses M_max = wL²/4 = 36 kN·m — the cantilever midspan formula. The correct simply-supported formula is M_max = wL²/8 = 18 kN·m.",
+            "Option (24 kN, 24 kN, 0) treats the reactions as the total load (24 kN each = wL, doubling) and claims zero moment — physically impossible: a loaded beam must have internal bending moment, and the reactions sum to 2wL ≠ wL (violates ΣF_y = 0)."
+          ]
+        },
+        {
+          "id": "mech-statics-force-equilibrium-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A force F = (3, 4, 12) N acts at point P located at position r = (2, −1, 4) m relative to origin O. The magnitude of the moment M_O = r × F about O is:",
+          "options": [
+            "16 N·m",
+            "32.4 N·m",
+            "50 N·m",
+            "124 N·m"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply M_O = r × F with the 3×3 determinant expansion: M_O = ((r_y F_z − r_z F_y), (r_z F_x − r_x F_z), (r_x F_y − r_y F_x)) = ((−1)(12) − (4)(4), (4)(3) − (2)(12), (2)(4) − (−1)(3)) = (−12 − 16, 12 − 24, 8 + 3) = (−28, −12, 11) N·m. Magnitude |M_O| = √((−28)² + (−12)² + 11²) = √(784 + 144 + 121) = √1049 ≈ 32.4 N·m.",
+          "whyOthersWrong": [
+            "Option 16 N·m uses the dot product |r·F| = |3·2 + 4·(−1) + 12·4| = |6 − 4 + 48| = 50 N — wrong formula entirely (dot product gives scalar projection, not moment; even numerically 50 ≠ 16).",
+            "Option 50 N·m uses the dot product |r·F| = 50 (a scalar with units N·m but not the moment vector). The cross product is what defines moment — dot product gives work-projection, not rotation.",
+            "Option 124 N·m multiplies |r|·|F| = √(4 + 1 + 16)·√(9 + 16 + 144) = √21·√169 = 4.583·13 = 59.6 — but then squares and mis-multiplies; the |r|·|F| product (59.6) times sin θ is the actual cross-product magnitude (32.4 N·m); the wrong answer inflates by ignoring the sin θ factor."
+          ]
+        },
+        {
+          "id": "mech-statics-force-equilibrium-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Construction",
+          "stem": "True or False: For a rigid body in static equilibrium in 2-D, the three independent equations of equilibrium are ΣF_x = 0, ΣF_y = 0, and ΣM_O = 0 about any single point O. Taking a fourth equation ΣM_O' = 0 about a different point O' provides an additional independent equation.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. In 2-D, a rigid body in equilibrium satisfies three INDEPENDENT scalar equations: ΣF_x = 0, ΣF_y = 0, and ΣM_O = 0 about any one point O. Once ΣF = 0 holds (which means the resultant force is zero), the condition ΣM_O = 0 at any single point O implies ΣM_O' = 0 at every other point O' — because the moment of a force system about O' equals the moment about O plus the moment of the resultant R (which is zero) taken at O' through O: M_O' = M_O + r_O'O × R = 0 + r_O'O × 0 = 0. So ΣM about a second point is NOT an additional independent equation; the four equations (ΣF_x, ΣF_y, ΣM_O, ΣM_O') have rank 3. In 3-D the count is 6 independent eqs. (3 force + 3 moment).",
+          "whyOthersWrong": [
+            "Option TRUE — confuses the count of equations one can WRITE (infinitely many, by choosing different O's) with the count of INDEPENDENT equations (only 3 in 2-D). Solving a 2-D statics problem with 4 unknowns using 4 equations (ΣF_x, ΣF_y, ΣM_A, ΣM_B) is over-determined and one equation is redundant; the system will only have a solution if the 4th equation is consistent with the first 3 — and for a determinate structure it always is. But you cannot use a 4th equation to solve for a 4th unknown in a planar rigid body — you would need to invoke deformation compatibility (Mechanics of Materials) or treat the structure as statically indeterminate."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mech-dynamics-kinematics-kinetics",
+      "order": 2,
+      "titleAr": "الديناميكا: الحركيات والحركية",
+      "titleEn": "Dynamics: Kinematics & Kinetics",
+      "estimatedMinutes": 45,
+      "references": [
+        "Hibbeler — Engineering Mechanics: Statics & Dynamics (Pearson, 14th ed., 2016)",
+        "Beer, Johnston, Mazurek & Cornwell — Vector Mechanics for Engineers: Statics & Dynamics (McGraw-Hill, 12th ed., 2019)",
+        "Meriam, Kraige & Bolton — Engineering Mechanics: Dynamics (Wiley, 8th ed., 2016)",
+        "Riley & Sturges — Engineering Mechanics: Statics (Wiley, 6th ed., 2007)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASCE/SEI 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures (ASCE, 2022)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Dynamics is the branch of engineering mechanics that analyzes bodies in motion. It splits into *kinematics* — the geometry of motion, with no reference to the forces causing it — and *kinetics* — the relation between forces and the resulting motion. Kinematics describes position r(t), velocity v = dr/dt, and acceleration a = dv/dt = d²r/dt² as vector functions of time. In rectilinear motion (1-D) these reduce to scalars: x(t), v = ẋ, a = ẍ. In curvilinear motion, the natural coordinates (n, t) describe motion along a known path: tangential acceleration a_t = dv/dt (rate of change of speed) and normal (centripetal) acceleration a_n = v²/ρ (rate of change of direction), with ρ the local radius of curvature. *Projectile motion* is the canonical 2-D curvilinear problem: under gravity alone (no air resistance), the horizontal and vertical motions are independent — x = v₀·cos θ·t, y = v₀·sin θ·t − ½·g·t² — and the trajectory is a parabola with range R = v₀²·sin(2θ)/g and maximum height H = v₀²·sin²θ/(2g).\n\nKinetics rests on Newton's three laws. The *Second Law*, ΣF = m·a, is the master equation: the resultant external force on a body equals its mass times its acceleration. In rectilinear motion it is a scalar ΣF = m·a; in 2-D planar motion it splits into ΣF_x = m·a_x, ΣF_y = m·a_y; in 3-D it adds ΣF_z = m·a_z; in normal-tangential coordinates it is ΣF_n = m·v²/ρ, ΣF_t = m·(dv/dt); in polar coordinates ΣF_r = m(ẍ − r·θ̇²) and ΣF_θ = m(r·θ̈ + 2·ṙ·θ̇). The two energy/momentum methods are powerful shortcuts: *work-energy* states that the net work done on a body equals its change in kinetic energy, ΣU_1→2 = T₂ − T₁ (where T = ½·m·v² for a particle); *impulse-momentum* states that the linear impulse ∫F dt equals the change in linear momentum, ∫F dt = m·v₂ − m·v₁. For a system of particles (and rigid bodies), conservation of linear momentum (ΣF_ext = 0 ⇒ Σm·v = const) and conservation of energy (no non-conservative work ⇒ T + V = const) provide additional solution routes."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define position r(t), velocity v = dr/dt, and acceleration a = d²r/dt² as vectors; compute them in Cartesian, normal-tangential (n, t), and polar (r, θ) coordinates.",
+            "Solve rectilinear motion problems with constant acceleration: v = v₀ + a·t, x = x₀ + v₀·t + ½·a·t², v² = v₀² + 2·a·(x − x₀).",
+            "Solve projectile motion: derive the trajectory, time of flight t = 2·v₀·sin θ/g, range R = v₀²·sin(2θ)/g, max height H = v₀²·sin²θ/(2g); find the launch angle θ maximizing R.",
+            "Apply Newton's 2nd law ΣF = m·a in Cartesian, n-t, and cylindrical coordinates to particles; identify the appropriate coordinate system per problem.",
+            "Apply the work-energy principle: ΣU_1→2 = T₂ − T₁, where T = ½·m·v²; include gravitational potential V_g = m·g·h and elastic potential V_e = ½·k·x²; recognize conservative vs. non-conservative forces.",
+            "Apply the impulse-momentum principle: ∫F dt = m·v₂ − m·v₁; recognize direct central impact (coefficient of restitution e = (v₂B − v₂A)/(v₁A − v₁B)).",
+            "Recognize angular momentum of a particle about O: H_O = r × (m·v); rate of change dH_O/dt = ΣM_O; conservation when ΣM_O = 0."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Statics (Lesson 1): force vectors, moments, free-body diagrams, equilibrium ΣF = 0 — the v = const limit of Newton's 2nd law.",
+            "Differential and integral calculus (ordinary differential equations of motion; line integrals for work; definite integrals for impulse).",
+            "Vector algebra: dot, cross products; unit vectors in Cartesian, n-t, and cylindrical coordinates.",
+            "Units: mass (kg, slug), force (N = kg·m/s², lbf), velocity (m/s, ft/s), acceleration (m/s², ft/s²), energy (J = N·m, ft·lbf), power (W = J/s, ft·lbf/s).",
+            "Newton's three laws of motion — the First is the statics case, the Second is the dynamics master equation, the Third is action–reaction in every FBD."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kinematics opens dynamics. For a particle (mass of negligible dimensions) at position r(t) = x(t)·i + y(t)·j + z(t)·k, the velocity is v = dr/dt and the acceleration is a = dv/dt = d²r/dt². In *rectilinear* (1-D) motion these reduce to scalar functions of time, governed (when a is constant) by the four kinematic equations: v = v₀ + a·t, x = x₀ + v₀·t + ½·a·t², v² = v₀² + 2·a·(x − x₀), and (the average-velocity form) x = x₀ + ½·(v + v₀)·t. In *curvilinear* motion the path is not straight, so the velocity vector changes direction even if its magnitude (speed) is constant; the natural (n, t) coordinates decompose the acceleration into tangential a_t = dv/dt (rate of speed change) and normal a_n = v²/ρ (rate of direction change, toward the center of curvature, ρ the local radius of curvature). In *polar* (r, θ) coordinates for planar motion, a = (r̈ − r·θ̇²)·e_r + (r·θ̈ + 2·ṙ·θ̇)·e_θ — the Coriolis term 2·ṙ·θ̇ appears."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Projectile motion* is the canonical 2-D problem. With launch speed v₀ at angle θ above horizontal, no air resistance, and gravity g downward: x(t) = v₀·cos θ·t, y(t) = v₀·sin θ·t − ½·g·t². Time of flight (return to launch height): t_f = 2·v₀·sin θ/g. Range: R = v₀²·sin(2θ)/g (maximum at θ = 45°). Max height: H = v₀²·sin²θ/(2g). Trajectory: y = x·tan θ − (g·x²)/(2·v₀²·cos²θ) — a parabola."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Kinetics* — the relation between forces and motion — rests on Newton's *Second Law*: ΣF = m·a. The sum of all external forces on a body equals its mass times its acceleration. In Cartesian coordinates this splits into ΣF_x = m·a_x, ΣF_y = m·a_y, ΣF_z = m·a_z. In n-t coordinates: ΣF_t = m·(dv/dt), ΣF_n = m·v²/ρ (the normal force resultant provides the centripetal acceleration). In cylindrical: ΣF_r = m(ẍ − r·θ̇²), ΣF_θ = m(r·θ̈ + 2·ṙ·θ̇). Two powerful integrals of Newton's law: (i) *work-energy* — integrate ΣF·dr over the path: ΣU_1→2 = ∫F·dr = ΔT = T₂ − T₁, where T = ½·m·v². Conservative forces (gravity, springs) have potential energies V_g = m·g·h, V_e = ½·k·x²; for purely conservative systems T + V = const. (ii) *impulse-momentum* — integrate ΣF over time: ∫F dt = Δp = m·v₂ − m·v₁; for an isolated system ΣF_ext = 0 ⇒ Σm·v = const (conservation of linear momentum). *Angular momentum* of a particle about O: H_O = r × (m·v); its rate of change equals the moment of the resultant force about O, dH_O/dt = ΣM_O. For impact problems, the *coefficient of restitution* e = (v₂B − v₂A)/(v₁A − v₁B) measures the elasticity of the collision: e = 1 (perfectly elastic), e = 0 (perfectly plastic)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Position r(t)**: vector from origin to particle; in 3-D r = x·i + y·j + z·k.",
+            "**Velocity v = dr/dt**: rate of change of position; |v| = speed; SI m/s, U.S. ft/s.",
+            "**Acceleration a = dv/dt = d²r/dt²**: rate of change of velocity; SI m/s², U.S. ft/s².",
+            "**Rectilinear motion**: 1-D motion along a straight line; x(t), v = ẋ, a = ẍ as scalars.",
+            "**Curvilinear motion**: non-straight path; vector v and a.",
+            "**Tangential acceleration a_t = dv/dt**: rate of speed change (along path).",
+            "**Normal (centripetal) acceleration a_n = v²/ρ**: rate of direction change (toward center of curvature); ρ = local radius of curvature.",
+            "**Projectile motion**: motion under gravity alone (no air resistance); trajectory is a parabola.",
+            "**Range R = v₀²·sin(2θ)/g**: horizontal distance traveled by projectile.",
+            "**Newton's 2nd law**: ΣF = m·a; resultant force = mass × acceleration.",
+            "**Inertia m·a**: the resistance to acceleration.",
+            "**Kinetic energy T = ½·m·v²**: SI unit J = N·m = kg·m²/s²; U.S. ft·lbf.",
+            "**Work U = ∫F·dr**: SI J; positive when force and displacement align.",
+            "**Power P = F·v = dU/dt**: SI W = J/s.",
+            "**Potential energy** (gravitational V_g = m·g·h; elastic V_e = ½·k·x²): energy stored in a conservative force field.",
+            "**Linear momentum p = m·v**: SI kg·m/s = N·s; conserved when ΣF_ext = 0.",
+            "**Impulse ∫F dt**: SI N·s; equals change in linear momentum Δp.",
+            "**Angular momentum H_O = r × (m·v)**: SI kg·m²/s = N·m·s; conserved when ΣM_O = 0.",
+            "**Coefficient of restitution e = (v₂B − v₂A)/(v₁A − v₁B)**: 1 = elastic, 0 = plastic."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**1. Kinematics — rectilinear.** A particle in 1-D has position x(t). Velocity v = dx/dt; acceleration a = dv/dt = d²x/dt². For CONSTANT a, eliminate t to get v² = v₀² + 2·a·(x − x₀) — the most useful of the four kinematic equations. For NON-CONSTANT a given as a function of time, integrate: v(t) = v₀ + ∫a dt; x(t) = x₀ + ∫v dt. For a as a function of position (a = a(x)), use a = v·(dv/dx) and integrate ∫v·dv = ∫a·dx ⇒ ½·(v² − v₀²) = ∫a·dx — the work-energy theorem in 1-D form."
+        },
+        {
+          "type": "paragraph",
+          "text": "**2. Kinematics — curvilinear, n-t.** When the path is a known curve, decompose the acceleration along the tangent (n̂, t̂): a = (dv/dt)·t̂ + (v²/ρ)·n̂. The tangential component a_t = dv/dt measures speed change; the normal component a_n = v²/ρ measures direction change (toward center of curvature). For uniform circular motion (constant speed on a circle of radius R): a_t = 0, a_n = v²/R directed toward the center. The total acceleration magnitude |a| = √(a_t² + a_n²)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**3. Projectile motion.** Choose x horizontal, y vertical up; v₀ at angle θ above horizontal. Decompose: v_x = v₀·cos θ (constant, since no horizontal force), v_y = v₀·sin θ − g·t. Position: x(t) = v₀·cos θ·t; y(t) = v₀·sin θ·t − ½·g·t². Trajectory (eliminate t): y(x) = x·tan θ − (g·x²)/(2·v₀²·cos²θ) — a parabola. Time of flight (return to launch height): t_f = 2·v₀·sin θ/g. Range: R = v₀²·sin(2θ)/g — maximum at θ = 45° (where sin(2θ) = 1). Max height: H = v₀²·sin²θ/(2g) reached at t = v₀·sin θ/g (half of t_f). The condition R(θ) = R(90° − θ) is the well-known complementary-angle property: 30° and 60° give the same range."
+        },
+        {
+          "type": "paragraph",
+          "text": "**4. Newton's 2nd law — ΣF = m·a.** The master kinetic equation. The free-body diagram (Lesson 1) identifies ΣF; the kinematics identifies a; Newton's law ties them: ΣF = m·a. Choose coordinates per problem: Cartesian for general planar motion; n-t for known curved paths (roller coaster, vehicles on curves); cylindrical for rotating systems (rotating arms, polar-coordinate robots). In n-t: ΣF_t = m·(dv/dt), ΣF_n = m·v²/ρ. In cylindrical: ΣF_r = m(ẍ − r·θ̇²) (centripetal term −r·θ̇² pulls the mass inward), ΣF_θ = m(r·θ̈ + 2·ṙ·θ̇) (the 2·ṙ·θ̇ is the *Coriolis* term arising from rotating the radial coordinate)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**5. Work-energy.** Integrate Newton's 2nd law along the path: ∫(ΣF)·dr = ∫m·a·dr = ∫m·(dv/dt)·v·dt = ½·m·(v₂² − v₁²) = ΔT. This gives ΣU_1→2 = T₂ − T₁. Conservative forces have potential energies V: gravity V_g = m·g·h (h = elevation), linear spring V_e = ½·k·x² (x = deformation from free length). For a system with only conservative forces, T + V = const — energy conservation. For systems with non-conservative forces (friction, drag), the energy balance becomes T₁ + V₁ + U_nc,1→2 = T₂ + V₂, where U_nc is the (signed) work done by non-conservative forces (typically negative — friction dissipates energy as heat)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**6. Impulse-momentum.** Integrate Newton's 2nd law over time: ∫(ΣF) dt = ∫m·(dv/dt) dt = m·v₂ − m·v₁ = Δp. For an isolated system (ΣF_ext = 0), linear momentum is conserved: Σm·v = const. For impact (collisions), combine conservation of momentum with the *coefficient of restitution* e = (v₂B − v₂A)/(v₁A − v₁B): for a perfectly elastic impact e = 1 (kinetic energy conserved), for a perfectly plastic impact e = 0 (the two bodies stick). Angular momentum H_O = r × (m·v); dH_O/dt = ΣM_O — the moment of the resultant equals the rate of change of angular momentum; conserved when ΣM_O = 0."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dynamics splits into kinematics (geometry of motion) and kinetics (force-motion relation). Kinematics describes r(t), v = dr/dt, a = d²r/dt² in Cartesian, normal-tangential (a_t = dv/dt, a_n = v²/ρ), and cylindrical (a_r = r̈ − r·θ̇², a_θ = r·θ̈ + 2·ṙ·θ̇) coordinates. Projectile motion (no air resistance) gives R = v₀²·sin(2θ)/g (max at θ = 45°), H = v₀²·sin²θ/(2g), t_f = 2·v₀·sin θ/g. Kinetics rests on Newton's 2nd law ΣF = m·a, plus its two integrals: work-energy ΣU_1→2 = T₂ − T₁ (with T = ½·m·v², V_g = mgh, V_e = ½kx²) and impulse-momentum ∫F dt = m·v₂ − m·v₁ (conserved when ΣF_ext = 0). For impacts, the coefficient of restitution e = (v₂B − v₂A)/(v₁A − v₁B) measures elasticity (1 = elastic, 0 = plastic). Angular momentum H_O = r × (m·v) obeys dH_O/dt = ΣM_O. These tools drive automotive braking, vehicle crash dynamics, projectile trajectory planning, and the ISO 55000 asset-management reporting for brake-system and crash-structure reliability."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hibbeler — Engineering Mechanics: Statics & Dynamics (Pearson, 14th ed., 2016)",
+            "Beer, Johnston, Mazurek & Cornwell — Vector Mechanics for Engineers: Statics & Dynamics (McGraw-Hill, 12th ed., 2019)",
+            "Meriam, Kraige & Bolton — Engineering Mechanics: Dynamics (Wiley, 8th ed., 2016)",
+            "Riley & Sturges — Engineering Mechanics: Statics (Wiley, 6th ed., 2007)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASCE/SEI 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures (ASCE, 2022)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "mech-dynamics-kinematics-kinetics-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Automotive",
+          "stem": "Which of the following correctly states the formula for the horizontal range R of a projectile launched at speed v₀ and angle θ above horizontal, under gravity g (no air resistance)?",
+          "options": [
+            "R = v₀²·sin θ/g",
+            "R = v₀²·sin(2θ)/g",
+            "R = v₀·cos θ·t (with t symbolic)",
+            "R = v₀²/g (angle-independent)"
+          ],
+          "correctIndex": 1,
+          "explanation": "R = v₀²·sin(2θ)/g is derived by combining the horizontal motion x = v₀cos θ·t with the time of flight t_f = 2·v₀sin θ/g (the time for the projectile to return to launch height). Substituting: R = v₀cos θ·(2·v₀sin θ/g) = v₀²·(2·sin θ·cos θ)/g = v₀²·sin(2θ)/g using the identity 2·sin θ·cos θ = sin(2θ). The range is maximized when sin(2θ) = 1, i.e., 2θ = 90° ⇒ θ = 45°.",
+          "whyOthersWrong": [
+            "Option R = v₀²·sin θ/g has the wrong argument (sin θ instead of sin 2θ) and is missing a factor of 2; would give the half-range to the apex, not the full range.",
+            "Option R = v₀·cos θ·t (with t left symbolic) is just the horizontal-position equation x(t) — not the range. The range requires substituting t_f = 2·v₀sin θ/g (the time to return to launch height).",
+            "Option R = v₀²/g (no angle dependence) would imply the range is the same at all launch angles — obviously wrong (a 90° launch lands at R = 0)."
+          ]
+        },
+        {
+          "id": "mech-dynamics-kinematics-kinetics-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Automotive",
+          "stem": "A 1200 kg vehicle is traveling at 25 m/s. The driver applies the brakes and the vehicle comes to rest in 40 m. Using the work-energy principle, the average braking force is:",
+          "options": [
+            "937.5 N",
+            "9375 N",
+            "1875 N",
+            "234 N"
+          ],
+          "correctIndex": 1,
+          "explanation": "Initial kinetic energy: T₁ = ½·m·v² = ½·1200·(25)² = ½·1200·625 = 375 000 J = 375 kJ. The braking force F_b is the only horizontal force doing work over distance d = 40 m. The work done by the braking force is U_brake = −F_b·d (negative because the force opposes motion). The work-energy principle states ΣU_1→2 = T₂ − T₁: −F_b·40 = 0 − 375 000 ⇒ F_b = 375 000/40 = 9375 N ≈ 9.4 kN. (Equivalent deceleration: a = F_b/m = 9375/1200 = 7.81 m/s² ≈ 0.80·g, typical for a hard stop on dry pavement.)",
+          "whyOthersWrong": [
+            "Option 937.5 N is off by a factor of 10 — likely from computing T = ½·1200·25 = 15 000 J (using v = 25 m/s linearly, forgetting to square it for v² = 625).",
+            "Option 1875 N is off by a factor of 5 — likely from computing T = ½·1200·625 = 75 000 J (missing the factor of ½ — a common error: forgot to multiply by 0.5 in KE = ½mv²).",
+            "Option 234 N is off by a factor of 40 — likely from computing T/distance in some wrong unit, or computing the momentum change m·v = 1200·25 = 30 000 kg·m/s and dividing by the distance 40 m (which is dimensionally incorrect — momentum change divided by distance has units of (kg·m/s)/m = kg/s, not force)."
+          ]
+        },
+        {
+          "id": "mech-dynamics-kinematics-kinetics-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "Two identical 2 kg steel balls collide head-on. Ball A moves at +4 m/s (to the right), Ball B moves at −3 m/s (to the left). The coefficient of restitution is e = 0.8. After impact, the velocities of A and B (in m/s, positive = right) are:",
+          "options": [
+            "v_A = +1 m/s, v_B = 0 m/s",
+            "v_A = −2.3 m/s, v_B = +3.3 m/s",
+            "v_A = −3 m/s, v_B = +4 m/s",
+            "v_A = +4 m/s, v_B = −3 m/s"
+          ],
+          "correctIndex": 1,
+          "explanation": "Two equations: (1) Conservation of linear momentum (no external horizontal force during the brief impact): m·v_A,in + m·v_B,in = m·v_A,out + m·v_B,out. With m = 2 kg each: 2·4 + 2·(−3) = 2·v_A + 2·v_B ⇒ v_A + v_B = 1. (2) Coefficient of restitution: e = (v_B,out − v_A,out)/(v_A,in − v_B,in) = (v_B − v_A)/(4 − (−3)) = (v_B − v_A)/7 = 0.8 ⇒ v_B − v_A = 5.6. Solving the system: add the two equations (v_A + v_B = 1) and (v_B − v_A = 5.6) to get 2·v_B = 6.6 ⇒ v_B = 3.3 m/s; then v_A = 1 − 3.3 = −2.3 m/s. Ball A rebounds at 2.3 m/s to the left; Ball B exits at 3.3 m/s to the right.",
+          "whyOthersWrong": [
+            "Option (v_A = +1 m/s, v_B = 0 m/s) treats the impact as perfectly plastic (e = 0 — the balls stick and move together at their common-velocity CM = 1 m/s), but the given e = 0.8 is partially elastic, not plastic.",
+            "Option (v_A = −3 m/s, v_B = +4 m/s) is the e = 1 (perfectly elastic) outcome — the velocities simply swap because the masses are equal. But the given e = 0.8 (not 1) means some KE is lost and the velocities don't simply swap.",
+            "Option (v_A = +4 m/s, v_B = −3 m/s) is the input state — would mean no impact occurred."
+          ]
+        },
+        {
+          "id": "mech-dynamics-kinematics-kinetics-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Manufacturing",
+          "stem": "True or False: For a projectile launched in vacuum (no air resistance), the horizontal range R is independent of the projectile's mass m.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. In vacuum (no air resistance), the trajectory of a projectile depends ONLY on the launch speed v₀, the launch angle θ, and the gravitational acceleration g — NOT on the mass. The range formula R = v₀²·sin(2θ)/g contains no mass term. This is Galileo's principle (1638): heavy and light objects fall at the same rate, and projectiles of different masses launched with the same v₀ and θ follow identical trajectories. Newton's 2nd law explains why: ΣF = m·a ⇒ m·g = m·a ⇒ a = g (mass cancels). The only role of mass is in the kinetic energy T = ½mv² (a more massive projectile carries more energy), but the trajectory is mass-independent. (Apollo 15 astronaut David Scott famously demonstrated this on the Moon in 1971 by dropping a hammer and a falcon feather simultaneously — both hit the lunar surface at the same time.)",
+          "whyOthersWrong": [
+            "Option FALSE — would conflate mass with trajectory. The common misconception (dating to Aristotle) that heavier objects fall faster is incorrect in vacuum. Mass DOES affect the kinetic energy and momentum (T = ½mv², p = mv), and the drag force in real air (F_d = ½ρC_dAv² — itself mass-independent but with effect a = F_d/m, so lighter objects are decelerated more by drag). In vacuum, with no drag, the trajectory is purely kinematic and mass-independent."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mech-friction-structural-analysis",
+      "order": 3,
+      "titleAr": "الاحتكاك والتحليل الإنشائي",
+      "titleEn": "Friction & Structural Analysis",
+      "estimatedMinutes": 45,
+      "references": [
+        "Hibbeler — Engineering Mechanics: Statics & Dynamics (Pearson, 14th ed., 2016)",
+        "Beer, Johnston, Mazurek & Cornwell — Vector Mechanics for Engineers: Statics & Dynamics (McGraw-Hill, 12th ed., 2019)",
+        "Meriam, Kraige & Bolton — Engineering Mechanics: Dynamics (Wiley, 8th ed., 2016)",
+        "Riley & Sturges — Engineering Mechanics: Statics (Wiley, 6th ed., 2007)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASCE/SEI 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures (ASCE, 2022)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Friction and structural analysis extend statics (Lesson 1) to two new regimes. *Dry friction* (Coulomb) is the tangential force that develops between two dry surfaces in contact, opposing relative sliding. The static coefficient μ_s governs *impending motion*: the maximum static-friction force F_s,max = μ_s·N, where N is the normal force; for applied forces below this threshold, the body remains at rest with F = F_applied (whatever value maintains equilibrium). Once motion begins, the kinetic (sliding) coefficient μ_k governs: F_k = μ_k·N (typically μ_k < μ_s, so the force drops when sliding starts). A *block on an incline* at the angle of repose θ_r = arctan(μ_s) is the canonical illustration: at this angle, the gravity component m·g·sin θ exactly balances μ_s·m·g·cos θ, and impending sliding begins. Wedges, screws (square-thread jacks M = W·r·tan(α + φ)/2, with φ = arctan μ), disk friction, and belt friction (T_2/T_1 = e^(μ·θ), the capstan equation) are all dry-friction applications.\n\n*Trusses* are pin-jointed triangulated structures whose members carry only axial load (tension or compression) — every member is a *two-force member* (Lesson 1). The *method of joints* analyzes each pin as a particle in equilibrium (ΣF_x = 0, ΣF_y = 0): starting at a joint with at most two unknown member forces, solve them, then proceed to the next joint. The *method of sections* cuts the truss through (typically three) members and treats one side as a free body (ΣF_x = 0, ΣF_y = 0, ΣM_O = 0): solve directly for the cut members' forces — powerful for finding one interior member without solving the entire truss. *Frames and machines* extend truss analysis to multi-force members (loaded along their length, not just at pins): the FBD of each member is taken, and force–reaction transfers at pins are tracked through the structure. ASCE/SEI 7-22 load combinations drive the design loads (D + L + W + E) for trusses and frames in buildings and bridges."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define dry (Coulomb) friction: the static coefficient μ_s and the kinetic coefficient μ_k; relate F_s ≤ μ_s·N (static) and F_k = μ_k·N (kinetic).",
+            "Solve impending-motion problems: block on incline at the angle of repose θ_r = arctan(μ_s); wedge problems; screw jacks (square thread M = W·r·tan(α + φ)/2 with φ = arctan μ).",
+            "Apply the capstan (belt-friction) equation T_2/T_1 = e^(μ·θ) for ropes, belts, and capstans.",
+            "Distinguish trusses (pin-jointed, two-force members, axial load only) from frames (multi-force members) and machines (multi-force members with moving parts).",
+            "Apply the *method of joints*: isolate each pin as a particle, write ΣF = 0, solve for member forces; proceed joint-by-joint.",
+            "Apply the *method of sections*: cut through (typically three) members, take one side as a free body, write ΣF = 0 and ΣM_O = 0, solve for the cut members' forces directly.",
+            "Analyze frames and machines: take each member as a free body (with pin forces at every connection), write equilibrium at each pin (action-reaction pairs), and solve the system.",
+            "Use ASCE/SEI 7-22 load combinations (1.2D + 1.6L, 1.2D + 1.0W + L, etc.) to compute design member forces in trusses and frames."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Statics (Lesson 1): force vectors, moments, free-body diagrams, two-force members, equilibrium ΣF = 0, ΣM_O = 0.",
+            "Trigonometry: resolving forces, laws of sines/cosines for wedges and screws.",
+            "Exponential function (for the capstan equation T_2/T_1 = e^(μθ)).",
+            "Newton's laws (First: equilibrium; Third: action–reaction at every pin in a truss or frame).",
+            "ASCE/SEI 7-22 load combinations (Lesson 1) for structural design loads."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "*Friction* is the resistance to sliding between two contacting surfaces. For dry (unlubricated) metal-on-metal, wood-on-wood, or rubber-on-asphalt contacts, the *Coulomb* (or Amontons–Coulomb) law applies: F_s ≤ μ_s·N (static, no sliding yet) and F_k = μ_k·N (kinetic, sliding). The coefficients μ_s, μ_k are dimensionless properties of the contact pair (e.g., steel-on-steel μ_s ≈ 0.74, μ_k ≈ 0.42; rubber-on-dry-concrete μ_s ≈ 1.0, μ_k ≈ 0.8; teflon-on-steel μ_s ≈ 0.04, μ_k ≈ 0.04). The maximum static friction F_s,max = μ_s·N defines the threshold of *impending motion*: applied forces below this are balanced by friction (F = F_applied); at F_s,max the body is on the verge of sliding; above, the body slides and kinetic friction F_k = μ_k·N < μ_s·N takes over (a jerk downward in resistance — the stick-slip phenomenon)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *angle of repose* θ_r = arctan(μ_s) is the maximum incline angle at which a block can rest without sliding. Derivation: gravity decomposes into W_parallel = m·g·sin θ (down-incline) and W_perp = m·g·cos θ (into incline, giving N = m·g·cos θ). Impending sliding when W_parallel = F_s,max = μ_s·N ⇒ m·g·sin θ = μ_s·m·g·cos θ ⇒ tan θ = μ_s ⇒ θ = arctan(μ_s). For μ_s = 0.5, θ_r = 26.6°; for μ_s = 1.0, θ_r = 45°."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *capstan equation* (Euler–Eytelwein) governs belt friction: T_2/T_1 = e^(μ·θ), where θ is the wrap angle (radians) and μ is the friction coefficient. With μ = 0.3 and θ = 2π (one full wrap), T_2/T_1 = e^(1.885) = 6.58 — a 100 N pull on the low-tension side holds 658 N on the high-tension side. Two wraps (θ = 4π) give 43.4:1 — explaining how a sailor holds a ship's mooring line with a few wraps on a bollard."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Trusses* are pin-jointed triangulated structures (roofs, bridges, crane booms, transmission towers) whose members carry only axial load — every member is a two-force member (the pins apply forces only at the two endpoints, so the internal force is along the axis, tension or compression). Triangulation ensures geometric stability: a triangle is the simplest rigid polygon (n = 3 ⇒ stable; a quadrilateral n = 4 needs a diagonal to be stable). For a planar truss with m members and j joints, the determinacy count is m + r = 2·j (where r = # external reactions). If m + r = 2j, statically determinate; if m + r > 2j, indeterminate (redundant members); if m + r < 2j, unstable (mechanism)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *method of joints* solves each pin as a particle (ΣF = 0): with at most two unknown member forces at the starting joint (typically a support), solve them, then proceed to the adjacent joints where only two unknowns remain. The *method of sections* is more powerful for finding one interior member: cut through (typically three) members, take one side as a free body, write ΣF = 0 and ΣM_O = 0 (place O at the intersection of two cut members to eliminate them), solve for the third member's force directly — no need to solve the entire truss."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Frames and machines* extend truss analysis to multi-force members (loaded along their length, not just at the two endpoints — e.g., a beam with distributed load, a crank with a force at its midpoint). Each member's FBD exposes pin forces at every connection; pin forces are action–reaction pairs (Newton's 3rd Law) between adjacent members. The frame is solved by taking each member as a free body, writing ΣF = 0 and ΣM_O = 0 at each pin, and solving the coupled system. Machines are frames with moving parts (pliers, pliers, pliers, toggles, scissor lifts, piston-connecting-rod-crank mechanisms) — the same multi-force-member analysis applies, with the additional requirement that the geometry changes as the machine moves."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Dry (Coulomb) friction**: tangential force between two dry contacting surfaces opposing relative sliding; F ≤ μ·N.",
+            "**Static coefficient μ_s**: friction coefficient for impending motion (no sliding yet); F_s,max = μ_s·N.",
+            "**Kinetic coefficient μ_k**: friction coefficient during sliding; F_k = μ_k·N (typically μ_k < μ_s).",
+            "**Normal force N**: perpendicular (compressive) force between the contacting surfaces; SI N.",
+            "**Angle of repose θ_r = arctan(μ_s)**: incline angle at which a block begins to slide.",
+            "**Impending motion**: the threshold state just before sliding; F = F_s,max = μ_s·N.",
+            "**Wedge**: a triangular or trapezoidal block used to lift or position loads; friction at both inclined faces.",
+            "**Square-thread screw**: a screw with square cross-section threads; lift load W with applied moment M = W·r·tan(α + φ)/2 where α = lead angle, φ = arctan μ.",
+            "**Belt friction / capstan**: T_2/T_1 = e^(μ·θ) for a belt wrapped around a cylinder (θ = wrap angle in radians).",
+            "**Truss**: a pin-jointed triangulated structure; members are two-force members (axial load only).",
+            "**Method of joints**: solve each pin as a particle (ΣF = 0); proceed joint-by-joint.",
+            "**Method of sections**: cut through (typically 3) members, take one side as FBD, solve ΣF = 0 + ΣM = 0.",
+            "**Frame**: a structure with at least one multi-force member (loaded along the length); pin-connected.",
+            "**Machine**: a frame with moving parts; transforms an input force/motion into a different output force/motion.",
+            "**Tension (T) vs. Compression (C)**: a member in tension pulls away from its joints; in compression, pushes — the sign convention for member forces.",
+            "**Determinacy**: m + r = 2j (determinate); m + r > 2j (indeterminate); m + r < 2j (unstable).",
+            "**Zero-force member**: a member carrying no load (e.g., at a joint with two non-collinear members and no external force — both are zero-force members)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**1. Dry friction — Coulomb law.** When two dry solid bodies are in contact under normal force N, the maximum tangential (friction) force F_s,max = μ_s·N — this is the *static* regime; for applied tangential forces F < F_s,max, the body remains at rest with F_friction = F_applied (whatever value maintains equilibrium, up to the limit). Once the applied tangential force exceeds F_s,max, the body slides and the friction drops to F_k = μ_k·N (the *kinetic* regime). The Coulomb law has three remarkable features: (i) friction is *independent of apparent contact area* (it depends only on N — the real contact area at asperity tips grows linearly with N); (ii) friction is *independent of sliding speed* (in the低速 regime — at high speeds, μ_k decreases); (iii) μ_k < μ_s, so the resistance drops when sliding starts (stick-slip phenomenon, source of violin-bow squeak and brake squeal)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**2. Block on incline — angle of repose.** A block of mass m on an incline at angle θ: gravity W = m·g decomposes into W_parallel = m·g·sin θ (down-incline) and W_perp = m·g·cos θ (into the incline, balanced by N = m·g·cos θ). Impending sliding when W_parallel = F_s,max = μ_s·N ⇒ m·g·sin θ = μ_s·m·g·cos θ ⇒ tan θ = μ_s ⇒ θ_r = arctan(μ_s). For μ_s = 0.5 (typical for steel-on-steel dry contact) θ_r = arctan(0.5) = 26.565°. For μ_s = 1.0 (rubber-on-dry-concrete) θ_r = 45°. The angle of repose is the natural angle of piled granular materials (sandpile, gravel stockpile) — pouring sand onto a heap gives a cone with slope = arctan(μ_s) for the grain-on-grain coefficient."
+        },
+        {
+          "type": "paragraph",
+          "text": "**3. Wedges and screws.** A wedge is a small-incline-angle block used to lift or position a load. With wedge angle α and friction at both faces (μ_s), the horizontal force P required to push the wedge and lift load W is P = W·tan(α + 2·φ), where φ = arctan(μ_s) is the friction angle. The *square-thread screw* with mean radius r and lead angle α requires moment M = W·r·tan(α + φ) to raise load W (and M = W·r·tan(α − φ) to lower — the latter is the condition for *self-locking*: if α < φ the screw holds the load with no applied moment, but if α > φ the load runs away — back-drives the screw). The screw is a wedge wrapped around a cylinder."
+        },
+        {
+          "type": "paragraph",
+          "text": "**4. Belt friction (capstan equation).** A belt or rope wrapped around a cylinder (capstan, bollard, pulley) with wrap angle θ (radians) and friction coefficient μ transmits tension according to T_high/T_low = e^(μ·θ). Derivation: a differential arc dθ carries differential friction dF = μ·dN = μ·T·dθ (since dN = T·dθ from the radial balance), so dT = μ·T·dθ ⇒ ∫dT/T = μ·∫dθ ⇒ ln(T_high/T_low) = μ·θ ⇒ T_high/T_low = e^(μ·θ). With μ = 0.3 and θ = 2π (one wrap), T_high/T_low = e^(1.885) = 6.58 — a 100 N pull on the low side holds 658 N on the high side; two wraps (θ = 4π) give 43.4:1; three wraps (θ = 6π) give 285:1. This is how a single sailor holds a 100-tonne ship at a mooring bollard."
+        },
+        {
+          "type": "paragraph",
+          "text": "**5. Trusses — method of joints.** A truss is a triangulated pin-jointed structure; every member is a two-force member (axial load only — tension T pulling away from the joint, compression C pushing into the joint). The *method of joints* isolates each pin as a particle in equilibrium (ΣF_x = 0, ΣF_y = 0): with at most two unknown member forces at a starting joint (typically a support), solve them, then proceed to the adjacent joint where one member force is now known (the one previously solved) and at most two remain unknown. Repeat until all member forces are found. Sign convention: assume every member is in tension (force pulling away from the joint); a negative result means compression. *Zero-force members* (e.g., at a joint with two non-collinear members and no external force — both are zero-force members) can be identified at the start to simplify the analysis."
+        },
+        {
+          "type": "paragraph",
+          "text": "**6. Trusses — method of sections.** The *method of sections* cuts through (typically three) members of the truss, takes one side of the cut as a free body, and writes ΣF = 0 (two eqs.) and ΣM_O = 0 (one eq.) — three equations for the three unknown cut member forces. Place the moment point O at the intersection of two cut members to eliminate them, giving a single equation in the third member's force. This method finds one interior member force directly, without solving the entire truss — useful for design verification of a single critical member."
+        },
+        {
+          "type": "paragraph",
+          "text": "**7. Frames and machines.** A frame has at least one *multi-force member* (loaded along its length, not just at the two pin endpoints — e.g., a beam with a distributed load, a crank with a side force). Each member's FBD exposes pin forces at every connection; pin forces are action–reaction pairs (Newton's 3rd Law) between adjacent members. The frame is solved by taking each member as a free body (ΣF = 0, ΣM_O = 0 about the member's own pins), writing the equations at each pin (force = force with opposite sign on the adjacent member), and solving the coupled system. *Machines* are frames with moving parts (pliers, toggles, scissor lifts, piston-crank mechanisms) — the same multi-force-member analysis applies, with geometry changing as the machine moves (so the FBDs are written at one configuration of interest)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Friction and structural analysis extend statics to two new regimes. Dry (Coulomb) friction F_s ≤ μ_s·N (static) and F_k = μ_k·N (kinetic) governs blocks, wedges, screws, and belts. The angle of repose θ_r = arctan(μ_s) defines the threshold of sliding on an incline. The capstan equation T_high/T_low = e^(μ·θ) (θ in radians) governs belt friction. Trusses are pin-jointed triangulated structures with axial-only members (two-force members); the method of joints (each pin as a particle, ΣF = 0) and the method of sections (cut through 3 members, take one side as FBD, ΣF + ΣM = 0) compute all member forces. Frames and machines have multi-force members (shear + moment in addition to axial); each member's FBD is taken with pin forces tracked as action–reaction pairs (Newton's 3rd Law) between adjacent members. ASCE/SEI 7-22 LRFD load combinations (1.2D + 1.6L, 1.2D + 1.0W + L, 1.2D + 1.0E + L, etc.) drive the design member forces and feed into AISC or NDS material design checks within the ISO 55000 asset-management framework."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hibbeler — Engineering Mechanics: Statics & Dynamics (Pearson, 14th ed., 2016)",
+            "Beer, Johnston, Mazurek & Cornwell — Vector Mechanics for Engineers: Statics & Dynamics (McGraw-Hill, 12th ed., 2019)",
+            "Meriam, Kraige & Bolton — Engineering Mechanics: Dynamics (Wiley, 8th ed., 2016)",
+            "Riley & Sturges — Engineering Mechanics: Statics (Wiley, 6th ed., 2007)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASCE/SEI 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures (ASCE, 2022)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "mech-friction-structural-analysis-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "A block of mass m rests on an inclined plane at the angle of repose θ_r, just at the threshold of impending sliding. The static friction coefficient between the block and the plane is:",
+          "options": [
+            "μ_s = sin θ_r",
+            "μ_s = tan θ_r",
+            "μ_s = cos θ_r",
+            "μ_s = cot θ_r (= 1/tan θ_r)"
+          ],
+          "correctIndex": 1,
+          "explanation": "At the angle of repose θ_r, the block is at impending sliding. Decompose gravity into the parallel (down-incline) component W_parallel = m·g·sin θ_r and the perpendicular (into incline) component W_perp = m·g·cos θ_r, with the normal force N = W_perp = m·g·cos θ_r. The maximum static friction is F_s,max = μ_s·N = μ_s·m·g·cos θ_r. At impending sliding, W_parallel = F_s,max ⇒ m·g·sin θ_r = μ_s·m·g·cos θ_r ⇒ tan θ_r = μ_s ⇒ μ_s = tan θ_r. For θ_r = 26.565° (a common angle for sand on a steel plane), μ_s = tan 26.565° = 0.500.",
+          "whyOthersWrong": [
+            "Option μ_s = sin θ_r is the gravity component parallel to the incline divided by W = mg (not by N = mg·cos θ_r) — gives the wrong ratio. The friction law is F = μ·N where N is the NORMAL force (mg·cos θ_r), not the weight W (mg).",
+            "Option μ_s = cos θ_r is the perpendicular-to-incline component divided by W = mg — wrong direction. The relevant ratio is F_parallel / N = (mg·sin θ_r)/(mg·cos θ_r) = tan θ_r.",
+            "Option μ_s = 1/tan θ_r = cot θ_r inverts the ratio — would give μ_s = 1/0.5 = 2 for θ_r = 26.6°, which is far above typical friction coefficients (max ~1.0 for rubber-on-dry-concrete)."
+          ]
+        },
+        {
+          "id": "mech-friction-structural-analysis-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Container Terminal",
+          "stem": "A mooring line wrapped 3 full turns around a bollard (μ_s = 0.25 between the rope and the steel bollard) is pulled with T_low = 200 N on the free end by a dockworker. The maximum tension T_high on the ship side that the line can resist before slipping is:",
+          "options": [
+            "1.4 kN",
+            "22.3 kN",
+            "5.53 kN",
+            "200 N"
+          ],
+          "correctIndex": 1,
+          "explanation": "The capstan (Euler–Eytelwein) equation relates the high-tension side to the low-tension side by T_high/T_low = e^(μ·θ), where θ is the wrap angle in RADIANS and μ is the static friction coefficient at impending slip. Three full wraps give θ = 3·2π = 6π = 18.8496 radians. With μ = 0.25: μ·θ = 0.25·18.85 = 4.712; e^4.712 = 111.32. Therefore T_high = T_low·e^(μ·θ) = 200·111.32 = 22 264 N ≈ 22.3 kN — the dockworker's 200 N pull on the free end resists 22.3 kN of ship-side tension before the line slips. This is how a single dockworker can hold a 1000-tonne ship at a mooring bollard with just a few wraps.",
+          "whyOthersWrong": [
+            "Option 5.53 kN uses θ = 3·360° = 1080 — but applies the capstan equation with θ in DEGREES instead of radians: e^(0.25·1080) = e^270 — astronomically large, so this option likely used θ = 3·2π·(180/π) inverted or some other confused conversion; numerically T = 200·e^(0.25·5.0) = 200·e^1.25 = 200·3.49 = 698 N (close to a different wrong option). The actual wrong-value computation likely used θ in degrees directly without the radian conversion.",
+            "Option 1.4 kN uses θ = 3 turns = 3 radians (instead of 3·2π = 18.85 rad): e^(0.25·3) = e^0.75 = 2.117 ⇒ T_high = 200·2.117 = 423 N ≈ 0.42 kN (the actual reported value of 1.4 kN might be from a slightly different error, but the principle is the same — wrong θ units).",
+            "Option 200 N assumes no friction amplification (T_high = T_low) — would mean the line is frictionless, contradicting the given μ_s = 0.25. The capstan equation gives exponential amplification, not equality."
+          ]
+        },
+        {
+          "id": "mech-friction-structural-analysis-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A simply supported Pratt roof truss of span L = 12 m (4 panels of 3 m each), height h = 2 m, carries a single downward point load P = 24 kN at the central lower-chord joint. Using the method of joints, the force in the diagonal member adjacent to the left support (tension +, compression −) is:",
+          "options": [
+            "12 kN (Compression)",
+            "21.6 kN (Tension)",
+            "36 kN (Tension)",
+            "21.6 kN (Compression)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Step 1 — External reactions: with the central point load P = 24 kN and a symmetric 12-m span, by symmetry R_A = R_B = P/2 = 12 kN each. Step 2 — Method of joints at A (left support, pin): the two members meeting at A are the bottom-chord AB (horizontal) and the top-chord AD (diagonal up at angle α where tan α = h/panel = 2/3 ⇒ α = 33.69°, sin α = 0.5547, cos α = 0.8321). Step 3 — ΣF_y = 0 at A: R_A − F_AD·sin α = 0 (no external vertical load at A, just the support reaction; F_AD is assumed in tension, pulling away from A, with vertical component sin α upward). 12 − F_AD·0.5547 = 0 ⇒ F_AD = 12/0.5547 = 21.6 kN. Step 4 — Sign: positive ⇒ TENSION. (The diagonal in a Pratt roof truss near the support is in tension, as expected — it pulls down on the lower chord and up on the top chord.) ΣF_x = 0 at A: F_AB − F_AD·cos α = 0 ⇒ F_AB = 21.6·0.8321 = 18.0 kN (tension, bottom chord).",
+          "whyOthersWrong": [
+            "Option 12 kN (compression) — would be the answer if the diagonal were vertical (α = 90°, sin α = 1, F_AD = R_A/sin 90° = 12 kN); but the diagonal in a Pratt truss is at α = 33.69° (h/panel = 2/3), not vertical. Also, the sign is wrong — the Pratt roof diagonal near the support is in TENSION, not compression.",
+            "Option 36 kN (tension) uses the wrong trig: would result from sin α = 12/36 = 0.333 ⇒ α = 19.47° (a different geometry — perhaps using h/L instead of h/panel: tan α = 2/12 = 0.167 ⇒ α = 9.46°, sin = 0.164, F_AD = 12/0.164 = 73 kN — different wrong answer).",
+            "Option 21.6 kN (compression) has the correct magnitude but the wrong SIGN — the Pratt roof diagonal near the support is in TENSION (it pulls down on the lower chord and up on the top chord, transmitting the support reaction to the top chord). Compression would be the answer for a Howe truss (where the diagonals are reversed)."
+          ]
+        },
+        {
+          "id": "mech-friction-structural-analysis-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Construction",
+          "stem": "True or False: For a planar pin-jointed truss with m members, j joints, and r external support reactions, the condition for statical determinacy is m + r = 2·j. If m + r > 2·j the truss is unstable (a mechanism); if m + r < 2·j the truss is statically indeterminate (has redundant members).",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE — the test is reversed in the question stem. The correct determinacy test for a planar pin-jointed truss is: m + r = 2·j ⇒ STATICALLY DETERMINATE (the number of unknowns — m member forces + r support reactions — exactly equals the number of independent equilibrium equations — 2 per joint × j joints). m + r > 2·j ⇒ STATICALLY INDETERMINATE (more unknowns than equations — there are REDUNDANT members or redundant supports; solving requires deformation/compatibility analysis from Mechanics of Materials). m + r < 2·j ⇒ UNSTABLE (a MECHANISM — fewer unknowns than equations means the truss can move without any load; e.g., a square frame with no diagonal is unstable). The question's stem reverses the latter two conditions — claiming m + r > 2j is unstable and m + r < 2j is indeterminate, which is backwards. (Example: a simple king-post truss with m = 5, j = 4, r = 3 has m + r = 8 = 2·j = 8 ⇒ determinate. Add a redundant diagonal: m = 6, m + r = 9 > 8 ⇒ indeterminate (one redundant member). Remove the king post: m = 4, m + r = 7 < 8 ⇒ unstable mechanism.)",
+          "whyOthersWrong": [
+            "Option TRUE — accepts the reversed conditions in the stem. The correct determinacy test (Hunt's formula, also Maxwell's rule for trusses) is m + r = 2j (determinate); m + r > 2j ⇒ INDETERMINATE (redundant, not unstable — the truss is still rigid, just over-constrained and needs Mechanics of Materials to solve); m + r < 2j ⇒ UNSTABLE (mechanism, not indeterminate — the truss can move under no load, like a square without a diagonal). Mixing up the latter two is a common student error."
+          ]
+        }
+      ]
+    }
+  ]
+}

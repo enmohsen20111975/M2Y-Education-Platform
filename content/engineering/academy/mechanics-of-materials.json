@@ -1,0 +1,815 @@
+{
+  "course": {
+    "slug": "mechanics-of-materials",
+    "titleAr": "مقاومة المواد",
+    "titleEn": "Mechanics of Materials",
+    "descriptionAr": "الإجهاد والانفعال وعلاقتهما، الالتواء والانحناء للبوار، والأحمال المركبة والانبعاج (Buckling).",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "mechanical",
+    "estimatedMinutes": 105,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Hibbeler — Mechanics of Materials (Pearson, 10th ed., 2023)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Hibbeler, R. C. (2023). Mechanics of Materials (10th ed.). Hoboken, NJ: Pearson Education. ISBN 978-0-13-762463-6. Chapters 1 (Stress — σ = F/A, allowable-stress design), 2 (Strain — ε = ΔL/L, Hooke's law σ = Eε, Poisson's ratio ν, Saint-Venant's principle), 3 (Mechanical Properties of Materials — tension test, stress-strain diagram, proportional limit, yield strength σ_y, ultimate strength σ_u, modulus of resilience, modulus of toughness, strain hardening, necking, true stress & strain), 4 (Axial Load — Saint-Venant, superposition, statically indeterminate bars, thermal stress σ_T = E·α·ΔT, stress concentrations K), 5 (Torsion — τ = Tc/J for circular shafts, angle of twist φ = ∫TL/(GJ) dx, statically indeterminate torque shafts), 6 (Bending — σ = My/I flexure formula, neutral axis, centroid & moment of inertia, beam cross-section classification), 7 (Transverse Shear — τ = VQ/(It), shear flow q = VQ/I in built-up sections), 8 (Combined Loadings — Mohr's circle, principal stresses σ_1, σ_2, σ_3), 11 (Column Buckling — Euler P_cr = π²EI/(KL)², secant formula, inelastic buckling, AISC column design). The canonical undergraduate mechanics-of-materials textbook used by ABET-accredited ME/CE programs."
+      },
+      {
+        "title": "Beer, Johnston, DeWolf & Mazurek — Mechanics of Materials (McGraw-Hill, 8th ed., 2020)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Beer, F. P., Johnston, E. R., DeWolf, J. T., & Mazurek, D. F. (2020). Mechanics of Materials (8th ed.). New York, NY: McGraw-Hill Education. ISBN 978-1-260-40900-6. Chapters 1 (Introduction — Stress & Strain, σ = P/A, shearing stress τ = P/A in single/double shear), 2 (Stress & Strain — Axial Loading — Saint-Venant, σ_avg = P/A, ε = δ/L, σ = Eε, ν, thermal strain ε_T = α·ΔT), 3 (Torsion — τ = Tc/J in circular shafts, angle of twist φ = ∫TL/(GJ) dx, transmission-shaft power-torque relation T = P/ω), 4 (Pure Bending — σ = My/I flexure formula, transformed section for composite beams, plastic bending), 5 (Analysis & Design of Beams for Bending — ΣM, shear & moment diagrams, σ_max = M_max·c/I), 6 (Shearing Stresses in Beams & Thin-Walled Members — τ = VQ/(It), shear flow), 7 (Transformations of Stress & Strain — Mohr's circle, principal stresses, Mohr's circle for strain), 9 (Deflection of Beams — integration of EI d²y/dx² = M(x), moment-area method), 10 (Columns — Euler P_cr = π²EI/(KL)², effective length K, AISC column equations). Reference for the rigorous Mohr's-circle treatment in Lesson 3."
+      },
+      {
+        "title": "Gere & Goodno — Mechanics of Materials (Cengage, 9th ed., 2018)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Gere, J. M., & Goodno, B. J. (2018). Mechanics of Materials (9th ed.). Boston, MA: Cengage Learning. ISBN 978-1-337-09335-4. Chapters 1 (Tension, Compression, and Shear — σ = P/A, bearing stress, stress elements), 2 (Stress & Strain — Hooke's law σ = Eε, ν, superposition, statically indeterminate structures), 3 (Torsion — τ = Tc/J, transmission shafts, non-circular torsion, thin-walled tubes), 4 (Shear Forces & Bending Moments — beam loadings, shear & moment diagrams), 5 (Stresses in Beams — σ = My/I flexure formula, σ = VQ/(It) shear, built-up beams), 6 (Stresses & Strains — plane stress, Mohr's circle, σ_1, σ_2, σ_3, Hooke's law for plane stress, tri-axial stress), 7 (Analysis of Stress & Strain — plane strain, strain rosettes), 9 (Deflection of Beams — moment-area, conjugate-beam), 11 (Columns — Euler buckling P_cr = π²EI/(KL)², secant formula, inelastic buckling). Practitioner bridge between classroom theory and design-office practice; reference for Lessons 1 and 3."
+      },
+      {
+        "title": "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.astm.org/e0008_e0008m-22.html",
+        "citation": "ASTM International. (2022). ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials. West Conshohocken, PA: ASTM. The canonical standardized tension-test specification for metals. Defines the standard geometry of round (0.5-in dia) and rectangular (sheet, 0.5-in wide × 2-in gauge) specimens, the 0.005/in/min to 0.5/in/min strain-rate range, the 0.2%-offset yield strength σ_y, the upper/lower yield plateau, the ultimate tensile strength σ_u, and the elongation & reduction-of-area ductility measures. Cited in Lesson 1 to anchor the mechanical-properties content (Young's modulus E, yield strength σ_y, ultimate σ_u, ductility, strain hardening, necking) to the standardized test from which they are measured."
+      },
+      {
+        "title": "AISC 360-22 — Specification for Structural Steel Buildings (American Institute of Steel Construction, 2022)",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "BODY_OF_KNOWLEDGE",
+        "url": "https://www.aisc.org/",
+        "citation": "American Institute of Steel Construction (AISC). (2022). AISC 360-22 — Specification for Structural Steel Buildings. Chicago, IL: AISC. The governing standard for structural-steel building design in the United States, referenced by IBC (International Building Code). Chapters A (General Provisions), B (Design Requirements), C (Analysis), D (Design of Members for Tension — yielding on gross section φ_t·F_y·A_g and rupture on net section φ_t·F_u·A_n), E (Design of Members for Compression — column buckling, AISC E3 Euler limit F_cr = π²E/(λ̄²), inelastic buckling, KL/r slenderness), F (Design of Members for Bending — flexural yielding, lateral-torsional buckling), G (Design of Members for Shear — τ = V/(d·t_w) and tension-field action), H (Combined Forces), J (Connections — bolts & welds). Cited in Lessons 1 and 3 to anchor the σ_allowable = F_y/Ω (ASD) and φ·F_y (LRFD) design formulas and the column-buckling equations to the official AISC body of knowledge."
+      },
+      {
+        "title": "ISO 6892-1:2019 — Metallic Materials — Tensile Testing — Part 1: Method of Test at Room Temperature",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/75573.html",
+        "citation": "International Organization for Standardization. (2019). ISO 6892-1:2019 — Metallic materials — Tensile testing — Part 1: Method of test at room temperature. Geneva: ISO. The international counterpart to ASTM E8/E8M, governing tensile testing of metals outside the US (EU, China, Japan, Australia, Middle East). Defines the standard specimen geometries (proportional & non-proportional), the two control modes — Method A (closed-loop strain-rate control, 0.00007/s ≤ ε̇_Le ≤ 0.00083/s on the parallel length) and Method B (crosshead-separation control) — and the upper/lower yield strength R_eH/R_eL, the 0.2% proof strength R_p0.2, the tensile strength R_m, percentage elongation after fracture A%, and reduction of area Z%. Cited in Lesson 1 to provide the international tensile-testing reference that mirrors ASTM E8/E8M-22 for non-US engineering practice."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "mom-stress-strain",
+      "order": 1,
+      "titleAr": "الإجهاد والانفعال",
+      "titleEn": "Stress & Strain",
+      "estimatedMinutes": 35,
+      "references": [
+        "Hibbeler — Mechanics of Materials (Pearson, 10th ed., 2023)",
+        "Beer, Johnston, DeWolf & Mazurek — Mechanics of Materials (McGraw-Hill, 8th ed., 2020)",
+        "Gere & Goodno — Mechanics of Materials (Cengage, 9th ed., 2018)",
+        "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+        "AISC 360-22 — Specification for Structural Steel Buildings (American Institute of Steel Construction, 2022)",
+        "ISO 6892-1:2019 — Metallic Materials — Tensile Testing — Part 1: Method of Test at Room Temperature"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Mechanics of materials begins where statics ends: statics gives the internal resultant forces (axial N, shear V, torque T, bending moment M); mechanics of materials tells us how those resultants distribute as *stress* (force per unit area) over the cross-section, and how that stress produces *strain* (deformation per unit length). The four foundational constitutive laws are: (1) the *normal-stress* definition σ = F/A for an axial load; (2) the *normal-strain* definition ε = ΔL/L; (3) *Hooke's law* σ = Eε (linear-elastic regime, E = Young's modulus); and (4) *Poisson's ratio* ν = −ε_lateral/ε_axial (the lateral contraction that accompanies axial extension). The tension test (ASTM E8, ISO 6892-1) provides the stress-strain curve from which E, yield strength σ_y, ultimate strength σ_u, ductility, and toughness are extracted. This lesson builds the stress-strain toolkit that Lesson 2 (torsion & bending) and Lesson 3 (combined loading & buckling) extend to non-uniform stress distributions."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define normal stress σ = F/A and shear stress τ = V/A; identify units (Pa, MPa, ksi, psi).",
+            "Define normal strain ε = ΔL/L and shear strain γ = Δθ; identify units (dimensionless, mm/mm, μstrain).",
+            "State Hooke's law σ = Eε in one dimension; identify the linear-elastic regime and Young's modulus E.",
+            "State Poisson's ratio ν = −ε_lat/ε_axial; give typical values for metals (ν ≈ 0.30) and incompressible rubber (ν ≈ 0.50).",
+            "Read a stress-strain curve from the ASTM E8 tension test: proportional limit, yield strength σ_y (0.2% offset), ultimate strength σ_u, necking, fracture, modulus of resilience U_r = σ_y²/(2E), modulus of toughness U_t.",
+            "Distinguish engineering stress (force ÷ original area) from true stress (force ÷ instantaneous area); explain strain hardening.",
+            "Compute the thermal strain ε_T = α·ΔT and the thermal stress σ_T = E·α·ΔT for a constrained bar; superpose with mechanical stress."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Statics (engineering mechanics): equilibrium ΣF = 0, ΣM = 0; internal resultants N, V, M, T by section method.",
+            "Calculus: ordinary derivatives, integration for non-uniform distributions.",
+            "Vector mechanics: traction vector, stress at a point on a surface.",
+            "Basic material science: crystalline lattice, dislocation motion, elastic vs plastic deformation."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "When a structural member carries a load, the *internal forces* (axial N, shear V, bending M, torque T) develop stress distributions over the cross-section. Mechanics of materials answers two questions: (i) what is the stress at every point on the cross-section (and thus where does failure initiate); (ii) what is the resulting deformation (strain, displacement, rotation, twist)?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The simplest stress state is *uniaxial*: a bar of cross-section A pulled by axial load F develops a uniform normal stress σ = F/A (positive in tension by the engineering sign convention). The corresponding *normal strain* is ε = ΔL/L (the fractional change in length over the original gauge length). Robert Hooke (1678) observed that, for many materials at moderate load, stress and strain are linearly proportional: σ = Eε, where E is the *modulus of elasticity* or *Young's modulus* (Thomas Young, 1807). Typical E: steel 200 GPa, aluminum 70 GPa, copper 110 GPa, titanium 110 GPa, glass 70 GPa, concrete 25 GPa (compression), wood 12 GPa (parallel to grain)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Siméon Denis Poisson (1827) noticed that an axial extension ε_axial is accompanied by a lateral contraction ε_lateral. The ratio ν = −ε_lateral/ε_axial is *Poisson's ratio*, typically 0.30 for metals (steel, aluminum, copper), 0.27 for cast iron, 0.33 for titanium, 0.49 for near-incompressible rubber, 0.0–0.2 for porous/cellular materials (cork, foam). For an isotropic linear-elastic material the three elastic constants (E, ν, G — Young's, Poisson's, shear modulus) are related by G = E/[2(1 + ν)]."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *tension test* (ASTM E8/E8M, ISO 6892-1) produces the engineering stress-strain curve: σ on the y-axis (force / original area), ε on the x-axis (ΔL / L₀). The slope of the initial linear region is E. The proportional limit σ_pl marks the end of linearity; the yield strength σ_y (often the 0.2%-offset method) marks the onset of plastic deformation; the ultimate tensile strength σ_u is the peak stress; thereafter necking begins (local cross-section reduction) and the engineering stress falls until fracture at ε_f (the ductility). The *modulus of resilience* U_r = σ_y²/(2E) is the elastic strain-energy density recoverable on unloading; the *modulus of toughness* U_t is the total area under the curve (elastic + plastic energy to fracture)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Stress σ, τ**: force per unit area; normal (σ, perpendicular to surface) or shear (τ, parallel). Units: Pa, kPa, MPa, GPa (SI) or psi, ksi (US).",
+            "**Strain ε, γ**: deformation per unit length; normal (ε = ΔL/L) or shear (γ = Δθ). Dimensionless (or mm/mm, μstrain, %).",
+            "**Young's modulus E**: modulus of elasticity in tension/compression; slope of the linear part of σ–ε. Units: GPa.",
+            "**Shear modulus G**: modulus of elasticity in shear; G = E/[2(1+ν)] for isotropic.",
+            "**Poisson's ratio ν**: −ε_lateral/ε_axial; typically 0.30 for metals, 0.49 for rubber.",
+            "**Hooke's law σ = Eε**: linear-elastic constitutive relation.",
+            "**Proportional limit σ_pl**: stress at which σ–ε first deviates from linearity.",
+            "**Yield strength σ_y**: stress at the onset of plastic (permanent) deformation; 0.2%-offset method.",
+            "**Ultimate tensile strength σ_u**: peak engineering stress in a tension test.",
+            "**Fracture strain ε_f**: strain at fracture; ductility measure (e.g., 20% elongation).",
+            "**Engineering stress σ_eng = F/A_0** (original area); **true stress σ_true = F/A_inst** (instantaneous area).",
+            "**Modulus of resilience U_r = σ_y²/(2E)**: elastic strain-energy density.",
+            "**Modulus of toughness U_t**: total area under σ–ε curve to fracture.",
+            "**Thermal strain ε_T = α·ΔT**: strain caused by free thermal expansion; α = CTE (per °C).",
+            "**Thermal stress σ_T = E·α·ΔT**: stress when free thermal expansion is constrained.",
+            "**Saint-Venant's principle**: stress is uniform (away from the load) at distances > 2–3× the largest cross-section dimension.",
+            "**Stress concentration factor K_t**: σ_max = K_t·σ_nominal at geometric discontinuities (holes, notches, fillets)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Uniaxial stress & strain.** For a uniform bar of cross-section A and original length L, pulled in tension by force F:\n  σ = F/A      [Pa or MPa]\n  ε = ΔL/L     [dimensionless]\nFor steel (E = 200 GPa), a strain of 0.001 (0.1%) corresponds to σ = 200 GPa × 0.001 = 200 MPa — well below the typical yield σ_y = 250 MPa."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Hooke's law in 1D:**\n  σ = E·ε\nor equivalently the deformation:\n  ΔL = (F·L)/(A·E)\nThis is the *elastic spring constant* form: stiffness k = A·E/L, so F = k·ΔL."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Poisson effect.** Under axial tension ε_axial, the bar contracts laterally by ε_lat = −ν·ε_axial. For a circular bar of diameter d and length L, an axial extension ε produces a diameter change Δd/d = −ν·ε. Volume change: ΔV/V = ε·(1 − 2ν); for ν = 0.5 the material is *incompressible* (constant volume — rubber, soft tissue). For metals ν ≈ 0.30 → small volume expansion under tension."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Isotropic elastic constants.** For an isotropic, linear-elastic material only two of {E, ν, G, K (bulk modulus)} are independent. The shear modulus:\n  G = E/[2(1 + ν)]\nThe bulk modulus:\n  K = E/[3(1 − 2ν)]\nFor steel (E = 200 GPa, ν = 0.30): G = 200/[2·1.30] = 76.9 GPa; K = 200/[3·0.40] = 166.7 GPa."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Tension-test stress-strain curve (ASTM E8).** The four characteristic regions:\n1. Linear-elastic (Hookean): slope = E; recoverable on unloading.\n2. Yield: σ reaches σ_y; plastic (permanent) deformation begins. For low-carbon steel, an upper yield point followed by a lower yield plateau (Lüders bands).\n3. Strain hardening: σ rises above σ_y to σ_u (the tensile strength). Material becomes stronger through dislocation pile-up.\n4. Necking & fracture: cross-section locally reduces (neck), engineering stress falls, fracture at ε_f."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Engineering vs true stress.** Engineering σ_eng = F/A_0 (original area); true σ_true = F/A_inst (instantaneous). Beyond necking, σ_true > σ_eng because A_inst < A_0. The true-strain ε_true = ln(L/L_0) = ln(1 + ε_eng); the true-stress–true-strain curve rises monotonically to fracture (no necking drop)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Resilience & toughness.** U_r = σ_y²/(2E) — recoverable elastic energy per unit volume. U_t = ∫₀^ε_f σ·dε — total energy to fracture (a ductility-plus-strength measure). High-strength low-ductility materials (e.g., 300-M steel σ_y = 1500 MPa, ε_f = 0.07) and low-strength high-ductility materials (e.g., mild steel σ_y = 250 MPa, ε_f = 0.30) can have similar U_t but very different applications."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Thermal strain & stress.** Unconstrained thermal expansion produces ε_T = α·ΔT (no stress). A fully constrained bar develops σ_T = E·α·ΔT (compressive if heated, tensile if cooled). For steel (α = 12×10⁻⁶ /°C, E = 200 GPa): a 100 °C temperature drop with constrained ends produces σ_T = 200 GPa × 12e-6 × 100 = 240 MPa — close to yield. This is why pipelines and railroad tracks have expansion joints."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Saint-Venant's principle.** Away from a concentrated load or geometric discontinuity (≥ 2–3× the cross-section dimension), the *detailed* distribution of the load (or the geometry) ceases to matter — only the resultant (N, V, M, T) does. This licenses the σ = F/A formula for a uniformly-loaded bar even when the load is applied through a pin, a clevis, or a cleat — the σ = F/A is valid in the bulk, away from the load-application region."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Stress concentrations.** A hole, a fillet, a notch, or a keyseat raises the local peak stress to σ_max = K_t·σ_nominal, where K_t is the *stress-concentration factor* (Peterson 1974, Pilkey & Pilkey 2008). For a circular hole in a wide plate K_t = 3; for a 4-mm radius fillet on a 50-mm shaft step K_t ≈ 1.8. Below the yield strength the local plasticity redistributes the stress; under fatigue loading the K_t controls the S-N life directly."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mechanics of materials begins with the four foundational constitutive laws: σ = F/A (normal stress), ε = ΔL/L (normal strain), σ = Eε (Hooke's law, E = Young's modulus), and ν = −ε_lat/ε_axial (Poisson's ratio). The tension test (ASTM E8/E8M-22, ISO 6892-1:2019) provides the stress-strain curve from which E, σ_y (0.2%-offset), σ_u, ε_f, U_r, and U_t are extracted. Saint-Venant's principle licenses the simple σ = F/A in the bulk (away from load-application regions and discontinuities); K_t × σ_nominal corrects for holes, fillets, notches. Thermal strain ε_T = α·ΔT (free) or thermal stress σ_T = E·α·ΔT (constrained) handles temperature change. Lesson 2 extends to non-uniform stress distributions (torsion, bending); Lesson 3 covers combined stress states (Mohr's circle) and stability (Euler buckling)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hibbeler — Mechanics of Materials (Pearson, 10th ed., 2023)",
+            "Beer, Johnston, DeWolf & Mazurek — Mechanics of Materials (McGraw-Hill, 8th ed., 2020)",
+            "Gere & Goodno — Mechanics of Materials (Cengage, 9th ed., 2018)",
+            "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+            "AISC 360-22 — Specification for Structural Steel Buildings (American Institute of Steel Construction, 2022)",
+            "ISO 6892-1:2019 — Metallic Materials — Tensile Testing — Part 1: Method of Test at Room Temperature"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "mom-stress-strain-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "Which statement correctly expresses Hooke's law for a uniaxial linear-elastic material?",
+          "options": [
+            "σ = E·ε",
+            "σ = E²·ε",
+            "ε = E·σ",
+            "σ = E/ε"
+          ],
+          "correctIndex": 0,
+          "explanation": "Hooke's law (Robert Hooke, 1678; Thomas Young's modulus formalization, 1807) states that, for a linear-elastic material in the regime below the proportional limit, stress is proportional to strain: σ = Eε, where E is Young's modulus (the slope of the σ–ε curve's initial linear region). Equivalently the deformation is ΔL = (F·L)/(A·E). The law holds only while σ < σ_y (the yield strength); above yield the material deforms plastically and Hooke's law no longer applies.",
+          "whyOthersWrong": [
+            "Option σ = E²·ε has the wrong power on E — dimensionally incorrect (E has units of stress, σ has units of stress, so the proportionality must be first-order).",
+            "Option ε = E·σ reverses the dependent/independent roles — strain is proportional to stress divided by E, not multiplied.",
+            "Option σ = E/ε has E divided by strain — dimensionally wrong and physically nonsensical (σ should increase with ε, not inversely)."
+          ]
+        },
+        {
+          "id": "mom-stress-strain-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A solid round steel bar of cross-sectional area A = 200 mm² carries an axial tensile load F = 10 kN. The normal stress in the bar is:",
+          "options": [
+            "50 MPa",
+            "5 MPa",
+            "500 MPa",
+            "2 MPa"
+          ],
+          "correctIndex": 0,
+          "explanation": "Apply σ = F/A directly: F = 10 kN = 10,000 N; A = 200 mm². σ = 10,000/200 = 50 N/mm² = 50 MPa (since 1 N/mm² = 1 MPa in SI). For structural steel with σ_y = 250 MPa, the factor of safety on yielding is FS = σ_y/σ = 250/50 = 5.0 — comfortable. The corresponding strain is ε = σ/E = 50 MPa / 200 GPa = 50/200,000 = 2.5×10⁻⁴ = 0.025%.",
+          "whyOthersWrong": [
+            "Option 5 MPa uses 10,000 N ÷ 2000 mm² — a 10× area error (perhaps converting mm² to m² incorrectly: 200 mm² = 200×10⁻⁶ m², so 10,000/(200×10⁻⁶) = 5×10⁷ Pa = 50 MPa — that's correct; the distractor uses A = 2000 mm²).",
+            "Option 500 MPa is off by 10× in the other direction — likely the unit confusion of kN to N (10 kN ≠ 100,000 N).",
+            "Option 2 MPa = 10,000/(50×100) — uses some incorrect area or 5× the load."
+          ]
+        },
+        {
+          "id": "mom-stress-strain-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Automotive",
+          "stem": "For an isotropic linear-elastic steel with E = 200 GPa and ν = 0.30, the shear modulus G is closest to:",
+          "options": [
+            "76.9 GPa",
+            "60.0 GPa",
+            "100 GPa",
+            "200 GPa"
+          ],
+          "correctIndex": 0,
+          "explanation": "The isotropic linear-elastic relationship G = E/[2(1 + ν)] gives G = 200 GPa/[2 × (1 + 0.30)] = 200/2.6 = 76.92 GPa. This is the standard shear modulus of steel; combined with the bulk modulus K = E/[3(1 − 2ν)] = 200/[3 × 0.40] = 200/1.2 = 166.67 GPa. Note: for ν = 0.5 (incompressible rubber), G = E/3 and K → ∞ — the material cannot be compressed hydrostatically but can still shear. The relation G = E/[2(1+ν)] is one of only two independent elastic constants for an isotropic material.",
+          "whyOthersWrong": [
+            "Option 60.0 GPa uses G = E/[2(1+ν)] with ν=0.67 instead of 0.30 — confuses with a near-incompressible material.",
+            "Option 100 GPa = E/2 — would be correct only if ν = 0 (cork, certain foams).",
+            "Option 200 GPa = E itself — confuses shear modulus with Young's modulus."
+          ]
+        },
+        {
+          "id": "mom-stress-strain-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Aerospace",
+          "stem": "True or False: Hooke's law σ = Eε applies throughout the entire stress-strain curve, including the plastic deformation regime beyond the yield strength σ_y.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. Hooke's law σ = Eε is valid only in the linear-elastic regime — below the proportional limit (or, conservatively, below the 0.2%-offset yield strength σ_y). Above σ_y the material deforms plastically (permanently); the stress-strain curve becomes non-linear, often described by the Ramberg-Osgood relation ε = σ/E + α·(σ/σ_0)^(n−1)·(σ/E), where α and n are material constants. Unloading from a plastic state leaves residual (permanent) strain — the material does not return to its original length. Hooke's law is silent on this plastic regime; applying σ = Eε above σ_y (e.g., using E as the slope in the plastic region) gives nonsensical results — the actual secant modulus is much lower than E.",
+          "whyOthersWrong": [
+            "Option TRUE conflates the linear-elastic regime (where Hooke's law applies) with the entire stress-strain curve (including plastic deformation). Hooke's law is a constitutive law valid only below the proportional limit; the plastic regime requires a non-linear constitutive model (Ramberg-Osgood, Hollomon, Johnson-Cook)."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mom-torsion-bending",
+      "order": 2,
+      "titleAr": "اللي والانحناء",
+      "titleEn": "Torsion & Bending",
+      "estimatedMinutes": 35,
+      "references": [
+        "Hibbeler — Mechanics of Materials (Pearson, 10th ed., 2023)",
+        "Beer, Johnston, DeWolf & Mazurek — Mechanics of Materials (McGraw-Hill, 8th ed., 2020)",
+        "Gere & Goodno — Mechanics of Materials (Cengage, 9th ed., 2018)",
+        "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+        "AISC 360-22 — Specification for Structural Steel Buildings (American Institute of Steel Construction, 2022)",
+        "ISO 6892-1:2019 — Metallic Materials — Tensile Testing — Part 1: Method of Test at Room Temperature"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "When the internal resultant on a cross-section is a *torque* T (about the longitudinal axis) or a *bending moment* M (about a transverse axis), the stress distribution is no longer uniform. Torsion of a circular shaft produces a linear *shear stress* distribution τ = Tc/J (peak at the outer fiber c = d/2, zero at the center) and an angle of twist φ = TL/(GJ). Pure bending of a beam produces a linear *normal stress* distribution σ = My/I (peak at the outer fiber, zero at the neutral axis) with curvature κ = M/(EI). For non-circular cross-sections in torsion the membrane analogy (Prandtl, 1903) gives the stress distribution; for built-up beam sections the shear flow q = VQ/I governs rivet and weld sizing. This lesson covers the torsion formula τ = Tc/J, the flexure formula σ = My/I, the shear and moment diagrams that identify the critical section, and the worked example of a 40-mm solid round shaft carrying T = 500 N·m with τ_max = 40 MPa."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Derive the torsion formula τ = Tc/J for a circular shaft (J = πd⁴/32 solid, J = π(D⁴ − d⁴)/32 hollow).",
+            "Compute the angle of twist φ = TL/(GJ) for a uniform shaft and ∫T/(GJ) dx for a stepped shaft.",
+            "Derive the flexure formula σ = My/I for a beam in pure bending (neutral axis, I = second moment of area).",
+            "Compute the maximum bending stress σ_max = M_max·c/I and locate the critical section from the shear & moment diagrams.",
+            "Draw the shear V(x) and moment M(x) diagrams for simply-supported, cantilever, and overhang beams under point, distributed, and moment loads.",
+            "Compute the transverse shear stress τ = VQ/(It) and the shear flow q = VQ/I in built-up sections (rivets, welds, glued joints).",
+            "Apply AISC 360-22 Chapter F (bending) and Chapter G (shear) to size steel W-shape beams."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Stress & Strain (Lesson 1) — σ = F/A, Hooke's law σ = Eε, Poisson's ratio, G = E/[2(1+ν)].",
+            "Statics: equilibrium ΣF = 0, ΣM = 0; section method for internal resultants N, V, M, T.",
+            "Calculus: integration of distributed loads w(x) → V(x) → M(x); integration of M(x)/(EI) for deflection.",
+            "Second moment of area I for common shapes (rectangle bh³/12, circle πd⁴/64, parallel-axis theorem)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Two stress distributions dominate structural design beyond the simple σ = F/A of Lesson 1: *torsion* (torque T about the longitudinal axis produces a *shear stress* τ that varies linearly from zero at the center to a peak at the outer fiber) and *bending* (moment M about a transverse axis produces a *normal stress* σ that varies linearly from compression on one side to tension on the other, with zero at the *neutral axis*)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Torsion of circular shafts.** Charles-Augustin de Coulomb (1784) derived, and Saint-Venant (1855) generalized, the *torsion formula*:\n  τ = T·c/J\nwhere c = outer-fiber radius (d/2), and J = polar moment of inertia of the cross-section. For a solid circular shaft J = πd⁴/64 × 2 = πd⁴/32; for a hollow circular shaft J = π(D⁴ − d⁴)/32. The *angle of twist*:\n  φ = TL/(GJ)\nlinear in T and L, inversely proportional to the torsional stiffness GJ. The power-torque-speed relation for a rotating shaft: P = T·ω = T·2π·n/60, so a 100-kW motor at 1800 rpm delivers T = 100,000/(2π·30) = 530 N·m."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Pure bending of beams.** Euler–Bernoulli beam theory (1750) assumes plane sections remain plane and perpendicular to the neutral axis. The flexure formula:\n  σ = M·y/I\nwhere y is the distance from the neutral axis (signed positive in tension), I = second moment of area of the cross-section about the neutral axis (rectangle bh³/12, circle πd⁴/64, I-beam I_x ≈ web + 2 flanges via parallel-axis theorem). The *maximum bending stress* σ_max = M_max·c/I occurs at the section where M is maximum (located from the shear and moment diagrams) and at the outer fiber y = c. Beam curvature κ = 1/R = M/(EI); deflection v(x) satisfies EI·v'''' = w(x) (load per unit length), or EI·v'' = M(x) (curvature)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Shear and moment diagrams.** The distributed load w(x) (downward positive) is integrated once to give shear V(x) = −∫w(x) dx + C₁ and again to give moment M(x) = −∫V(x) dx + C₂. Point loads produce a step discontinuity in V; concentrated moments produce a step discontinuity in M. The maximum |M| locates the critical section for σ = My/I."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Transverse shear in beams.** The shear stress at a distance y from the neutral axis of a beam of width t(y) under transverse shear V is:\n  τ = V·Q(y)/[I·t(y)]\nwhere Q(y) = ∫_{A_above y} y' dA is the first moment of the area above y. The maximum shear stress in a rectangular beam (b×h) is τ_max = 1.5·V/A (50% above the average). For a W-shape (I-beam) most of the shear is carried by the web (τ ≈ V/(d·t_w) — the *average shear stress in the web* formula used in AISC 360-22 Chapter G)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Shear flow in built-up sections.** For riveted, welded, or glued built-up sections, the shear flow q = V·Q/I (force per unit length along the beam) sizes the fastener spacing: p ≤ q_allow/fastener_capacity. This is the design rule for box beams, plate girders, and built-up columns."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Torque T**: moment about the longitudinal axis of a shaft (N·m).",
+            "**Polar moment of inertia J**: ∫ρ² dA for the cross-section; J = πd⁴/32 (solid round), π(D⁴ − d⁴)/32 (hollow round).",
+            "**Angle of twist φ**: rotation of one cross-section relative to another (radians); φ = TL/(GJ).",
+            "**Torsional stiffness GJ**: resistance to twist (N·m²); the analogue of flexural stiffness EI for bending.",
+            "**Power-torque relation**: P = T·ω = T·2π·n/60 (W, rad/s, rpm).",
+            "**Bending moment M**: moment about a transverse axis (N·m); positive when sagging (tension at the bottom).",
+            "**Shear V**: transverse force on the cross-section (N).",
+            "**Neutral axis (NA)**: the line in the cross-section where σ = 0; passes through the centroid for symmetric sections.",
+            "**Second moment of area I**: ∫y² dA about the NA; rectangle bh³/12, circle πd⁴/64, I-beam parallel-axis.",
+            "**Flexure formula σ = My/I**: normal stress in pure bending; σ_max = M_max·c/I.",
+            "**Curvature κ = 1/R = M/(EI)**: inverse radius of curvature; deflection v(x) from EI·v'' = M(x).",
+            "**Flexural rigidity EI**: resistance to bending (N·m²).",
+            "**Shear-stress formula τ = VQ/(It)**: transverse shear in beams; Q = first moment of area above y.",
+            "**Shear flow q = VQ/I**: force per unit length in built-up sections.",
+            "**Shear & moment diagrams**: plots of V(x) and M(x) along the beam.",
+            "**Critical section**: the location where |M| is maximum (for σ = My/I) or where V is maximum (for τ = VQ/It)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Torsion of circular shafts.** Consider a solid circular shaft of radius c, length L, fixed at one end, with torque T at the free end. By axisymmetry every radial line rotates by the same angle φ, and every cross-section remains plane. The shear strain at radius ρ is γ(ρ) = ρ·(φ/L); by Hooke's law in shear τ = Gγ → τ(ρ) = G·ρ·(φ/L). Equilibrium with the applied torque:\n  T = ∫_A ρ·τ(ρ) dA = ∫_A ρ·(G·ρ·φ/L) dA = (G·φ/L)·∫_A ρ² dA = (G·φ/L)·J\nwhere J = ∫_A ρ² dA = polar moment of inertia. Solving for τ:\n  τ(ρ) = T·ρ/J\n  τ_max = T·c/J     (at the outer fiber ρ = c = d/2)\n  φ = TL/(GJ)\nFor a solid circular shaft J = πd⁴/32; for a hollow circular shaft J = π(D⁴ − d⁴)/32. The hollow shaft is more efficient (mass per unit J) because material at the center contributes little to J (ρ² small)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Power-torque-speed.** A rotating shaft transmitting power P at angular speed ω carries torque T = P/ω. For SI: P (W), ω (rad/s), T (N·m); for US: P (hp), n (rpm), T (lb·ft) = 5252·P/n. A 100-kW motor at 1800 rpm delivers T = 100,000/(2π·30) = 530 N·m. Sizing the shaft: τ_max = T·c/J ≤ τ_allow; for steel τ_allow = 0.4·σ_y (typical) → solve for d."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Bending (Euler–Bernoulli).** Under pure bending (constant M, no V), the beam deforms into a circular arc of radius R = EI/M. Plane sections remain plane and perpendicular to the neutral axis (Euler–Bernoulli hypothesis). Strain at distance y from the NA: ε = y/R = y·κ, where κ = 1/R = M/(EI). Hooke's law gives σ = Eε = E·y/R = M·y/I. Therefore:\n  σ(y) = M·y/I\n  σ_max = M_max·c/I     (at the outer fiber y = c)\nFor a rectangular beam (b wide, h deep, NA at h/2): I = bh³/12, c = h/2, σ_max = 6·M_max/(b·h²). For a W-shape (steel I-beam), look up I_x in the AISC Steel Construction Manual."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Shear and moment diagrams.** The load V-M relations: dV/dx = −w(x); dM/dx = V(x). Integrating: V(x) = −∫w dx + C₁; M(x) = ∫V dx + C₂. Boundary conditions: at a free end V and M are zero; at a simple support M is zero (V is the reaction); at a fixed support V and M are the reaction and moment. Point loads produce step discontinuities in V; concentrated moments produce step discontinuities in M."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Transverse shear.** For a beam of arbitrary cross-section under transverse shear V, the shear stress at distance y from the NA is:\n  τ(y) = V·Q(y)/[I·t(y)]\nwhere Q(y) = ∫_{A_above y} y' dA is the first moment of the area above y about the NA, and t(y) is the section width at y. The maximum τ for a rectangular beam (b × h) is τ_max = 1.5·V/(b·h) — 50% above the average. For a W-shape the shear is almost entirely in the web; the AISC 360-22 Chapter G uses the average τ_web = V/(d·t_w)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Shear flow in built-up sections.** A box beam, a plate girder, or a riveted column has fasteners (rivets, welds, glue) holding the components together. Under transverse shear V, each fastener resists the shear flow q = V·Q/I (force per unit length), where Q is the first moment of the connected component about the NA. The fastener spacing p (m) must satisfy p ≤ F_fastener/q_allow — typically p = 100–300 mm in structural steel."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Torsion of circular shafts produces a linear shear stress τ = Tc/J (peak at the outer fiber) and an angle of twist φ = TL/(GJ). Pure bending of beams produces a linear normal stress σ = My/I (peak at the outer fiber, zero at the neutral axis). The shear and moment diagrams locate the critical section where |M| or |V| is maximum. Transverse shear in beams is τ = VQ/(It) (parabolic in rectangles, peaking at the NA); built-up sections carry shear flow q = VQ/I that sizes fastener spacing. AISC 360-22 Chapter F (bending) and Chapter G (shear) govern W-shape beam design with the flexure formula and the average web-shear formula."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hibbeler — Mechanics of Materials (Pearson, 10th ed., 2023)",
+            "Beer, Johnston, DeWolf & Mazurek — Mechanics of Materials (McGraw-Hill, 8th ed., 2020)",
+            "Gere & Goodno — Mechanics of Materials (Cengage, 9th ed., 2018)",
+            "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+            "AISC 360-22 — Specification for Structural Steel Buildings (American Institute of Steel Construction, 2022)",
+            "ISO 6892-1:2019 — Metallic Materials — Tensile Testing — Part 1: Method of Test at Room Temperature"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "mom-torsion-bending-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which formula correctly gives the maximum shear stress τ_max in a solid circular shaft of diameter d carrying torque T?",
+          "options": [
+            "τ_max = 16T/(πd³)",
+            "τ_max = T/(πd³)",
+            "τ_max = 16T/(πd²)",
+            "τ_max = 32T/(πd³)"
+          ],
+          "correctIndex": 0,
+          "explanation": "The torsion formula τ = T·ρ/J is linear in ρ (radial distance from the center); the maximum is at the outer fiber ρ = c = d/2. For a solid circular cross-section, J = πd⁴/32. Substituting: τ_max = T·(d/2)/(πd⁴/32) = T·(d/2)·(32/(πd⁴)) = 16T/(πd³). This is the standard shortcut formula for solid round shafts. For a hollow round shaft (D outer, d inner): τ_max = 16T·D/(π(D⁴ − d⁴)).",
+          "whyOthersWrong": [
+            "Option τ = T/(πd³) is missing the 16 factor — would be the average shear over the cross-section if scaled wrong.",
+            "Option τ = 16T/(πd²) has d² in the denominator instead of d³ — dimensionally incorrect (T/d² has units of N·m/m² = N/m = Pa·m, not Pa).",
+            "Option τ = T·d/J = T·d/(πd⁴/32) = 32T/(πd³) uses d instead of d/2 — twice the correct answer."
+          ]
+        },
+        {
+          "id": "mom-torsion-bending-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "A solid round steel shaft of diameter d = 40 mm carries a torque T = 500 N·m. The maximum shear stress τ_max is closest to:",
+          "options": [
+            "40 MPa",
+            "4 MPa",
+            "400 MPa",
+            "25 MPa"
+          ],
+          "correctIndex": 0,
+          "explanation": "Apply the shortcut τ_max = 16T/(πd³). Convert d to meters: d = 40 mm = 0.040 m. τ_max = 16·500/(π·(0.040)³) = 8000/(π·6.4×10⁻⁵) = 8000/(2.011×10⁻⁴) = 39.79×10⁶ Pa ≈ 39.8 MPa, which rounds to 40 MPa. For steel with shear yield τ_y ≈ 0.577·σ_y ≈ 144 MPa (von Mises, σ_y = 250 MPa), the factor of safety is FS = 144/40 = 3.6 — comfortable.",
+          "whyOthersWrong": [
+            "Option 4 MPa is off by 10× — likely the diameter was mistakenly squared (d²) instead of cubed (d³), giving τ = 16·500/(π·0.040²) ≈ 160 MPa, then divided by 40 somewhere.",
+            "Option 400 MPa is off by 10× in the other direction — likely a unit error (40 mm treated as 0.4 m: τ = 16·500/(π·0.4³) = 8000/(0.201) = 39,793 Pa = 0.04 MPa — wrong way).",
+            "Option 25 MPa uses T = 500 in lb·in (US) or some other unit confusion."
+          ]
+        },
+        {
+          "id": "mom-torsion-bending-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A simply-supported steel W-shape beam carries a uniformly distributed load w over a span L. The maximum bending stress occurs at:",
+          "options": [
+            "At midspan (x = L/2), at the outer fibers (top and bottom)",
+            "At the supports (x = 0 and x = L), at the neutral axis",
+            "At the quarter points (x = L/4 and 3L/4), at the outer fibers",
+            "Uniformly along the span, at the neutral axis"
+          ],
+          "correctIndex": 0,
+          "explanation": "For a simply-supported beam carrying UDL w over span L, the shear-and-moment relations give V(x) = w·(L/2 − x) (linear, zero at midspan) and M(x) = (w·x/2)·(L − x) (parabolic, peak at midspan x = L/2). The maximum moment is M_max = w·L²/8 at x = L/2. By the flexure formula σ = M·y/I, the maximum bending stress occurs where M is maximum — i.e., at the midspan section, at the outer fiber y = c. So σ_max = (wL²/8)·c/I, occurring at midspan and at the top/bottom of the cross-section.",
+          "whyOthersWrong": [
+            "Option 'at the supports' is wrong — for a simply-supported beam with UDL, the support moment M = 0 (the supports are pins). V is maximum at the supports, but σ = My/I is governed by M, not V.",
+            "Option 'at the quarter points x = L/4 and 3L/4' is wrong — these are points where V is maximum in some loading cases (overhang beams) but not the UDL case; M at quarter points is (w·L/4/2)·(L − L/4) = 3wL²/32 < M_max = wL²/8.",
+            "Option 'uniformly along the span' is wrong — σ = My/I varies with M(x), which varies along the beam; only for pure bending (constant M, no V) is σ uniform."
+          ]
+        },
+        {
+          "id": "mom-torsion-bending-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Construction",
+          "stem": "True or False: For a simply-supported beam with a downward point load P applied at midspan, the shear V(x) is constant along the entire span and the moment M(x) is also constant along the entire span.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. For a simply-supported beam of span L with a downward point load P at midspan, the support reactions are R_A = R_B = P/2 (by symmetry). The shear diagram V(x): from x = 0 to x = L/2, V = +P/2 (constant); at x = L/2 (the load application point), V steps down by P (the load) from +P/2 to −P/2; from x = L/2 to x = L, V = −P/2 (constant). The shear is NOT uniform along the span — it has a step discontinuity at the load. The moment diagram M(x): dM/dx = V → M(x) = V·x (linear) from 0 at the supports to M_max = (P/2)·(L/2) = PL/4 at midspan — a triangle, not constant. The maximum moment (and thus maximum bending stress σ = My/I) is at midspan, NOT uniform along the beam.",
+          "whyOthersWrong": [
+            "Option TRUE confuses 'point load at midspan' with 'pure bending' (constant M, no V, no point load). In pure bending the beam is loaded by equal-and-opposite end moments (not a transverse point load), giving M(x) = M_0 constant and V(x) = 0 — but this is a different loading condition from the point-load case described in the stem."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mom-combined-loading-buckling",
+      "order": 3,
+      "titleAr": "التحميل المركب والانبعاج",
+      "titleEn": "Combined Loading & Buckling",
+      "estimatedMinutes": 35,
+      "references": [
+        "Hibbeler — Mechanics of Materials (Pearson, 10th ed., 2023)",
+        "Beer, Johnston, DeWolf & Mazurek — Mechanics of Materials (McGraw-Hill, 8th ed., 2020)",
+        "Gere & Goodno — Mechanics of Materials (Cengage, 9th ed., 2018)",
+        "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+        "AISC 360-22 — Specification for Structural Steel Buildings (American Institute of Steel Construction, 2022)",
+        "ISO 6892-1:2019 — Metallic Materials — Tensile Testing — Part 1: Method of Test at Room Temperature"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Real engineering members almost never carry a single stress component — a shaft carries combined torsion + bending; a pressure vessel carries combined hoop + axial + thermal stress; a column carries axial compression that can trigger *buckling* (instability at a load far below the material's yield strength). Two analytical tools close out the mechanics-of-materials toolkit: *Mohr's circle* (Otto Mohr, 1882) — a graphical construction that transforms a 2D stress state into its principal stresses σ_1, σ_2 and the maximum shear stress τ_max; and the *Euler buckling formula* (Leonhard Euler, 1757) — P_cr = π²EI/(KL)², the critical load at which a slender column becomes unstable and laterally deflects without additional load. This lesson covers plane-stress transformation, principal stresses, the von Mises and Tresca failure criteria, the Euler buckling load, the slenderness ratio KL/r, the AISC column curve (E3), and the worked example of a 61.8-mm-diameter solid round steel column of length 3 m with P_cr = 157 kN."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Construct Mohr's circle for a plane-stress state (σ_x, σ_y, τ_xy); extract the principal stresses σ_1, σ_2 and the maximum shear stress τ_max.",
+            "Apply the principal-stress formula σ_1,2 = (σ_x + σ_y)/2 ± √[((σ_x − σ_y)/2)² + τ_xy²].",
+            "Apply the von Mises (distortion-energy) failure criterion: σ_eq = √(σ_1² + σ_2² − σ_1·σ_2) ≤ σ_y; or in 3D σ_eq = √(σ_x² + σ_y² + σ_z² − σ_x·σ_y − σ_y·σ_z − σ_z·σ_x + 3(τ_xy² + τ_yz² + τ_zx²)).",
+            "Apply the Tresca (maximum-shear-stress) criterion: τ_max ≤ σ_y/2.",
+            "Derive the Euler buckling load P_cr = π²EI/(KL)² for a pinned-pinned column; identify the effective length factor K for each end-condition (1.0 pinned, 0.5 fixed-fixed, 2.0 fixed-free).",
+            "Compute the slenderness ratio KL/r (r = √(I/A), radius of gyration) and identify the Euler vs inelastic buckling regime (AISC E3, Euler limit Fe = π²E/(KL/r)²).",
+            "Apply the AISC E3 column-buckling equation F_cr = [0.658^(F_y/Fe)^(1/2)]·F_y (inelastic) or F_cr = 0.877·Fe (Elastic Euler) to size a steel column.",
+            "Combine bending + torsion with von Mises σ_eq = √(σ_bend² + 3τ_torsion²) for a shaft design."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Stress & Strain (Lesson 1) — σ = F/A, Hooke's law, Poisson's ratio, G = E/[2(1+ν)].",
+            "Torsion & Bending (Lesson 2) — τ = Tc/J, σ = My/I, V-M diagrams, τ = VQ/(It).",
+            "Statics: section method for combined N + V + M + T.",
+            "Linear algebra (eigenvalues for the stress tensor — optional; Mohr's circle is graphical).",
+            "Trigonometry (Mohr's circle uses 2θ)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "When a member carries two or more stress components simultaneously, the engineer needs (i) a way to combine them into a single failure criterion, and (ii) a stability check for slender compression members that fail by *buckling* (out-of-plane deflection) at a load far below the material's yield strength."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Mohr's circle (plane stress).** Given a 2D stress state (σ_x, σ_y, τ_xy) on an element at a point, Otto Mohr (1882) showed that the stress on any plane through that point — at angle θ to the x-axis — lies on a circle in (σ, τ) space: the *Mohr's circle*. The center is at (σ_avg, 0) where σ_avg = (σ_x + σ_y)/2; the radius is R = √[((σ_x − σ_y)/2)² + τ_xy²]. The principal stresses (where τ = 0 on the plane) are σ_1,2 = σ_avg ± R; the maximum shear stress is τ_max = R; the principal-plane angle is tan(2θ_p) = 2τ_xy/(σ_x − σ_y). The Mohr's circle is a powerful visual tool — once drawn, the stress on any rotated plane can be read directly."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Failure criteria.** Two criteria dominate ductile-metal design:\n1. *Von Mises (distortion-energy, 1913)*: the equivalent stress σ_eq = √(σ_1² + σ_2² − σ_1·σ_2) (plane stress) must not exceed σ_y. Equivalently in 3D: σ_eq = √(σ_x² + σ_y² + σ_z² − σ_x·σ_y − σ_y·σ_z − σ_z·σ_x + 3(τ_xy² + τ_yz² + τ_zx²)). The von Mises criterion predicts yielding more accurately than Tresca for most ductile metals (steel, aluminum) and is the basis for ASME BPVC VIII-2 and AISC 360-22 LRFD.\n2. *Tresca (maximum-shear, 1868)*: τ_max = max(|σ_1 − σ_2|, |σ_2 − σ_3|, |σ_3 − σ_1|)/2 ≤ σ_y/2. Tresca is more conservative (predicts a hexagonal yield surface that lies inside the von Mises ellipse); used in some pressure-vessel design codes."
+        },
+        {
+          "type": "paragraph",
+          "text": "For combined bending + torsion on a shaft: σ_bend = M·c/I (Lesson 2), τ_torsion = T·c/J (Lesson 2). Von Mises combines them as σ_eq = √(σ_bend² + 3·τ_torsion²) ≤ σ_allow — the *3* comes from the shear-to-normal stress conversion factor (3 = (2(1+ν))/... derivation; for ν = 0.30 the factor is approximately 3)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Euler buckling.** A slender column of length L, modulus E, and minimum second moment of area I_min, loaded by axial compression P, becomes *elastically unstable* at the Euler critical load:\n  P_cr = π²·E·I_min / (K·L)²\nwhere K is the *effective length factor* (1.0 for pinned-pinned, 0.5 for fixed-fixed, 2.0 for fixed-free cantilever, 0.7 for fixed-pinned). At P = P_cr the column laterally deflects (buckles) without additional load — a *geometric instability*, not a material failure. The critical stress σ_cr = P_cr/A = π²·E·(r/(KL))² = π²·E/λ², where r = √(I/A) is the radius of gyration and λ = KL/r is the *slenderness ratio*."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Slenderness regimes.** Three regimes:\n- Stocky (λ < λ_E): σ_y controls; AISC E3 (and ASD) uses F_y directly.\n- Intermediate (λ_E < λ < 4.71·√(E/F_y), AISC E3): inelastic buckling — combined material yielding + geometric instability; AISC E3 uses the empirical Johnson formula F_cr = [0.658^(F_y/Fe)^(1/2)]·F_y.\n- Slender (λ > 4.71·√(E/F_y)): elastic Euler buckling — F_cr = 0.877·Fe, where Fe = π²E/(KL/r)² (the 0.88 factor accounts for initial imperfections)."
+        },
+        {
+          "type": "paragraph",
+          "text": "For A992 steel (E = 200 GPa, F_y = 345 MPa), the AISC E3 crossover slenderness is 4.71·√(200,000/345) = 113.4 — a column with KL/r > 113.4 is in the elastic Euler regime; below 113.4 it's in the inelastic buckling regime."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Plane stress**: 2D stress state with σ_z = τ_xz = τ_yz = 0 (thin plates, free surfaces).",
+            "**Principal stresses σ_1, σ_2, σ_3**: the eigenvalues of the stress tensor — the normal stresses on planes where shear stress is zero.",
+            "**Maximum shear stress τ_max**: half the difference between the largest and smallest principal stresses.",
+            "**Mohr's circle**: graphical construction in (σ, τ) space; center (σ_avg, 0), radius R = √[((σ_x − σ_y)/2)² + τ_xy²].",
+            "**Principal-plane angle**: tan(2θ_p) = 2τ_xy/(σ_x − σ_y); the rotation that zeroes the shear.",
+            "**Von Mises equivalent stress σ_eq**: distortion-energy failure criterion for ductile metals.",
+            "**Tresca criterion**: maximum-shear-stress failure criterion; τ_max ≤ σ_y/2.",
+            "**Combined loading**: simultaneous N (axial), M (bending), T (torsion), V (transverse shear) on a section.",
+            "**Buckling**: lateral instability of a slender compression member; failure mode is geometric, not material.",
+            "**Euler critical load P_cr = π²EI/(KL)²**: elastic buckling load of a slender column.",
+            "**Effective length K**: end-condition factor (1.0 pinned-pinned, 0.5 fixed-fixed, 2.0 fixed-free, 0.7 fixed-pinned).",
+            "**Radius of gyration r = √(I/A)**: cross-section property that enters the slenderness ratio.",
+            "**Slenderness ratio λ = KL/r**: the dimensionless buckling-susceptibility metric.",
+            "**AISC E3**: column-buckling equation for structural steel (inelastic + elastic regimes).",
+            "**Lateral-torsional buckling (LTB)**: out-of-plane bending+twisting buckling of a beam's compression flange (AISC F2-F5)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Plane stress transformation.** For a 2D stress state (σ_x, σ_y, τ_xy) at a point in a thin plate or free surface, the stress on a plane at angle θ from the x-axis is:\n  σ_θ = σ_avg + R·cos(2θ − 2θ_p)\n  τ_θ = R·sin(2θ − 2θ_p)\nwhere σ_avg = (σ_x + σ_y)/2 and R = √[((σ_x − σ_y)/2)² + τ_xy²]. The principal stresses (where τ = 0) are at θ = θ_p with tan(2θ_p) = 2τ_xy/(σ_x − σ_y):\n  σ_1 = σ_avg + R  (maximum principal stress)\n  σ_2 = σ_avg − R  (minimum principal stress)\n  τ_max = R  (max in-plane shear stress, on planes 45° from principal planes)"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Mohr's circle construction.** Plot (σ_x, τ_xy) and (σ_y, −τ_xy) on (σ, τ) axes; the line connecting them is a diameter of the circle through center (σ_avg, 0). Rotate the diameter by 2θ to read (σ_θ, τ_θ) on the circle."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Von Mises (distortion-energy) criterion.** A ductile metal yields when the *deviatoric* (shape-changing, not volume-changing) strain energy reaches a critical value. In plane stress (σ_3 = 0): σ_eq = √(σ_1² + σ_2² − σ_1·σ_2). In full 3D: σ_eq = √(σ_x² + σ_y² + σ_z² − σ_x·σ_y − σ_y·σ_z − σ_z·σ_x + 3(τ_xy² + τ_yz² + τ_zx²)). For combined bending + torsion on a shaft (σ = σ_bend, τ = τ_torsion, all other components zero): σ_eq = √(σ² + 3τ²) — the *3* factor."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Tresca (maximum-shear) criterion.** A metal yields when τ_max = (σ_max − σ_min)/2 reaches σ_y/2. For combined bending + torsion: τ_max on the 45° planes = √((σ/2)² + τ²) ≤ σ_y/2 → √(σ² + 4τ²) ≤ σ_y. Tresca is more conservative than von Mises (predicts yielding at lower combined stress)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Euler buckling derivation.** A perfectly straight slender column of length L, modulus E, second moment I, pinned-pinned (K = 1), under axial load P. The beam-column equation EI·y'''' + P·y'' = 0 has the solution y(x) = A·sin(k·x) + B·cos(k·x) with k² = P/(EI). The boundary conditions y(0) = y(L) = 0 require sin(k·L) = 0 → k·L = nπ; the smallest non-trivial load is at n = 1: P_cr = π²EI/L². For other end-conditions: replace L with the *effective length* KL where K depends on the rotational restraints (K = 1 pinned-pinned, K = 0.5 fixed-fixed, K = 2.0 fixed-free, K = 0.7 fixed-pinned). The general formula: P_cr = π²EI/(KL)². The critical stress σ_cr = P_cr/A = π²E/(KL/r)² = π²E/λ² where r = √(I/A) and λ = KL/r."
+        },
+        {
+          "type": "paragraph",
+          "text": "**AISC E3 column curve.** For A992 structural steel (F_y = 345 MPa, E = 200 GPa), AISC 360-22 Section E3 gives:\n  Elastic Euler limit: Fe = π²E/(KL/r)²\n  If KL/r ≤ 4.71·√(E/F_y) = 113.4 (inelastic):\n    F_cr = [0.658^(F_y/Fe)]^(1/2)·F_y  (Johnson formula, inelastic buckling)\n  If KL/r > 4.71·√(E/F_y) (elastic):\n    F_cr = 0.877·Fe  (Euler with imperfection knockdown)\n  The design compressive strength: φ_c·P_n = φ_c·F_cr·A_g (LRFD, φ_c = 0.90) or P_n/Ω_c = F_cr·A_g/1.67 (ASD)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Lateral-torsional buckling (LTB) of beams.** A beam's compression flange can buckle out-of-plane before σ reaches σ_y if the flange is not laterally braced. AISC F2 gives the LTB limit L_p (compact) and L_r (limiting slenderness for inelastic LTB); for L_b > L_r, elastic LTB governs with M_n = F_cr·S_x."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Combined loading uses Mohr's circle to extract the principal stresses σ_1, σ_2 from a 2D stress state (σ_x, σ_y, τ_xy); the von Mises criterion σ_eq = √(σ_1² + σ_2² − σ_1·σ_2) (or σ_eq = √(σ² + 3τ²) for combined bending + torsion) compares against σ_y. Slender compression members fail by Euler buckling at P_cr = π²EI/(KL)² — well below the material yield strength — and the AISC E3 column curve (inelastic + elastic regimes) accounts for initial imperfections via the 0.877 knockdown. The slenderness ratio λ = KL/r (K = effective length factor, r = √(I/A)) determines the failure mode: stocky (yielding), intermediate (inelastic buckling, Johnson formula), slender (elastic Euler). Beam-columns (combined axial + bending) require the AISC H1 interaction equation; lateral-torsional buckling (LTB) of a beam's compression flange requires the AISC F2-F5 check."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hibbeler — Mechanics of Materials (Pearson, 10th ed., 2023)",
+            "Beer, Johnston, DeWolf & Mazurek — Mechanics of Materials (McGraw-Hill, 8th ed., 2020)",
+            "Gere & Goodno — Mechanics of Materials (Cengage, 9th ed., 2018)",
+            "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+            "AISC 360-22 — Specification for Structural Steel Buildings (American Institute of Steel Construction, 2022)",
+            "ISO 6892-1:2019 — Metallic Materials — Tensile Testing — Part 1: Method of Test at Room Temperature"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "mom-combined-loading-buckling-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Aerospace",
+          "stem": "Which statement best describes Mohr's circle for a plane-stress state (σ_x, σ_y, τ_xy)?",
+          "options": [
+            "A circle in (σ, τ) space centered at ((σ_x+σ_y)/2, 0) with radius √[((σ_x−σ_y)/2)² + τ_xy²]; intersections with the σ-axis give σ_1 and σ_2.",
+            "A circle in (σ, ε) space centered at the origin with radius E.",
+            "A parabola in (σ, τ) space with vertex at (σ_avg, 0).",
+            "A straight line in (σ, τ) space from (σ_x, τ_xy) to (σ_y, −τ_xy)."
+          ],
+          "correctIndex": 0,
+          "explanation": "Otto Mohr (1882) showed that the normal and shear stresses on any plane through a point lie on a circle in (σ, τ) space. The center is at (σ_avg, 0) where σ_avg = (σ_x + σ_y)/2 — the average normal stress. The radius is R = √[((σ_x − σ_y)/2)² + τ_xy²]. The circle's rightmost point (σ_avg + R, 0) is the maximum principal stress σ_1; the leftmost (σ_avg − R, 0) is σ_2. The topmost point (σ_avg, +R) is the maximum in-plane shear τ_max = R. To read the stress on a plane at physical angle θ from the x-axis, rotate the diameter by 2θ on the circle (the 2:1 ratio between circle and physical rotation is the *double-angle* convention).",
+          "whyOthersWrong": [
+            "Option 'a circle in (σ, ε) space' confuses stress with strain — Mohr's circle for strain exists but uses (ε, γ/2) axes, not (σ, ε).",
+            "Option 'a parabola in (σ, τ) space' is wrong — the stress-transformation equation is trigonometric (cos(2θ), sin(2θ)), which traces a circle, not a parabola.",
+            "Option 'a straight line in (σ, τ) space' would only describe a single point stress state (σ_x = σ_y, τ_xy = 0 → degenerate circle of zero radius — a single point on the σ-axis)."
+          ]
+        },
+        {
+          "id": "mom-combined-loading-buckling-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A shaft carries combined bending stress σ = 80 MPa and torsional shear stress τ = 30 MPa. Using the von Mises (distortion-energy) criterion, the equivalent stress σ_eq is closest to:",
+          "options": [
+            "95 MPa",
+            "110 MPa",
+            "85 MPa",
+            "80 MPa"
+          ],
+          "correctIndex": 0,
+          "explanation": "For combined bending + torsion on a shaft (σ_bend and τ_torsion, all other stress components zero), the von Mises (distortion-energy) criterion reduces to σ_eq = √(σ² + 3·τ²). The factor 3 comes from the shear-to-normal stress conversion: σ_eq = √(σ² + 3τ²) is the conventional form for ductile-metal shaft design (calibrated to ν ≈ 0.30, where the factor is 2(1+ν) = 2.6, rounded to 3 for safety). Substituting: σ_eq = √(80² + 3·30²) = √(6,400 + 2,700) = √9,100 = 95.4 MPa. For A992 steel (σ_y = 345 MPa), the FS = 345/95.4 = 3.62 — comfortable.",
+          "whyOthersWrong": [
+            "Option 110 MPa uses σ_eq = √(σ² + 4τ²) (Tresca, more conservative) = √(6,400 + 3,600) = √10,000 = 100 MPa — close to 110 but the convention is 100 MPa for Tresca.",
+            "Option 85 MPa uses σ_eq = √(σ² + τ²) (missing the 3 factor for shear) = √(6,400 + 900) = √7,300 = 85.4 MPa — wrong formula.",
+            "Option 80 MPa uses σ_eq = σ alone (ignoring the torsional contribution) — wrong; the combined criterion must include the τ contribution."
+          ]
+        },
+        {
+          "id": "mom-combined-loading-buckling-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A solid round steel column (E = 200 GPa) of diameter 61.8 mm and length L = 3 m, pinned-pinned (K = 1.0), has an Euler critical buckling load P_cr closest to:",
+          "options": [
+            "157 kN",
+            "50 kN",
+            "250 kN",
+            "500 kN"
+          ],
+          "correctIndex": 0,
+          "explanation": "Apply the Euler buckling formula P_cr = π²EI/(KL)². The solid round cross-section has I = πd⁴/64. With d = 61.8 mm = 0.0618 m: I = π·(0.0618)⁴/64 = π × 1.459×10⁻⁵/64 = 4.583×10⁻⁵/64 = 7.16×10⁻⁷ m⁴. For pinned-pinned ends K = 1.0, L = 3 m. P_cr = π² × 200×10⁹ × 7.16×10⁻⁷ / (1 × 3)² = 9.8696 × 200 × 7.16 × 100 / 9 = 9.8696 × 1432 × 100 / 9 = 14,135 × 100 / 9 = 1,413,500 / 9 = 157,055 N ≈ 157 kN. The column's slenderness is KL/r = 1.0 × 3 / 0.01544 = 194 — well into the elastic Euler regime; the buckling stress σ_cr = 157,055/3,000 = 52.4 MPa is only 15% of σ_y = 345 MPa — the column buckles far below its material strength.",
+          "whyOthersWrong": [
+            "Option 50 kN uses the AISC E3 elastic-regime knockdown F_cr = 0.877·Fe and φ_c = 0.90 → φ_c·P_n ≈ 0.90 × 0.877 × 157 = 124 kN (LRFD design strength, not theoretical P_cr).",
+            "Option 250 kN uses K = 0.7 (fixed-pinned) instead of K = 1.0 → P_cr = π²EI/(0.7·L)² = 157/0.49 = 320 kN (too high — wrong K).",
+            "Option 500 kN uses K = 0.5 (fixed-fixed) → P_cr = π²EI/(0.5·L)² = 157/0.25 = 628 kN (way too high — wrong K)."
+          ]
+        },
+        {
+          "id": "mom-combined-loading-buckling-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Construction",
+          "stem": "True or False: A slender steel column's Euler critical buckling load P_cr = π²EI/(KL)² is a material-strength limit — the column fails by yielding at σ = σ_y when P reaches P_cr, just as a stocky compression member would.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. Euler buckling is a geometric *stability* failure, fundamentally different from material yielding. At P = P_cr, the column becomes laterally unstable — any infinitesimal perturbation causes the column to deflect sideways without any additional axial load. The critical stress σ_cr = P_cr/A = π²E/(KL/r)² is typically far below the material yield strength σ_y. For example, the 61.8-mm × 3-m column has σ_cr = 52.4 MPa — only 15% of σ_y = 345 MPa. The column fails by buckling (geometric instability) long before it fails by yielding (material strength). This is the *slenderness tax* of slender compression members. A *stocky* column (low KL/r, e.g., < 50) yields at σ = σ_y before buckling; an *intermediate* column (50 < KL/r < 113) fails by *inelastic buckling* (Johnson formula, AISC E3); a *slender* column (KL/r > 113) fails by *elastic Euler buckling* at σ_cr = π²E/(KL/r)², well below σ_y.",
+          "whyOthersWrong": [
+            "Option TRUE conflates buckling (a stability/geometric phenomenon) with yielding (a material-strength phenomenon). Buckling occurs when the column's bending stiffness EI cannot sustain the destabilizing effect of the axial load P; yielding occurs when the normal stress reaches σ_y. They are different failure modes governed by different parameters: P_cr depends on E, I, L (geometry + material stiffness); σ_y depends on material composition alone."
+          ]
+        }
+      ]
+    }
+  ]
+}

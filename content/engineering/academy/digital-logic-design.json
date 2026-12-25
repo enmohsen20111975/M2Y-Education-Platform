@@ -53,7 +53,8 @@
         "type": "BOOK",
         "citation": "Brown, S., & Vranesic, Z. (2014). Fundamentals of Digital Logic with Verilog Design (3rd ed.). New York, NY: McGraw-Hill Education. ISBN 978-0-07-338054-4. Chapters 1 (Design Concepts — top-down design, ASIC vs FPGA, synthesis flow), 2 (Introduction to Logic Circuits — SOP/POS, K-maps, NAND/NOR implementation), 3 (Implementation Technology — CMOS transistor-level, pass-transistor logic, propagation delay), 4 (Optimized Implementation of Logic Functions — multi-level, factorization, don't-cares), 5 (Number Representation & Arithmetic Circuits — ripple & carry-look-ahead adders, signed Booth multiplier), 6 (Combinational-Circuit Building Blocks — multiplexers, decoders, encoders, shifters, comparators), 7 (Flip-Flops, Registers & Counters — SR/D/JK/T, master-slave, edge-triggered, modulo-N), 8 (Synchronous Sequential Circuits — Mealy/Moore state diagrams, one-hot & encoded state assignment), 9 (Asynchronous Sequential Circuits — flow tables, races, state assignment), 10 (Computer-Aided Design — Verilog RTL, synthesis, FPGA place-and-route). Reference for the modern HDL-centric design flow used in industry."
       }
-    ]
+    ],
+    "discipline": "electrical"
   },
   "lessons": [
     {

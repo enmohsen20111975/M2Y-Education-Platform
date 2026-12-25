@@ -1,0 +1,840 @@
+{
+  "course": {
+    "slug": "mechanical-engineering-design",
+    "titleAr": "التصميم في الهندسة الميكانيكية",
+    "titleEn": "Mechanical Engineering Design",
+    "descriptionAr": "نظريات الفشل ومعاملات الأمان، الكلال والانهيار، وتصميم عناصر الآلات تحت الأحمال الثابتة والدورية.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "mechanical",
+    "estimatedMinutes": 135,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Budynas, R. G., & Nisbett, J. K. (2020). Shigley's Mechanical Engineering Design (11th ed.). New York, NY: McGraw-Hill Education. ISBN 978-0-07-339820-4. Chapters 1 (Introduction — design workflow, factor of safety, codes & standards), 2 (Materials — strength, ductility, S-N behavior, hardness), 5 (Failure Criteria — von Mises, Tresca, Mohr, Coulomb-Mohr, Modified Mohr), 6 (Fatigue — S-N, Marin modifiers, Goodman/Soderberg, Miner, Paris), 7 (Shafts — ASME B106 code, stress concentration, critical speeds), 8 (Keys & Couplings), 9 (Permanent & fastener joints — bolt strength, preloads, joint stiffness), 14 (Springs), 15 (Spur & helical gears). The canonical undergraduate mechanical-design textbook used in ABET-accredited ME programs worldwide."
+      },
+      {
+        "title": "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Norton, R. L. (2014). Machine Design: An Integrated Approach (5th ed.). Upper Saddle River, NJ: Pearson. ISBN 978-0-13-335673-1. Chapters 1 (Design — factor of safety, reliability), 2 (Materials), 3 (Kinematics & Load Analysis), 4 (Stress & Strain), 5 (Combined Loading — Mohr's circle, principal stresses), 6 (Failure Theories — von Mises, Tresca, Coulomb-Mohr, safety factors), 7 (Fatigue — S-N, strain-life, LEFM, Paris law), 11 (Shafts & Keys — ASME code, key sizing), 12 (Bearings), 14 (Spur Gears), 15 (Helical, Bevel, Worm Gears), 16 (Springs), 17 (Fasteners). Reference for the rigorous treatment of safety-factor strategies (design factor vs. realized factor) and the strain-life approach to low-cycle fatigue."
+      },
+      {
+        "title": "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2018)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Juvinall, R. C., & Marshek, K. M. (2018). Fundamentals of Machine Component Design (6th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-119-32486-1. Chapters 1 (Introduction to the Design Process), 2 (Materials — static properties, fatigue), 3 (Static Body Stresses — combined loading, stress concentration), 4 (Elastic Strain, Deflection, Stiffness), 5 (Failure Theories — von Mises, Tresca, Coulomb-Mohr, Modified Mohr, safety factors), 6 (Fatigue — S-N, Miner, Paris, fracture mechanics), 8 (Shafts & Associated Parts — ASME code, keys, couplings), 9 (Bearings & Lubrication), 10 (Spur Gears), 13 (Springs), 14 (Bolts & Bolted Joints — preload, fatigue). Practitioner reference with the standardized 4-quadrant (static/fatigue × ductile/brittle) failure-theory decision matrix used in Lessons 1 and 2."
+      },
+      {
+        "title": "ASTM E466-21 — Standard Practice for Conducting Force Controlled Constant Amplitude Axial Fatigue Tests of Metallic Materials",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "STANDARD",
+        "url": "https://www.astm.org/e0466-21.html",
+        "citation": "ASTM International. ASTM E466-21, Standard Practice for Conducting Force Controlled Constant Amplitude Axial Fatigue Tests of Metallic Materials. West Conshohocken, PA: ASTM. Defines the laboratory procedure for generating the S-N curve (stress amplitude σ_a versus cycles to failure N_f) used in Lesson 2: specimen geometry (uniform-gauge or hourglass), surface finish, alignment, environmental control, runout criterion (typically 10⁶ or 10⁷ cycles for steels). Cited in Lessons 2 and 3 to anchor the S-N data and the test conditions under which the modified Goodman diagram, Miner damage accumulation, and Paris crack-growth constants are validated for use in machine-element design."
+      },
+      {
+        "title": "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "STANDARD",
+        "url": "https://www.agma.org/standards/",
+        "citation": "American Gear Manufacturers Association. AGMA 2001-D04 (revised 2022), Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth. Alexandria, VA: AGMA. Provides the bending-fatigue stress formula σ_F = F_t·K_o·K_v·K_s·K_{mbH}/(b·m_t) · K_H · K_B · Y_f and the contact-fatigue stress formula σ_H = Z_E·√(F_t·K_o·K_v·K_s·K_{mbH}/(b·d) · K_H · Z_R) used for sizing power-transmission gears in Lesson 3, plus the safety factors S_F and S_H applied to allowable stresses σ_{F,lim} and σ_{H,lim} calibrated against ASTM E466 S-N data. Cited to align machine-element design loads with the gear-pitting and gear-tooth-bending failure modes that dominate power-transmission component life."
+      },
+      {
+        "title": "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO code system for tolerances on linear sizes",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/37914.html",
+        "citation": "International Organization for Standardization. ISO 286-1:2010, Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 1: Basis of tolerances, deviations and fits. Geneva: ISO. Defines the ISO tolerance system (H7/g6, H7/k6, H7/p6 fits, fundamental deviations, IT grades IT01–IT18) used to specify shaft-key, bearing-shaft, and bolt-hole fits in Lesson 3. The H7/js6 locational-transition fit and H7/k6 locational-interference fit, plus the clearance H7/g6 fit, are the canonical fit classes applied to machine-element shafts, keys, couplings, and bolted-joint holes. Cited to align Lesson 3's shaft, key, and fastener sizing decisions with the ISO 286 fit-table selection methodology that bridges design geometry to manufacturing tolerancing."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "med-failure-theories-safety-factors",
+      "order": 1,
+      "titleAr": "نظريات الفشل ومعاملات الأمان",
+      "titleEn": "Failure Theories & Safety Factors",
+      "estimatedMinutes": 40,
+      "references": [
+        "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+        "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+        "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2018)",
+        "ASTM E466-21 — Standard Practice for Conducting Force Controlled Constant Amplitude Axial Fatigue Tests of Metallic Materials",
+        "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth",
+        "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO code system for tolerances on linear sizes"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A failure theory is a criterion that converts a multi-axial stress state at a point into a single scalar (an \"equivalent stress\" or a \"stress intensity\") that can be compared against the uniaxial material strength (yield strength σ_y for ductile materials, ultimate strength σ_u for brittle materials). The four classical theories are *Maximum-Normal-Stress (Rankine)*, *Maximum-Shear-Stress (Tresca, Guest, 1865)*, *Distortion-Energy (von Mises, Huber, 1913)*, and *Mohr/Coulomb-Mohr/Modified-Mohr*. For ductile materials (steel, aluminum, copper — materials with strain at fracture ≥ 5%), the distortion-energy theory (von Mises) is the most accurate predictor of yield; Tresca is conservative by ≤ 15% and simpler to compute. For brittle materials (cast iron, ceramics, concrete — strain at fracture < 5%), the Modified-Mohr criterion matches experimental data best. The *safety factor* n = σ_strength / σ_eq, or the *margin of safety* MS = (σ_strength / σ_eq) − 1, quantifies the reserve against failure: MS ≥ 0 means the design is acceptable, MS < 0 means the design will fail. The discipline canonical worked example computes the von Mises equivalent stress σ' = √(σ_x² − σ_x·σ_y + σ_y² + 3τ²) = 125 MPa for a shaft cross-section carrying σ_x = 90 MPa axial tension, σ_y = 0, τ_xy = 50 MPa torsion, in an annealed medium-strength steel with σ_y = 170 MPa — and yields MS = (170/125) − 1 = 0.36. These theories, safety-factor conventions, and the design-factor (n_d) versus realized-factor (n_r) distinction form the foundation of every machine-element design decision in Lessons 2 and 3."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish yielding (ductile, slip-band nucleation) from fracture (brittle, crack propagation) and choose the appropriate failure theory for each material class.",
+            "Apply the Maximum-Shear-Stress (Tresca) criterion: yield when τ_max = (σ_1 − σ_3)/2 ≥ σ_y/2.",
+            "Apply the Distortion-Energy (von Mises) criterion: yield when σ' = √(σ_x² − σ_x·σ_y + σ_y² + 3τ_xy²) ≥ σ_y.",
+            "Compute principal stresses σ_1, σ_2, σ_3 from a plane-stress tensor and locate them on Mohr's circle.",
+            "Compute the Margin of Safety MS = (σ_strength/σ_eq) − 1 and the design factor n_d, distinguishing them from the realized factor n_r.",
+            "Choose Coulomb-Mohr and Modified-Mohr criteria for brittle materials (cast iron, ceramics) under tension-compression asymmetry.",
+            "Specify ductile-brittle transition temperature (Charpy DBTT) and its impact on failure-theory selection in cold environments."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson on Mechanics of Materials — Stress & Strain (σ = F/A, ε = σ/E, τ = Tc/J, σ_b = Mc/I), Mohr's circle, principal stresses.",
+            "2D stress transformation equations (analytical and graphical Mohr's circle construction).",
+            "Material science: yield strength σ_y, ultimate strength σ_u, elongation ε_f, reduction of area RA, true vs engineering stress.",
+            "Linear algebra — eigenvalues of a 3×3 symmetric stress tensor for triaxial loading."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "A failure theory is the bridge between the multi-axial stress state at a critical point (σ_x, σ_y, σ_z, τ_xy, τ_yz, τ_xz) and a single strength value measured in a uniaxial tension test (σ_y or σ_u). The uniaxial test is the universal characterization tool because it is simple, standardized (ASTM E8 for tension, ASTM E466 for fatigue), and reproducible; yet every real machine element sees combined loading. The role of a failure theory is to convert that combined-loading state into a single equivalent scalar that can be compared against the uniaxial strength."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Maximum-Normal-Stress (Rankine)* theory is the oldest (1858); it predicts failure when the largest principal stress reaches the uniaxial strength. It is simple but inaccurate for ductile materials — it ignores the contribution of shear. *Tresca* (1865) recognizes that ductile yielding is governed by slip (shear) bands and predicts failure when the maximum shear stress τ_max = (σ_1 − σ_3)/2 reaches σ_y/2. *Von Mises* (Huber 1913, Hencky 1924) recognizes that yielding correlates with distortion energy (deviatoric strain energy) and predicts failure when the equivalent stress σ' = √(½[(σ_1 − σ_2)² + (σ_2 − σ_3)² + (σ_3 − σ_1)²]) reaches σ_y. For ductile steels, von Mises matches experiment to within 5%; Tresca is conservative by up to 15%."
+        },
+        {
+          "type": "paragraph",
+          "text": "For *brittle* materials (cast iron, ceramics, glass), failure is governed by tensile crack propagation rather than slip. The *Coulomb-Mohr* criterion accounts for the strength asymmetry between tension (σ_u_t) and compression (σ_u_c ≈ 3–5× σ_u_t for cast iron). The *Modified-Mohr* criterion refines Coulomb-Mohr in the fourth (compression-compression) quadrant and matches cast-iron test data best. These theories anchor the failure-prevention logic of every machine-element design: from the shaft in Lesson 3 to the bolted joint, the gear tooth, and the spring."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *design factor* n_d is the value the engineer specifies in design (e.g., n_d = 2.5 for ductile steel under static load); the *realized (actual) factor* n_r is the value the finished hardware achieves (n_r ≥ n_d means the design is acceptable). The *margin of safety* MS = n_r − 1 quantifies the reserve against failure at the design load."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "*Yield (ductile) failure.** Onset of permanent plastic strain at the critical point; slip-band nucleation on the most highly stressed crystallographic planes. Criterion: σ_eq ≥ σ_y.",
+            "*Fracture (brittle) failure.** Unstable crack propagation from a stress raiser; cleavage along grain boundaries or transgranular facets. Criterion: σ_eq ≥ σ_u.",
+            "*Equivalent (effective) stress σ_eq.** A scalar computed from a multi-axial stress state that, when compared to the uniaxial strength, predicts the same failure mode.",
+            "*Principal stresses σ_1 ≥ σ_2 ≥ σ_3.** The eigenvalues of the 3D stress tensor; they are the normal stresses on the principal planes (zero shear).",
+            "*Maximum shear stress τ_max.** τ_max = (σ_1 − σ_3)/2; acts on planes 45° from the σ_1 and σ_3 principal directions.",
+            "*Safety factor n.** n = σ_strength / σ_eq. The ratio of strength to stress.",
+            "*Margin of safety MS.** MS = (σ_strength / σ_eq) − 1 = n − 1. MS ≥ 0 means acceptable; MS = 0 means exactly at the failure criterion.",
+            "*Ductility.** Strain at fracture ε_f ≥ 5% (ductile); ε_f < 5% (brittle).",
+            "*Charpy DBTT.** The ductile-to-brittle transition temperature at which a V-notched Charpy specimen absorbs less than 50% of its upper-shelf energy. Below DBTT the material behaves as brittle; failure-theory selection switches to Mohr."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**1. Distortion-Energy (von Mises) theory.** The total strain energy density u = ½(σ_x·ε_x + σ_y·ε_y + σ_z·ε_z + τ_xy·γ_xy + …) decomposes into a hydrostatic (volumetric) part u_h (no yielding) and a deviatoric (distortion) part u_d (drives yielding). Huber (1913) showed that yielding correlates with u_d. By equating u_d for a general stress state to u_d in a uniaxial tension test (where σ_1 = σ_y, σ_2 = σ_3 = 0), one obtains the von Mises equivalent stress:"
+        },
+        {
+          "type": "paragraph",
+          "text": "σ' = √(½[(σ_1 − σ_2)² + (σ_2 − σ_3)² + (σ_3 − σ_1)²])"
+        },
+        {
+          "type": "paragraph",
+          "text": "For plane stress (σ_3 = 0): σ' = √(σ_1² − σ_1·σ_2 + σ_2²). Equivalently, in the (σ_x, σ_y, τ_xy) form:"
+        },
+        {
+          "type": "paragraph",
+          "text": "σ' = √(σ_x² − σ_x·σ_y + σ_y² + 3·τ_xy²)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Yielding is predicted when σ' ≥ σ_y. The von Mises equivalent is isotropic: it depends on the principal-stress *differences*, not on absolute values, so hydrostatic stress does not cause yielding. For ductile steel, von Mises matches experimental yield points within 5%, making it the canonical criterion."
+        },
+        {
+          "type": "paragraph",
+          "text": "**2. Maximum-Shear-Stress (Tresca) theory.** Tresca (1865, also Guest 1900) proposes yielding when τ_max = (σ_1 − σ_3)/2 reaches σ_y/2. In plane stress this requires checking which of the three candidate shear stresses ((σ_1 − σ_2)/2, (σ_1 − 0)/2, (σ_2 − 0)/2 — sign-aware) is largest. Tresca is simpler than von Mises and conservative by up to 15%; it is the basis of ASME BPVC Section VIII Division 2 (pressure-vessel) design and the API 610 pump-shaft code. The Tresca yield surface is a hexagon in (σ_1, σ_2) space inscribed inside the von Mises ellipse."
+        },
+        {
+          "type": "paragraph",
+          "text": "**3. Maximum-Normal-Stress (Rankine) theory.** Failure when max(|σ_1|, |σ_2|, |σ_3|) ≥ σ_u. Inaccurate for ductile materials; adequate only for brittle materials with comparable tension and compression strength."
+        },
+        {
+          "type": "paragraph",
+          "text": "**4. Coulomb-Mohr theory (brittle, asymmetric tension/compression).** Failure predicted by: max stress state on the Mohr's circle tangent to the failure envelope connecting (σ_u_t, 0) on the tension side and (−σ_u_c, 0) on the compression side. Suitable for cast iron (σ_u_c ≈ 3·σ_u_t), concrete, ceramics. The Modified-Mohr variant extends Coulomb-Mohr into the 4th quadrant (compression-compression) with a horizontal cut-off at σ_3 = −σ_u_c; it best matches brittle-internal-fracture test data."
+        },
+        {
+          "type": "paragraph",
+          "text": "**5. Safety factor strategies.** Three definitions are in common use:\n   - n = σ_y / σ_eq (yield, von Mises or Tresca).\n   - n = σ_u / σ_eq (ultimate, Rankine — appropriate for brittle).\n   - n = σ_e / σ_a (fatigue, modified Goodman — covered in Lesson 2)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *design factor* n_d is the engineer's specification (typically n_d = 1.5–2.5 for ductile steel static; n_d = 3–4 for brittle cast iron; n_d = 1.25–1.5 for steel fatigue with Goodman). The *realized factor* n_r is what the hardware achieves: n_r ≥ n_d is the acceptance criterion. The *margin of safety* MS = n_r − 1 quantifies the reserve against failure at the design load: MS = 0.36 means a 36% reserve."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Failure theories convert a multi-axial stress state into a scalar equivalent stress comparable to the uniaxial strength. For ductile materials (steel, aluminum, copper), von Mises (distortion energy, σ' = √(σ_x² − σ_x·σ_y + σ_y² + 3·τ_xy²)) is the most accurate yield predictor; Tresca (max shear stress, τ_max = (σ_1−σ_3)/2) is conservative by up to 15% and is the basis of ASME BPVC VIII-2 and API 610. For brittle materials (cast iron, ceramics, concrete), the Coulomb-Mohr and Modified-Mohr criteria match the tension-compression asymmetry. The Margin of Safety MS = (σ_strength/σ_eq) − 1 quantifies the reserve; MS ≥ 0 is the acceptance test. The canonical worked example: σ_x = 90 MPa, τ_xy = 50 MPa, σ_y = 0 → σ' = 125 MPa; with σ_y = 170 MPa → MS = 0.36. These theories feed every machine-element decision in Lesson 3 (shaft sizing, key design, bolt strength)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+            "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+            "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2018)",
+            "ASTM E466-21 — Standard Practice for Conducting Force Controlled Constant Amplitude Axial Fatigue Tests of Metallic Materials",
+            "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth",
+            "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO code system for tolerances on linear sizes"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "med-failure-theories-safety-factors-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A solid circular shaft cross-section in a ductile steel (σ_y = 170 MPa) carries an axial tensile stress σ_x = 90 MPa and a torsional shear τ_xy = 50 MPa (plane stress, σ_y = 0). Using the von Mises (distortion-energy) criterion, the equivalent stress σ' and the Margin of Safety against yielding are:",
+          "options": [
+            "σ' = 62.5 MPa, MS = 1.72",
+            "σ' = 125 MPa, MS = 0.36",
+            "σ' = 75 MPa, MS = 1.27",
+            "σ' = 156 MPa, MS = 0.09"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply the plane-stress von Mises formula directly: σ_x = 90 MPa, σ_y = 0, τ_xy = 50 MPa. The cross-term σ_x·σ_y = 0, so σ' = √(90² + 3·50²) = √(8,100 + 7,500) = √15,600 = 124.9 MPa ≈ 125 MPa. Then MS = (σ_y/σ') − 1 = (170/125) − 1 = 1.36 − 1 = 0.36. The design has a 36% reserve against yielding at the design load — acceptable for a static ductile design (n_d = 1.25; n_r = 1.36 ≥ n_d ✓).",
+          "whyOthersWrong": [
+            "Option (62.5 MPa, 1.72) computes √(90² + 50²) = √(8,100 + 2,500) = 103 MPa incorrectly (uses σ' = √(σ_x² + τ²) instead of the von Mises formula) AND THEN MS = 170/103 − 1 = 0.65 — neither 62.5 nor 1.72 matches.",
+            "Option (75 MPa, 1.27) computes √(3·50²) = √7,500 = 86.6 MPa incorrectly (uses σ' = √3·τ only, omitting the axial σ_x term) — partial credit for capturing the shear part only, but the σ_x² contribution is missing.",
+            "Option (156 MPa, 0.09) computes σ' = √(90² + 50² + 3·50²) = √(8,100 + 2,500 + 7,500) = √18,100 = 134 MPa (added an extra τ² term that should not be there — the 3·τ² already accounts for the shear contribution); the correct σ' is 125 MPa."
+          ]
+        },
+        {
+          "id": "med-failure-theories-safety-factors-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which statement correctly expresses the Maximum-Shear-Stress (Tresca) yield criterion?",
+          "options": [
+            "Yielding occurs when σ' = √(σ_x² − σ_x·σ_y + σ_y² + 3τ²) ≥ σ_y.",
+            "Yielding occurs when τ_max = (σ_1 − σ_3)/2 ≥ σ_y/2.",
+            "Yielding occurs when max(|σ_1|, |σ_2|, |σ_3|) ≥ σ_u.",
+            "Yielding occurs when σ_1/σ_u_t − σ_2/σ_u_c = 1."
+          ],
+          "correctIndex": 1,
+          "explanation": "Tresca's maximum-shear-stress theory states that yielding begins when the maximum shear stress in the material equals (or exceeds) the maximum shear stress at yield in a uniaxial tension test. The uniaxial tension test reaches σ_1 = σ_y, σ_2 = σ_3 = 0, so τ_max_uniaxial = (σ_y − 0)/2 = σ_y/2. By the Tresca criterion, yielding occurs when τ_max = (σ_1 − σ_3)/2 ≥ σ_y/2 in any general stress state. Tresca is conservative by up to 15% relative to von Mises and is the basis of ASME BPVC VIII-2 and API 610.",
+          "whyOthersWrong": [
+            "Option A (yielding when σ_eq = √(σ_x² − σ_x·σ_y + σ_y² + 3τ_xy²) ≥ σ_y) is the von Mises (distortion-energy) criterion, not Tresca.",
+            "Option C (yielding when max(|σ_1|,|σ_2|,|σ_3|) ≥ σ_u) is the Rankine (Maximum-Normal-Stress) criterion, used for brittle materials.",
+            "Option D (yielding when σ_1/σ_u_t − σ_2/σ_u_c = 1) is the Coulomb-Mohr criterion for brittle materials with tension-compression asymmetry."
+          ]
+        },
+        {
+          "id": "med-failure-theories-safety-factors-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "A power-transmission shaft is made of forged steel with σ_y = 345 MPa. At a critical shoulder fillet, the steady combined bending and torsion produce σ_b = 80 MPa and τ_t = 45 MPa. Using the von Mises criterion, what is the Margin of Safety against yielding at the design load?",
+          "options": [
+            "MS = 0.09",
+            "MS = 2.09",
+            "MS = 0.50",
+            "MS = 3.09"
+          ],
+          "correctIndex": 1,
+          "explanation": "For combined bending + torsion on a solid round shaft with no transverse stress (plane stress at the critical fiber, σ_y = 0), the von Mises equivalent reduces to σ' = √(σ_b² + 3·τ_t²). Substituting: σ' = √(80² + 3·45²) = √(6,400 + 6,075) = √12,475 = 111.7 MPa. Then MS = (σ_y/σ') − 1 = (345/111.7) − 1 = 3.09 − 1 = 2.09. The Margin of Safety is 2.09 (209% reserve) — the design is comfortable for a static ductile application.",
+          "whyOthersWrong": [
+            "Option MS = 0.09 computes σ' = 345·0.92 = 317 MPa (overestimates σ' by missing the 3·τ² multiplier); then MS = (345/317) − 1 = 0.09. Wrong because the formula omitted the factor of 3 on τ².",
+            "Option MS = 0.50 computes σ' = √(80² + 45²) = √8,425 = 91.8 MPa (uses σ' = √(σ_b² + τ_t²), the wrong formula — missing the 3·τ² multiplier); MS = (345/91.8) − 1 = 2.76 (still does not match 0.50). The 0.50 is itself an internally inconsistent distractor.",
+            "Option MS = 3.09 reports the safety factor n = 3.09, not the Margin of Safety MS = n − 1 = 2.09 — the candidate forgot to subtract 1."
+          ]
+        },
+        {
+          "id": "med-failure-theories-safety-factors-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Oil & Gas",
+          "stem": "True or False: For a ductile steel pressure-vessel shell under biaxial tension with σ_1 = σ_2 = σ (equal hoop and longitudinal stresses), the von Mises equivalent stress is σ' = σ (not 2σ), meaning the biaxial stress state is no more severe than the uniaxial one.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. The von Mises criterion for plane stress (σ_3 = 0) is σ' = √(σ_1² − σ_1·σ_2 + σ_2²). For a thin-walled pressure vessel under internal pressure P with radius r and wall thickness t, the hoop stress σ_1 = σ_θ = P·r/t and the longitudinal stress σ_2 = σ_z = P·r/(2t); in the special case where the vessel end-caps contribute negligibly and the two are equal (σ_1 = σ_2 = σ), the formula reduces to σ' = √(σ² − σ² + σ²) = √(σ²) = σ. The cross-term −σ_1·σ_2 is the algebraic trace of the fact that hydrostatic tension (uniform triaxial tension) does not cause yielding — only the deviatoric (distortion) part of the stress does. The safety factor on yielding is therefore n = σ_y/σ (the same as a uniaxial stress of magnitude σ).",
+          "whyOthersWrong": [
+            "Option FALSE would claim σ' = 2σ (assuming the two stresses add linearly without the cross-term) — this is the Maximum-Normal-Stress (Rankine) result, which is non-conservative for ductile materials. Von Mises correctly subtracts the σ_1·σ_2 cross-term, giving σ' = σ, not 2σ. Rankine over-predicts the equivalent stress for ductile materials under biaxial tension and would reject an acceptable design."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "med-fatigue-fracture",
+      "order": 2,
+      "titleAr": "الكلال والكسر",
+      "titleEn": "Fatigue & Fracture",
+      "estimatedMinutes": 45,
+      "references": [
+        "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+        "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+        "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2018)",
+        "ASTM E466-21 — Standard Practice for Conducting Force Controlled Constant Amplitude Axial Fatigue Tests of Metallic Materials",
+        "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth",
+        "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO code system for tolerances on linear sizes"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Fatigue is the progressive, localized, permanent structural damage that occurs in a material subjected to cyclic loading at stresses below the static yield strength. It accounts for 80–90% of all mechanical engineering failures — far more than static overload, brittle fracture, or creep. The fatigue life of a component is governed by three regimes: (1) *low-cycle fatigue* (LCF, N_f < 10⁴ cycles) — plastic strain per cycle dominates, Coffin-Manson ε_p = ε_f'·(2N_f)^c; (2) *high-cycle fatigue* (HCF, 10⁴ < N_f < 10⁶) — elastic strain dominates, Basquin σ_a = σ_f'·(2N_f)^b; (3) *infinite-life* (N_f > 10⁶ for steel) — the *endurance limit* σ_e defines a stress amplitude below which the component does not fail (run-out). The S-N (Wöhler) curve plots stress amplitude σ_a against cycles to failure N_f on log-log axes. The *Miner linear damage-accumulation rule* (Σ n_i/N_i = 1) predicts life under variable-amplitude loading; the *Paris law* (da/dN = C·(ΔK)^m) governs sub-critical crack growth under cyclic loading where ΔK = Δσ·√(πa) is the stress-intensity factor range. The discipline canonical worked example computes the fatigue life of a steel shaft (σ_e = 150 MPa at N_e = 10⁶ cycles, Basquin exponent m = 8) under σ_a = 200 MPa: N_f = N_e·(σ_e/σ_a)^m = 10⁶·(150/200)^8 = 10⁶·0.75^8 = 10⁶·0.1001 ≈ 1.0×10⁵ cycles. These three tools — S-N curve, Miner's rule, Paris law — together with the modified Goodman correction for mean stress, form the foundation of every fatigue-resistant machine-element design (Lesson 3)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish low-cycle fatigue (LCF, N_f < 10⁴) from high-cycle fatigue (HCF, 10⁴ < N_f < 10⁶) and infinite-life design (N_f > 10⁶ for steel).",
+            "Construct an S-N (Wöhler) curve from ASTM E466 axial fatigue test data and extract the endurance limit σ_e for steels.",
+            "Apply the Basquin relation σ_a = σ_f'·(2N_f)^b for HCF life prediction; apply Coffin-Manson for LCF.",
+            "Apply the Miner linear damage-accumulation rule Σ (n_i/N_i) = 1 for variable-amplitude loading spectra.",
+            "Apply the modified Goodman diagram with mean-stress correction: σ_a/σ_e + σ_m/σ_u = 1/n (Soderberg replaces σ_u with σ_y).",
+            "Apply the Paris law da/dN = C·(ΔK)^m with ΔK = Δσ·√(πa) (Y geometry correction) for crack-growth life prediction.",
+            "Specify surface treatments (shot-peening, carburizing, induction hardening) that raise σ_e by introducing compressive residual stress."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 — Failure Theories & Safety Factors (von Mises σ', principal stresses, safety factor n, Margin of Safety MS).",
+            "Static material properties: σ_y, σ_u, % elongation, % reduction of area (from ASTM E8 tension test).",
+            "Linear elastic fracture mechanics (LEFM) — stress-intensity factor K = σ·√(πa)·Y, plane-stress vs plane-strain, K_IC.",
+            "Statistics — Weibull distribution for life scatter; log-normal distribution for N_f scatter."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Fatigue failure is the silent killer of mechanical systems. A component designed with a static safety factor of n = 3 against yield can fail in fatigue at a stress amplitude of only σ_y/3 if cycled enough times. The classical S-N (Wöhler, 1860) curve captures this: a 1045 steel may have σ_u = 600 MPa but an endurance limit σ_e = 240 MPa (40% of σ_u) — meaning that cyclic stresses above 240 MPa will eventually cause failure, even though static stresses up to 600 MPa are safe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Three regimes govern fatigue life. *Low-cycle fatigue (LCF, N_f < 10⁴ cycles)* is dominated by plastic strain per cycle; the Coffin-Manson relation ε_p = ε_f'·(2N_f)^c (c ≈ −0.6) predicts life. LCF occurs in components like turbine blades (thermal cycling), pressure vessels (start-up/shut-down cycles), and rolling-contact bearings (high Hertzian stress). *High-cycle fatigue (HCF, 10⁴ < N_f < 10⁶ cycles)* is dominated by elastic strain; the Basquin relation σ_a = σ_f'·(2N_f)^b (b ≈ −0.10) predicts life. HCF occurs in shafts, springs, gears, and bolts at moderate stress amplitudes. *Infinite-life design* (N_f > 10⁶ for steel) keeps σ_a below σ_e — the component will not fail in fatigue regardless of cycle count. Steels exhibit a clear σ_e plateau (the *fatigue limit*); aluminum alloys do not (their S-N curve continues to drop, requiring 5×10⁸ cycle \"runout\" definition)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Miner's rule* (1924) addresses variable-amplitude loading: linear damage accumulation D = Σ (n_i/N_i) = 1 at failure. If a shaft sees 10⁴ cycles at σ_a1 = 200 MPa (N_1 = 10⁵), then 5×10³ cycles at σ_a2 = 250 MPa (N_2 = 1.7×10⁴), the cumulative damage is (10⁴/10⁵) + (5×10³/1.7×10⁴) = 0.10 + 0.298 = 0.40 — 40% of life consumed, 60% remaining. Miner's rule assumes linear damage, no sequence effect; it is conservative for steels in two-level step tests but can be non-conservative for periodic overloads."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Linear Elastic Fracture Mechanics (LEFM)* addresses fatigue crack growth. The stress-intensity factor K = σ·√(πa)·Y (Y ≈ 1.12 for an edge crack) characterizes the elastic crack-tip stress field. Under cyclic loading ΔK = Δσ·√(πa)·Y. The Paris law (1961) da/dN = C·(ΔK)^m (C, m material constants) predicts crack-growth rate. Integrating from a₀ (initial crack, from NDI) to a_f (fracture K_IC) gives N_f. LEFM is the tool for fail-safe / damage-tolerant design where inspection intervals are set so that N_f > 2× the interval (residual strength after one inspection period exceeds limit load)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *modified Goodman diagram* corrects the endurance limit for mean stress σ_m: σ_a/σ_e + σ_m/σ_u = 1/n. For ductile steels the Soderberg (σ_m/σ_y) and Gerber (σ_m²/σ_u²) criteria bound the Goodman line; modified Goodman is the engineering-standard compromise."
+        },
+        {
+          "type": "paragraph",
+          "text": "The discipline canonical worked example: a steel shaft with σ_e = 150 MPa at N_e = 10⁶ cycles (Basquin exponent m = 8) under σ_a = 200 MPa yields N_f = 10⁶·(150/200)^8 = 10⁶·0.75^8 = 10⁶·0.1001 ≈ 1.0×10⁵ cycles — a finite-life HCF design."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "*Fatigue.** Progressive, localized, permanent structural damage under cyclic loading at stresses below the static yield strength.",
+            "*S-N (Wöhler) curve.** Stress amplitude σ_a (y-axis, log scale) versus cycles to failure N_f (x-axis, log scale).",
+            "*Endurance limit σ_e.** The stress amplitude below which the material does not fail in fatigue — the S-N plateau (steel at N > 10⁶). Aluminum has no plateau; \"σ_e\" is defined at 5×10⁸ cycle runout.",
+            "*Basquin law (HCF).** σ_a = σ_f'·(2N_f)^b, b ≈ −0.10. Elastic-strain-dominated regime.",
+            "*Coffin-Manson law (LCF).** Δε_p/2 = ε_f'·(2N_f)^c, c ≈ −0.6. Plastic-strain-dominated regime.",
+            "*Miner damage accumulation.** D = Σ (n_i/N_i); failure predicted when D = 1.",
+            "*Paris law.** da/dN = C·(ΔK)^m; m ≈ 3 (steels), m ≈ 4 (aluminum).",
+            "*Stress-intensity factor K = σ·√(πa)·Y.** Crack-tip elastic field; ΔK = Δσ·√(πa)·Y under cyclic loading.",
+            "*Modified Goodman.** σ_a/σ_e + σ_m/σ_u = 1/n (mean stress correction).",
+            "*Stress concentration factor K_t and fatigue-reduced K_f.** K_f = 1 + q·(K_t − 1); q = notch sensitivity.",
+            "*Marin modifiers.** σ_e,modified = σ_e · k_a · k_b · k_c · k_d · k_e (surface, size, reliability, temperature, stress-concentration effects)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**1. S-N (Wöhler) curve and Basquin law.** ASTM E466 specifies the test: cylindrical hourglass specimen with polished surface (Ra < 0.1 μm), axial loading at R = σ_min/σ_max = −1 (fully reversed), constant stress amplitude σ_a. Each specimen is tested at a single σ_a; N_f is recorded at fracture (or runout at 10⁶ for steel). The data fit log σ_a = log σ_f' + b·log(2N_f) on log-log axes. For 1045 steel σ_f' ≈ 1,200 MPa, b ≈ −0.10, σ_e ≈ 240 MPa. The Basquin law dominates the HCF regime (10⁴ < N_f < 10⁶)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**2. Endurance limit and Marin modifiers.** The rotating-bending endurance limit of polished laboratory specimens σ'_e ≈ 0.5·σ_u (for σ_u < 1,400 MPa). Real machine components have lower σ_e because of surface finish, size, temperature, reliability, and stress concentration. The Marin (1962) correction:"
+        },
+        {
+          "type": "paragraph",
+          "text": "σ_e = σ'_e · k_a(surface) · k_b(size) · k_c(reliability) · k_d(temperature) · k_e(stress concentration)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Typical values: k_a = 0.45 (hot-rolled steel), 0.9 (machined), 0.85 (cold-rolled); k_b = 0.85 for d > 8 mm (size effect, lower σ_e for larger sections); k_c = 0.814 for 99% reliability; k_d = 1.0 at room T (drops above 0.5·T_melt); k_e = 1/K_f (notch). A 50-mm machined steel shaft with σ_u = 600 MPa, 99% reliability, machined surface, K_f = 1.8 has σ_e = 240·0.9·0.85·0.814·1·(1/1.8) = 83 MPa — 35% of the laboratory σ_e."
+        },
+        {
+          "type": "paragraph",
+          "text": "**3. Mean stress — modified Goodman.** Real loadings have non-zero mean σ_m. The modified Goodman line: σ_a/σ_e + σ_m/σ_u = 1/n. Soderberg (replaces σ_u with σ_y) is more conservative; Gerber (parabola σ_a/σ_e + (σ_m/σ_u)² = 1/n) is less conservative. For ductile steels, modified Goodman is the engineering standard — it has a 3% failure probability (correct on average) and matches the SAE AE-22 design practice."
+        },
+        {
+          "type": "paragraph",
+          "text": "**4. Miner linear damage rule.** For variable-amplitude loading, the cumulative damage D = Σ n_i/N_i, where n_i is the number of cycles at stress σ_ai with corresponding life N_i. Failure predicted when D = 1. Miner is linear (each cycle adds independent damage), sequence-independent, and assumes no plasticity interaction. In practice, periodic overloads cause crack-closure (Elber 1971) and retard subsequent growth — Miner is conservative for two-level step tests with overload; non-conservative for periodic under-loads. Binning the spectrum into ~8 stress levels (rainflow counting, ASTM E1049) is the standard pre-processing for Miner."
+        },
+        {
+          "type": "paragraph",
+          "text": "**5. Paris law and LEFM.** For pre-existing cracks (or fatigue-initiated cracks > 1 mm), the Paris law da/dN = C·(ΔK)^m governs growth. ΔK = Δσ·√(πa)·Y where Y is the geometry correction (≈1.12 for an edge crack, ≈1.0 for a center crack, ≈0.7 for a surface semi-elliptical crack). For structural steel C ≈ 6.9×10⁻¹² (MPa·√m units), m ≈ 3.0; for aluminum C ≈ 1.5×10⁻¹⁰, m ≈ 4.0. Integrating from a₀ to a_f:"
+        },
+        {
+          "type": "paragraph",
+          "text": "N_f = (2/(C·(m−2)·(Δσ·√π·Y)^m)) · (a₀^((2−m)/2) − a_f^((2−m)/2))  for m ≠ 2"
+        },
+        {
+          "type": "paragraph",
+          "text": "For m = 3: N_f = (2/(C·(Δσ·√π·Y)^3)) · (1/√a₀ − 1/√a_f). Damage-tolerant design sets inspection intervals at N_f/2 (factor-of-2 safety on the predicted crack-growth life)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**6. Infinite-life vs finite-life design.** *Infinite-life* (N > 10⁶ for steel) keeps σ_a < σ_e — the component never fails in fatigue. Used in rotating-bending shafts, valve springs, gear teeth under contact. *Finite-life* (N < 10⁶) accepts σ_a > σ_e and sizes for a target life using Basquin — used in automotive suspension (10⁵ cycles), aircraft landing gear (10⁵ cycles per design lifetime), turbine blades (10⁷ cycles)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**7. Surface treatment for σ_e enhancement.** Shot-peening (0.4 mm Almen intensity, 100% coverage) raises σ_e by 15–30% by introducing compressive residual stress at the surface. Induction hardening (550 HV surface, 2 mm deep) raises σ_e by 50–100%. Carburizing (1 mm case depth, 0.8% C) raises σ_e by 30%. Nitriding (AlN, 0.3 mm) raises σ_e by 40%. These are essential for high-fatigue-life shafts, springs, and gears."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Fatigue causes 80–90% of mechanical failures at stresses well below the static yield. The S-N (Wöhler) curve, Basquin law σ_a = σ_f'·(2N_f)^b for HCF, and Coffin-Manson for LCF govern cycle-life prediction. The endurance limit σ_e ≈ 0.5·σ_u (polished steel specimen) is reduced by the Marin surface/size/reliability/temperature/notch modifiers to the real-component value (typically 30–60% of polished). Mean stress lowers the allowable σ_a per the modified Goodman diagram (σ_a/σ_e + σ_m/σ_u = 1/n). Miner's linear rule D = Σ(n_i/N_i) = 1 predicts variable-amplitude life. Paris law da/dN = C·(ΔK)^m with ΔK = Δσ·√(πa)·Y governs crack-growth life for pre-existing cracks > 0.5 mm and sets fail-safe inspection intervals at N_f/2. Surface treatments (shot-peen, induction harden, carburize) raise σ_e by 15–100% via compressive residual stress. The discipline canonical worked example: σ_e = 150 MPa, N_e = 10⁶, m = 8, σ_a = 200 MPa → N_f = 10⁶·0.75^8 ≈ 1.0×10⁵ cycles."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+            "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+            "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2018)",
+            "ASTM E466-21 — Standard Practice for Conducting Force Controlled Constant Amplitude Axial Fatigue Tests of Metallic Materials",
+            "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth",
+            "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO code system for tolerances on linear sizes"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "med-fatigue-fracture-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "A solid round steel shaft has an endurance limit σ_e = 150 MPa at the standard 10⁶-cycle knee N_e and a Basquin exponent m = 8. Under fully reversed cyclic bending with stress amplitude σ_a = 200 MPa, the predicted fatigue life N_f is:",
+          "options": [
+            "N_f ≈ 10⁴ cycles",
+            "N_f ≈ 10⁵ cycles",
+            "N_f ≈ 10⁶ cycles",
+            "N_f ≈ 10⁷ cycles"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply the S-N form σ_a^m · N_f = σ_e^m · N_e, which is the Basquin law rearranged for the endurance-limit anchor: σ_a^8 · N_f = σ_e^8 · N_e → N_f = N_e·(σ_e/σ_a)^m = 10⁶·(150/200)^8. Compute the ratio: 150/200 = 0.75. Compute 0.75^8: log(0.75) = −0.1249, ×8 = −0.9993, 10^(−0.9993) = 0.1001. Then N_f = 10⁶ × 0.1001 = 1.0×10⁵ cycles. The shaft has a finite HCF life of 10⁵ cycles at σ_a = 200 MPa — well above σ_e = 150 MPa but below σ_u = 600 MPa, so it is in the HCF regime, neither infinite-life nor static-overload.",
+          "whyOthersWrong": [
+            "Option 10⁴ cycles uses (150/200)^8 ≈ 0.01 (compute error: 0.75^8 = 0.10, not 0.01 — off by one decade on the log scale).",
+            "Option 10⁶ cycles assumes σ_a = σ_e (endurance-limit) — but σ_a = 200 MPa > σ_e = 150 MPa, so it is NOT infinite-life; this option confuses σ_e with σ_a.",
+            "Option 10⁷ cycles inverts the ratio: (200/150)^8 ≈ 10 (multiplies instead of dividing) — gives N_f = 10⁶ × 10 = 10⁷; the candidate inverted σ_e/σ_a to σ_a/σ_e (which would predict longer life at higher stress, an unphysical result)."
+          ]
+        },
+        {
+          "id": "med-fatigue-fracture-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which statement correctly expresses the Miner linear damage-accumulation rule for variable-amplitude fatigue loading?",
+          "options": [
+            "D = Σ(N_i / n_i) = 1 at failure.",
+            "D = Σ(n_i / N_i) = 1 at failure, where N_i is the cycle life at stress σ_ai.",
+            "D = ∫ σ_a da = K_IC² at failure.",
+            "D = √(Σ(n_i / N_i)²) = 1 at failure."
+          ],
+          "correctIndex": 1,
+          "explanation": "Miner's linear damage rule (M. A. Miner, 1945; originally Palmgren, 1924) postulates that each cycle at stress σ_ai contributes damage n_i/N_i to a cumulative damage sum D, with no sequence or load-interaction effect. Failure is predicted when D = Σ(n_i/N_i) = 1. For example, a spectrum of 5,000 cycles at σ_a1 = 200 MPa (N_1 = 10⁵) plus 5,000 cycles at σ_a2 = 250 MPa (N_2 = 1.68×10⁴) contributes D = 5000/100000 + 5000/16800 = 0.05 + 0.298 = 0.348. With D = 0.348, the spectrum has consumed 35% of life, with 65% remaining. Miner is linear, sequence-independent, and assumes no load-interaction effect — it is conservative for two-level step tests in steels (overload retardation via crack closure) and non-conservative for periodic under-load spectra.",
+          "whyOthersWrong": [
+            "Option A (D = Σ(N_i/n_i) = 1) inverts the ratio — predicts failure when the *inverse* damage sum equals 1, which is physically meaningless.",
+            "Option C (D = ∫ σ_a da = K_IC²) is the Paris-law integral for crack-growth life, not the Miner damage rule.",
+            "Option D (D = √(Σ(n_i/N_i)²) = 1) is a root-sum-square damage rule — used in some non-linear damage models (Manson-Halford double-linear-damage rule) but NOT the classical Miner rule."
+          ]
+        },
+        {
+          "id": "med-fatigue-fracture-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Power",
+          "stem": "A variable-amplitude service spectrum for a steel shaft consists of: 5,000 cycles at σ_a1 = 200 MPa (with N_1 = 1.0×10⁵ from the S-N curve) and 5,000 cycles at σ_a2 = 250 MPa (with N_2 = 1.68×10⁴). After this 10,000-cycle spectrum is applied once, the Miner damage sum and the remaining-life fraction (assuming one spectrum block consumes the corresponding damage) are:",
+          "options": [
+            "D = 0.20, 80% remaining",
+            "D = 0.348, 65% remaining",
+            "D = 0.65, 35% remaining",
+            "D = 1.00, 0% remaining"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply the Miner damage rule to each stress level in the spectrum: (1) at σ_a1 = 200 MPa with N_1 = 10⁵ cycles, 5,000 cycles contribute damage n_1/N_1 = 5000/100000 = 0.050. (2) at σ_a2 = 250 MPa with N_2 = 1.68×10⁴ cycles (from Basquin σ_a^8·N = σ_e^8·10⁶, with σ_e = 150 MPa: N_2 = 10⁶·(150/250)^8 = 10⁶·0.0168 = 1.68×10⁴), 5,000 cycles contribute damage n_2/N_2 = 5000/16800 = 0.298. Total damage D = 0.050 + 0.298 = 0.348. The remaining-life fraction is 1 − D = 1 − 0.348 = 0.652, i.e., 65% of the fatigue life remains. The shaft can survive roughly two more identical 10,000-cycle spectrum blocks before predicted failure.",
+          "whyOthersWrong": [
+            "Option (D = 0.20, 80% remaining) underestimates the σ_a2 contribution — perhaps using N_2 = 25,000 cycles (wrong σ_e or wrong m).",
+            "Option (D = 0.65, 35% remaining) is the inverse — confusing damage sum D with the remaining-life fraction (1 − D). The candidate reported the residual as the damage.",
+            "Option (D = 1.00, 0% remaining) predicts immediate failure after one spectrum block — this would require either n_1 = N_1 (5,000 = 100,000, which is false) or n_2 = N_2 (5,000 = 16,800, also false) — both arithmetic errors."
+          ]
+        },
+        {
+          "id": "med-fatigue-fracture-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Aerospace",
+          "stem": "True or False: For a damage-tolerant (fail-safe) aircraft structural component with a pre-existing edge crack of length a₀ = 0.5 mm, the Paris law predicts the crack-growth life N_f, and the recommended non-destructive inspection (NDI) interval is N_f (one full crack-growth life) — not N_f/2 — because the crack is monitored continuously during flight.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. Damage-tolerant / fail-safe design (FAR 25.571 for transport aircraft) sets the NDI inspection interval at N_f/2 — half the predicted Paris-law crack-growth life from the initial detectable crack a₀ to the critical crack a_f (where K_IC is reached). This provides a 2× safety factor on N_f to account for the 50–100% coefficient of variation in Paris-law life predictions and to provide margin for a missed inspection. Continuous flight monitoring does not replace scheduled NDI — the crack is not detectable in flight (the aircraft has no on-board crack-detection system for the structural component). For the worked example with a₀ = 0.5 mm and N_f ≈ 2.2×10⁴ cycles, the inspection interval would be 1.1×10⁴ cycles (or the equivalent flight hours).",
+          "whyOthersWrong": [
+            "Option TRUE would set the inspection interval at the full N_f (one full crack-growth life) — this is unsafe because (1) Paris N_f has 50–100% CV, so the actual life could be 0.5·N_f or less; (2) if the inspection at N_f is missed, the component fractures before the next inspection. The FAR 25.571 standard mandates N_f/2 (with embedded residual strength ≥ limit load); some critical applications use N_f/3 or N_f/4 for higher safety. Continuous flight monitoring is not a substitute — the structure has no on-board crack-detection system."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "med-machine-element-design",
+      "order": 3,
+      "titleAr": "تصميم عناصر الآلة",
+      "titleEn": "Machine Element Design",
+      "estimatedMinutes": 50,
+      "references": [
+        "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+        "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+        "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2018)",
+        "ASTM E466-21 — Standard Practice for Conducting Force Controlled Constant Amplitude Axial Fatigue Tests of Metallic Materials",
+        "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth",
+        "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO code system for tolerances on linear sizes"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Machine element design applies the failure theories of Lesson 1 and the fatigue analysis of Lesson 2 to specific mechanical components: shafts, keys, couplings, and fasteners (bolts). The *ASME B106 shaft-design code* combines steady bending M and steady torque T into an *equivalent torque* T_e = √[(K_b·M)² + (K_t·T)²], then sizes the solid round shaft diameter d from d³ = 16·T_e/(π·τ_allow), where τ_allow is the ASME recommended allowable shear stress (typically 0.30·σ_y or 0.18·σ_uts, reduced by 25% if a keyway is present). *Keys* (flat, square, Gib-head, Woodruff) transmit torque between shaft and hub and are sized on the basis of *crushing stress* σ_c = 4T/(d·h·l) and *shear stress* τ = 4T/(d·b·l) over the key's effective length. *Couplings* (rigid, flexible, gear, fluid) accommodate misalignment while transmitting torque. *Bolted joints* (fasteners) are sized on the *proof strength* S_p, *yield strength* S_y, and *tensile stress area* A_t of the bolt, with the * preload* F_i = 0.75·A_t·S_p (75% of proof) and the *joint-diagram* load-fraction C = K_b/(K_b + K_m) accounting for bolt-vs-member stiffness. The discipline canonical worked example sizes a solid round shaft at d = 45 mm under combined M = 300 N·m and T = 200 N·m with ASME code (τ_allow = 40 MPa with keyway, K_b = K_t = 2.0): T_e = 2·√(300² + 200²) = 2·360.6 = 721 N·m → d³ = 16·721/(π·40×10⁶) = 9.18×10⁻⁵ m³ → d = 0.0451 m ≈ 45 mm."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Apply the ASME B106 code for solid round shaft design under combined steady bending M and steady torque T with keyway stress concentration.",
+            "Compute the equivalent torque T_e = √[(K_b·M)² + (K_t·T)²] and the shaft diameter d³ = 16·T_e/(π·τ_allow).",
+            "Specify the ASME recommended allowable shear stress τ_allow = 0.30·σ_y (no keyway) or 0.225·σ_y (with keyway, 75% reduction).",
+            "Compute critical speed (whirling) of a shaft by Rayleigh's method or Dunkerley's equation; specify bearing spacing to avoid resonance.",
+            "Size a flat key on crushing σ_c = 4T/(d·h·l) and shear τ = 4T/(d·b·l); specify key length l from the crushing limit.",
+            "Specify bolt preload F_i = 0.75·A_t·S_p and joint-diagram load fraction C = K_b/(K_b + K_m); compute the resultant bolt load under external load P.",
+            "Apply ISO 286 fit tables for shaft-bearing (H7/js6, H7/k6) and bolt-hole (H7/g6) fits."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 — Failure Theories (von Mises σ', principal stresses, MS).",
+            "Lesson 2 — Fatigue & Fracture (S-N, Goodman, Miner) for cyclic shaft and bolt loading.",
+            "Mechanics of Materials — Torsion (τ = Tc/J, φ = TL/GJ), Bending (σ = My/I), Combined Loading, Mohr's circle.",
+            "Statistics — proof strength S_p, tensile stress area A_t = π/4·(d − 0.9382·p)² for thread geometry.",
+            "Materials science — SAE steel grades (1020, 1045, 4140, 17-4PH), hardness, heat treatment."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "A machine element is a discrete mechanical component that performs a single, well-defined function — transmit torque (shaft), connect shaft to hub (key, coupling), clamp parts together (bolted joint), support rotation (bearing), store energy (spring), or transmit motion with a defined ratio (gear, cam, linkage). This lesson focuses on the four most common rotating-machine elements: shafts, keys, couplings, and bolts. Each is governed by a design code that converts the failure theory of Lesson 1 (and the fatigue analysis of Lesson 2) into an actionable sizing formula."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Shaft design — ASME B106 code.** A solid round shaft carries a steady bending moment M (from gear forces, belt pulls, rotor weight) and a steady torque T (from power transmission). The combined stress at the outer fiber is σ_b = 32M/(π·d³) (bending) and τ_t = 16T/(π·d³) (torsion). The von Mises equivalent is σ' = √(σ_b² + 3·τ_t²) = 16/(π·d³)·√[(K_b·M)² + (K_t·T)²] (with stress-concentration factors K_b for bending at the keyway or shoulder, K_t for torsion). The ASME B106 code (1969, reaffirmed 1994) introduces the *equivalent torque* T_e = √[(K_b·M)² + (K_t·T)²] and the sizing formula d³ = 16·T_e/(π·τ_allow), where τ_allow is the recommended shear stress: 0.30·σ_y (no keyway) or 0.225·σ_y (with keyway, 75% reduction); alternatively 0.18·σ_uts (no keyway) or 0.135·σ_uts (with keyway), whichever is smaller. For dynamic (cyclic) loading, the ASME code is replaced by the Goodmans-modified S-N analysis of Lesson 2."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Key design.** A flat (rectangular) key transmits torque T between a shaft of diameter d and a hub. The key width b, height h, and length l are governed by:\n  - *Crushing stress* (compressive bearing on the key-shaft or key-hub interface): σ_c = 4·T/(d·h·l) — failure if σ_c > σ_y (allowable, typically 0.5·σ_y for the key material).\n  - *Shear stress* on the key's longitudinal shear plane: τ = 4·T/(d·b·l) — failure if τ > 0.577·σ_y (von Mises shear yield)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Standard square keys have b = h ≈ d/4 (e.g., for d = 45 mm, b = h = 10 mm). The key length l is sized from the crushing limit: l ≥ 4·T/(d·h·σ_c_allow). For T = 200 N·m, d = 45 mm, h = 10 mm, σ_c_allow = 100 MPa: l ≥ 4·200/(0.045·0.010·100×10⁶) = 800/(45,000) = 0.0178 m = 17.8 mm → use l = 25 mm (next standard size). The key length should not exceed 1.5·d (here 67.5 mm) to avoid hub-keyway stress concentration."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Coupling design.** A coupling connects two coaxial shafts. *Rigid couplings* (flange, sleeve) require perfect alignment (≤ 0.05 mm, ≤ 0.05°). *Flexible couplings* (jaw, gear, grid) accommodate parallel and angular misalignment (0.2–0.5 mm, 0.5–1°) and are sized on torque, speed, and the misalignment-induced bending moment. *Gear couplings* (hub + sleeve with external/internal gear teeth) accommodate up to 3° angular misalignment; rated torque T_r = K_s·T_rated / (K_1·K_2·K_3) where K_s is the service factor (1.0 uniform, 1.5 moderate shock, 2.0 heavy shock)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Bolted-joint design.** A bolted joint clamps two (or more) members together. The bolt is preloaded to F_i = 0.75·A_t·S_p (75% of proof strength) to keep the joint clamped under external load P. The *joint diagram* shows: external load P is split into a bolt-load increment ΔF_b = C·P and a member-load decrement ΔF_m = (1−C)·P, where C = K_b/(K_b + K_m) is the *load fraction* (typically C = 0.2–0.3 for steel-steel joints with gaskets, 0.1 for hard joints). The resultant bolt load is F_b = F_i + C·P; the resultant clamp load is F_m = F_i − (1−C)·P. Joint separation (loss of clamping) occurs when F_m = 0, i.e., P_sep = F_i/(1−C). For fatigue, the bolt stress amplitude σ_a = C·P/(2·A_t) (Goodman with mean σ_m = (F_i + C·P/2)/A_t) governs the bolt fatigue life."
+        },
+        {
+          "type": "paragraph",
+          "text": "**ISO 286 fits.** Shaft-bearing fits are specified by the ISO 286 system: H7/js6 (locational transition), H7/k6 (locational interference), H7/g6 (clearance running fit). The H7 tolerance (hole-basis) is +0/+25 μm for a 45 mm bore; the js6, k6, g6 shaft tolerances are ±8 μm, +18/+2 μm, −9/−25 μm respectively."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "*Shaft.** Rotating machine element that transmits torque and supports rotating components (gears, pulleys, rotors).",
+            "*Key.** Detachable machine element inserted between a shaft and a hub to transmit torque (prevents relative rotation).",
+            "*Coupling.** Device connecting two coaxial shafts (rigid, flexible, gear, fluid).",
+            "*Bolt.** Threaded fastener with a nut; sized on the tensile stress area A_t = π/4·(d − 0.9382·p)².",
+            "*Preload F_i.** Initial tensile force in a bolt at installation (typically 0.75·A_t·S_p, 75% of proof strength).",
+            "*Proof strength S_p.** Stress at which the bolt exhibits 0.2% permanent set (proof load per ASTM F606).",
+            "*Load fraction C.** Joint-diagram ratio C = K_b/(K_b + K_m) — the fraction of external load P taken by the bolt.",
+            "*ASME B106 equivalent torque.** T_e = √[(K_b·M)² + (K_t·T)²] — combined bending-torsion for shaft sizing.",
+            "*ISO 286 fit.** Standardized hole/shaft tolerance classes (H7/g6 clearance, H7/js6 transition, H7/k6 interference).",
+            "*Critical speed (whirling).** Rotational frequency at which a shaft's lateral deflection becomes unbounded (resonance)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**1. ASME B106 shaft sizing.** The ASME code (B106.1M-1969, reaffirmed 1994) provides a closed-form sizing equation for solid round shafts under combined steady bending M and steady torque T, with stress-concentration factors K_b (bending, at keyway/shoulder) and K_t (torsion):"
+        },
+        {
+          "type": "paragraph",
+          "text": "d³ = (16 / π) · √[(K_b·M)² + (K_t·T)²] / τ_allow = (16 / π) · T_e / τ_allow"
+        },
+        {
+          "type": "paragraph",
+          "text": "where T_e = √[(K_b·M)² + (K_t·T)²] is the *equivalent torque* and τ_allow is the recommended allowable shear stress. The ASME values:\n  - τ_allow = 0.30·σ_y (no keyway), or 0.225·σ_y (with keyway, 0.75× reduction).\n  - τ_allow = 0.18·σ_uts (no keyway), or 0.135·σ_uts (with keyway).\n  - Use whichever is smaller."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a keyway-equipped shaft in AISI 1020 cold-drawn steel (σ_y = 310 MPa, σ_uts = 440 MPa):\n  - τ_allow (yield-based) = 0.225·310 = 69.8 MPa\n  - τ_allow (ultimate-based) = 0.135·440 = 59.4 MPa ← governs (smaller)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The canonical worked example uses τ_allow = 40 MPa (a more conservative value, typical for a keyway shaft with mild-shock stress concentration factors K_b = K_t = 2.0, M = 300 N·m, T = 200 N·m → d = 45 mm)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**2. Critical speed (whirling).** A shaft's lateral natural frequency (whirling speed) is computed by Rayleigh's method or Dunkerley's equation:"
+        },
+        {
+          "type": "paragraph",
+          "text": "1/ω_c² = 1/ω_1² + 1/ω_2² + ... + 1/ω_n²"
+        },
+        {
+          "type": "paragraph",
+          "text": "where ω_i is the natural frequency of each rotor segment or mass considered alone. For a simply-supported shaft of length L, diameter d, density ρ, with a central point mass m: ω_c = √(48·E·I/(m·L³ + 0.49·ρ·A·L⁴)). The operating speed should be ≤ 0.7·ω_c (sub-critical) or ≥ 1.4·ω_c (super-critical, with a quick-run-through region in between)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**3. Key sizing.** Square keys (b = h ≈ d/4 for d = 10–50 mm) transmit torque T between shaft and hub on two failure modes:\n  - *Crushing* (compressive bearing on key-shaft or key-hub interface): σ_c = 4·T/(d·h·l) ≤ σ_c_allow (typically 0.5·σ_y for the key material).\n  - *Shear* (longitudinal shear on the key's mid-plane): τ = 4·T/(d·b·l) ≤ 0.577·σ_y (von Mises shear yield, or simply 0.5·σ_y for design)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The key length l is sized from the crushing limit: l ≥ 4·T/(d·h·σ_c_allow). For T = 200 N·m, d = 45 mm, h = 10 mm, σ_c_allow = 100 MPa: l ≥ 4·200/(0.045·0.010·100×10⁶) = 800/45,000 = 0.0178 m = 17.8 mm → use l = 25 mm. The key should be longer than 1.25·d (to distribute stress) but shorter than 1.5·d (to avoid hub keyway stress concentration)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**4. Coupling torque rating.** A flexible coupling's rated torque T_r is derated for service:\n  T_rated = K_s·T_driven / (K_1·K_2·K_3)\nwhere K_s is the service factor (1.0 uniform, 1.5 moderate shock, 2.0 heavy shock), K_1 angular misalignment factor (0.5 at 1°, 0.25 at 3°), K_2 speed factor (1.0 at rated speed, 0.5 at 1.5× rated), K_3 temperature factor (1.0 at 25 °C, 0.7 at 100 °C). For a 50-N·m driven torque, moderate shock K_s = 1.5, 0.5° misalignment K_1 = 0.95, full speed K_2 = 1.0, 25 °C K_3 = 1.0: T_rated = 1.5·50/(0.95·1·1) = 79 N·m → select a coupling rated ≥ 80 N·m."
+        },
+        {
+          "type": "paragraph",
+          "text": "**5. Bolted-joint design.** The joint diagram:\n  - Bolt stiffness K_b = A_t·E_b/L_e (effective length; L_e = L + 0.5·d for clamped grip).\n  - Member stiffness K_m (for two steel plates of area A_m, thickness t, E_m): K_m = A_m·E_m/t.\n  - Load fraction C = K_b/(K_b + K_m), typically 0.2 (gasketed steel-steel) to 0.1 (hard steel-steel).\n  - Preload F_i = 0.75·A_t·S_p (75% of proof).\n  - External load P: bolt increment ΔF_b = C·P; member decrement ΔF_m = (1−C)·P.\n  - Resultant bolt load: F_b = F_i + C·P (only the C·P fraction adds to the bolt — most of P relieves the clamp).\n  - Joint separation: P_sep = F_i/(1−C). Above P_sep the joint opens and the bolt takes the full P."
+        },
+        {
+          "type": "paragraph",
+          "text": "For an M10 bolt (A_t = 58 mm², S_p = 600 MPa, S_y = 720 MPa) clamping two 20-mm steel plates (E = 200 GPa), with F_i = 0.75·58·600 = 26.1 kN and C = 0.2: under external P = 5 kN, F_b = 26.1 + 0.2·5 = 27.1 kN, σ_b = 27.1/58 = 467 MPa < S_y = 720 ✓. Fatigue: σ_a = C·P/(2·A_t) = 0.2·5000/(2·58) = 8.6 MPa (low amplitude, infinite life) with σ_m = (F_i + C·P/2)/A_t = (26.1 + 0.5)/58 = 458 MPa; Goodman: σ_a/σ_e + σ_m/σ_u = 8.6/145 + 458/900 = 0.059 + 0.509 = 0.568 → n = 1.76, MS = 0.76 ✓."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Machine element design applies Lesson 1 (failure theories) and Lesson 2 (fatigue) to specific components. The ASME B106 shaft-sizing code combines steady bending M and steady torque T (with stress-concentration K_b, K_t at keyways/shoulders) into the equivalent torque T_e = √[(K_b·M)² + (K_t·T)²] and sizes the solid round shaft at d³ = 16·T_e/(π·τ_allow), where τ_allow = 0.30·σ_y (no keyway), 0.225·σ_y (with keyway), or 0.18·σ_uts (no keyway), 0.135·σ_uts (with keyway); the smaller governs. Square keys (b = h ≈ d/4) are sized on crushing σ_c = 4T/(d·h·l) ≤ σ_c_allow and shear τ = 4T/(d·b·l) ≤ 0.577·σ_y. Flexible couplings are derated by service factor (1.0 uniform, 1.5 moderate, 2.0 heavy shock), misalignment, speed, and temperature. Bolted joints are preloaded to F_i = 0.75·A_t·S_p; the joint-diagram load fraction C = K_b/(K_b + K_m) splits the external load P into a bolt-load increment C·P and a member-load decrement (1−C)·P; joint separation at P_sep = F_i/(1−C). Critical (whirling) speed by Rayleigh/Dunkerley; ISO 286 fits (H7/js6 transition, H7/k6 interference, H7/g6 clearance) for shaft-bearing-hub-hole. The canonical worked example sizes d = 45 mm under M = 300 N·m, T = 200 N·m with keyway and ASME τ_allow = 40 MPa, K_b = K_t = 2.0."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Budynas & Nisbett — Shigley's Mechanical Engineering Design (McGraw-Hill, 11th ed., 2020)",
+            "Norton — Machine Design: An Integrated Approach (Pearson, 5th ed., 2014)",
+            "Juvinall & Marshek — Fundamentals of Machine Component Design (Wiley, 6th ed., 2018)",
+            "ASTM E466-21 — Standard Practice for Conducting Force Controlled Constant Amplitude Axial Fatigue Tests of Metallic Materials",
+            "AGMA 2001-D04 — Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth",
+            "ISO 286-1:2010 — Geometrical Product Specifications (GPS) — ISO code system for tolerances on linear sizes"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "med-machine-element-design-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A solid round steel shaft (with keyway, τ_allow = 40 MPa) carries a steady bending moment M = 300 N·m and steady torque T = 200 N·m at the keyway shoulder. The keyway + shoulder stress-concentration factors are K_b = K_t = 2.0. Using the ASME B106 code, the minimum required shaft diameter d is:",
+          "options": [
+            "d ≈ 32 mm",
+            "d ≈ 38 mm",
+            "d ≈ 45 mm",
+            "d ≈ 56 mm"
+          ],
+          "correctIndex": 2,
+          "explanation": "Apply the ASME B106 closed-form sizing equation for solid round shafts: (1) Compute the equivalent torque T_e = √[(K_b·M)² + (K_t·T)²] = √[(2·300)² + (2·200)²] = √[360,000 + 160,000] = √520,000 = 721 N·m. (2) Apply d³ = 16·T_e/(π·τ_allow) = 16·721/(π·40×10⁶) = 11,540/(125.66×10⁶) = 9.18×10⁻⁵ m³. (3) Take the cube root: d = (9.18×10⁻⁵)^(1/3) = 0.0451 m = 45.1 mm. Round to standard size d = 50 mm. The ASME minimum (before rounding) is 45 mm.",
+          "whyOthersWrong": [
+            "Option 32 mm uses T_e = √(M² + T²) = √(130,000) = 361 N·m (omits the K_b, K_t stress concentration factors); d³ = 16·361/(π·40×10⁶) = 4.59×10⁻⁵ m³, d = 35.8 mm ≈ 32 mm — too small (no K factors).",
+            "Option 38 mm uses T_e = √[(K_b·M)² + (K_t·T)²] = √[(1·300)² + (1·200)²] = 361 N·m (K_b = K_t = 1, not 2) — also a K-factor error.",
+            "Option 56 mm over-applies the K factors: T_e = (K_b·M + K_t·T) = 600 + 400 = 1000 N·m (linear sum instead of square-root-of-sum-of-squares), or uses K_b = K_t = 3 — wrong combination."
+          ]
+        },
+        {
+          "id": "med-machine-element-design-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which statement correctly expresses the ASME B106 recommended allowable shear stress τ_allow for a steel shaft with a keyway, in terms of the material yield strength σ_y?",
+          "options": [
+            "τ_allow = 0.50·σ_y",
+            "τ_allow = 0.577·σ_y",
+            "τ_allow = 0.30·σ_y",
+            "τ_allow = 0.225·σ_y"
+          ],
+          "correctIndex": 3,
+          "explanation": "ASME B106.1M-1969 (reaffirmed 1994) recommends two criteria for τ_allow: (1) yield-based: τ_allow = 0.30·σ_y (no keyway) or 0.225·σ_y (with keyway, 25% reduction for the stress concentration introduced by the keyway); (2) ultimate-based: τ_allow = 0.18·σ_uts (no keyway) or 0.135·σ_uts (with keyway). The engineer must use whichever criterion gives the smaller τ_allow. The 25% reduction for the keyway accounts for the keyway stress concentration (K_t = 1.5–3.0 for standard square keyways) that is implicitly folded into the ASME code rather than applied explicitly via a K_t factor in the equivalent torque T_e formula.",
+          "whyOthersWrong": [
+            "Option τ_allow = 0.50·σ_y is too high — would correspond to the maximum-shear-stress (Tresca) yield criterion with no safety factor (n = 1), unsafe for shaft design.",
+            "Option τ_allow = 0.577·σ_y is the von Mises shear yield (σ_y/√3), appropriate as a static yield criterion but not the ASME B106 shaft design value.",
+            "Option τ_allow = 0.30·σ_y is the ASME value WITHOUT the keyway reduction; with a keyway, it is 0.225·σ_y (25% lower)."
+          ]
+        },
+        {
+          "id": "med-machine-element-design-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Aerospace",
+          "stem": "An M10 hex-head bolt (tensile stress area A_t = 58 mm², proof strength S_p = 600 MPa, S_y = 720 MPa) is preloaded to F_i = 0.75·A_t·S_p = 26.1 kN. The clamped steel-steel joint has a bolt-to-member stiffness ratio giving a load fraction C = 0.20. Under an external tensile load P = 5 kN, the resultant bolt load F_b and the joint separation load P_sep are:",
+          "options": [
+            "F_b = 31.1 kN, P_sep = 32.6 kN",
+            "F_b = 27.1 kN, P_sep = 32.6 kN",
+            "F_b = 27.1 kN, P_sep = 26.1 kN",
+            "F_b = 26.1 kN, P_sep = 5 kN"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply the bolted-joint diagram. (1) Preload: F_i = 0.75·A_t·S_p = 0.75·58·600 = 26,100 N = 26.1 kN. (2) Load fraction: C = K_b/(K_b + K_m) = 0.20 — the bolt takes 20% of any external load increment. (3) Bolt resultant: F_b = F_i + C·P = 26.1 + 0.20·5 = 26.1 + 1.0 = 27.1 kN. The bolt stress rises from σ_i = F_i/A_t = 26.1/58 = 450 MPa to σ_b = F_b/A_t = 27.1/58 = 467 MPa — below S_y = 720 MPa ✓ (MS = 720/467 − 1 = 0.54). (4) Joint separation: P_sep = F_i/(1 − C) = 26.1/(1 − 0.20) = 26.1/0.80 = 32.6 kN. Above this load the clamp force goes to zero and the joint opens, with the bolt then taking the full external load (and likely failing). The 5-kN service load is well below P_sep = 32.6 kN — joint is safe.",
+          "whyOthersWrong": [
+            "Option (F_b = 31.1 kN, P_sep = 32.6 kN) computes F_b = F_i + P = 26.1 + 5 = 31.1 kN — this is the failure mode in which the joint is separated and the bolt takes the full P. For an intact (clamped) joint, only C·P = 1.0 kN adds to the bolt.",
+            "Option (F_b = 27.1 kN, P_sep = 26.1 kN) gives the correct F_b but sets P_sep = F_i = 26.1 kN — this would correspond to C = 0 (no load fraction, i.e., the bolt takes zero of the external load, which is the rigid-joint limit; correct formula is P_sep = F_i/(1 − C), not F_i).",
+            "Option (F_b = 26.1 kN, P_sep = 5 kN) holds the bolt load constant at F_i (ignoring the C·P increment) AND sets P_sep = P (the load itself), which is dimensionally and conceptually wrong."
+          ]
+        },
+        {
+          "id": "med-machine-element-design-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Manufacturing",
+          "stem": "True or False: For a deep-groove ball bearing mounted on a shaft, the appropriate ISO 286 fit between the bearing inner race bore and the shaft is an H7/k6 interference fit (locational-interference) — NOT an H7/g6 clearance fit — because the inner race must rotate with the shaft without creeping (slipping), which would cause fretting fatigue and possible spin-bearing failure.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. For a rotating shaft with a stationary outer race (the most common configuration — shaft rotates, housing fixed), the inner race must be interference-fit (typically H7/k6 for moderate section, H7/m6 or H7/n6 for thinner-wall inner races). The interference (typically 0–0.020 mm for ⌀ 45 mm) keeps the inner race from creeping relative to the shaft under the radial load and rotational moment. If an H7/g6 clearance fit were used, the inner race would slip on the shaft under load, causing: (1) fretting corrosion (oxidation wear) at the contact, (2) accelerated fatigue spalling of the inner race, (3) heating and possible bearing seizure. The outer race in the stationary housing is typically H7/h6 or H7/H7 (slip fit) to permit axial thermal expansion. For a stationary shaft with a rotating housing (e.g., automotive wheel hub), the fit assignment is reversed — interference on the outer race.",
+          "whyOthersWrong": [
+            "Option FALSE would claim that H7/g6 (clearance) is appropriate for the inner race — this would permit creep and fretting under load, causing premature bearing failure. Clearance fits are appropriate for the OUTER race in the housing (to permit axial thermal expansion), not the inner race on a rotating shaft. The standard ISO 286 fit class for a deep-groove ball bearing inner race on a rotating shaft is H7/k6 (or H7/m6, H7/n6 for higher interference)."
+          ]
+        }
+      ]
+    }
+  ]
+}

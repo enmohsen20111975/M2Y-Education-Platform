@@ -44,6 +44,10 @@ export const AcademySourceSchema = z.object({
 });
 export type AcademySource = z.infer<typeof AcademySourceSchema>;
 
+/** Engineering discipline tags used by the academy explorer filter pills. */
+export const ACADEMY_DISCIPLINES = ["electrical", "mechanical", "civil", "chemical", "general"] as const;
+export type AcademyDiscipline = (typeof ACADEMY_DISCIPLINES)[number];
+
 export const AcademyPackSchema = z.object({
   course: z.object({
     slug: z.string().min(1),
@@ -51,6 +55,7 @@ export const AcademyPackSchema = z.object({
     titleEn: z.string().min(1),
     descriptionAr: z.string().min(1),
     levelLabel: z.string().min(1),
+    discipline: z.enum(ACADEMY_DISCIPLINES).default("general"),
     estimatedMinutes: z.number().int().min(15),
     lessonCount: z.number().int().min(1),
     questionCount: z.number().int().min(1),
