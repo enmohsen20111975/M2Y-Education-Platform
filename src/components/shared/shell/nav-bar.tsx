@@ -3,24 +3,28 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GraduationCap, Languages, Menu, X } from "lucide-react";
+import {
+  GraduationCap,
+  Languages,
+  LayoutDashboard,
+  Menu,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useLocale } from "@/components/shared/shell/locale-provider";
+import { useLocale } from "./locale-provider";
+import { PortalMenu } from "./portal-menu";
+import { MobileNavDrawer } from "./mobile-nav-drawer";
+import { isNavActive, planPrimaryNav } from "./nav-model";
 import { fetchJson, postJson } from "@/lib/http-client";
 import { localeLabel, oppositeLocale } from "@/lib/i18n";
+import { portalCopyOf } from "@/lib/i18n-copy-ar";
 import { cn } from "@/lib/utils";
 
-const NAV_LINKS = [
-  { key: "home", href: "/" },
-  { key: "certifications", href: "/certifications" },
-  { key: "engineering", href: "/engineering" },
-  { key: "school", href: "/school" },
-  { key: "freeTools", href: "/free-tools" },
-  { key: "dashboard", href: "/dashboard" },
-  { key: "admin", href: "/admin" },
-] as const;
+export { ShellFooter } from "./shell-footer";
 
 interface MeResponse {
   user?: { email: string; name: string | null; role: string };
@@ -28,19 +32,30 @@ interface MeResponse {
 
 type AuthState = "loading" | "signed-in" | "signed-out";
 
-function navLinkClass(href: string, pathname: string | null): string {
-  const isActive = href === "/" ? pathname === "/" : Boolean(pathname && pathname.startsWith(href));
+function navLinkClass(href: string, pathname: string | null, extra?: string): string {
   return cn(
     "rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground",
-    isActive ? "font-semibold text-primary" : "font-medium text-foreground/80",
+    isNavActive(href, pathname) ? "font-semibold text-primary" : "font-medium text-foreground/80",
+    extra,
   );
 }
 
+/**
+ * Commercial NavBar (Wave UX-2): primary navigation organized into
+ * color-coded portals — engineers & certifications, high school, free tools
+ * — plus the session-gated «لوحتي» entry. The `/admin` link renders ONLY
+ * when `/api/v1/auth/me` reports `user.role === "SUPER_ADMIN"`; it is
+ * absent for anonymous, USER, and STUDENT sessions (server-side RBAC still
+ * enforces the route itself). BiDi: user email isolated with `bidi-ltr`,
+ * layout uses logical start/end utilities only.
+ */
 export function NavBar() {
   const { locale, toggleLocale, copy } = useLocale();
+  const ext = portalCopyOf(copy);
   const pathname = usePathname();
   const [authState, setAuthState] = React.useState<AuthState>("loading");
   const [userEmail, setUserEmail] = React.useState<string | null>(null);
+  const [userRole, setUserRole] = React.useState<string | null>(null);
   const [signingOut, setSigningOut] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
 
@@ -51,6 +66,7 @@ export function NavBar() {
         if (cancelled) return;
         if (data?.user?.email) {
           setUserEmail(data.user.email);
+          setUserRole(data.user.role ?? null);
           setAuthState("signed-in");
         } else {
           setAuthState("signed-out");
@@ -77,17 +93,7 @@ export function NavBar() {
     window.location.href = "/";
   }
 
-  const links = NAV_LINKS.map((link) => ({ href: link.href, label: copy.nav[link.key] }));
-
-  const desktopLinks = (
-    <nav aria-label="Primary navigation" className="hidden flex-wrap items-center gap-1 sm:gap-2 md:flex">
-      {links.map((link) => (
-        <Link key={link.href} href={link.href} className={navLinkClass(link.href, pathname)}>
-          {link.label}
-        </Link>
-      ))}
-    </nav>
-  );
+  const plan = planPrimaryNav(authState === "signed-in", userRole);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
@@ -96,7 +102,39 @@ export function NavBar() {
           <GraduationCap className="h-6 w-6" aria-hidden="true" />
           <span>{copy.brand}</span>
         </Link>
-        {desktopLinks}
+        <nav aria-label={ext.portals.primaryNav} className="hidden items-center gap-0.5 lg:flex">
+          {plan.portals.map((portal) => (
+            <PortalMenu key={portal.id} portal={portal} pathname={pathname} />
+          ))}
+          <Link href={plan.freeTools.href} className={navLinkClass(plan.freeTools.href, pathname)}>
+            <Sparkles className="me-1 inline h-4 w-4 text-sector-free" aria-hidden="true" />
+            {ext.portals.freeTools}
+          </Link>
+          {plan.showDashboard ? (
+            <Link
+              href="/dashboard"
+              className={cn(
+                "ms-1 inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-3 py-1.5",
+                "text-sm font-semibold text-primary transition-colors hover:bg-primary/20",
+              )}
+            >
+              <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+              {ext.portals.myDashboard}
+            </Link>
+          ) : null}
+          {plan.showAdmin ? (
+            <Link
+              href="/admin"
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium",
+                "text-foreground/75 transition-colors hover:bg-accent hover:text-accent-foreground",
+              )}
+            >
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              {ext.portals.adminPanel}
+            </Link>
+          ) : null}
+        </nav>
         <div className="flex items-center gap-1.5 sm:gap-2">
           <Button
             type="button"
@@ -112,7 +150,7 @@ export function NavBar() {
           {authState === "signed-in" ? (
             <>
               <Badge variant="secondary" className="hidden max-w-[12rem] sm:inline-flex" title={userEmail ?? undefined}>
-                <span className="truncate">{userEmail}</span>
+                <span className="bidi-ltr truncate">{userEmail}</span>
               </Badge>
               <Button type="button" variant="ghost" size="sm" onClick={() => void handleSignOut()} disabled={signingOut}>
                 {copy.nav.logout}
@@ -133,40 +171,26 @@ export function NavBar() {
             type="button"
             variant="outline"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
-            aria-label="القائمة"
+            aria-label={menuOpen ? ext.portals.closeMenu : ext.portals.menu}
           >
             {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </Button>
         </div>
       </div>
       {menuOpen ? (
-        <nav aria-label="Mobile navigation" className="border-t border-border bg-background md:hidden">
-          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 sm:px-6 lg:px-8">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(navLinkClass(link.href, pathname), "py-2")}
-                onClick={() => setMenuOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
+        <MobileNavDrawer
+          plan={plan}
+          pathname={pathname}
+          signedIn={authState === "signed-in"}
+          userEmail={userEmail}
+          signingOut={signingOut}
+          onClose={() => setMenuOpen(false)}
+          onSignOut={() => void handleSignOut()}
+        />
       ) : null}
     </header>
-  );
-}
-
-export function ShellFooter() {
-  const { copy } = useLocale();
-  return (
-    <footer className="border-t border-border bg-muted/40 py-6 text-center text-xs text-muted-foreground">
-      {copy.footer}
-    </footer>
   );
 }

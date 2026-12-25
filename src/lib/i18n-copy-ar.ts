@@ -1,7 +1,60 @@
 import type { PlatformCopy } from "./i18n";
 
+/**
+ * Wave UX-2 additive extension: separated commercial portal labels (navbar
+ * pillars, mobile drawer, rich footer, BiDi-safe user chrome). The canonical
+ * `PlatformCopy` contract in ./i18n stays untouched — extended keys are added
+ * alongside it so existing consumers keep typechecking unchanged.
+ */
+export interface PortalCopyExtension {
+  portals: {
+    primaryNav: string;
+    menu: string;
+    closeMenu: string;
+    engineers: string;
+    engineersTagline: string;
+    school: string;
+    schoolTagline: string;
+    freeTools: string;
+    freeToolsTagline: string;
+    myDashboard: string;
+    adminPanel: string;
+    signedInAs: string;
+    certifications: string;
+    calculators: string;
+    simulators: string;
+    curriculum: string;
+    labs: string;
+    footerEngineers: string;
+    footerSchool: string;
+    footerFreeTools: string;
+    footerAccount: string;
+    footerTagline: string;
+    footerNote: string;
+    footerCmrp: string;
+    footerMath: string;
+    footerPhysics: string;
+    footerFunctionLab: string;
+    footerMotionLab: string;
+    footerDataAnalyzer: string;
+    footerPdfStudio: string;
+    footerDiagramStudio: string;
+  };
+}
+
+/** Platform copy including the UX-2 portal extension keys. */
+export type ExtendedPlatformCopy = PlatformCopy & PortalCopyExtension;
+
+/**
+ * Widens `PlatformCopy` to `ExtendedPlatformCopy` at the type level. Safe:
+ * both registered runtime copies (COPY_AR / COPY_EN) carry the extension keys.
+ */
+export function portalCopyOf(copy: PlatformCopy): ExtendedPlatformCopy {
+  return copy as ExtendedPlatformCopy;
+}
+
 /** Arabic copy — canonical translation source (Constitution §5.6: i18n for all user-facing text). */
-export const COPY_AR: PlatformCopy = {
+export const COPY_AR: ExtendedPlatformCopy = {
   brand: "M2Y Education",
   tagline: "منصة علمية وهندسية متكاملة",
   heroTitle: "منصة واحدة للتعلم والتدريب الهندسي والشهادات المهنية",
@@ -258,6 +311,39 @@ export const COPY_AR: PlatformCopy = {
       nodesCount: "العقد",
       edgesCount: "الوصلات",
     },
+  },
+  portals: {
+    primaryNav: "التنقل الرئيسي",
+    menu: "القائمة",
+    closeMenu: "إغلاق القائمة",
+    engineers: "بوابة المهندسين والشهادات",
+    engineersTagline: "شهادات دولية معتمدة وحاسبات مرجعية ومحاكيات حية",
+    school: "بوابة الثانوية العامة",
+    schoolTagline: "رياضيات وفيزياء بأسلوب المدرس المحترف مع مختبرات تفاعلية",
+    freeTools: "الأدوات المجانية",
+    freeToolsTagline: "ثلاث أدوات احترافية تعمل بالكامل داخل متصفحك — بدون تسجيل",
+    myDashboard: "لوحتي",
+    adminPanel: "لوحة الإدارة",
+    signedInAs: "مسجّل باسم",
+    certifications: "الشهادات الدولية الـ 7",
+    calculators: "الحاسبات الهندسية المرجعية",
+    simulators: "المحاكيات الفيزيائية الحية",
+    curriculum: "منهج الرياضيات والفيزياء",
+    labs: "مختبر الدوال والحركة التفاعلي",
+    footerEngineers: "مسار المهندسين والشهادات الـ 7",
+    footerSchool: "مسار الثانوية والمختبرات",
+    footerFreeTools: "الأدوات المجانية",
+    footerAccount: "الحساب والدعم",
+    footerTagline: "بوابتان واضحتان للمهندسين وطلاب الثانوية — علم موثق وأدوات حية وصفر بيانات وهمية.",
+    footerNote: "كل المحتوى والأدوات تعمل وفق الدستور المعماري المعتمد، وحالات نقص البيانات تُعرض بصراحة كاملة.",
+    footerCmrp: "شهادة CMRP",
+    footerMath: "الرياضيات",
+    footerPhysics: "الفيزياء",
+    footerFunctionLab: "مختبر الدوال التفاعلي",
+    footerMotionLab: "مختبر الحركة التفاعلي",
+    footerDataAnalyzer: "محلل البيانات",
+    footerPdfStudio: "استوديو PDF",
+    footerDiagramStudio: "استوديو المخططات",
   },
   footer: "M2Y Education Platform — بنية معمارية موحدة وفق الدستور المعتمد",
 };
