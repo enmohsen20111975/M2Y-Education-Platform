@@ -1,6 +1,7 @@
-// M2Y Education Platform — Canonical Prisma Schema (Wave 1 Baseline)
-// Wave 2 will expand this schema with Course, Lesson, Question, Exam, ExamAttempt,
-// Progress, Subscription, Payment, Tool, ToolRun, and AuditLog models.
+// M2Y Education Platform — Canonical Prisma Schema (Wave 2)
+// Constitution §8: single canonical schema; every Course/Exam/Tool is explicitly
+// linked to Product; all access goes through the canonical DAL in src/core/db.
+// Provider is SQLite for local W2 development (owner may decide PostgreSQL later).
 
 generator client {
   provider = "prisma-client-js"
@@ -10,6 +11,8 @@ datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")
 }
+
+// ─────────────────────────── Shared enums ───────────────────────────
 
 enum UserRole {
   SUPER_ADMIN
@@ -24,6 +27,33 @@ enum ProductSlug {
   CERTIFICATIONS
 }
 
+enum PaymentStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  EXPIRED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum ToolRunStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+// ─────────────────────────── Identity & products ───────────────────────────
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -35,6 +65,13 @@ model User {
   updatedAt    DateTime @updatedAt
 
   productAccess ProductAccess[]
+  enrollments   Enrollment[]
+  examAttempts  ExamAttempt[]
+  progress      Progress[]
+  toolRuns      ToolRun[]
+  subscriptions Subscription[]
+  payments      Payment[]
+  auditLogs     AuditLog[]
 }
 
 model Product {
@@ -47,13 +84,18 @@ model Product {
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
 
-  access ProductAccess[]
+  access        ProductAccess[]
+  courses       Course[]
+  exams         Exam[]
+  tools         Tool[]
+  subscriptions Subscription[]
 }
 
 model ProductAccess {
   id        String    @id @default(cuid())
   userId    String
   productId String
+  source    String    @default("MANUAL") // MANUAL | PAYMENT_VERIFIED | ADMIN_GRANT
   grantedAt DateTime  @default(now())
   expiresAt DateTime?
 
@@ -61,4 +103,248 @@ model ProductAccess {
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@unique([userId, productId])
+  @@index([productId])
+}
+
+// ─────────────────────────── Learning content ───────────────────────────
+
+model Course {
+  id          String   @id @default(cuid())
+  productId   String
+  slug        String
+  titleAr     String
+  titleEn     String?
+  description String?
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  product     Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  modules     Module[]
+  enrollments Enrollment[]
+
+  @@unique([productId, slug])
+  @@index([productId])
+}
+
+model Module {
+  id          String  @id @default(cuid())
+  courseId    String
+  titleAr     String
+  titleEn     String?
+  position    Int
+  isPublished Boolean @default(false)
+
+  course  Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons Lesson[]
+
+  @@unique([courseId, position])
+  @@index([courseId])
+}
+
+model Lesson {
+  id          String  @id @default(cuid())
+  moduleId    String
+  titleAr     String
+  titleEn     String?
+  position    Int
+  isPublished Boolean @default(false)
+
+  module   Module         @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  assets   ContentAsset[]
+  progress Progress[]
+
+  @@unique([moduleId, position])
+  @@index([moduleId])
+}
+
+model ContentAsset {
+  id       String @id @default(cuid())
+  lessonId String
+  kind     String // VIDEO | PDF | TEXT | LINK | IMAGE (validated at DAL level)
+  url      String
+  titleAr  String?
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId])
+}
+
+// ─────────────────────────── Questions & exams ───────────────────────────
+
+model Exam {
+  id          String   @id @default(cuid())
+  productId   String
+  slug        String
+  titleAr     String
+  titleEn     String?
+  durationMin Int?
+  passScore   Int      @default(60) // percentage required to pass
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  product   Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  questions Question[]
+  attempts  ExamAttempt[]
+
+  @@unique([productId, slug])
+  @@index([productId])
+}
+
+model Question {
+  id            String  @id @default(cuid())
+  examId        String
+  textAr        String
+  optionsJson   String // JSON array of option strings
+  correctIndex  Int
+  explanationAr String?
+
+  exam Exam @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([examId])
+}
+
+model ExamAttempt {
+  id          String    @id @default(cuid())
+  examId      String
+  userId      String
+  score       Int // correct answers count, graded server-side (never trusted from client)
+  total       Int
+  passed      Boolean   @default(false)
+  answersJson String? // JSON map of questionId -> chosen option index
+  startedAt   DateTime  @default(now())
+  submittedAt DateTime?
+
+  exam Exam @relation(fields: [examId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([examId])
+  @@index([userId])
+}
+
+// ─────────────────────────── Enrollment & progress ───────────────────────────
+
+model Enrollment {
+  id        String           @id @default(cuid())
+  userId    String
+  courseId  String
+  status    EnrollmentStatus @default(ACTIVE)
+  createdAt DateTime         @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([courseId])
+}
+
+model Progress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  completedAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([lessonId])
+}
+
+// ─────────────────────────── Engineering tools ───────────────────────────
+
+model Tool {
+  id        String   @id @default(cuid())
+  productId String
+  slug      String
+  nameAr    String
+  nameEn    String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  product Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  runs    ToolRun[]
+
+  @@unique([productId, slug])
+  @@index([productId])
+}
+
+model ToolRun {
+  id         String        @id @default(cuid())
+  toolId     String
+  userId     String
+  status     ToolRunStatus @default(RUNNING)
+  inputJson  String
+  outputJson String?
+
+  tool Tool @relation(fields: [toolId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([toolId])
+  @@index([userId])
+}
+
+// ─────────────────────────── Subscriptions & payments ───────────────────────────
+// Payments are NEVER mocked as production payments (Constitution §9): records are
+// created as PENDING and only transition via explicit verification actions.
+
+model Subscription {
+  id        String             @id @default(cuid())
+  userId    String
+  productId String
+  status    SubscriptionStatus @default(ACTIVE)
+  startsAt  DateTime           @default(now())
+  endsAt    DateTime?
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  payments Payment[]
+
+  @@index([userId])
+  @@index([productId])
+}
+
+model Payment {
+  id              String        @id @default(cuid())
+  userId          String
+  subscriptionId  String?
+  amountCents     Int
+  currency        String        @default("EGP")
+  method          String? // INSTAPAY | WALLET | MANUAL_RECEIPT ...
+  reference       String?
+  proofUrl        String?
+  status          PaymentStatus @default(PENDING)
+  verifiedById    String? // admin who verified/rejected (plain reference, no FK cycle)
+  verifiedAt      DateTime?
+  rejectionReason String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id])
+
+  @@index([userId])
+  @@index([subscriptionId])
+  @@index([status])
+}
+
+// ─────────────────────────── Audit trail ───────────────────────────
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  actorId      String?
+  actorEmail   String?
+  action       String // AUTH_REGISTER | AUTH_LOGIN | AUTH_LOGIN_FAILED | AUTH_LOGOUT |
+  // PAYMENT_VERIFIED | PAYMENT_REJECTED | PRODUCT_ACCESS_GRANTED | PRODUCT_ACCESS_REVOKED |
+  // ADMIN_AUDIT_VIEWED
+  entityType   String?
+  entityId     String?
+  metadataJson String?
+  createdAt    DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId])
+  @@index([action])
+  @@index([createdAt])
 }
