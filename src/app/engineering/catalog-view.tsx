@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, FlaskConical, Wrench } from "lucide-react";
+import { ArrowLeft, FlaskConical, Wrench, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -68,6 +68,27 @@ export function EngineeringCatalogView() {
           واجهات المنصة القياسية — بدون أي محركات حسابية مكررة.
         </p>
       </header>
+
+      {/* Prominent link to the interactive simulators (Wave W8-C). */}
+      <Card className="border-primary/50 bg-primary/5">
+        <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1.5">
+            <CardTitle className="flex items-center gap-2 text-lg leading-snug">
+              <Zap className="h-5 w-5" aria-hidden="true" />
+              المحاكيات التفاعلية الجديدة
+            </CardTitle>
+            <CardDescription className="leading-7">
+              ارسم دوائر كهربائية وهيدروليكية على لوحة تفاعلية، عدّل المعاملات، وشغّل المحاكاة لحظياً مع قوالب جاهزة وتصدير JSON.
+            </CardDescription>
+          </div>
+          <Button asChild size="sm" className="shrink-0">
+            <Link href="/engineering/simulators">
+              افتح المحاكيات
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
+        </CardContent>
+      </Card>
 
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="تصفية حسب التخصص">
         {DISCIPLINE_FILTERS.map((option) => (
