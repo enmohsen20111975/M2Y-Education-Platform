@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { BatteryCharging, Lightbulb, Spline, ToggleLeft } from "lucide-react";
 import {
   cloneElectricalPreset,
@@ -13,10 +14,11 @@ import {
   type ElectricalComponentKind,
   type ElectricalSolveResult,
 } from "@/domains/engineering/simulators/electrical";
-import { ElectricalCanvas } from "./electrical-canvas";
 import { ElectricalParamsPanel } from "./electrical-params";
 import { ElectricalResults } from "./electrical-results";
 import { SimulatorShell } from "../shared/simulator-shell";
+
+const ElectricalCanvas = dynamic(() => import("./electrical-canvas").then((m) => m.ElectricalCanvas), { ssr: false });
 
 /**
  * Electrical simulator page state (Wave W8-C): owns the canonical model,
@@ -46,19 +48,22 @@ const ID_PREFIX: Record<ElectricalComponentKind, string> = {
 
 export function ElectricalSimulatorView() {
   const [doc, setDoc] = React.useState(() => ({ model: cloneElectricalPreset("voltage-divider"), version: 0 }));
+  /** Free-edit model (drags/wires) tracked by ref — structural edits bump doc (W7 pattern). */
+  const latestModelRef = React.useRef<ElectricalCircuitModel>(doc.model);
   const [presetKey, setPresetKey] = React.useState("voltage-divider");
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
   const [result, setResult] = React.useState<ElectricalSolveResult | null>(null);
   const [error, setError] = React.useState<string | null>(null);
 
   const bump = React.useCallback((model: ElectricalCircuitModel) => {
+    latestModelRef.current = model;
     setDoc((current) => ({ model, version: current.version + 1 }));
     setResult(null);
     setError(null);
   }, []);
 
   const handleModelChange = React.useCallback((model: ElectricalCircuitModel) => {
-    setDoc((current) => ({ model, version: current.version }));
+    latestModelRef.current = model;
   }, []);
 
   const handlePresetChange = React.useCallback(
@@ -121,23 +126,23 @@ export function ElectricalSimulatorView() {
 
   const handleRun = React.useCallback(() => {
     try {
-      setResult(solveElectricalCircuit(doc.model));
+      setResult(solveElectricalCircuit(latestModelRef.current));
       setError(null);
     } catch (caught: unknown) {
       setResult(null);
       setError(caught instanceof Error ? caught.message : "خطأ غير متوقع أثناء الحل");
     }
-  }, [doc.model]);
+  }, []);
 
   const handleExport = React.useCallback(() => {
-    const blob = new Blob([serializeElectricalCircuit(doc.model)], { type: "application/json" });
+    const blob = new Blob([serializeElectricalCircuit(latestModelRef.current)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = "m2y-electrical-circuit.json";
     anchor.click();
     URL.revokeObjectURL(url);
-  }, [doc.model]);
+  }, []);
 
   const badges = React.useMemo(() => {
     if (result) {
