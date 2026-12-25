@@ -1,7 +1,7 @@
-import type { PlatformCopy } from "./i18n";
+import type { ExtendedPlatformCopy } from "./i18n-copy-ar";
 
 /** English copy — canonical translation source (must keep full key parity with Arabic). */
-export const COPY_EN: PlatformCopy = {
+export const COPY_EN: ExtendedPlatformCopy = {
   brand: "M2Y Education",
   tagline: "Unified Learning & Engineering Platform",
   heroTitle: "One Platform for Professional Certifications, Engineering Tools, and School",
@@ -258,6 +258,39 @@ export const COPY_EN: PlatformCopy = {
       nodesCount: "Nodes",
       edgesCount: "Edges",
     },
+  },
+  portals: {
+    primaryNav: "Primary navigation",
+    menu: "Menu",
+    closeMenu: "Close menu",
+    engineers: "Engineers & Certifications Portal",
+    engineersTagline: "Accredited global certifications, reference calculators, and live simulators",
+    school: "High School Portal",
+    schoolTagline: "Math & physics taught like a pro tutor with interactive labs",
+    freeTools: "Free Tools",
+    freeToolsTagline: "Three professional tools that run entirely in your browser — no sign-up",
+    myDashboard: "My Dashboard",
+    adminPanel: "Admin Console",
+    signedInAs: "Signed in as",
+    certifications: "The 7 Global Certifications",
+    calculators: "Reference Engineering Calculators",
+    simulators: "Live Physics Simulators",
+    curriculum: "Math & Physics Curriculum",
+    labs: "Interactive Function & Motion Lab",
+    footerEngineers: "Engineers & the 7 Certifications Track",
+    footerSchool: "High School & Labs Track",
+    footerFreeTools: "Free Tools",
+    footerAccount: "Account & Support",
+    footerTagline: "Two clear portals for engineers and high-school students — verified science, live tools, zero fake data.",
+    footerNote: "All content and tools follow the adopted architectural constitution, and data gaps are surfaced honestly.",
+    footerCmrp: "CMRP Certification",
+    footerMath: "Mathematics",
+    footerPhysics: "Physics",
+    footerFunctionLab: "Interactive Function Lab",
+    footerMotionLab: "Interactive Motion Lab",
+    footerDataAnalyzer: "Data Analyzer",
+    footerPdfStudio: "PDF Studio",
+    footerDiagramStudio: "Diagram Studio",
   },
   footer: "M2Y Education Platform — Unified Modular Monolith",
 };

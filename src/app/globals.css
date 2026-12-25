@@ -26,8 +26,35 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* Sector accents (Wave UX-2): certifications, engineering, school, free tools. */
+  --color-sector-cert: var(--sector-cert);
+  --color-sector-cert-strong: var(--sector-cert-strong);
+  --color-sector-cert-soft: var(--sector-cert-soft);
+  --color-sector-cert-border: var(--sector-cert-border);
+  --color-sector-cert-foreground: var(--sector-cert-foreground);
+  --color-sector-eng: var(--sector-eng);
+  --color-sector-eng-strong: var(--sector-eng-strong);
+  --color-sector-eng-soft: var(--sector-eng-soft);
+  --color-sector-eng-border: var(--sector-eng-border);
+  --color-sector-eng-foreground: var(--sector-eng-foreground);
+  --color-sector-school: var(--sector-school);
+  --color-sector-school-strong: var(--sector-school-strong);
+  --color-sector-school-soft: var(--sector-school-soft);
+  --color-sector-school-border: var(--sector-school-border);
+  --color-sector-school-foreground: var(--sector-school-foreground);
+  --color-sector-free: var(--sector-free);
+  --color-sector-free-strong: var(--sector-free-strong);
+  --color-sector-free-soft: var(--sector-free-soft);
+  --color-sector-free-border: var(--sector-free-border);
+  --color-sector-free-foreground: var(--sector-free-foreground);
 }
 
+/*
+ * Light theme. Sector accents use WCAG-safe dark chroma values for text on
+ * light surfaces; `*-strong` deepens the same hue for text/borders, `*-soft`
+ * is a translucent wash for backgrounds, `*-border` a mid-alpha line, and
+ * `*-foreground` the on-color text for filled chips/buttons.
+ */
 :root {
   --radius: 0.625rem;
   --background: oklch(0.99 0.005 160);
@@ -48,8 +75,29 @@
   --border: oklch(0.9 0.01 165);
   --input: oklch(0.92 0.01 165);
   --ring: oklch(0.55 0.13 160);
+  --sector-cert: oklch(0.52 0.115 172);
+  --sector-cert-strong: oklch(0.44 0.105 172);
+  --sector-cert-soft: oklch(0.52 0.115 172 / 0.12);
+  --sector-cert-border: oklch(0.52 0.115 172 / 0.38);
+  --sector-cert-foreground: oklch(0.99 0.01 172);
+  --sector-eng: oklch(0.5 0.16 264);
+  --sector-eng-strong: oklch(0.42 0.15 264);
+  --sector-eng-soft: oklch(0.5 0.16 264 / 0.12);
+  --sector-eng-border: oklch(0.5 0.16 264 / 0.38);
+  --sector-eng-foreground: oklch(0.99 0.005 264);
+  --sector-school: oklch(0.55 0.15 55);
+  --sector-school-strong: oklch(0.47 0.14 55);
+  --sector-school-soft: oklch(0.55 0.15 55 / 0.14);
+  --sector-school-border: oklch(0.55 0.15 55 / 0.4);
+  --sector-school-foreground: oklch(0.99 0.008 55);
+  --sector-free: oklch(0.5 0.19 302);
+  --sector-free-strong: oklch(0.43 0.17 302);
+  --sector-free-soft: oklch(0.5 0.19 302 / 0.12);
+  --sector-free-border: oklch(0.5 0.19 302 / 0.38);
+  --sector-free-foreground: oklch(0.99 0.005 302);
 }
 
+/* Dark theme: brighter sector hues keep the same WCAG contrast on dark surfaces. */
 .dark {
   --background: oklch(0.16 0.015 165);
   --foreground: oklch(0.97 0.01 160);
@@ -69,6 +117,26 @@
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.7 0.14 160);
+  --sector-cert: oklch(0.72 0.12 172);
+  --sector-cert-strong: oklch(0.8 0.11 172);
+  --sector-cert-soft: oklch(0.72 0.12 172 / 0.16);
+  --sector-cert-border: oklch(0.72 0.12 172 / 0.42);
+  --sector-cert-foreground: oklch(0.16 0.02 172);
+  --sector-eng: oklch(0.7 0.14 264);
+  --sector-eng-strong: oklch(0.78 0.12 264);
+  --sector-eng-soft: oklch(0.7 0.14 264 / 0.16);
+  --sector-eng-border: oklch(0.7 0.14 264 / 0.42);
+  --sector-eng-foreground: oklch(0.16 0.02 264);
+  --sector-school: oklch(0.76 0.13 68);
+  --sector-school-strong: oklch(0.82 0.12 68);
+  --sector-school-soft: oklch(0.76 0.13 68 / 0.16);
+  --sector-school-border: oklch(0.76 0.13 68 / 0.42);
+  --sector-school-foreground: oklch(0.18 0.02 68);
+  --sector-free: oklch(0.69 0.16 302);
+  --sector-free-strong: oklch(0.77 0.14 302);
+  --sector-free-soft: oklch(0.69 0.16 302 / 0.16);
+  --sector-free-border: oklch(0.69 0.16 302 / 0.42);
+  --sector-free-foreground: oklch(0.16 0.02 302);
 }
 
 @layer base {
@@ -100,5 +168,56 @@
   .scroll-slim::-webkit-scrollbar-thumb {
     background-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
     border-radius: 9999px;
+  }
+}
+
+/* BiDi hygiene (Wave UX-2): isolate embedded LTR runs (emails, codes, units,
+ * certification acronyms) inside RTL copy so they never float or reorder. */
+@layer utilities {
+  .bidi-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .bidi-rtl {
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
+}
+
+/* Vibrant yet clean surfaces (Wave UX-2): static gradient washes built from
+ * the sector tokens — no heavy animations, tuned for both light and dark. */
+@layer utilities {
+  .hero-mesh {
+    background:
+      radial-gradient(48rem 24rem at 12% -8%, var(--sector-eng-soft), transparent 62%),
+      radial-gradient(42rem 22rem at 88% -6%, var(--sector-cert-soft), transparent 60%),
+      radial-gradient(36rem 20rem at 50% 112%, var(--sector-school-soft), transparent 62%),
+      radial-gradient(30rem 18rem at 98% 94%, var(--sector-free-soft), transparent 55%);
+  }
+  .surface-portal-engineers {
+    background:
+      linear-gradient(145deg, var(--sector-eng-soft), transparent 58%),
+      var(--card);
+  }
+  .surface-portal-school {
+    background:
+      linear-gradient(145deg, var(--sector-school-soft), transparent 58%),
+      var(--card);
+  }
+  .surface-strip-free {
+    background:
+      linear-gradient(145deg, var(--sector-free-soft), transparent 60%),
+      var(--card);
+  }
+  .surface-cta-cert {
+    background:
+      linear-gradient(145deg, var(--sector-cert-soft), transparent 62%),
+      var(--card);
+  }
+  .gradient-badge-cert {
+    background-image: linear-gradient(135deg, var(--sector-cert), color-mix(in oklab, var(--sector-cert) 65%, var(--sector-eng)));
+  }
+  .gradient-badge-eng {
+    background-image: linear-gradient(135deg, var(--sector-eng), color-mix(in oklab, var(--sector-eng) 65%, var(--sector-cert)));
   }
 }
