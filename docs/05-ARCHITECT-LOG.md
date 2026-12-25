@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-25  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** `55d384e` (بعد دمج W8-B Landing, SEO & VPS Deploy Kit)
+**آخر Commit على `main`:** `b93b316` (بعد دمج W8-C Engineering Simulators)
 
 ---
 
@@ -21,8 +21,11 @@
 | **W7** | Free Lead-Magnet Suite (`/free-tools/*`: Data Analyzer فوق المحرك المدمج + PDF بـ `pdf-lib` + Diagram Studio بـ `@xyflow/react`) | ✅ مدمج على `main` | `7e9f89a` (`ed255d8`) | 31 ملفاً، 100% داخل المتصفح، `pdf-lib` + `@xyflow/react` فقط في `package.json`، `npm run verify` ناجح (**24 ملف اختبار / 298 اختباراً** + 37 مساراً) |
 | **W8-A** | Admin Content Studio (إدارة الدورات والدروس وأسئلة الامتحانات داخل `/admin` + مسارات `/api/v1/admin/courses/**` محمية بـ `requireSuperAdmin`) | 🔄 قيد التنفيذ (مبرمج سحابي) | `wave/w8-admin-content-studio` | ننتظر الدفع للمراجعة والدمج |
 | **W8-B** | Commercial Landing Page (`/`) + SEO (`sitemap`/`robots`/`manifest`) + Security Headers & Rate Limiter + حزمة النشر الخفيفة على VPS (`deploy/`) | ✅ مدمج على `main` | `55d384e` (`704b010`) | 20 ملفاً، صفر أسرار مضمنة، `npm run verify` ناجح (**25 ملف اختبار / 320 اختباراً** + 40 مساراً) |
-| **W8-C** | Engineering Simulators (`/engineering/simulators`: Electrical Circuit & Hydraulic Flow فوق `@xyflow/react` المدمج) | 🔄 قيد التنفيذ (مبرمج سحابي) | `wave/w8-engineering-simulators` | ننتظر الدفع للمراجعة والدمج |
-| **W9** | Hardening & Launch Gate (PostgreSQL الإنتاجي + مراجعة أمنية + النشر على VPS بجانب `GLMinvestment` + 301 Redirect من `EngiSuite-Analytics`) | ⏳ المرحلة الأخيرة | — | بعد دمج W8-A/B/C |
+| **W8-C** | Engineering Simulators (`/engineering/simulators`: Electrical DC MNA & Hydraulic Newton-Raphson فوق `@xyflow/react`) | ✅ مدمج على `main` | `b93b316` (`c2354ac`) | 36 ملفاً، محركات فيزيائية حقيقية، `npm run verify` ناجح (**27 ملف اختبار / 347 اختباراً** + 41 مساراً) |
+| **C1 (محتوى CMRP)** | موسوعة CMRP التجارية الكاملة (25+ درساً عميقاً + 150+ سؤال امتحان SMRP بالشرح المفصل + Flashcards + جداول KPIs) | 🚀 جاهز للإسناد بالتوازي | `wave/c1-cmrp-full-content` | معزول 100% داخل `content/certifications/cmrp/**` و`/certifications/cmrp/flashcards` |
+| **C2 (محتوى وتعلم نشط للثانوية)** | مناهج الثانوية العامة الكاملة (رياضيات وفيزياء: وحدات موسعة، أمثلة محلولة، 120+ سؤال، مختبر تفاعلي للرسوم والدوال والحركة) | 🚀 جاهز للإسناد بالتوازي | `wave/c2-school-content-and-labs` | معزول 100% داخل `content/school/**` و`src/app/school/**` |
+| **C3 (توسعة الحاسبات وتحديات المحاكيات)** | توسعة الحاسبات الهندسية من 8 إلى 20 حاسبة صناعية (كهرباء/ميكانيكا/مدني/HVAC/هيدروليك/اعتمادية) + تحديات تعلم نشط في `/engineering/simulators` | 🚀 جاهز للإسناد بالتوازي | `wave/c3-engineering-calculators-expansion` | معزول 100% داخل `src/domains/engineering/**` و`src/app/engineering/simulators/**` |
+| **W9** | Hardening & Launch Gate (الإطلاق على `smarteducation.sbs` + 301 Redirect من `engisuite.m2y.net` + ترقية بوابة `m2y.net`) | ⏳ المرحلة الأخيرة | — | بعد دمج W8-A و C1/C2/C3 |
 
 ---
 
