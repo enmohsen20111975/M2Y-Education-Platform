@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-25  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** بعد دمج HARVEST-SCHOOL-MASTER (70 درساً / 281 سؤالاً) وSIM-PLC-ARMY (PLC + Ladder + Oscilloscope + كتالوج القواطع والمحركات + تدريب الهيدروليك) — **40 ملف اختبار**
+**آخر Commit على `main`:** بعد اكتمال **جميع موجات الكنوز** (`SCHOOL-SIMS-ARMY` + `ENG-PIPELINES-AND-ACADEMY`) — **42 ملف اختبار**
 
 ---
 
@@ -35,8 +35,8 @@
 | **HARVEST-SCHOOL-MASTER** | استخراج وتعميق منهج الثانوية العامة الكامل من `staging-sources/school-ref/` + الفروع الرسمية الناقصة (الاستاتيكا/الديناميكا/فصول الفيزياء الـ 8) | ✅ مدمج على `main` | `e91d363` | 16 ملفاً (+15,125 سطراً)، **70 درساً عميقاً / 281 سؤالاً** بـ `analogyAr` + `deepExplanationAr` + `KaTeX` |
 | **TURBO-OSS** | ترقية مختبرات الثانوية بـ `mafs` و`matter-js` + أدوات الـ SEO بـ `pdfjs-dist` و`papaparse` + تصفير تحذيرَي ESLint | ✅ مدمج على `main` | `17c7f0d` | 19 ملفاً، 0 أخطاء و0 تحذيرات ESLint، 100% في المتصفح (`ssr: false`) |
 | **SIM-PLC-ARMY** | دمج جيش المحاكيات الصناعية من `staging-sources/sim-plc-ref/` (PLC + Ladder Logic + I/O + راسم الإشارة + كتالوج القواطع والمحركات 131 KB + دروس الهيدروليك التفاعلية) | ✅ مدمج على `main` | `8a9fb3b` | 24 ملفاً (+3,308 سطراً)، `/engineering/simulators/plc` و`/engineering/simulators/training` |
-| **SCHOOL-SIMS-ARMY** | دمج جيش محاكيات وإنفوجرافيك الثانوية من `staging-sources/school-sims-ref/` (`simulations.ts` 89 KB + `infographics.ts` 47 KB + حلّال المصفوفات والجبر) | ⏳ جاهز للإرسال فور انتهاء الدفعة الحالية | `wave/school-sims-army` | تم تجهيز ملفاته في `staging-sources/school-sims-ref/` |
-| **ENG-PIPELINES-AND-ACADEMY** | دمج خطوط الحساب الهندسية (`engineering-pipelines.ts` 120 KB) + جداول الكابلات والمحركات + المقررات الهندسية الـ 5 (`837 KB`) من `staging-sources/eng-pipelines-ref/` | ⏳ جاهز للإرسال فور انتهاء الدفعة الحالية | `wave/eng-pipelines-and-academy` | تم تجهيز ملفاته في `staging-sources/eng-pipelines-ref/` |
+| **SCHOOL-SIMS-ARMY** | دمج جيش محاكيات وإنفوجرافيك الثانوية من `staging-sources/school-sims-ref/` (`/school/labs/simulations` + حلّال المصفوفات والمحددات `/school/labs/matrix-solver`) | ✅ مدمج على `main` | `6978ee0` | 18 ملفاً (+2,735 سطراً)، محاكيات فيزياء ورياضيات وإنفوجرافيك ومصفوفات |
+| **ENG-PIPELINES-AND-ACADEMY** | دمج خطوط الحساب الهندسية (`/engineering/pipelines`) + جداول IEC/NEC للكابلات والمحركات + المقررات الهندسية الـ 5 (`/engineering/academy/[slug]`) | ✅ مدمج على `main` | `cc7de57` | 29 ملفاً (+8,209 سطراً)، 5 مقررات هندسية كاملة + Pipelines متسلسلة |
 | **W9 Final (Architect)** | ملفات جوجل والذكاء الاصطناعي والإعلانات (`llms.txt`, `ads.txt`, `sitemap`, `JSON-LD`, `AdSense`, `GA4`) + حذف `staging-sources/` والمجلدات القديمة الـ 3 (~30 GB) + الإطلاق على `smarteducation.sbs` (مع حماية `invist.m2y.net` ثم 301 من `engisuite.m2y.net` ثم ترقية `m2y.net`) | ⏳ المرحلة الختامية (ينفذها المنسق المعماري) | — | بعد دمج موجات الكنوز وبإذن صريح قبل لمس Hostinger |
 
 ---
