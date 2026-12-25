@@ -1,0 +1,4041 @@
+{
+  "discipline": "electrical",
+  "total": 93,
+  "categories": [
+    "cable-sizing",
+    "earthing",
+    "lighting",
+    "motor",
+    "power-calcs",
+    "power-factor",
+    "protection",
+    "short-circuit",
+    "transformer",
+    "voltage-drop"
+  ],
+  "equations": [
+    {
+      "id": "eq_cable_ampacity_basic",
+      "nameAr": "تكييس الكابلات — Cable Ampacity (Basic)",
+      "nameEn": "Cable Ampacity (Basic)",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "I = I_{base} \\times k_{temp} \\times k_{group} \\times k_{install}",
+      "descriptionAr": "Calculate the current carrying capacity of a cable with derating factors",
+      "difficulty": "intermediate",
+      "tags": [
+        "cable",
+        "ampacity",
+        "current",
+        "derating"
+      ],
+      "variables": [
+        {
+          "symbol": "I_base",
+          "nameEn": "Base Current Rating",
+          "unit": "A",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "k_temp",
+          "nameEn": "Temperature Correction Factor",
+          "unit": "",
+          "defaultValue": 0.9,
+          "min": 0.1,
+          "max": 1.5
+        },
+        {
+          "symbol": "k_group",
+          "nameEn": "Grouping Factor",
+          "unit": "",
+          "defaultValue": 0.8,
+          "min": 0.1,
+          "max": 1
+        },
+        {
+          "symbol": "k_install",
+          "nameEn": "Installation Method Factor",
+          "unit": "",
+          "defaultValue": 0.9,
+          "min": 0.1,
+          "max": 1
+        }
+      ],
+      "formula": "I_base * k_temp * k_group * k_install",
+      "output": {
+        "symbol": "I",
+        "unit": "A",
+        "precision": 2
+      },
+      "defaultResult": 64.8,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_cable_cross_section",
+      "nameAr": "تكييس الكابلات — Cable Cross-Section Area",
+      "nameEn": "Cable Cross-Section Area",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "A = \\frac{I \\times L \\times 2}{k \\times VD_{allowable}}",
+      "descriptionAr": "Calculate required cable cross-sectional area based on current",
+      "difficulty": "intermediate",
+      "tags": [
+        "cable",
+        "cross-section",
+        "area",
+        "sizing"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cable Length",
+          "unit": "m",
+          "defaultValue": 50,
+          "min": 1
+        },
+        {
+          "symbol": "k",
+          "nameEn": "Conductivity Constant",
+          "unit": "m/Ω·mm²",
+          "defaultValue": 56,
+          "min": 1
+        },
+        {
+          "symbol": "VD_allowable",
+          "nameEn": "Allowable Voltage Drop",
+          "unit": "V",
+          "defaultValue": 11.5,
+          "min": 0.1
+        }
+      ],
+      "formula": "(I * L * 2) / (k * VD_allowable)",
+      "output": {
+        "symbol": "A",
+        "unit": "mm²",
+        "precision": 2
+      },
+      "defaultResult": 15.527950310559007,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_cable_resistance",
+      "nameAr": "تكييس الكابلات — Cable DC Resistance",
+      "nameEn": "Cable DC Resistance",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "R_{dc} = \\frac{\\rho \\times L}{A}",
+      "descriptionAr": "Calculate DC resistance of a cable",
+      "difficulty": "beginner",
+      "tags": [
+        "cable",
+        "resistance",
+        "dc"
+      ],
+      "variables": [
+        {
+          "symbol": "rho",
+          "nameEn": "Resistivity",
+          "unit": "Ω·mm²/m",
+          "defaultValue": 0.0172,
+          "min": 0.001
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cable Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Cross-Section Area",
+          "unit": "mm²",
+          "defaultValue": 16,
+          "min": 0.5
+        }
+      ],
+      "formula": "(rho * L) / A",
+      "output": {
+        "symbol": "R_dc",
+        "unit": "Ω",
+        "precision": 6
+      },
+      "defaultResult": 0.1075,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_cable_ac_resistance",
+      "nameAr": "تكييس الكابلات — Cable AC Resistance",
+      "nameEn": "Cable AC Resistance",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "R_{ac} = R_{dc} \\times (1 + y_s + y_p)",
+      "descriptionAr": "Calculate AC resistance considering skin and proximity effects",
+      "difficulty": "advanced",
+      "tags": [
+        "cable",
+        "resistance",
+        "ac",
+        "skin-effect"
+      ],
+      "variables": [
+        {
+          "symbol": "R_dc",
+          "nameEn": "DC Resistance",
+          "unit": "Ω",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "y_s",
+          "nameEn": "Skin Effect Factor",
+          "unit": "",
+          "defaultValue": 0.05,
+          "min": 0
+        },
+        {
+          "symbol": "y_p",
+          "nameEn": "Proximity Effect Factor",
+          "unit": "",
+          "defaultValue": 0.03,
+          "min": 0
+        }
+      ],
+      "formula": "R_dc * (1 + y_s + y_p)",
+      "output": {
+        "symbol": "R_ac",
+        "unit": "Ω",
+        "precision": 6
+      },
+      "defaultResult": 0.10800000000000001,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_cable_impedance",
+      "nameAr": "تكييس الكابلات — Cable Impedance",
+      "nameEn": "Cable Impedance",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "Z = \\sqrt{R^2 + X^2}",
+      "descriptionAr": "Calculate cable impedance from resistance and reactance",
+      "difficulty": "intermediate",
+      "tags": [
+        "cable",
+        "impedance",
+        "resistance",
+        "reactance"
+      ],
+      "variables": [
+        {
+          "symbol": "R",
+          "nameEn": "Resistance",
+          "unit": "Ω",
+          "defaultValue": 0.1,
+          "min": 0
+        },
+        {
+          "symbol": "X",
+          "nameEn": "Reactance",
+          "unit": "Ω",
+          "defaultValue": 0.08,
+          "min": 0
+        }
+      ],
+      "formula": "sqrt(R^2 + X^2)",
+      "output": {
+        "symbol": "Z",
+        "unit": "Ω",
+        "precision": 6
+      },
+      "defaultResult": 0.12806248474865697,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_cable_inductance",
+      "nameAr": "تكييس الكابلات — Cable Inductance (Single Core)",
+      "nameEn": "Cable Inductance (Single Core)",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "L = \\frac{0.2 \\times \\ln(2s/d)}{1000}",
+      "descriptionAr": "Calculate inductance of single core cable",
+      "difficulty": "advanced",
+      "tags": [
+        "cable",
+        "inductance",
+        "single-core"
+      ],
+      "variables": [
+        {
+          "symbol": "s",
+          "nameEn": "Spacing Between Centers",
+          "unit": "mm",
+          "defaultValue": 50,
+          "min": 1
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Conductor Diameter",
+          "unit": "mm",
+          "defaultValue": 10,
+          "min": 0.1
+        }
+      ],
+      "formula": "(0.2 * ln(2 * s / d)) / 1000",
+      "output": {
+        "symbol": "L",
+        "unit": "mH/km",
+        "precision": 4
+      },
+      "defaultResult": 0.0004605170185988092,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_cable_current_density",
+      "nameAr": "تكييس الكابلات — Current Density",
+      "nameEn": "Current Density",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "J = \\frac{I}{A}",
+      "descriptionAr": "Calculate current density in a conductor",
+      "difficulty": "beginner",
+      "tags": [
+        "cable",
+        "current-density",
+        "ampacity"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 100,
+          "min": 0.1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Cross-Section Area",
+          "unit": "mm²",
+          "defaultValue": 16,
+          "min": 0.5
+        }
+      ],
+      "formula": "I / A",
+      "output": {
+        "symbol": "J",
+        "unit": "A/mm²",
+        "precision": 3
+      },
+      "defaultResult": 6.25,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_cable_temp_derating",
+      "nameAr": "تكييس الكابلات — Temperature Derating Factor",
+      "nameEn": "Temperature Derating Factor",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "k_{temp} = \\sqrt{\\frac{T_{max} - T_{amb}}{T_{max} - T_{ref}}}",
+      "descriptionAr": "Calculate temperature correction factor for cable ampacity",
+      "difficulty": "intermediate",
+      "tags": [
+        "cable",
+        "temperature",
+        "derating"
+      ],
+      "variables": [
+        {
+          "symbol": "T_max",
+          "nameEn": "Maximum Conductor Temperature",
+          "unit": "°C",
+          "defaultValue": 90,
+          "min": 30
+        },
+        {
+          "symbol": "T_amb",
+          "nameEn": "Ambient Temperature",
+          "unit": "°C",
+          "defaultValue": 40,
+          "min": 10
+        },
+        {
+          "symbol": "T_ref",
+          "nameEn": "Reference Temperature",
+          "unit": "°C",
+          "defaultValue": 30,
+          "min": 10
+        }
+      ],
+      "formula": "sqrt((T_max - T_amb) / (T_max - T_ref))",
+      "output": {
+        "symbol": "k_temp",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.9128709291752769,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_cable_grouping_factor",
+      "nameAr": "تكييس الكابلات — Grouping Derating Factor",
+      "nameEn": "Grouping Derating Factor",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "k_{group} = \\frac{1}{\\sqrt{n}}",
+      "descriptionAr": "Calculate derating factor for grouped cables",
+      "difficulty": "beginner",
+      "tags": [
+        "cable",
+        "grouping",
+        "derating"
+      ],
+      "variables": [
+        {
+          "symbol": "n",
+          "nameEn": "Number of Circuits",
+          "unit": "",
+          "defaultValue": 4,
+          "min": 1,
+          "max": 20
+        }
+      ],
+      "formula": "1 / sqrt(n)",
+      "output": {
+        "symbol": "k_group",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_cable_short_circuit",
+      "nameAr": "تكييس الكابلات — Cable Short Circuit Current",
+      "nameEn": "Cable Short Circuit Current",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "I_{sc} = \\frac{K \\times A}{\\sqrt{t}}",
+      "descriptionAr": "Calculate adiabatic short circuit current rating",
+      "difficulty": "advanced",
+      "tags": [
+        "cable",
+        "short-circuit",
+        "fault"
+      ],
+      "variables": [
+        {
+          "symbol": "K",
+          "nameEn": "Material Constant",
+          "unit": "A·s½/mm²",
+          "defaultValue": 143,
+          "min": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Cross-Section Area",
+          "unit": "mm²",
+          "defaultValue": 16,
+          "min": 0.5
+        },
+        {
+          "symbol": "t",
+          "nameEn": "Duration",
+          "unit": "s",
+          "defaultValue": 1,
+          "min": 0.1
+        }
+      ],
+      "formula": "(K * A) / sqrt(t)",
+      "output": {
+        "symbol": "I_sc",
+        "unit": "A",
+        "precision": 1
+      },
+      "defaultResult": 2288,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_cable_min_size",
+      "nameAr": "تكييس الكابلات — Minimum Cable Size for Short Circuit",
+      "nameEn": "Minimum Cable Size for Short Circuit",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "A_{min} = \\frac{I_{sc} \\times \\sqrt{t}}{K}",
+      "descriptionAr": "Calculate minimum cable size based on short circuit current",
+      "difficulty": "advanced",
+      "tags": [
+        "cable",
+        "short-circuit",
+        "minimum-size"
+      ],
+      "variables": [
+        {
+          "symbol": "I_sc",
+          "nameEn": "Short Circuit Current",
+          "unit": "A",
+          "defaultValue": 10000,
+          "min": 100
+        },
+        {
+          "symbol": "t",
+          "nameEn": "Duration",
+          "unit": "s",
+          "defaultValue": 1,
+          "min": 0.1
+        },
+        {
+          "symbol": "K",
+          "nameEn": "Material Constant",
+          "unit": "A·s½/mm²",
+          "defaultValue": 143,
+          "min": 1
+        }
+      ],
+      "formula": "(I_sc * sqrt(t)) / K",
+      "output": {
+        "symbol": "A_min",
+        "unit": "mm²",
+        "precision": 2
+      },
+      "defaultResult": 69.93006993006993,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_cable_power_loss",
+      "nameAr": "تكييس الكابلات — Cable Power Loss",
+      "nameEn": "Cable Power Loss",
+      "discipline": "electrical",
+      "category": "cable-sizing",
+      "categoryAr": "تكييس الكابلات",
+      "latex": "P_{loss} = \\frac{3 \\times I^2 \\times R \\times L}{1000}",
+      "descriptionAr": "Calculate power loss in cable due to current flow",
+      "difficulty": "intermediate",
+      "tags": [
+        "cable",
+        "power-loss",
+        "efficiency"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Current per Phase",
+          "unit": "A",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Resistance per km",
+          "unit": "Ω/km",
+          "defaultValue": 0.5,
+          "min": 0.001
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cable Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 1
+        }
+      ],
+      "formula": "3 * I^2 * R * L / 1000",
+      "output": {
+        "symbol": "P_loss",
+        "unit": "W",
+        "precision": 2
+      },
+      "defaultResult": 1500,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_dc",
+      "nameAr": "هبوط الجهد — Voltage Drop (DC)",
+      "nameEn": "Voltage Drop (DC)",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "V_D = \\frac{2 \\times I \\times R \\times L}{1000}",
+      "descriptionAr": "Calculate voltage drop in DC circuits",
+      "difficulty": "beginner",
+      "tags": [
+        "voltage",
+        "drop",
+        "dc"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 50,
+          "min": 0.1
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Resistance per km",
+          "unit": "Ω/km",
+          "defaultValue": 1.15,
+          "min": 0.001
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cable Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 1
+        }
+      ],
+      "formula": "(2 * I * R * L) / 1000",
+      "output": {
+        "symbol": "VD",
+        "unit": "V",
+        "precision": 3
+      },
+      "defaultResult": 11.499999999999998,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_percent",
+      "nameAr": "هبوط الجهد — Voltage Drop Percentage",
+      "nameEn": "Voltage Drop Percentage",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "V_D\\% = \\frac{V_D}{V_{nominal}} \\times 100",
+      "descriptionAr": "Calculate voltage drop as percentage of nominal voltage",
+      "difficulty": "beginner",
+      "tags": [
+        "voltage",
+        "drop",
+        "percentage"
+      ],
+      "variables": [
+        {
+          "symbol": "V_D",
+          "nameEn": "Voltage Drop",
+          "unit": "V",
+          "defaultValue": 10,
+          "min": 0
+        },
+        {
+          "symbol": "V_nominal",
+          "nameEn": "Nominal Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        }
+      ],
+      "formula": "(V_D / V_nominal) * 100",
+      "output": {
+        "symbol": "VD_percent",
+        "unit": "%",
+        "precision": 2
+      },
+      "defaultResult": 2.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_max_length",
+      "nameAr": "هبوط الجهد — Maximum Cable Length for Voltage Drop",
+      "nameEn": "Maximum Cable Length for Voltage Drop",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "L_{max} = \\frac{V_D_{allowable} \\times 1000}{\\sqrt{3} \\times I \\times Z}",
+      "descriptionAr": "Calculate maximum cable length for allowable voltage drop",
+      "difficulty": "intermediate",
+      "tags": [
+        "voltage",
+        "drop",
+        "maximum-length"
+      ],
+      "variables": [
+        {
+          "symbol": "VD_allowable",
+          "nameEn": "Allowable Voltage Drop",
+          "unit": "V",
+          "defaultValue": 12,
+          "min": 0.1
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 50,
+          "min": 0.1
+        },
+        {
+          "symbol": "Z",
+          "nameEn": "Impedance per km",
+          "unit": "Ω/km",
+          "defaultValue": 1.2,
+          "min": 0.001
+        }
+      ],
+      "formula": "(VD_allowable * 1000) / (sqrt(3) * I * Z)",
+      "output": {
+        "symbol": "L_max",
+        "unit": "m",
+        "precision": 1
+      },
+      "defaultResult": 115.47005383792516,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_resistive_only",
+      "nameAr": "هبوط الجهد — Voltage Drop (Resistive Load)",
+      "nameEn": "Voltage Drop (Resistive Load)",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "V_D = \\frac{\\sqrt{3} \\times I \\times R \\times L}{1000}",
+      "descriptionAr": "Simplified voltage drop for resistive loads (PF=1)",
+      "difficulty": "beginner",
+      "tags": [
+        "voltage",
+        "drop",
+        "resistive"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 50,
+          "min": 0.1
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Resistance per km",
+          "unit": "Ω/km",
+          "defaultValue": 1.15,
+          "min": 0.001
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cable Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 1
+        }
+      ],
+      "formula": "(sqrt(3) * I * R * L) / 1000",
+      "output": {
+        "symbol": "VD",
+        "unit": "V",
+        "precision": 3
+      },
+      "defaultResult": 9.959292143521044,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_approximate",
+      "nameAr": "هبوط الجهد — Voltage Drop (Approximate)",
+      "nameEn": "Voltage Drop (Approximate)",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "V_D\\% = \\frac{P \\times L}{K \\times V^2}",
+      "descriptionAr": "Approximate voltage drop calculation",
+      "difficulty": "beginner",
+      "tags": [
+        "voltage",
+        "drop",
+        "approximate"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Power",
+          "unit": "W",
+          "defaultValue": 50000,
+          "min": 100
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cable Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "K",
+          "nameEn": "Cable Constant",
+          "unit": "",
+          "defaultValue": 50,
+          "min": 1
+        },
+        {
+          "symbol": "V",
+          "nameEn": "Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        }
+      ],
+      "formula": "(P * L) / (K * V^2)",
+      "output": {
+        "symbol": "VD_percent",
+        "unit": "%",
+        "precision": 2
+      },
+      "defaultResult": 0.625,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_receiving_end",
+      "nameAr": "هبوط الجهد — Receiving End Voltage",
+      "nameEn": "Receiving End Voltage",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "V_r = V_s - V_D",
+      "descriptionAr": "Calculate receiving end voltage after drop",
+      "difficulty": "beginner",
+      "tags": [
+        "voltage",
+        "drop",
+        "receiving-end"
+      ],
+      "variables": [
+        {
+          "symbol": "V_s",
+          "nameEn": "Sending End Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        },
+        {
+          "symbol": "V_D",
+          "nameEn": "Voltage Drop",
+          "unit": "V",
+          "defaultValue": 10,
+          "min": 0
+        }
+      ],
+      "formula": "V_s - V_D",
+      "output": {
+        "symbol": "V_r",
+        "unit": "V",
+        "precision": 2
+      },
+      "defaultResult": 390,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_impedance_method",
+      "nameAr": "هبوط الجهد — Voltage Drop (Impedance Method)",
+      "nameEn": "Voltage Drop (Impedance Method)",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "V_D = \\frac{\\sqrt{3} \\times I \\times Z \\times L}{1000}",
+      "descriptionAr": "Calculate voltage drop using cable impedance",
+      "difficulty": "intermediate",
+      "tags": [
+        "voltage",
+        "drop",
+        "impedance"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 100,
+          "min": 0.1
+        },
+        {
+          "symbol": "Z",
+          "nameEn": "Impedance per km",
+          "unit": "Ω/km",
+          "defaultValue": 0.5,
+          "min": 0.001
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cable Length",
+          "unit": "m",
+          "defaultValue": 150,
+          "min": 1
+        }
+      ],
+      "formula": "sqrt(3) * I * Z * L / 1000",
+      "output": {
+        "symbol": "VD",
+        "unit": "V",
+        "precision": 3
+      },
+      "defaultResult": 12.990381056766578,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_line_to_neutral",
+      "nameAr": "هبوط الجهد — Voltage Drop (Line to Neutral)",
+      "nameEn": "Voltage Drop (Line to Neutral)",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "V_D{ln} = \\frac{I \\times Z \\times L}{1000}",
+      "descriptionAr": "Calculate line to neutral voltage drop",
+      "difficulty": "beginner",
+      "tags": [
+        "voltage",
+        "drop",
+        "line-to-neutral"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 50,
+          "min": 0.1
+        },
+        {
+          "symbol": "Z",
+          "nameEn": "Impedance per km",
+          "unit": "Ω/km",
+          "defaultValue": 0.5,
+          "min": 0.001
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cable Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 1
+        }
+      ],
+      "formula": "(I * Z * L) / 1000",
+      "output": {
+        "symbol": "VD_ln",
+        "unit": "V",
+        "precision": 3
+      },
+      "defaultResult": 2.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_regulation",
+      "nameAr": "هبوط الجهد — Voltage Regulation",
+      "nameEn": "Voltage Regulation",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "VR = \\frac{V_s - V_r}{V_r} \\times 100",
+      "descriptionAr": "Calculate voltage regulation percentage",
+      "difficulty": "intermediate",
+      "tags": [
+        "voltage",
+        "drop",
+        "regulation"
+      ],
+      "variables": [
+        {
+          "symbol": "V_s",
+          "nameEn": "Sending End Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        },
+        {
+          "symbol": "V_r",
+          "nameEn": "Receiving End Voltage",
+          "unit": "V",
+          "defaultValue": 390,
+          "min": 100
+        }
+      ],
+      "formula": "((V_s - V_r) / V_r) * 100",
+      "output": {
+        "symbol": "VR",
+        "unit": "%",
+        "precision": 2
+      },
+      "defaultResult": 2.564102564102564,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_circular_mil",
+      "nameAr": "هبوط الجهد — Voltage Drop (Circular Mil Method)",
+      "nameEn": "Voltage Drop (Circular Mil Method)",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "V_D = \\frac{K \\times I \\times L}{CM}",
+      "descriptionAr": "Calculate voltage drop using circular mils",
+      "difficulty": "intermediate",
+      "tags": [
+        "voltage",
+        "drop",
+        "circular-mil"
+      ],
+      "variables": [
+        {
+          "symbol": "K",
+          "nameEn": "Specific Resistance Constant",
+          "unit": "",
+          "defaultValue": 12,
+          "min": 1
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 50,
+          "min": 0.1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cable Length",
+          "unit": "ft",
+          "defaultValue": 300,
+          "min": 1
+        },
+        {
+          "symbol": "CM",
+          "nameEn": "Circular Mils",
+          "unit": "cmil",
+          "defaultValue": 25000,
+          "min": 1000
+        }
+      ],
+      "formula": "(K * I * L) / CM",
+      "output": {
+        "symbol": "VD",
+        "unit": "V",
+        "precision": 3
+      },
+      "defaultResult": 7.2,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_feeder",
+      "nameAr": "هبوط الجهد — Feeder Voltage Drop",
+      "nameEn": "Feeder Voltage Drop",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "V_D = \\frac{I \\times L \\times Z \\times K_d}{1000}",
+      "descriptionAr": "Calculate voltage drop for feeder with distributed loads",
+      "difficulty": "intermediate",
+      "tags": [
+        "voltage",
+        "drop",
+        "feeder",
+        "distributed"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Total Current",
+          "unit": "A",
+          "defaultValue": 200,
+          "min": 1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Feeder Length",
+          "unit": "m",
+          "defaultValue": 200,
+          "min": 1
+        },
+        {
+          "symbol": "Z",
+          "nameEn": "Impedance per km",
+          "unit": "Ω/km",
+          "defaultValue": 0.3,
+          "min": 0.001
+        },
+        {
+          "symbol": "K_d",
+          "nameEn": "Distribution Factor",
+          "unit": "",
+          "defaultValue": 0.5,
+          "min": 0.1,
+          "max": 1
+        }
+      ],
+      "formula": "(I * L * Z * K_d) / 1000",
+      "output": {
+        "symbol": "VD",
+        "unit": "V",
+        "precision": 3
+      },
+      "defaultResult": 6,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_vd_motor_starting",
+      "nameAr": "هبوط الجهد — Voltage Drop During Motor Starting",
+      "nameEn": "Voltage Drop During Motor Starting",
+      "discipline": "electrical",
+      "category": "voltage-drop",
+      "categoryAr": "هبوط الجهد",
+      "latex": "V_D{start} = \\frac{I_{start} \\times L \\times Z}{\\sqrt{3} \\times 1000}",
+      "descriptionAr": "Calculate voltage drop during motor starting",
+      "difficulty": "advanced",
+      "tags": [
+        "voltage",
+        "drop",
+        "motor",
+        "starting"
+      ],
+      "variables": [
+        {
+          "symbol": "I_start",
+          "nameEn": "Starting Current",
+          "unit": "A",
+          "defaultValue": 500,
+          "min": 10
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cable Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "Z",
+          "nameEn": "Impedance per km",
+          "unit": "Ω/km",
+          "defaultValue": 0.5,
+          "min": 0.001
+        }
+      ],
+      "formula": "(I_start * L * Z) / (sqrt(3) * 1000)",
+      "output": {
+        "symbol": "VD_start",
+        "unit": "V",
+        "precision": 2
+      },
+      "defaultResult": 14.433756729740645,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_power_dc",
+      "nameAr": "معادلات هندسية — DC Power",
+      "nameEn": "DC Power",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "P = V \\times I",
+      "descriptionAr": "Calculate power in DC circuits",
+      "difficulty": "beginner",
+      "tags": [
+        "power",
+        "dc"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "Voltage",
+          "unit": "V",
+          "defaultValue": 24,
+          "min": 0
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 10,
+          "min": 0
+        }
+      ],
+      "formula": "V * I",
+      "output": {
+        "symbol": "P",
+        "unit": "W",
+        "precision": 2
+      },
+      "defaultResult": 240,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_power_dc_resistance",
+      "nameAr": "معادلات هندسية — DC Power (from Resistance)",
+      "nameEn": "DC Power (from Resistance)",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "P = I^2 \\times R",
+      "descriptionAr": "Calculate DC power using resistance",
+      "difficulty": "beginner",
+      "tags": [
+        "power",
+        "dc",
+        "resistance"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 10,
+          "min": 0
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Resistance",
+          "unit": "Ω",
+          "defaultValue": 2.4,
+          "min": 0
+        }
+      ],
+      "formula": "I^2 * R",
+      "output": {
+        "symbol": "P",
+        "unit": "W",
+        "precision": 2
+      },
+      "defaultResult": 240,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_power_dc_voltage",
+      "nameAr": "معادلات هندسية — DC Power (from Voltage)",
+      "nameEn": "DC Power (from Voltage)",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "P = \\frac{V^2}{R}",
+      "descriptionAr": "Calculate DC power using voltage and resistance",
+      "difficulty": "beginner",
+      "tags": [
+        "power",
+        "dc",
+        "voltage"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "Voltage",
+          "unit": "V",
+          "defaultValue": 24,
+          "min": 0
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Resistance",
+          "unit": "Ω",
+          "defaultValue": 2.4,
+          "min": 0.001
+        }
+      ],
+      "formula": "V^2 / R",
+      "output": {
+        "symbol": "P",
+        "unit": "W",
+        "precision": 2
+      },
+      "defaultResult": 240,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_apparent_power_single",
+      "nameAr": "معادلات هندسية — Single Phase Apparent Power",
+      "nameEn": "Single Phase Apparent Power",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "S = V \\times I",
+      "descriptionAr": "Calculate apparent power in single phase circuits",
+      "difficulty": "beginner",
+      "tags": [
+        "power",
+        "single-phase",
+        "apparent",
+        "kva"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "Voltage",
+          "unit": "V",
+          "defaultValue": 230,
+          "min": 0
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 50,
+          "min": 0
+        }
+      ],
+      "formula": "V * I",
+      "output": {
+        "symbol": "S",
+        "unit": "VA",
+        "precision": 2
+      },
+      "defaultResult": 11500,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_apparent_power_three",
+      "nameAr": "معادلات هندسية — Three Phase Apparent Power",
+      "nameEn": "Three Phase Apparent Power",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "S = \\sqrt{3} \\times V \\times I",
+      "descriptionAr": "Calculate apparent power in three phase circuits",
+      "difficulty": "intermediate",
+      "tags": [
+        "power",
+        "three-phase",
+        "apparent",
+        "kva"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "Line Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 0
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Line Current",
+          "unit": "A",
+          "defaultValue": 100,
+          "min": 0
+        }
+      ],
+      "formula": "sqrt(3) * V * I",
+      "output": {
+        "symbol": "S",
+        "unit": "VA",
+        "precision": 2
+      },
+      "defaultResult": 69282.03230275509,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_power_triangle",
+      "nameAr": "معادلات هندسية — Power Triangle Relationship",
+      "nameEn": "Power Triangle Relationship",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "S = \\sqrt{P^2 + Q^2}",
+      "descriptionAr": "Calculate apparent power from active and reactive power",
+      "difficulty": "intermediate",
+      "tags": [
+        "power",
+        "triangle",
+        "apparent"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Active Power",
+          "unit": "W",
+          "defaultValue": 50000,
+          "min": 0
+        },
+        {
+          "symbol": "Q",
+          "nameEn": "Reactive Power",
+          "unit": "var",
+          "defaultValue": 30000,
+          "min": 0
+        }
+      ],
+      "formula": "sqrt(P^2 + Q^2)",
+      "output": {
+        "symbol": "S",
+        "unit": "VA",
+        "precision": 2
+      },
+      "defaultResult": 58309.518948453006,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_power_factor",
+      "nameAr": "معادلات هندسية — Power Factor",
+      "nameEn": "Power Factor",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\cos\\phi = \\frac{P}{S}",
+      "descriptionAr": "Calculate power factor from active and apparent power",
+      "difficulty": "beginner",
+      "tags": [
+        "power",
+        "factor",
+        "pf"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Active Power",
+          "unit": "W",
+          "defaultValue": 50000,
+          "min": 0
+        },
+        {
+          "symbol": "S",
+          "nameEn": "Apparent Power",
+          "unit": "VA",
+          "defaultValue": 60000,
+          "min": 0.1
+        }
+      ],
+      "formula": "P / S",
+      "output": {
+        "symbol": "PF",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.8333333333333334,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_power_from_current",
+      "nameAr": "معادلات هندسية — Power from Current (Three Phase)",
+      "nameEn": "Power from Current (Three Phase)",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "P = 3 \\times I^2 \\times R",
+      "descriptionAr": "Calculate three phase power from current and impedance",
+      "difficulty": "intermediate",
+      "tags": [
+        "power",
+        "three-phase",
+        "current"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Phase Current",
+          "unit": "A",
+          "defaultValue": 100,
+          "min": 0
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Phase Resistance",
+          "unit": "Ω",
+          "defaultValue": 0.5,
+          "min": 0
+        }
+      ],
+      "formula": "3 * I^2 * R",
+      "output": {
+        "symbol": "P",
+        "unit": "W",
+        "precision": 2
+      },
+      "defaultResult": 15000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_energy_consumption",
+      "nameAr": "معادلات هندسية — Energy Consumption",
+      "nameEn": "Energy Consumption",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "E = P \\times t",
+      "descriptionAr": "Calculate energy consumption over time",
+      "difficulty": "beginner",
+      "tags": [
+        "energy",
+        "consumption",
+        "kwh"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Power",
+          "unit": "kW",
+          "defaultValue": 10,
+          "min": 0
+        },
+        {
+          "symbol": "t",
+          "nameEn": "Time",
+          "unit": "h",
+          "defaultValue": 8,
+          "min": 0
+        }
+      ],
+      "formula": "P * t",
+      "output": {
+        "symbol": "E",
+        "unit": "kWh",
+        "precision": 2
+      },
+      "defaultResult": 80,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_power_cost",
+      "nameAr": "معادلات هندسية — Power Cost Calculation",
+      "nameEn": "Power Cost Calculation",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Cost = E \\times rate",
+      "descriptionAr": "Calculate cost of energy consumption",
+      "difficulty": "beginner",
+      "tags": [
+        "power",
+        "cost",
+        "energy"
+      ],
+      "variables": [
+        {
+          "symbol": "E",
+          "nameEn": "Energy",
+          "unit": "kWh",
+          "defaultValue": 100,
+          "min": 0
+        },
+        {
+          "symbol": "rate",
+          "nameEn": "Electricity Rate",
+          "unit": "$/kWh",
+          "defaultValue": 0.12,
+          "min": 0
+        }
+      ],
+      "formula": "E * rate",
+      "output": {
+        "symbol": "Cost",
+        "unit": "$",
+        "precision": 2
+      },
+      "defaultResult": 12,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_demand_factor",
+      "nameAr": "معادلات هندسية — Demand Factor",
+      "nameEn": "Demand Factor",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "DF = \\frac{P_{max}}{P_{connected}}",
+      "descriptionAr": "Calculate demand factor for load analysis",
+      "difficulty": "intermediate",
+      "tags": [
+        "demand",
+        "factor",
+        "load"
+      ],
+      "variables": [
+        {
+          "symbol": "P_max",
+          "nameEn": "Maximum Demand",
+          "unit": "kW",
+          "defaultValue": 80,
+          "min": 0
+        },
+        {
+          "symbol": "P_connected",
+          "nameEn": "Connected Load",
+          "unit": "kW",
+          "defaultValue": 150,
+          "min": 0.1
+        }
+      ],
+      "formula": "P_max / P_connected",
+      "output": {
+        "symbol": "DF",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.5333333333333333,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_load_factor",
+      "nameAr": "معادلات هندسية — Load Factor",
+      "nameEn": "Load Factor",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "LF = \\frac{E_{avg}}{P_{max}}",
+      "descriptionAr": "Calculate load factor for system efficiency",
+      "difficulty": "intermediate",
+      "tags": [
+        "load",
+        "factor",
+        "efficiency"
+      ],
+      "variables": [
+        {
+          "symbol": "E_avg",
+          "nameEn": "Average Load",
+          "unit": "kW",
+          "defaultValue": 60,
+          "min": 0
+        },
+        {
+          "symbol": "P_max",
+          "nameEn": "Peak Load",
+          "unit": "kW",
+          "defaultValue": 100,
+          "min": 0.1
+        }
+      ],
+      "formula": "E_avg / P_max",
+      "output": {
+        "symbol": "LF",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.6,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_utilization_factor",
+      "nameAr": "معادلات هندسية — Utilization Factor",
+      "nameEn": "Utilization Factor",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "UF = \\frac{P_{used}}{P_{rated}}",
+      "descriptionAr": "Calculate utilization factor of equipment",
+      "difficulty": "intermediate",
+      "tags": [
+        "utilization",
+        "factor",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "P_used",
+          "nameEn": "Power Used",
+          "unit": "kW",
+          "defaultValue": 80,
+          "min": 0
+        },
+        {
+          "symbol": "P_rated",
+          "nameEn": "Rated Capacity",
+          "unit": "kW",
+          "defaultValue": 100,
+          "min": 0.1
+        }
+      ],
+      "formula": "P_used / P_rated",
+      "output": {
+        "symbol": "UF",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.8,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_power_efficiency",
+      "nameAr": "معادلات هندسية — Power Efficiency",
+      "nameEn": "Power Efficiency",
+      "discipline": "electrical",
+      "category": "power-calcs",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\eta = \\frac{P_{out}}{P_{in}} \\times 100",
+      "descriptionAr": "Calculate efficiency of power conversion",
+      "difficulty": "beginner",
+      "tags": [
+        "efficiency",
+        "power",
+        "conversion"
+      ],
+      "variables": [
+        {
+          "symbol": "P_out",
+          "nameEn": "Output Power",
+          "unit": "W",
+          "defaultValue": 900,
+          "min": 0
+        },
+        {
+          "symbol": "P_in",
+          "nameEn": "Input Power",
+          "unit": "W",
+          "defaultValue": 1000,
+          "min": 0.1
+        }
+      ],
+      "formula": "(P_out / P_in) * 100",
+      "output": {
+        "symbol": "eta",
+        "unit": "%",
+        "precision": 2
+      },
+      "defaultResult": 90,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_pf_from_powers",
+      "nameAr": "معامل القدرة — Power Factor from Powers",
+      "nameEn": "Power Factor from Powers",
+      "discipline": "electrical",
+      "category": "power-factor",
+      "categoryAr": "معامل القدرة",
+      "latex": "\\cos\\phi = \\frac{P}{S}",
+      "descriptionAr": "Calculate power factor from active and apparent power",
+      "difficulty": "beginner",
+      "tags": [
+        "power",
+        "factor",
+        "active",
+        "apparent"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Active Power",
+          "unit": "W",
+          "defaultValue": 85000,
+          "min": 0
+        },
+        {
+          "symbol": "S",
+          "nameEn": "Apparent Power",
+          "unit": "VA",
+          "defaultValue": 100000,
+          "min": 0.1
+        }
+      ],
+      "formula": "P / S",
+      "output": {
+        "symbol": "PF",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.85,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_pf_from_angle",
+      "nameAr": "معامل القدرة — Power Factor from Phase Angle",
+      "nameEn": "Power Factor from Phase Angle",
+      "discipline": "electrical",
+      "category": "power-factor",
+      "categoryAr": "معامل القدرة",
+      "latex": "\\cos\\phi = \\cos(\\phi)",
+      "descriptionAr": "Calculate power factor from phase angle",
+      "difficulty": "beginner",
+      "tags": [
+        "power",
+        "factor",
+        "phase",
+        "angle"
+      ],
+      "variables": [
+        {
+          "symbol": "phi",
+          "nameEn": "Phase Angle",
+          "unit": "degrees",
+          "defaultValue": 30,
+          "min": 0,
+          "max": 90
+        }
+      ],
+      "formula": "cos(phi)",
+      "output": {
+        "symbol": "PF",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.15425144988758405,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_pf_capacitor_current",
+      "nameAr": "معامل القدرة — Capacitor Current",
+      "nameEn": "Capacitor Current",
+      "discipline": "electrical",
+      "category": "power-factor",
+      "categoryAr": "معامل القدرة",
+      "latex": "I_c = \\frac{Q_c \\times 1000}{\\sqrt{3} \\times V}",
+      "descriptionAr": "Calculate current drawn by capacitor",
+      "difficulty": "intermediate",
+      "tags": [
+        "power",
+        "factor",
+        "capacitor",
+        "current"
+      ],
+      "variables": [
+        {
+          "symbol": "Q_c",
+          "nameEn": "Capacitor Rating",
+          "unit": "kvar",
+          "defaultValue": 50,
+          "min": 0
+        },
+        {
+          "symbol": "V",
+          "nameEn": "Line Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        }
+      ],
+      "formula": "(Q_c * 1000) / (sqrt(3) * V)",
+      "output": {
+        "symbol": "I_c",
+        "unit": "A",
+        "precision": 2
+      },
+      "defaultResult": 72.16878364870323,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_scc_per_unit",
+      "nameAr": "معادلات هندسية — Short Circuit Current (Per Unit)",
+      "nameEn": "Short Circuit Current (Per Unit)",
+      "discipline": "electrical",
+      "category": "short-circuit",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_{sc(pu)} = \\frac{1}{Z_{pu}}",
+      "descriptionAr": "Calculate short circuit current in per unit",
+      "difficulty": "intermediate",
+      "tags": [
+        "short",
+        "circuit",
+        "per-unit"
+      ],
+      "variables": [
+        {
+          "symbol": "Z_pu",
+          "nameEn": "Per Unit Impedance",
+          "unit": "pu",
+          "defaultValue": 0.05,
+          "min": 0.01
+        }
+      ],
+      "formula": "1 / Z_pu",
+      "output": {
+        "symbol": "Isc_pu",
+        "unit": "pu",
+        "precision": 2
+      },
+      "defaultResult": 20,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_scc_breaking_current",
+      "nameAr": "معادلات هندسية — Breaking Current",
+      "nameEn": "Breaking Current",
+      "discipline": "electrical",
+      "category": "short-circuit",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_b = I_{sc} \\times DC_{decay}",
+      "descriptionAr": "Calculate breaking current at contact separation",
+      "difficulty": "advanced",
+      "tags": [
+        "short",
+        "circuit",
+        "breaking",
+        "dc"
+      ],
+      "variables": [
+        {
+          "symbol": "I_sc",
+          "nameEn": "Initial Short Circuit Current",
+          "unit": "A",
+          "defaultValue": 25000,
+          "min": 100
+        },
+        {
+          "symbol": "DC_decay",
+          "nameEn": "DC Component Decay Factor",
+          "unit": "",
+          "defaultValue": 0.9,
+          "min": 0.5,
+          "max": 1
+        }
+      ],
+      "formula": "I_sc * DC_decay",
+      "output": {
+        "symbol": "Ib",
+        "unit": "A",
+        "precision": 1
+      },
+      "defaultResult": 22500,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_scc_xr_ratio",
+      "nameAr": "معادلات هندسية — X/R Ratio",
+      "nameEn": "X/R Ratio",
+      "discipline": "electrical",
+      "category": "short-circuit",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\frac{X}{R} = \\frac{X}{R}",
+      "descriptionAr": "Calculate X/R ratio for fault analysis",
+      "difficulty": "intermediate",
+      "tags": [
+        "short",
+        "circuit",
+        "x-r-ratio"
+      ],
+      "variables": [
+        {
+          "symbol": "X",
+          "nameEn": "Reactance",
+          "unit": "Ω",
+          "defaultValue": 0.5,
+          "min": 0.001
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Resistance",
+          "unit": "Ω",
+          "defaultValue": 0.1,
+          "min": 0.001
+        }
+      ],
+      "formula": "X / R",
+      "output": {
+        "symbol": "XR_ratio",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_scc_source_impedance",
+      "nameAr": "معادلات هندسية — Source Impedance",
+      "nameEn": "Source Impedance",
+      "discipline": "electrical",
+      "category": "short-circuit",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Z_{source} = \\frac{V^2}{SCC_{MVA}}",
+      "descriptionAr": "Calculate source impedance from short circuit MVA",
+      "difficulty": "advanced",
+      "tags": [
+        "short",
+        "circuit",
+        "source",
+        "impedance"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "System Voltage",
+          "unit": "kV",
+          "defaultValue": 11,
+          "min": 0.1
+        },
+        {
+          "symbol": "SCC_MVA",
+          "nameEn": "Short Circuit MVA",
+          "unit": "MVA",
+          "defaultValue": 500,
+          "min": 1
+        }
+      ],
+      "formula": "V^2 / SCC_MVA",
+      "output": {
+        "symbol": "Z_source",
+        "unit": "Ω",
+        "precision": 4
+      },
+      "defaultResult": 0.242,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_scc_cable_contribution",
+      "nameAr": "معادلات هندسية — Cable Contribution to Fault",
+      "nameEn": "Cable Contribution to Fault",
+      "discipline": "electrical",
+      "category": "short-circuit",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_{sc(cable)} = \\frac{V}{\\sqrt{3} \\times Z_{cable}}",
+      "descriptionAr": "Calculate cable contribution to short circuit current",
+      "difficulty": "advanced",
+      "tags": [
+        "short",
+        "circuit",
+        "cable",
+        "contribution"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "System Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        },
+        {
+          "symbol": "Z_cable",
+          "nameEn": "Cable Impedance",
+          "unit": "Ω",
+          "defaultValue": 0.05,
+          "min": 0.001
+        }
+      ],
+      "formula": "V / (sqrt(3) * Z_cable)",
+      "output": {
+        "symbol": "Isc_cable",
+        "unit": "A",
+        "precision": 1
+      },
+      "defaultResult": 4618.802153517006,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_scc_motor_contribution",
+      "nameAr": "معادلات هندسية — Motor Contribution to Fault",
+      "nameEn": "Motor Contribution to Fault",
+      "discipline": "electrical",
+      "category": "short-circuit",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_{sc(motor)} = K \\times I_{flc}",
+      "descriptionAr": "Calculate motor contribution to short circuit current",
+      "difficulty": "advanced",
+      "tags": [
+        "short",
+        "circuit",
+        "motor",
+        "contribution"
+      ],
+      "variables": [
+        {
+          "symbol": "K",
+          "nameEn": "Motor Contribution Factor",
+          "unit": "",
+          "defaultValue": 5,
+          "min": 3,
+          "max": 8
+        },
+        {
+          "symbol": "I_flc",
+          "nameEn": "Full Load Current",
+          "unit": "A",
+          "defaultValue": 100,
+          "min": 1
+        }
+      ],
+      "formula": "K * I_flc",
+      "output": {
+        "symbol": "Isc_motor",
+        "unit": "A",
+        "precision": 1
+      },
+      "defaultResult": 500,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_scc_total_current",
+      "nameAr": "معادلات هندسية — Total Short Circuit Current",
+      "nameEn": "Total Short Circuit Current",
+      "discipline": "electrical",
+      "category": "short-circuit",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_{sc(total)} = I_{sc(source)} + I_{sc(motor)} + I_{sc(gen)}",
+      "descriptionAr": "Calculate total short circuit current from all sources",
+      "difficulty": "advanced",
+      "tags": [
+        "short",
+        "circuit",
+        "total",
+        "sources"
+      ],
+      "variables": [
+        {
+          "symbol": "I_sc_source",
+          "nameEn": "Source Contribution",
+          "unit": "A",
+          "defaultValue": 20000,
+          "min": 0
+        },
+        {
+          "symbol": "I_sc_motor",
+          "nameEn": "Motor Contribution",
+          "unit": "A",
+          "defaultValue": 5000,
+          "min": 0
+        },
+        {
+          "symbol": "I_sc_gen",
+          "nameEn": "Generator Contribution",
+          "unit": "A",
+          "defaultValue": 3000,
+          "min": 0
+        }
+      ],
+      "formula": "I_sc_source + I_sc_motor + I_sc_gen",
+      "output": {
+        "symbol": "Isc_total",
+        "unit": "A",
+        "precision": 1
+      },
+      "defaultResult": 28000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_scc_fault_level",
+      "nameAr": "معادلات هندسية — Fault Level at Point",
+      "nameEn": "Fault Level at Point",
+      "discipline": "electrical",
+      "category": "short-circuit",
+      "categoryAr": "معادلات هندسية",
+      "latex": "FL = \\frac{\\sqrt{3} \\times V \\times I_{sc}}{10^6}",
+      "descriptionAr": "Calculate fault level at a specific point",
+      "difficulty": "intermediate",
+      "tags": [
+        "short",
+        "circuit",
+        "fault",
+        "level"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "System Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        },
+        {
+          "symbol": "I_sc",
+          "nameEn": "Short Circuit Current",
+          "unit": "A",
+          "defaultValue": 25000,
+          "min": 100
+        }
+      ],
+      "formula": "sqrt(3) * V * I_sc / 1000000",
+      "output": {
+        "symbol": "FL",
+        "unit": "MVA",
+        "precision": 2
+      },
+      "defaultResult": 17.32050807568877,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_scc_earth_fault",
+      "nameAr": "معادلات هندسية — Earth Fault Current",
+      "nameEn": "Earth Fault Current",
+      "discipline": "electrical",
+      "category": "short-circuit",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_f = \\frac{3V}{Z_1 + Z_2 + Z_0 + 3Z_n}",
+      "descriptionAr": "Calculate single line to ground fault current",
+      "difficulty": "advanced",
+      "tags": [
+        "short",
+        "circuit",
+        "earth",
+        "fault"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "Phase Voltage",
+          "unit": "V",
+          "defaultValue": 230,
+          "min": 100
+        },
+        {
+          "symbol": "Z1",
+          "nameEn": "Positive Sequence Impedance",
+          "unit": "Ω",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "Z2",
+          "nameEn": "Negative Sequence Impedance",
+          "unit": "Ω",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "Z0",
+          "nameEn": "Zero Sequence Impedance",
+          "unit": "Ω",
+          "defaultValue": 0.2,
+          "min": 0.001
+        },
+        {
+          "symbol": "Z_n",
+          "nameEn": "Neutral Impedance",
+          "unit": "Ω",
+          "defaultValue": 0.05,
+          "min": 0
+        }
+      ],
+      "formula": "(3 * V) / (Z1 + Z2 + Z0 + 3 * Z_n)",
+      "output": {
+        "symbol": "If_earth",
+        "unit": "A",
+        "precision": 1
+      },
+      "defaultResult": 1254.5454545454545,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_scc_breaking_capacity",
+      "nameAr": "معادلات هندسية — Required Breaking Capacity",
+      "nameEn": "Required Breaking Capacity",
+      "discipline": "electrical",
+      "category": "short-circuit",
+      "categoryAr": "معادلات هندسية",
+      "latex": "BC = \\frac{\\sqrt{3} \\times V \\times I_{sc}}{1000}",
+      "descriptionAr": "Calculate required breaker breaking capacity",
+      "difficulty": "intermediate",
+      "tags": [
+        "short",
+        "circuit",
+        "breaker",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "Rated Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        },
+        {
+          "symbol": "I_sc",
+          "nameEn": "Short Circuit Current",
+          "unit": "A",
+          "defaultValue": 25000,
+          "min": 100
+        }
+      ],
+      "formula": "sqrt(3) * V * I_sc / 1000",
+      "output": {
+        "symbol": "BC",
+        "unit": "kA",
+        "precision": 2
+      },
+      "defaultResult": 17320.508075688773,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_scc_make_capacity",
+      "nameAr": "معادلات هندسية — Required Making Capacity",
+      "nameEn": "Required Making Capacity",
+      "discipline": "electrical",
+      "category": "short-circuit",
+      "categoryAr": "معادلات هندسية",
+      "latex": "MC = BC \\times 2.55",
+      "descriptionAr": "Calculate required breaker making capacity",
+      "difficulty": "intermediate",
+      "tags": [
+        "short",
+        "circuit",
+        "breaker",
+        "making"
+      ],
+      "variables": [
+        {
+          "symbol": "BC",
+          "nameEn": "Breaking Capacity",
+          "unit": "kA",
+          "defaultValue": 25,
+          "min": 1
+        }
+      ],
+      "formula": "BC * 2.55",
+      "output": {
+        "symbol": "MC",
+        "unit": "kA",
+        "precision": 2
+      },
+      "defaultResult": 63.74999999999999,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_full_load_current",
+      "nameAr": "معادلات هندسية — Transformer Full Load Current",
+      "nameEn": "Transformer Full Load Current",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_{fl} = \\frac{S \\times 1000}{\\sqrt{3} \\times V}",
+      "descriptionAr": "Calculate full load current from transformer rating",
+      "difficulty": "intermediate",
+      "tags": [
+        "transformer",
+        "current",
+        "full-load"
+      ],
+      "variables": [
+        {
+          "symbol": "S",
+          "nameEn": "Transformer Rating",
+          "unit": "kVA",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "V",
+          "nameEn": "Line Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        }
+      ],
+      "formula": "(S * 1000) / (sqrt(3) * V)",
+      "output": {
+        "symbol": "I_fl",
+        "unit": "A",
+        "precision": 2
+      },
+      "defaultResult": 1443.3756729740644,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_efficiency",
+      "nameAr": "معادلات هندسية — Transformer Efficiency",
+      "nameEn": "Transformer Efficiency",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\eta = \\frac{P_{out}}{P_{out} + P_{cu} + P_{fe}} \\times 100",
+      "descriptionAr": "Calculate transformer efficiency",
+      "difficulty": "intermediate",
+      "tags": [
+        "transformer",
+        "efficiency",
+        "losses"
+      ],
+      "variables": [
+        {
+          "symbol": "P_out",
+          "nameEn": "Output Power",
+          "unit": "W",
+          "defaultValue": 95000,
+          "min": 0
+        },
+        {
+          "symbol": "P_cu",
+          "nameEn": "Copper Losses",
+          "unit": "W",
+          "defaultValue": 2000,
+          "min": 0
+        },
+        {
+          "symbol": "P_fe",
+          "nameEn": "Core/Iron Losses",
+          "unit": "W",
+          "defaultValue": 1000,
+          "min": 0
+        }
+      ],
+      "formula": "(P_out / (P_out + P_cu + P_fe)) * 100",
+      "output": {
+        "symbol": "eta",
+        "unit": "%",
+        "precision": 2
+      },
+      "defaultResult": 96.93877551020408,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_all_day_efficiency",
+      "nameAr": "معادلات هندسية — Transformer All-Day Efficiency",
+      "nameEn": "Transformer All-Day Efficiency",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\eta_{all-day} = \\frac{E_{out}}{E_{out} + E_{losses}} \\times 100",
+      "descriptionAr": "Calculate all-day efficiency of transformer",
+      "difficulty": "advanced",
+      "tags": [
+        "transformer",
+        "efficiency",
+        "all-day"
+      ],
+      "variables": [
+        {
+          "symbol": "E_out",
+          "nameEn": "Energy Output per Day",
+          "unit": "kWh",
+          "defaultValue": 2000,
+          "min": 0
+        },
+        {
+          "symbol": "E_losses",
+          "nameEn": "Energy Losses per Day",
+          "unit": "kWh",
+          "defaultValue": 50,
+          "min": 0
+        }
+      ],
+      "formula": "(E_out / (E_out + E_losses)) * 100",
+      "output": {
+        "symbol": "eta_all_day",
+        "unit": "%",
+        "precision": 2
+      },
+      "defaultResult": 97.5609756097561,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_impedance_voltage",
+      "nameAr": "معادلات هندسية — Transformer Impedance Voltage",
+      "nameEn": "Transformer Impedance Voltage",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Z\\% = \\frac{V_{sc}}{V_{rated}} \\times 100",
+      "descriptionAr": "Calculate impedance voltage from test data",
+      "difficulty": "intermediate",
+      "tags": [
+        "transformer",
+        "impedance",
+        "voltage"
+      ],
+      "variables": [
+        {
+          "symbol": "V_sc",
+          "nameEn": "Short Circuit Test Voltage",
+          "unit": "V",
+          "defaultValue": 550,
+          "min": 1
+        },
+        {
+          "symbol": "V_rated",
+          "nameEn": "Rated Voltage",
+          "unit": "V",
+          "defaultValue": 11000,
+          "min": 100
+        }
+      ],
+      "formula": "(V_sc / V_rated) * 100",
+      "output": {
+        "symbol": "Z_percent",
+        "unit": "%",
+        "precision": 2
+      },
+      "defaultResult": 5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_sizing",
+      "nameAr": "معادلات هندسية — Transformer Sizing",
+      "nameEn": "Transformer Sizing",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "S = \\frac{P_{total}}{PF \\times diversity}",
+      "descriptionAr": "Calculate required transformer capacity",
+      "difficulty": "intermediate",
+      "tags": [
+        "transformer",
+        "sizing",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "P_total",
+          "nameEn": "Total Connected Load",
+          "unit": "kW",
+          "defaultValue": 500,
+          "min": 1
+        },
+        {
+          "symbol": "PF",
+          "nameEn": "Power Factor",
+          "unit": "",
+          "defaultValue": 0.85,
+          "min": 0.1,
+          "max": 1
+        },
+        {
+          "symbol": "diversity",
+          "nameEn": "Diversity Factor",
+          "unit": "",
+          "defaultValue": 0.7,
+          "min": 0.1,
+          "max": 1
+        }
+      ],
+      "formula": "P_total / (PF * diversity)",
+      "output": {
+        "symbol": "S_transformer",
+        "unit": "kVA",
+        "precision": 0
+      },
+      "defaultResult": 840.3361344537816,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_loading",
+      "nameAr": "معادلات هندسية — Transformer Loading Percentage",
+      "nameEn": "Transformer Loading Percentage",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "loading = \\frac{S_{load}}{S_{rated}} \\times 100",
+      "descriptionAr": "Calculate transformer loading percentage",
+      "difficulty": "beginner",
+      "tags": [
+        "transformer",
+        "loading",
+        "percentage"
+      ],
+      "variables": [
+        {
+          "symbol": "S_load",
+          "nameEn": "Load kVA",
+          "unit": "kVA",
+          "defaultValue": 800,
+          "min": 0
+        },
+        {
+          "symbol": "S_rated",
+          "nameEn": "Rated kVA",
+          "unit": "kVA",
+          "defaultValue": 1000,
+          "min": 1
+        }
+      ],
+      "formula": "(S_load / S_rated) * 100",
+      "output": {
+        "symbol": "loading",
+        "unit": "%",
+        "precision": 1
+      },
+      "defaultResult": 80,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_max_efficiency_load",
+      "nameAr": "معادلات هندسية — Load for Maximum Efficiency",
+      "nameEn": "Load for Maximum Efficiency",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "load_{max\\eta} = \\sqrt{\\frac{P_{fe}}{P_{cu(full)}}}",
+      "descriptionAr": "Calculate load at which transformer has maximum efficiency",
+      "difficulty": "advanced",
+      "tags": [
+        "transformer",
+        "efficiency",
+        "maximum"
+      ],
+      "variables": [
+        {
+          "symbol": "P_fe",
+          "nameEn": "Core/Iron Losses",
+          "unit": "W",
+          "defaultValue": 1000,
+          "min": 0
+        },
+        {
+          "symbol": "P_cu_full",
+          "nameEn": "Full Load Copper Loss",
+          "unit": "W",
+          "defaultValue": 4000,
+          "min": 0
+        }
+      ],
+      "formula": "sqrt(P_fe / P_cu_full)",
+      "output": {
+        "symbol": "load_max_eff",
+        "unit": "pu",
+        "precision": 3
+      },
+      "defaultResult": 0.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_overload_capacity",
+      "nameAr": "معادلات هندسية — Transformer Overload Capacity",
+      "nameEn": "Transformer Overload Capacity",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "S_{overload} = S_{rated} \\times \\left(1 + \\frac{T_{max} - T_{rated}}{100}\\right)",
+      "descriptionAr": "Calculate allowable overload based on temperature",
+      "difficulty": "advanced",
+      "tags": [
+        "transformer",
+        "overload",
+        "temperature"
+      ],
+      "variables": [
+        {
+          "symbol": "S_rated",
+          "nameEn": "Rated Capacity",
+          "unit": "kVA",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "T_max",
+          "nameEn": "Maximum Temperature",
+          "unit": "°C",
+          "defaultValue": 105,
+          "min": 65
+        },
+        {
+          "symbol": "T_rated",
+          "nameEn": "Rated Temperature Rise",
+          "unit": "°C",
+          "defaultValue": 65,
+          "min": 55
+        }
+      ],
+      "formula": "S_rated * (1 + (T_max - T_rated) / 100)",
+      "output": {
+        "symbol": "S_overload",
+        "unit": "kVA",
+        "precision": 0
+      },
+      "defaultResult": 1400,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_inrush_current",
+      "nameAr": "معادلات هندسية — Transformer Inrush Current",
+      "nameEn": "Transformer Inrush Current",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_{inrush} = K \\times I_{fl}",
+      "descriptionAr": "Estimate transformer inrush current",
+      "difficulty": "intermediate",
+      "tags": [
+        "transformer",
+        "inrush",
+        "current"
+      ],
+      "variables": [
+        {
+          "symbol": "K",
+          "nameEn": "Inrush Factor",
+          "unit": "",
+          "defaultValue": 12,
+          "min": 5,
+          "max": 25
+        },
+        {
+          "symbol": "I_fl",
+          "nameEn": "Full Load Current",
+          "unit": "A",
+          "defaultValue": 100,
+          "min": 1
+        }
+      ],
+      "formula": "K * I_fl",
+      "output": {
+        "symbol": "I_inrush",
+        "unit": "A",
+        "precision": 1
+      },
+      "defaultResult": 1200,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_equivalent_impedance",
+      "nameAr": "معادلات هندسية — Transformer Equivalent Impedance",
+      "nameEn": "Transformer Equivalent Impedance",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Z_{eq} = \\sqrt{R_{eq}^2 + X_{eq}^2}",
+      "descriptionAr": "Calculate equivalent impedance from R and X",
+      "difficulty": "intermediate",
+      "tags": [
+        "transformer",
+        "impedance",
+        "equivalent"
+      ],
+      "variables": [
+        {
+          "symbol": "R_eq",
+          "nameEn": "Equivalent Resistance",
+          "unit": "Ω",
+          "defaultValue": 3.5,
+          "min": 0.001
+        },
+        {
+          "symbol": "X_eq",
+          "nameEn": "Equivalent Reactance",
+          "unit": "Ω",
+          "defaultValue": 8.8,
+          "min": 0.001
+        }
+      ],
+      "formula": "sqrt(R_eq^2 + X_eq^2)",
+      "output": {
+        "symbol": "Z_eq",
+        "unit": "Ω",
+        "precision": 4
+      },
+      "defaultResult": 9.470480452437458,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_no_load_current",
+      "nameAr": "معادلات هندسية — Transformer No-Load Current",
+      "nameEn": "Transformer No-Load Current",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_0 = \\sqrt{I_m^2 + I_w^2}",
+      "descriptionAr": "Calculate no-load current components",
+      "difficulty": "intermediate",
+      "tags": [
+        "transformer",
+        "no-load",
+        "current"
+      ],
+      "variables": [
+        {
+          "symbol": "I_m",
+          "nameEn": "Magnetizing Current",
+          "unit": "A",
+          "defaultValue": 2,
+          "min": 0
+        },
+        {
+          "symbol": "I_w",
+          "nameEn": "Core Loss Current",
+          "unit": "A",
+          "defaultValue": 0.5,
+          "min": 0
+        }
+      ],
+      "formula": "sqrt(I_m^2 + I_w^2)",
+      "output": {
+        "symbol": "I0",
+        "unit": "A",
+        "precision": 4
+      },
+      "defaultResult": 2.0615528128088303,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_power_factor_noload",
+      "nameAr": "معادلات هندسية — No-Load Power Factor",
+      "nameEn": "No-Load Power Factor",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\cos\\phi_0 = \\frac{I_w}{I_0}",
+      "descriptionAr": "Calculate power factor at no-load",
+      "difficulty": "intermediate",
+      "tags": [
+        "transformer",
+        "power-factor",
+        "no-load"
+      ],
+      "variables": [
+        {
+          "symbol": "I_w",
+          "nameEn": "Core Loss Current",
+          "unit": "A",
+          "defaultValue": 0.5,
+          "min": 0
+        },
+        {
+          "symbol": "I0",
+          "nameEn": "No-Load Current",
+          "unit": "A",
+          "defaultValue": 2.06,
+          "min": 0.001
+        }
+      ],
+      "formula": "I_w / I0",
+      "output": {
+        "symbol": "PF_noload",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 0.24271844660194175,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_transformer_loss_ratio",
+      "nameAr": "معادلات هندسية — Transformer Loss Ratio",
+      "nameEn": "Transformer Loss Ratio",
+      "discipline": "electrical",
+      "category": "transformer",
+      "categoryAr": "معادلات هندسية",
+      "latex": "ratio = \\frac{P_{cu(full)}}{P_{fe}}",
+      "descriptionAr": "Calculate ratio of copper to iron losses",
+      "difficulty": "intermediate",
+      "tags": [
+        "transformer",
+        "losses",
+        "ratio"
+      ],
+      "variables": [
+        {
+          "symbol": "P_cu_full",
+          "nameEn": "Full Load Copper Loss",
+          "unit": "W",
+          "defaultValue": 4000,
+          "min": 0
+        },
+        {
+          "symbol": "P_fe",
+          "nameEn": "Core/Iron Loss",
+          "unit": "W",
+          "defaultValue": 1000,
+          "min": 0
+        }
+      ],
+      "formula": "P_cu_full / P_fe",
+      "output": {
+        "symbol": "loss_ratio",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 4,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_motor_power",
+      "nameAr": "معادلات هندسية — Motor Output Power",
+      "nameEn": "Motor Output Power",
+      "discipline": "electrical",
+      "category": "motor",
+      "categoryAr": "معادلات هندسية",
+      "latex": "P_{out} = \\frac{T \\times N}{9.549}",
+      "descriptionAr": "Calculate motor output mechanical power",
+      "difficulty": "intermediate",
+      "tags": [
+        "motor",
+        "power",
+        "torque",
+        "speed"
+      ],
+      "variables": [
+        {
+          "symbol": "T",
+          "nameEn": "Torque",
+          "unit": "N·m",
+          "defaultValue": 100,
+          "min": 0
+        },
+        {
+          "symbol": "N",
+          "nameEn": "Speed",
+          "unit": "rpm",
+          "defaultValue": 1450,
+          "min": 0
+        }
+      ],
+      "formula": "(T * N) / 9.549",
+      "output": {
+        "symbol": "P_out",
+        "unit": "kW",
+        "precision": 2
+      },
+      "defaultResult": 15184.836108493037,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_motor_torque",
+      "nameAr": "معادلات هندسية — Motor Torque",
+      "nameEn": "Motor Torque",
+      "discipline": "electrical",
+      "category": "motor",
+      "categoryAr": "معادلات هندسية",
+      "latex": "T = \\frac{P \\times 9.549}{N}",
+      "descriptionAr": "Calculate motor torque from power and speed",
+      "difficulty": "intermediate",
+      "tags": [
+        "motor",
+        "torque",
+        "power"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Power",
+          "unit": "kW",
+          "defaultValue": 15,
+          "min": 0
+        },
+        {
+          "symbol": "N",
+          "nameEn": "Speed",
+          "unit": "rpm",
+          "defaultValue": 1450,
+          "min": 1
+        }
+      ],
+      "formula": "(P * 9.549) / N",
+      "output": {
+        "symbol": "T",
+        "unit": "N·m",
+        "precision": 2
+      },
+      "defaultResult": 0.09878275862068965,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_motor_full_load_current",
+      "nameAr": "معادلات هندسية — Motor Full Load Current",
+      "nameEn": "Motor Full Load Current",
+      "discipline": "electrical",
+      "category": "motor",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_{fl} = \\frac{P \\times 1000}{\\sqrt{3} \\times V \\times PF \\times \\eta}",
+      "descriptionAr": "Calculate motor full load current from power",
+      "difficulty": "intermediate",
+      "tags": [
+        "motor",
+        "current",
+        "full-load"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Motor Power",
+          "unit": "kW",
+          "defaultValue": 15,
+          "min": 0.1
+        },
+        {
+          "symbol": "V",
+          "nameEn": "Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        },
+        {
+          "symbol": "PF",
+          "nameEn": "Power Factor",
+          "unit": "",
+          "defaultValue": 0.85,
+          "min": 0.1,
+          "max": 1
+        },
+        {
+          "symbol": "eta",
+          "nameEn": "Efficiency",
+          "unit": "",
+          "defaultValue": 0.9,
+          "min": 0.1,
+          "max": 1
+        }
+      ],
+      "formula": "(P * 1000) / (sqrt(3) * V * PF * eta)",
+      "output": {
+        "symbol": "I_fl",
+        "unit": "A",
+        "precision": 2
+      },
+      "defaultResult": 28.301483783805185,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_motor_starting_current_dol",
+      "nameAr": "معادلات هندسية — DOL Starting Current",
+      "nameEn": "DOL Starting Current",
+      "discipline": "electrical",
+      "category": "motor",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_{start} = I_{fl} \\times K_{start}",
+      "descriptionAr": "Calculate direct-on-line starting current",
+      "difficulty": "intermediate",
+      "tags": [
+        "motor",
+        "starting",
+        "dol",
+        "current"
+      ],
+      "variables": [
+        {
+          "symbol": "I_fl",
+          "nameEn": "Full Load Current",
+          "unit": "A",
+          "defaultValue": 30,
+          "min": 0.1
+        },
+        {
+          "symbol": "K_start",
+          "nameEn": "Starting Current Multiplier",
+          "unit": "",
+          "defaultValue": 7,
+          "min": 4,
+          "max": 10
+        }
+      ],
+      "formula": "I_fl * K_start",
+      "output": {
+        "symbol": "I_start",
+        "unit": "A",
+        "precision": 1
+      },
+      "defaultResult": 210,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_motor_starting_current_sdelta",
+      "nameAr": "معادلات هندسية — Star-Delta Starting Current",
+      "nameEn": "Star-Delta Starting Current",
+      "discipline": "electrical",
+      "category": "motor",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I_{start(sd)} = \\frac{I_{start(dol)}}{3}",
+      "descriptionAr": "Calculate star-delta starting current",
+      "difficulty": "intermediate",
+      "tags": [
+        "motor",
+        "starting",
+        "star-delta"
+      ],
+      "variables": [
+        {
+          "symbol": "I_start_dol",
+          "nameEn": "DOL Starting Current",
+          "unit": "A",
+          "defaultValue": 210,
+          "min": 1
+        }
+      ],
+      "formula": "I_start_dol / 3",
+      "output": {
+        "symbol": "I_start_sd",
+        "unit": "A",
+        "precision": 1
+      },
+      "defaultResult": 70,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_motor_starting_torque_sdelta",
+      "nameAr": "معادلات هندسية — Star-Delta Starting Torque",
+      "nameEn": "Star-Delta Starting Torque",
+      "discipline": "electrical",
+      "category": "motor",
+      "categoryAr": "معادلات هندسية",
+      "latex": "T_{start(sd)} = \\frac{T_{start(dol)}}{3}",
+      "descriptionAr": "Calculate star-delta starting torque",
+      "difficulty": "intermediate",
+      "tags": [
+        "motor",
+        "starting",
+        "torque",
+        "star-delta"
+      ],
+      "variables": [
+        {
+          "symbol": "T_start_dol",
+          "nameEn": "DOL Starting Torque",
+          "unit": "N·m",
+          "defaultValue": 150,
+          "min": 1
+        }
+      ],
+      "formula": "T_start_dol / 3",
+      "output": {
+        "symbol": "T_start_sd",
+        "unit": "N·m",
+        "precision": 1
+      },
+      "defaultResult": 50,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_motor_slip",
+      "nameAr": "معادلات هندسية — Motor Slip",
+      "nameEn": "Motor Slip",
+      "discipline": "electrical",
+      "category": "motor",
+      "categoryAr": "معادلات هندسية",
+      "latex": "s = \\frac{N_s - N}{N_s} \\times 100",
+      "descriptionAr": "Calculate motor slip percentage",
+      "difficulty": "beginner",
+      "tags": [
+        "motor",
+        "slip",
+        "speed"
+      ],
+      "variables": [
+        {
+          "symbol": "N_s",
+          "nameEn": "Synchronous Speed",
+          "unit": "rpm",
+          "defaultValue": 1500,
+          "min": 1
+        },
+        {
+          "symbol": "N",
+          "nameEn": "Actual Speed",
+          "unit": "rpm",
+          "defaultValue": 1450,
+          "min": 0
+        }
+      ],
+      "formula": "((N_s - N) / N_s) * 100",
+      "output": {
+        "symbol": "slip",
+        "unit": "%",
+        "precision": 2
+      },
+      "defaultResult": 3.3333333333333335,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_motor_efficiency",
+      "nameAr": "معادلات هندسية — Motor Efficiency",
+      "nameEn": "Motor Efficiency",
+      "discipline": "electrical",
+      "category": "motor",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\eta = \\frac{P_{out}}{P_{in}} \\times 100",
+      "descriptionAr": "Calculate motor efficiency",
+      "difficulty": "beginner",
+      "tags": [
+        "motor",
+        "efficiency"
+      ],
+      "variables": [
+        {
+          "symbol": "P_out",
+          "nameEn": "Output Power",
+          "unit": "kW",
+          "defaultValue": 15,
+          "min": 0
+        },
+        {
+          "symbol": "P_in",
+          "nameEn": "Input Power",
+          "unit": "kW",
+          "defaultValue": 17,
+          "min": 0.1
+        }
+      ],
+      "formula": "(P_out / P_in) * 100",
+      "output": {
+        "symbol": "eta",
+        "unit": "%",
+        "precision": 2
+      },
+      "defaultResult": 88.23529411764706,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_motor_input_power",
+      "nameAr": "معادلات هندسية — Motor Input Power",
+      "nameEn": "Motor Input Power",
+      "discipline": "electrical",
+      "category": "motor",
+      "categoryAr": "معادلات هندسية",
+      "latex": "P_{in} = \\frac{\\sqrt{3} \\times V \\times I \\times PF}{1000}",
+      "descriptionAr": "Calculate motor electrical input power",
+      "difficulty": "intermediate",
+      "tags": [
+        "motor",
+        "power",
+        "input"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Current",
+          "unit": "A",
+          "defaultValue": 30,
+          "min": 0.1
+        },
+        {
+          "symbol": "PF",
+          "nameEn": "Power Factor",
+          "unit": "",
+          "defaultValue": 0.85,
+          "min": 0.1,
+          "max": 1
+        }
+      ],
+      "formula": "sqrt(3) * V * I * PF / 1000",
+      "output": {
+        "symbol": "P_in",
+        "unit": "kW",
+        "precision": 2
+      },
+      "defaultResult": 17.666918237202548,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_motor_service_factor",
+      "nameAr": "معادلات هندسية — Motor Service Factor Loading",
+      "nameEn": "Motor Service Factor Loading",
+      "discipline": "electrical",
+      "category": "motor",
+      "categoryAr": "معادلات هندسية",
+      "latex": "P_{max} = P_{rated} \\times SF",
+      "descriptionAr": "Calculate allowable overload with service factor",
+      "difficulty": "beginner",
+      "tags": [
+        "motor",
+        "service-factor",
+        "overload"
+      ],
+      "variables": [
+        {
+          "symbol": "P_rated",
+          "nameEn": "Rated Power",
+          "unit": "kW",
+          "defaultValue": 15,
+          "min": 0.1
+        },
+        {
+          "symbol": "SF",
+          "nameEn": "Service Factor",
+          "unit": "",
+          "defaultValue": 1.15,
+          "min": 1,
+          "max": 1.5
+        }
+      ],
+      "formula": "P_rated * SF",
+      "output": {
+        "symbol": "P_max",
+        "unit": "kW",
+        "precision": 2
+      },
+      "defaultResult": 17.25,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_motor_code_letter_kva",
+      "nameAr": "معادلات هندسية — Motor Code Letter kVA/hp",
+      "nameEn": "Motor Code Letter kVA/hp",
+      "discipline": "electrical",
+      "category": "motor",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\frac{kVA}{hp} = \\frac{I_{start} \\times V}{\\sqrt{3} \\times HP \\times 1000}",
+      "descriptionAr": "Get locked rotor kVA per hp from code letter",
+      "difficulty": "advanced",
+      "tags": [
+        "motor",
+        "code-letter",
+        "locked-rotor"
+      ],
+      "variables": [
+        {
+          "symbol": "I_start",
+          "nameEn": "Locked Rotor Current",
+          "unit": "A",
+          "defaultValue": 200,
+          "min": 1
+        },
+        {
+          "symbol": "V",
+          "nameEn": "Voltage",
+          "unit": "V",
+          "defaultValue": 400,
+          "min": 100
+        },
+        {
+          "symbol": "HP",
+          "nameEn": "Motor Horsepower",
+          "unit": "hp",
+          "defaultValue": 20,
+          "min": 0.1
+        }
+      ],
+      "formula": "(I_start * V) / (sqrt(3) * HP * 1000)",
+      "output": {
+        "symbol": "kVA_hp",
+        "unit": "kVA/hp",
+        "precision": 2
+      },
+      "defaultResult": 2.309401076758503,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_light_illuminance",
+      "nameAr": "الإنارة — Illuminance from Point Source",
+      "nameEn": "Illuminance from Point Source",
+      "discipline": "electrical",
+      "category": "lighting",
+      "categoryAr": "الإنارة",
+      "latex": "E = \\frac{I \\times \\cos\\theta}{d^2}",
+      "descriptionAr": "Calculate illuminance from point light source",
+      "difficulty": "intermediate",
+      "tags": [
+        "lighting",
+        "illuminance",
+        "point-source"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Luminous Intensity",
+          "unit": "cd",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "theta",
+          "nameEn": "Angle from Normal",
+          "unit": "degrees",
+          "defaultValue": 30,
+          "min": 0,
+          "max": 90
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Distance",
+          "unit": "m",
+          "defaultValue": 3,
+          "min": 0.1
+        }
+      ],
+      "formula": "(I * cos(theta)) / d^2",
+      "output": {
+        "symbol": "E",
+        "unit": "lux",
+        "precision": 2
+      },
+      "defaultResult": 17.13904998750934,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_light_room_index",
+      "nameAr": "الإنارة — Room Index",
+      "nameEn": "Room Index",
+      "discipline": "electrical",
+      "category": "lighting",
+      "categoryAr": "الإنارة",
+      "latex": "RI = \\frac{L \\times W}{H \\times (L + W)}",
+      "descriptionAr": "Calculate room index for lighting design",
+      "difficulty": "intermediate",
+      "tags": [
+        "lighting",
+        "room-index",
+        "design"
+      ],
+      "variables": [
+        {
+          "symbol": "L",
+          "nameEn": "Room Length",
+          "unit": "m",
+          "defaultValue": 10,
+          "min": 1
+        },
+        {
+          "symbol": "W",
+          "nameEn": "Room Width",
+          "unit": "m",
+          "defaultValue": 8,
+          "min": 1
+        },
+        {
+          "symbol": "H",
+          "nameEn": "Mounting Height",
+          "unit": "m",
+          "defaultValue": 2.5,
+          "min": 0.5
+        }
+      ],
+      "formula": "(L * W) / (H * (L + W))",
+      "output": {
+        "symbol": "RI",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 1.7777777777777777,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_light_spacing_criterion",
+      "nameAr": "الإنارة — Spacing Criterion",
+      "nameEn": "Spacing Criterion",
+      "discipline": "electrical",
+      "category": "lighting",
+      "categoryAr": "الإنارة",
+      "latex": "S_{max} = H \\times SC",
+      "descriptionAr": "Calculate maximum spacing between luminaires",
+      "difficulty": "intermediate",
+      "tags": [
+        "lighting",
+        "spacing",
+        "layout"
+      ],
+      "variables": [
+        {
+          "symbol": "H",
+          "nameEn": "Mounting Height",
+          "unit": "m",
+          "defaultValue": 2.5,
+          "min": 0.5
+        },
+        {
+          "symbol": "SC",
+          "nameEn": "Spacing Criterion",
+          "unit": "",
+          "defaultValue": 1.2,
+          "min": 0.5,
+          "max": 2
+        }
+      ],
+      "formula": "H * SC",
+      "output": {
+        "symbol": "S_max",
+        "unit": "m",
+        "precision": 2
+      },
+      "defaultResult": 3,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_light_power_density",
+      "nameAr": "الإنارة — Lighting Power Density",
+      "nameEn": "Lighting Power Density",
+      "discipline": "electrical",
+      "category": "lighting",
+      "categoryAr": "الإنارة",
+      "latex": "LPD = \\frac{P_{total}}{A}",
+      "descriptionAr": "Calculate lighting power density",
+      "difficulty": "beginner",
+      "tags": [
+        "lighting",
+        "power-density",
+        "lpd"
+      ],
+      "variables": [
+        {
+          "symbol": "P_total",
+          "nameEn": "Total Lighting Power",
+          "unit": "W",
+          "defaultValue": 600,
+          "min": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Area",
+          "unit": "m²",
+          "defaultValue": 100,
+          "min": 1
+        }
+      ],
+      "formula": "P_total / A",
+      "output": {
+        "symbol": "LPD",
+        "unit": "W/m²",
+        "precision": 2
+      },
+      "defaultResult": 6,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_light_uniformity",
+      "nameAr": "الإنارة — Lighting Uniformity",
+      "nameEn": "Lighting Uniformity",
+      "discipline": "electrical",
+      "category": "lighting",
+      "categoryAr": "الإنارة",
+      "latex": "U = \\frac{E_{min}}{E_{avg}}",
+      "descriptionAr": "Calculate illuminance uniformity ratio",
+      "difficulty": "beginner",
+      "tags": [
+        "lighting",
+        "uniformity",
+        "ratio"
+      ],
+      "variables": [
+        {
+          "symbol": "E_min",
+          "nameEn": "Minimum Illuminance",
+          "unit": "lux",
+          "defaultValue": 400,
+          "min": 1
+        },
+        {
+          "symbol": "E_avg",
+          "nameEn": "Average Illuminance",
+          "unit": "lux",
+          "defaultValue": 500,
+          "min": 1
+        }
+      ],
+      "formula": "E_min / E_avg",
+      "output": {
+        "symbol": "U",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.8,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_light_total_flux",
+      "nameAr": "الإنارة — Total Luminous Flux Required",
+      "nameEn": "Total Luminous Flux Required",
+      "discipline": "electrical",
+      "category": "lighting",
+      "categoryAr": "الإنارة",
+      "latex": "\\Phi_{total} = \\frac{E \\times A}{CU \\times MF}",
+      "descriptionAr": "Calculate total luminous flux for space",
+      "difficulty": "intermediate",
+      "tags": [
+        "lighting",
+        "flux",
+        "total"
+      ],
+      "variables": [
+        {
+          "symbol": "E",
+          "nameEn": "Required Illuminance",
+          "unit": "lux",
+          "defaultValue": 500,
+          "min": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Area",
+          "unit": "m²",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "CU",
+          "nameEn": "Coefficient of Utilization",
+          "unit": "",
+          "defaultValue": 0.7,
+          "min": 0.1,
+          "max": 1
+        },
+        {
+          "symbol": "MF",
+          "nameEn": "Maintenance Factor",
+          "unit": "",
+          "defaultValue": 0.8,
+          "min": 0.1,
+          "max": 1
+        }
+      ],
+      "formula": "(E * A) / (CU * MF)",
+      "output": {
+        "symbol": "Phi_total",
+        "unit": "lm",
+        "precision": 0
+      },
+      "defaultResult": 89285.71428571429,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_protect_mcb_rating",
+      "nameAr": "الحماية — MCB Rating Selection",
+      "nameEn": "MCB Rating Selection",
+      "discipline": "electrical",
+      "category": "protection",
+      "categoryAr": "الحماية",
+      "latex": "I_{MCB} = I_{design} \\times 1.25",
+      "descriptionAr": "Select MCB rating for circuit protection",
+      "difficulty": "beginner",
+      "tags": [
+        "protection",
+        "mcb",
+        "rating"
+      ],
+      "variables": [
+        {
+          "symbol": "I_design",
+          "nameEn": "Design Current",
+          "unit": "A",
+          "defaultValue": 20,
+          "min": 0.1
+        }
+      ],
+      "formula": "I_design * 1.25",
+      "output": {
+        "symbol": "MCB_rating",
+        "unit": "A",
+        "precision": 0
+      },
+      "defaultResult": 25,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_protect_mcb_breaking",
+      "nameAr": "الحماية — MCB Breaking Capacity",
+      "nameEn": "MCB Breaking Capacity",
+      "discipline": "electrical",
+      "category": "protection",
+      "categoryAr": "الحماية",
+      "latex": "margin = \\frac{I_{cu}}{I_{sc}} \\times 100",
+      "descriptionAr": "Check MCB breaking capacity against fault current",
+      "difficulty": "intermediate",
+      "tags": [
+        "protection",
+        "mcb",
+        "breaking-capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "I_cu",
+          "nameEn": "Breaking Capacity",
+          "unit": "A",
+          "defaultValue": 10000,
+          "min": 100
+        },
+        {
+          "symbol": "I_sc",
+          "nameEn": "Short Circuit Current",
+          "unit": "A",
+          "defaultValue": 6000,
+          "min": 100
+        }
+      ],
+      "formula": "(I_cu / I_sc) * 100",
+      "output": {
+        "symbol": "margin",
+        "unit": "%",
+        "precision": 1
+      },
+      "defaultResult": 166.66666666666669,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_protect_relay_time",
+      "nameAr": "الحماية — Relay Operating Time (IDMT)",
+      "nameEn": "Relay Operating Time (IDMT)",
+      "discipline": "electrical",
+      "category": "protection",
+      "categoryAr": "الحماية",
+      "latex": "t = \\frac{K \\times TMS}{(I/I_{pickup})^\\alpha - 1}",
+      "descriptionAr": "Calculate IDMT relay operating time",
+      "difficulty": "advanced",
+      "tags": [
+        "protection",
+        "relay",
+        "idmt",
+        "time"
+      ],
+      "variables": [
+        {
+          "symbol": "K",
+          "nameEn": "Curve Constant",
+          "unit": "",
+          "defaultValue": 0.14,
+          "min": 0.01
+        },
+        {
+          "symbol": "TMS",
+          "nameEn": "Time Multiplier Setting",
+          "unit": "",
+          "defaultValue": 0.5,
+          "min": 0.05
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Fault Current",
+          "unit": "A",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "I_pickup",
+          "nameEn": "Pickup Current",
+          "unit": "A",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "alpha",
+          "nameEn": "Curve Exponent",
+          "unit": "",
+          "defaultValue": 0.02,
+          "min": 0.01
+        }
+      ],
+      "formula": "(K * TMS) / ((I / I_pickup)^alpha - 1)",
+      "output": {
+        "symbol": "t",
+        "unit": "s",
+        "precision": 3
+      },
+      "defaultResult": 1.4852993120942077,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_protect_thermal_overload",
+      "nameAr": "الحماية — Thermal Overload Setting",
+      "nameEn": "Thermal Overload Setting",
+      "discipline": "electrical",
+      "category": "protection",
+      "categoryAr": "الحماية",
+      "latex": "I_{thermal} = I_{fl} \\times SF",
+      "descriptionAr": "Calculate thermal overload relay setting",
+      "difficulty": "intermediate",
+      "tags": [
+        "protection",
+        "thermal",
+        "overload"
+      ],
+      "variables": [
+        {
+          "symbol": "I_fl",
+          "nameEn": "Full Load Current",
+          "unit": "A",
+          "defaultValue": 30,
+          "min": 0.1
+        },
+        {
+          "symbol": "SF",
+          "nameEn": "Service Factor",
+          "unit": "",
+          "defaultValue": 1.05,
+          "min": 1,
+          "max": 1.5
+        }
+      ],
+      "formula": "I_fl * SF",
+      "output": {
+        "symbol": "I_thermal",
+        "unit": "A",
+        "precision": 2
+      },
+      "defaultResult": 31.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_protect_fuse_prearc",
+      "nameAr": "الحماية — Fuse Pre-Arcing Time",
+      "nameEn": "Fuse Pre-Arcing Time",
+      "discipline": "electrical",
+      "category": "protection",
+      "categoryAr": "الحماية",
+      "latex": "t_{prearc} = \\frac{K_{fuse}}{I_{fault}^2}",
+      "descriptionAr": "Estimate fuse pre-arcing time",
+      "difficulty": "advanced",
+      "tags": [
+        "protection",
+        "fuse",
+        "pre-arcing"
+      ],
+      "variables": [
+        {
+          "symbol": "K_fuse",
+          "nameEn": "Fuse Constant",
+          "unit": "A²s",
+          "defaultValue": 10000,
+          "min": 100
+        },
+        {
+          "symbol": "I_fault",
+          "nameEn": "Fault Current",
+          "unit": "A",
+          "defaultValue": 500,
+          "min": 10
+        }
+      ],
+      "formula": "K_fuse / (I_fault^2)",
+      "output": {
+        "symbol": "t_prearc",
+        "unit": "s",
+        "precision": 4
+      },
+      "defaultResult": 0.04,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_protect_sensitivity",
+      "nameAr": "الحماية — Protection Sensitivity Check",
+      "nameEn": "Protection Sensitivity Check",
+      "discipline": "electrical",
+      "category": "protection",
+      "categoryAr": "الحماية",
+      "latex": "S = \\frac{I_{fault(min)}}{I_{pickup}}",
+      "descriptionAr": "Check protection sensitivity ratio",
+      "difficulty": "intermediate",
+      "tags": [
+        "protection",
+        "sensitivity",
+        "check"
+      ],
+      "variables": [
+        {
+          "symbol": "I_fault_min",
+          "nameEn": "Minimum Fault Current",
+          "unit": "A",
+          "defaultValue": 500,
+          "min": 1
+        },
+        {
+          "symbol": "I_pickup",
+          "nameEn": "Pickup Current",
+          "unit": "A",
+          "defaultValue": 100,
+          "min": 1
+        }
+      ],
+      "formula": "I_fault_min / I_pickup",
+      "output": {
+        "symbol": "sensitivity",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_earth_grid_resistance",
+      "nameAr": "التأريض — Earth Grid Resistance",
+      "nameEn": "Earth Grid Resistance",
+      "discipline": "electrical",
+      "category": "earthing",
+      "categoryAr": "التأريض",
+      "latex": "R_{grid} = \\rho \\times \\left(\\frac{0.5}{\\sqrt{A}} + \\frac{1}{L_{total}}\\right)",
+      "descriptionAr": "Calculate resistance of earth grid",
+      "difficulty": "advanced",
+      "tags": [
+        "earthing",
+        "resistance",
+        "grid"
+      ],
+      "variables": [
+        {
+          "symbol": "rho",
+          "nameEn": "Soil Resistivity",
+          "unit": "Ω·m",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Grid Area",
+          "unit": "m²",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "L_total",
+          "nameEn": "Total Conductor Length",
+          "unit": "m",
+          "defaultValue": 50,
+          "min": 1
+        }
+      ],
+      "formula": "rho * (0.5 / sqrt(A) + 1 / L_total)",
+      "output": {
+        "symbol": "R_grid",
+        "unit": "Ω",
+        "precision": 3
+      },
+      "defaultResult": 7.000000000000001,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_earth_touch_voltage",
+      "nameAr": "التأريض — Touch Voltage",
+      "nameEn": "Touch Voltage",
+      "discipline": "electrical",
+      "category": "earthing",
+      "categoryAr": "التأريض",
+      "latex": "U_{touch} = (R_{body} + R_{feet}) \\times I_{body}",
+      "descriptionAr": "Calculate allowable touch voltage",
+      "difficulty": "advanced",
+      "tags": [
+        "earthing",
+        "touch-voltage",
+        "safety"
+      ],
+      "variables": [
+        {
+          "symbol": "R_body",
+          "nameEn": "Body Resistance",
+          "unit": "Ω",
+          "defaultValue": 1000,
+          "min": 500
+        },
+        {
+          "symbol": "R_feet",
+          "nameEn": "Feet-to-Earth Resistance",
+          "unit": "Ω",
+          "defaultValue": 200,
+          "min": 0
+        },
+        {
+          "symbol": "I_body",
+          "nameEn": "Body Current Limit",
+          "unit": "A",
+          "defaultValue": 0.03,
+          "min": 0.001
+        }
+      ],
+      "formula": "(R_body + R_feet) * I_body",
+      "output": {
+        "symbol": "U_touch",
+        "unit": "V",
+        "precision": 1
+      },
+      "defaultResult": 36,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_earth_step_voltage",
+      "nameAr": "التأريض — Step Voltage",
+      "nameEn": "Step Voltage",
+      "discipline": "electrical",
+      "category": "earthing",
+      "categoryAr": "التأريض",
+      "latex": "U_{step} = (R_{body} + 2R_{foot}) \\times I_{body}",
+      "descriptionAr": "Calculate allowable step voltage",
+      "difficulty": "advanced",
+      "tags": [
+        "earthing",
+        "step-voltage",
+        "safety"
+      ],
+      "variables": [
+        {
+          "symbol": "R_body",
+          "nameEn": "Body Resistance",
+          "unit": "Ω",
+          "defaultValue": 1000,
+          "min": 500
+        },
+        {
+          "symbol": "R_foot",
+          "nameEn": "Foot-to-Earth Resistance",
+          "unit": "Ω",
+          "defaultValue": 100,
+          "min": 0
+        },
+        {
+          "symbol": "I_body",
+          "nameEn": "Body Current Limit",
+          "unit": "A",
+          "defaultValue": 0.03,
+          "min": 0.001
+        }
+      ],
+      "formula": "(R_body + 2 * R_foot) * I_body",
+      "output": {
+        "symbol": "U_step",
+        "unit": "V",
+        "precision": 1
+      },
+      "defaultResult": 36,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_earth_conductor_size",
+      "nameAr": "التأريض — Earth Conductor Size",
+      "nameEn": "Earth Conductor Size",
+      "discipline": "electrical",
+      "category": "earthing",
+      "categoryAr": "التأريض",
+      "latex": "A = \\frac{I_{fault} \\times \\sqrt{t}}{K}",
+      "descriptionAr": "Calculate minimum earth conductor size",
+      "difficulty": "intermediate",
+      "tags": [
+        "earthing",
+        "conductor",
+        "size"
+      ],
+      "variables": [
+        {
+          "symbol": "I_fault",
+          "nameEn": "Fault Current",
+          "unit": "A",
+          "defaultValue": 10000,
+          "min": 100
+        },
+        {
+          "symbol": "t",
+          "nameEn": "Fault Duration",
+          "unit": "s",
+          "defaultValue": 1,
+          "min": 0.1
+        },
+        {
+          "symbol": "K",
+          "nameEn": "Material Constant",
+          "unit": "A·s½/mm²",
+          "defaultValue": 143,
+          "min": 1
+        }
+      ],
+      "formula": "(I_fault * sqrt(t)) / K",
+      "output": {
+        "symbol": "A",
+        "unit": "mm²",
+        "precision": 1
+      },
+      "defaultResult": 69.93006993006993,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_earth_ground_potential_rise",
+      "nameAr": "التأريض — Ground Potential Rise",
+      "nameEn": "Ground Potential Rise",
+      "discipline": "electrical",
+      "category": "earthing",
+      "categoryAr": "التأريض",
+      "latex": "GPR = I_{earth} \\times R_{earth}",
+      "descriptionAr": "Calculate ground potential rise during fault",
+      "difficulty": "intermediate",
+      "tags": [
+        "earthing",
+        "gpr",
+        "potential",
+        "rise"
+      ],
+      "variables": [
+        {
+          "symbol": "I_earth",
+          "nameEn": "Earth Fault Current",
+          "unit": "A",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "R_earth",
+          "nameEn": "Earth Resistance",
+          "unit": "Ω",
+          "defaultValue": 1,
+          "min": 0.01
+        }
+      ],
+      "formula": "I_earth * R_earth",
+      "output": {
+        "symbol": "GPR",
+        "unit": "V",
+        "precision": 1
+      },
+      "defaultResult": 1000,
+      "source": "prisma-equations"
+    }
+  ]
+}

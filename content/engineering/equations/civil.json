@@ -1,0 +1,4222 @@
+{
+  "discipline": "civil",
+  "total": 89,
+  "categories": [
+    "concrete",
+    "foundation",
+    "geotechnical",
+    "hydraulics",
+    "steel-design",
+    "structural"
+  ],
+  "equations": [
+    {
+      "id": "eq_struct_beam_moment_simple",
+      "nameAr": "معادلات هندسية — Simple Beam Moment (Center Load)",
+      "nameEn": "Simple Beam Moment (Center Load)",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "M_{max} = \\frac{PL}{4}",
+      "descriptionAr": "Maximum bending moment for simply supported beam with point load at center",
+      "difficulty": "beginner",
+      "tags": [
+        "structural",
+        "beam",
+        "moment",
+        "simple"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Point Load",
+          "unit": "N",
+          "defaultValue": 10000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Beam Length",
+          "unit": "m",
+          "defaultValue": 6,
+          "min": 0.1
+        }
+      ],
+      "formula": "(P * L) / 4",
+      "output": {
+        "symbol": "M_max",
+        "unit": "N·m",
+        "precision": 1
+      },
+      "defaultResult": 15000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_beam_moment_udl",
+      "nameAr": "معادلات هندسية — Simple Beam Moment (UDL)",
+      "nameEn": "Simple Beam Moment (UDL)",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "M_{max} = \\frac{wL^2}{8}",
+      "descriptionAr": "Maximum bending moment for simply supported beam with uniformly distributed load",
+      "difficulty": "beginner",
+      "tags": [
+        "structural",
+        "beam",
+        "moment",
+        "udl"
+      ],
+      "variables": [
+        {
+          "symbol": "w",
+          "nameEn": "Uniformly Distributed Load",
+          "unit": "N/m",
+          "defaultValue": 5000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Beam Length",
+          "unit": "m",
+          "defaultValue": 6,
+          "min": 0.1
+        }
+      ],
+      "formula": "(w * L^2) / 8",
+      "output": {
+        "symbol": "M_max",
+        "unit": "N·m",
+        "precision": 1
+      },
+      "defaultResult": 22500,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_beam_shear_udl",
+      "nameAr": "معادلات هندسية — Simple Beam Shear (UDL)",
+      "nameEn": "Simple Beam Shear (UDL)",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "V_{max} = \\frac{wL}{2}",
+      "descriptionAr": "Maximum shear force for simply supported beam with UDL",
+      "difficulty": "beginner",
+      "tags": [
+        "structural",
+        "beam",
+        "shear",
+        "udl"
+      ],
+      "variables": [
+        {
+          "symbol": "w",
+          "nameEn": "Uniformly Distributed Load",
+          "unit": "N/m",
+          "defaultValue": 5000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Beam Length",
+          "unit": "m",
+          "defaultValue": 6,
+          "min": 0.1
+        }
+      ],
+      "formula": "(w * L) / 2",
+      "output": {
+        "symbol": "V_max",
+        "unit": "N",
+        "precision": 1
+      },
+      "defaultResult": 15000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_beam_deflection_udl",
+      "nameAr": "معادلات هندسية — Beam Deflection (UDL)",
+      "nameEn": "Beam Deflection (UDL)",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\delta_{max} = \\frac{5wL^4}{384EI}",
+      "descriptionAr": "Maximum deflection for simply supported beam with UDL",
+      "difficulty": "intermediate",
+      "tags": [
+        "structural",
+        "beam",
+        "deflection",
+        "udl"
+      ],
+      "variables": [
+        {
+          "symbol": "w",
+          "nameEn": "Uniformly Distributed Load",
+          "unit": "N/m",
+          "defaultValue": 10000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Beam Length",
+          "unit": "m",
+          "defaultValue": 6,
+          "min": 0.1
+        },
+        {
+          "symbol": "E",
+          "nameEn": "Modulus of Elasticity",
+          "unit": "Pa",
+          "defaultValue": 200000000000,
+          "min": 1
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Moment of Inertia",
+          "unit": "m⁴",
+          "defaultValue": 0.0000836,
+          "min": 1e-10
+        }
+      ],
+      "formula": "(5 * w * L^4) / (384 * E * I)",
+      "output": {
+        "symbol": "delta_max",
+        "unit": "m",
+        "precision": 6
+      },
+      "defaultResult": 0.010092703349282297,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_beam_deflection_point",
+      "nameAr": "معادلات هندسية — Beam Deflection (Point Load)",
+      "nameEn": "Beam Deflection (Point Load)",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\delta_{max} = \\frac{PL^3}{48EI}",
+      "descriptionAr": "Maximum deflection for simply supported beam with center point load",
+      "difficulty": "intermediate",
+      "tags": [
+        "structural",
+        "beam",
+        "deflection",
+        "point-load"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Point Load",
+          "unit": "N",
+          "defaultValue": 50000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Beam Length",
+          "unit": "m",
+          "defaultValue": 6,
+          "min": 0.1
+        },
+        {
+          "symbol": "E",
+          "nameEn": "Modulus of Elasticity",
+          "unit": "Pa",
+          "defaultValue": 200000000000,
+          "min": 1
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Moment of Inertia",
+          "unit": "m⁴",
+          "defaultValue": 0.0000836,
+          "min": 1e-10
+        }
+      ],
+      "formula": "(P * L^3) / (48 * E * I)",
+      "output": {
+        "symbol": "delta_max",
+        "unit": "m",
+        "precision": 6
+      },
+      "defaultResult": 0.013456937799043063,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_bending_stress",
+      "nameAr": "معادلات هندسية — Bending Stress",
+      "nameEn": "Bending Stress",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\sigma = \\frac{My}{I}",
+      "descriptionAr": "Calculate bending stress in beam",
+      "difficulty": "intermediate",
+      "tags": [
+        "structural",
+        "stress",
+        "bending"
+      ],
+      "variables": [
+        {
+          "symbol": "M",
+          "nameEn": "Bending Moment",
+          "unit": "N·m",
+          "defaultValue": 50000,
+          "min": 0
+        },
+        {
+          "symbol": "y",
+          "nameEn": "Distance from Neutral Axis",
+          "unit": "m",
+          "defaultValue": 0.15,
+          "min": 0.001
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Moment of Inertia",
+          "unit": "m⁴",
+          "defaultValue": 0.0000836,
+          "min": 1e-10
+        }
+      ],
+      "formula": "(M * y) / I",
+      "output": {
+        "symbol": "sigma",
+        "unit": "Pa",
+        "precision": 0
+      },
+      "defaultResult": 89712918.66028708,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_shear_stress",
+      "nameAr": "معادلات هندسية — Shear Stress",
+      "nameEn": "Shear Stress",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\tau = \\frac{VQ}{Ib}",
+      "descriptionAr": "Calculate shear stress in beam",
+      "difficulty": "intermediate",
+      "tags": [
+        "structural",
+        "stress",
+        "shear"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "Shear Force",
+          "unit": "N",
+          "defaultValue": 30000,
+          "min": 0
+        },
+        {
+          "symbol": "Q",
+          "nameEn": "First Moment of Area",
+          "unit": "m³",
+          "defaultValue": 0.002,
+          "min": 0.0001
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Moment of Inertia",
+          "unit": "m⁴",
+          "defaultValue": 0.0000836,
+          "min": 1e-10
+        },
+        {
+          "symbol": "b",
+          "nameEn": "Width at Section",
+          "unit": "m",
+          "defaultValue": 0.2,
+          "min": 0.01
+        }
+      ],
+      "formula": "(V * Q) / (I * b)",
+      "output": {
+        "symbol": "tau",
+        "unit": "Pa",
+        "precision": 0
+      },
+      "defaultResult": 3588516.7464114833,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_moment_inertia_rect",
+      "nameAr": "معادلات هندسية — Moment of Inertia (Rectangle)",
+      "nameEn": "Moment of Inertia (Rectangle)",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "I = \\frac{bh^3}{12}",
+      "descriptionAr": "Calculate moment of inertia for rectangular section",
+      "difficulty": "beginner",
+      "tags": [
+        "structural",
+        "inertia",
+        "rectangle"
+      ],
+      "variables": [
+        {
+          "symbol": "b",
+          "nameEn": "Width",
+          "unit": "m",
+          "defaultValue": 0.3,
+          "min": 0.01
+        },
+        {
+          "symbol": "h",
+          "nameEn": "Height",
+          "unit": "m",
+          "defaultValue": 0.5,
+          "min": 0.01
+        }
+      ],
+      "formula": "(b * h^3) / 12",
+      "output": {
+        "symbol": "I",
+        "unit": "m⁴",
+        "precision": 8
+      },
+      "defaultResult": 0.0031249999999999997,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_section_modulus",
+      "nameAr": "معادلات هندسية — Section Modulus",
+      "nameEn": "Section Modulus",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "S = \\frac{I}{y_{max}}",
+      "descriptionAr": "Calculate section modulus for beam",
+      "difficulty": "beginner",
+      "tags": [
+        "structural",
+        "section-modulus",
+        "beam"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Moment of Inertia",
+          "unit": "m⁴",
+          "defaultValue": 0.0000836,
+          "min": 1e-10
+        },
+        {
+          "symbol": "y_max",
+          "nameEn": "Maximum Distance from Neutral Axis",
+          "unit": "m",
+          "defaultValue": 0.15,
+          "min": 0.001
+        }
+      ],
+      "formula": "I / y_max",
+      "output": {
+        "symbol": "S",
+        "unit": "m³",
+        "precision": 8
+      },
+      "defaultResult": 0.0005573333333333334,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_radius_of_gyration",
+      "nameAr": "معادلات هندسية — Radius of Gyration",
+      "nameEn": "Radius of Gyration",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "r = \\sqrt{\\frac{I}{A}}",
+      "descriptionAr": "Calculate radius of gyration",
+      "difficulty": "intermediate",
+      "tags": [
+        "structural",
+        "gyration",
+        "column"
+      ],
+      "variables": [
+        {
+          "symbol": "I",
+          "nameEn": "Moment of Inertia",
+          "unit": "m⁴",
+          "defaultValue": 0.0000836,
+          "min": 1e-10
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Cross-Sectional Area",
+          "unit": "m²",
+          "defaultValue": 0.03,
+          "min": 0.0001
+        }
+      ],
+      "formula": "sqrt(I / A)",
+      "output": {
+        "symbol": "r",
+        "unit": "m",
+        "precision": 5
+      },
+      "defaultResult": 0.05278888771954441,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_slenderness_ratio",
+      "nameAr": "معادلات هندسية — Slenderness Ratio",
+      "nameEn": "Slenderness Ratio",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\lambda = \\frac{KL}{r}",
+      "descriptionAr": "Calculate slenderness ratio for column",
+      "difficulty": "intermediate",
+      "tags": [
+        "structural",
+        "slenderness",
+        "column"
+      ],
+      "variables": [
+        {
+          "symbol": "K",
+          "nameEn": "Effective Length Factor",
+          "unit": "",
+          "defaultValue": 1,
+          "min": 0.5,
+          "max": 2
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Column Length",
+          "unit": "m",
+          "defaultValue": 4,
+          "min": 0.1
+        },
+        {
+          "symbol": "r",
+          "nameEn": "Radius of Gyration",
+          "unit": "m",
+          "defaultValue": 0.05,
+          "min": 0.001
+        }
+      ],
+      "formula": "K * L / r",
+      "output": {
+        "symbol": "lambda",
+        "unit": "",
+        "precision": 1
+      },
+      "defaultResult": 80,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_reaction_simple_beam",
+      "nameAr": "معادلات هندسية — Simple Beam Reactions (UDL)",
+      "nameEn": "Simple Beam Reactions (UDL)",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "R = \\frac{wL}{2}",
+      "descriptionAr": "Calculate reactions for simply supported beam with UDL",
+      "difficulty": "beginner",
+      "tags": [
+        "structural",
+        "reaction",
+        "beam"
+      ],
+      "variables": [
+        {
+          "symbol": "w",
+          "nameEn": "Uniformly Distributed Load",
+          "unit": "N/m",
+          "defaultValue": 10000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Beam Length",
+          "unit": "m",
+          "defaultValue": 6,
+          "min": 0.1
+        }
+      ],
+      "formula": "(w * L) / 2",
+      "output": {
+        "symbol": "R",
+        "unit": "N",
+        "precision": 1
+      },
+      "defaultResult": 30000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_cantilever_moment",
+      "nameAr": "معادلات هندسية — Cantilever Moment (Point Load)",
+      "nameEn": "Cantilever Moment (Point Load)",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "M_{max} = PL",
+      "descriptionAr": "Maximum moment for cantilever with point load at end",
+      "difficulty": "beginner",
+      "tags": [
+        "structural",
+        "cantilever",
+        "moment"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Point Load",
+          "unit": "N",
+          "defaultValue": 10000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cantilever Length",
+          "unit": "m",
+          "defaultValue": 2,
+          "min": 0.1
+        }
+      ],
+      "formula": "P * L",
+      "output": {
+        "symbol": "M_max",
+        "unit": "N·m",
+        "precision": 1
+      },
+      "defaultResult": 20000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_cantilever_deflection",
+      "nameAr": "معادلات هندسية — Cantilever Deflection (Point Load)",
+      "nameEn": "Cantilever Deflection (Point Load)",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\delta_{max} = \\frac{PL^3}{3EI}",
+      "descriptionAr": "Maximum deflection for cantilever with point load at end",
+      "difficulty": "intermediate",
+      "tags": [
+        "structural",
+        "cantilever",
+        "deflection"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Point Load",
+          "unit": "N",
+          "defaultValue": 10000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Cantilever Length",
+          "unit": "m",
+          "defaultValue": 2,
+          "min": 0.1
+        },
+        {
+          "symbol": "E",
+          "nameEn": "Modulus of Elasticity",
+          "unit": "Pa",
+          "defaultValue": 200000000000,
+          "min": 1
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Moment of Inertia",
+          "unit": "m⁴",
+          "defaultValue": 0.0000836,
+          "min": 1e-10
+        }
+      ],
+      "formula": "(P * L^3) / (3 * E * I)",
+      "output": {
+        "symbol": "delta_max",
+        "unit": "m",
+        "precision": 6
+      },
+      "defaultResult": 0.001594896331738437,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_fixed_beam_moment",
+      "nameAr": "معادلات هندسية — Fixed Beam Moment (UDL)",
+      "nameEn": "Fixed Beam Moment (UDL)",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "M_{fixed} = \\frac{wL^2}{12}",
+      "descriptionAr": "Fixed-end moments for beam with UDL",
+      "difficulty": "intermediate",
+      "tags": [
+        "structural",
+        "fixed-beam",
+        "moment"
+      ],
+      "variables": [
+        {
+          "symbol": "w",
+          "nameEn": "Uniformly Distributed Load",
+          "unit": "N/m",
+          "defaultValue": 10000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Beam Length",
+          "unit": "m",
+          "defaultValue": 6,
+          "min": 0.1
+        }
+      ],
+      "formula": "(w * L^2) / 12",
+      "output": {
+        "symbol": "M_fixed",
+        "unit": "N·m",
+        "precision": 1
+      },
+      "defaultResult": 30000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_continuous_beam_moment",
+      "nameAr": "معادلات هندسية — Continuous Beam Moment",
+      "nameEn": "Continuous Beam Moment",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "M_{neg} = \\frac{wL^2}{10}",
+      "descriptionAr": "Negative moment at interior support of continuous beam",
+      "difficulty": "intermediate",
+      "tags": [
+        "structural",
+        "continuous",
+        "moment"
+      ],
+      "variables": [
+        {
+          "symbol": "w",
+          "nameEn": "Uniformly Distributed Load",
+          "unit": "N/m",
+          "defaultValue": 10000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Span Length",
+          "unit": "m",
+          "defaultValue": 6,
+          "min": 0.1
+        }
+      ],
+      "formula": "(w * L^2) / 10",
+      "output": {
+        "symbol": "M_neg",
+        "unit": "N·m",
+        "precision": 1
+      },
+      "defaultResult": 36000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_axial_stress",
+      "nameAr": "معادلات هندسية — Axial Stress",
+      "nameEn": "Axial Stress",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\sigma = \\frac{P}{A}",
+      "descriptionAr": "Stress in member under axial load",
+      "difficulty": "beginner",
+      "tags": [
+        "structural",
+        "axial",
+        "stress"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Axial Load",
+          "unit": "N",
+          "defaultValue": 100000,
+          "min": 0
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Cross-Sectional Area",
+          "unit": "m²",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        }
+      ],
+      "formula": "P / A",
+      "output": {
+        "symbol": "sigma",
+        "unit": "Pa",
+        "precision": 0
+      },
+      "defaultResult": 10000000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_axial_deformation",
+      "nameAr": "معادلات هندسية — Axial Deformation",
+      "nameEn": "Axial Deformation",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\delta = \\frac{PL}{AE}",
+      "descriptionAr": "Elongation or shortening of member",
+      "difficulty": "beginner",
+      "tags": [
+        "structural",
+        "axial",
+        "deformation"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Axial Load",
+          "unit": "N",
+          "defaultValue": 100000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Member Length",
+          "unit": "m",
+          "defaultValue": 3,
+          "min": 0.1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Cross-Sectional Area",
+          "unit": "m²",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        },
+        {
+          "symbol": "E",
+          "nameEn": "Modulus of Elasticity",
+          "unit": "Pa",
+          "defaultValue": 200000000000,
+          "min": 1
+        }
+      ],
+      "formula": "(P * L) / (A * E)",
+      "output": {
+        "symbol": "delta",
+        "unit": "m",
+        "precision": 6
+      },
+      "defaultResult": 0.00015,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_torsional_stress",
+      "nameAr": "معادلات هندسية — Torsional Stress",
+      "nameEn": "Torsional Stress",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\tau = \\frac{Tr}{J}",
+      "descriptionAr": "Shear stress due to torsion in circular shaft",
+      "difficulty": "intermediate",
+      "tags": [
+        "structural",
+        "torsion",
+        "stress"
+      ],
+      "variables": [
+        {
+          "symbol": "T",
+          "nameEn": "Torque",
+          "unit": "N·m",
+          "defaultValue": 5000,
+          "min": 0
+        },
+        {
+          "symbol": "r",
+          "nameEn": "Radius",
+          "unit": "m",
+          "defaultValue": 0.05,
+          "min": 0.001
+        },
+        {
+          "symbol": "J",
+          "nameEn": "Polar Moment of Inertia",
+          "unit": "m⁴",
+          "defaultValue": 9.82e-7,
+          "min": 1e-12
+        }
+      ],
+      "formula": "(T * r) / J",
+      "output": {
+        "symbol": "tau",
+        "unit": "Pa",
+        "precision": 0
+      },
+      "defaultResult": 254582484.7250509,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_combined_stress",
+      "nameAr": "معادلات هندسية — Combined Bending and Axial Stress",
+      "nameEn": "Combined Bending and Axial Stress",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\sigma_{total} = \\frac{P}{A} + \\frac{My}{I}",
+      "descriptionAr": "Total stress from combined loading",
+      "difficulty": "intermediate",
+      "tags": [
+        "structural",
+        "combined",
+        "stress"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Axial Load",
+          "unit": "N",
+          "defaultValue": 50000,
+          "min": 0
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Cross-Sectional Area",
+          "unit": "m²",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        },
+        {
+          "symbol": "M",
+          "nameEn": "Bending Moment",
+          "unit": "N·m",
+          "defaultValue": 20000,
+          "min": 0
+        },
+        {
+          "symbol": "y",
+          "nameEn": "Distance from Neutral Axis",
+          "unit": "m",
+          "defaultValue": 0.15,
+          "min": 0.001
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Moment of Inertia",
+          "unit": "m⁴",
+          "defaultValue": 0.0000836,
+          "min": 1e-10
+        }
+      ],
+      "formula": "(P / A) + (M * y) / I",
+      "output": {
+        "symbol": "sigma_total",
+        "unit": "Pa",
+        "precision": 0
+      },
+      "defaultResult": 40885167.46411483,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_principal_stress",
+      "nameAr": "معادلات هندسية — Principal Stress",
+      "nameEn": "Principal Stress",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\sigma_1 = \\frac{\\sigma_x + \\sigma_y}{2} + \\sqrt{\\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}",
+      "descriptionAr": "Maximum principal stress from biaxial stress state",
+      "difficulty": "advanced",
+      "tags": [
+        "structural",
+        "principal",
+        "stress"
+      ],
+      "variables": [
+        {
+          "symbol": "sigma_x",
+          "nameEn": "Stress in X Direction",
+          "unit": "Pa",
+          "defaultValue": 100000000,
+          "min": 0
+        },
+        {
+          "symbol": "sigma_y",
+          "nameEn": "Stress in Y Direction",
+          "unit": "Pa",
+          "defaultValue": 50000000,
+          "min": 0
+        },
+        {
+          "symbol": "tau_xy",
+          "nameEn": "Shear Stress",
+          "unit": "Pa",
+          "defaultValue": 30000000,
+          "min": 0
+        }
+      ],
+      "formula": "(sigma_x + sigma_y) / 2 + sqrt(((sigma_x - sigma_y) / 2)^2 + tau_xy^2)",
+      "output": {
+        "symbol": "sigma_1",
+        "unit": "Pa",
+        "precision": 0
+      },
+      "defaultResult": 114051248.37953326,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_struct_von_mises",
+      "nameAr": "معادلات هندسية — Von Mises Stress",
+      "nameEn": "Von Mises Stress",
+      "discipline": "civil",
+      "category": "structural",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\sigma_{vm} = \\sqrt{\\sigma_x^2 - \\sigma_x\\sigma_y + \\sigma_y^2 + 3\\tau_{xy}^2}",
+      "descriptionAr": "Equivalent stress for ductile materials",
+      "difficulty": "advanced",
+      "tags": [
+        "structural",
+        "von-mises",
+        "stress"
+      ],
+      "variables": [
+        {
+          "symbol": "sigma_x",
+          "nameEn": "Stress in X Direction",
+          "unit": "Pa",
+          "defaultValue": 100000000,
+          "min": 0
+        },
+        {
+          "symbol": "sigma_y",
+          "nameEn": "Stress in Y Direction",
+          "unit": "Pa",
+          "defaultValue": 50000000,
+          "min": 0
+        },
+        {
+          "symbol": "tau_xy",
+          "nameEn": "Shear Stress",
+          "unit": "Pa",
+          "defaultValue": 30000000,
+          "min": 0
+        }
+      ],
+      "formula": "sqrt(sigma_x^2 - sigma_x * sigma_y + sigma_y^2 + 3 * tau_xy^2)",
+      "output": {
+        "symbol": "sigma_vm",
+        "unit": "Pa",
+        "precision": 0
+      },
+      "defaultResult": 100995049.38362078,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_flexural_capacity",
+      "nameAr": "الخرسانة — Flexural Capacity (Rectangular)",
+      "nameEn": "Flexural Capacity (Rectangular)",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "M_n = A_s f_y \\left(d - \\frac{a}{2}\\right)",
+      "descriptionAr": "Moment capacity of reinforced concrete beam",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "flexural",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "A_s",
+          "nameEn": "Steel Area",
+          "unit": "mm²",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "f_y",
+          "nameEn": "Steel Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 420,
+          "min": 200
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Effective Depth",
+          "unit": "mm",
+          "defaultValue": 500,
+          "min": 100
+        },
+        {
+          "symbol": "a",
+          "nameEn": "Stress Block Depth",
+          "unit": "mm",
+          "defaultValue": 100,
+          "min": 10
+        }
+      ],
+      "formula": "A_s * f_y * (d - a/2)",
+      "output": {
+        "symbol": "Mn",
+        "unit": "kN·m",
+        "precision": 2
+      },
+      "defaultResult": 189000000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_stress_block",
+      "nameAr": "الخرسانة — Whitney Stress Block Depth",
+      "nameEn": "Whitney Stress Block Depth",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "a = \\frac{A_s f_y}{0.85 f_c b}",
+      "descriptionAr": "Depth of equivalent rectangular stress block",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "stress-block",
+        "whitney"
+      ],
+      "variables": [
+        {
+          "symbol": "A_s",
+          "nameEn": "Steel Area",
+          "unit": "mm²",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "f_y",
+          "nameEn": "Steel Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 420,
+          "min": 200
+        },
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Compressive Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        },
+        {
+          "symbol": "b",
+          "nameEn": "Beam Width",
+          "unit": "mm",
+          "defaultValue": 300,
+          "min": 100
+        }
+      ],
+      "formula": "(A_s * f_y) / (0.85 * f_c * b)",
+      "output": {
+        "symbol": "a",
+        "unit": "mm",
+        "precision": 1
+      },
+      "defaultResult": 54.90196078431372,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_shear_capacity",
+      "nameAr": "الخرسانة — Concrete Shear Capacity",
+      "nameEn": "Concrete Shear Capacity",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "V_c = 0.17\\sqrt{f_c} \\times b \\times d",
+      "descriptionAr": "Shear capacity of concrete without reinforcement",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "shear",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Compressive Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        },
+        {
+          "symbol": "b",
+          "nameEn": "Beam Width",
+          "unit": "mm",
+          "defaultValue": 300,
+          "min": 100
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Effective Depth",
+          "unit": "mm",
+          "defaultValue": 500,
+          "min": 100
+        }
+      ],
+      "formula": "0.17 * sqrt(f_c) * b * d",
+      "output": {
+        "symbol": "Vc",
+        "unit": "kN",
+        "precision": 2
+      },
+      "defaultResult": 139669.25216381735,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_stirrup_spacing",
+      "nameAr": "الخرسانة — Stirrup Spacing",
+      "nameEn": "Stirrup Spacing",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "s = \\frac{A_v f_y d}{V_u - \\phi V_c}",
+      "descriptionAr": "Required spacing for shear reinforcement",
+      "difficulty": "advanced",
+      "tags": [
+        "concrete",
+        "stirrup",
+        "spacing"
+      ],
+      "variables": [
+        {
+          "symbol": "A_v",
+          "nameEn": "Stirrup Area",
+          "unit": "mm²",
+          "defaultValue": 100,
+          "min": 10
+        },
+        {
+          "symbol": "f_y",
+          "nameEn": "Steel Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 420,
+          "min": 200
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Effective Depth",
+          "unit": "mm",
+          "defaultValue": 500,
+          "min": 100
+        },
+        {
+          "symbol": "V_u",
+          "nameEn": "Factored Shear",
+          "unit": "kN",
+          "defaultValue": 200,
+          "min": 1
+        },
+        {
+          "symbol": "V_c",
+          "nameEn": "Concrete Shear Capacity",
+          "unit": "kN",
+          "defaultValue": 80,
+          "min": 1
+        },
+        {
+          "symbol": "phi",
+          "nameEn": "Strength Reduction Factor",
+          "unit": "",
+          "defaultValue": 0.75,
+          "min": 0.5,
+          "max": 1
+        }
+      ],
+      "formula": "(A_v * f_y * d) / (V_u - phi * V_c)",
+      "output": {
+        "symbol": "s",
+        "unit": "mm",
+        "precision": 0
+      },
+      "defaultResult": 150000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_balanced_reinforcement",
+      "nameAr": "الخرسانة — Balanced Reinforcement Ratio",
+      "nameEn": "Balanced Reinforcement Ratio",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "\\rho_b = \\frac{0.85\\beta_1 f_c}{f_y} \\times \\frac{600}{600 + f_y}",
+      "descriptionAr": "Reinforcement ratio for balanced condition",
+      "difficulty": "advanced",
+      "tags": [
+        "concrete",
+        "balanced",
+        "reinforcement"
+      ],
+      "variables": [
+        {
+          "symbol": "beta1",
+          "nameEn": "Stress Block Factor",
+          "unit": "",
+          "defaultValue": 0.85,
+          "min": 0.65,
+          "max": 0.85
+        },
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        },
+        {
+          "symbol": "f_y",
+          "nameEn": "Steel Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 420,
+          "min": 200
+        }
+      ],
+      "formula": "(0.85 * beta1 * f_c / f_y) * (600 / (600 + f_y))",
+      "output": {
+        "symbol": "rho_b",
+        "unit": "",
+        "precision": 5
+      },
+      "defaultResult": 0.030357142857142853,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_reinforcement_ratio",
+      "nameAr": "الخرسانة — Reinforcement Ratio",
+      "nameEn": "Reinforcement Ratio",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "\\rho = \\frac{A_s}{bd}",
+      "descriptionAr": "Actual reinforcement ratio",
+      "difficulty": "beginner",
+      "tags": [
+        "concrete",
+        "reinforcement",
+        "ratio"
+      ],
+      "variables": [
+        {
+          "symbol": "A_s",
+          "nameEn": "Steel Area",
+          "unit": "mm²",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "b",
+          "nameEn": "Beam Width",
+          "unit": "mm",
+          "defaultValue": 300,
+          "min": 100
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Effective Depth",
+          "unit": "mm",
+          "defaultValue": 500,
+          "min": 100
+        }
+      ],
+      "formula": "A_s / (b * d)",
+      "output": {
+        "symbol": "rho",
+        "unit": "",
+        "precision": 5
+      },
+      "defaultResult": 0.006666666666666667,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_min_reinforcement",
+      "nameAr": "الخرسانة — Minimum Reinforcement",
+      "nameEn": "Minimum Reinforcement",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "A_{s,min} = \\max\\left(\\frac{1.4bd}{f_y}, \\frac{0.25\\sqrt{f_c}bd}{f_y}\\right)",
+      "descriptionAr": "Minimum flexural reinforcement",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "minimum",
+        "reinforcement"
+      ],
+      "variables": [
+        {
+          "symbol": "b",
+          "nameEn": "Beam Width",
+          "unit": "mm",
+          "defaultValue": 300,
+          "min": 100
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Effective Depth",
+          "unit": "mm",
+          "defaultValue": 500,
+          "min": 100
+        },
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        },
+        {
+          "symbol": "f_y",
+          "nameEn": "Steel Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 420,
+          "min": 200
+        }
+      ],
+      "formula": "max(1.4 * b * d / f_y, 0.25 * sqrt(f_c) * b * d / f_y)",
+      "output": {
+        "symbol": "As_min",
+        "unit": "mm²",
+        "precision": 0
+      },
+      "defaultResult": 500,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_column_capacity",
+      "nameAr": "الخرسانة — Column Capacity (Axial)",
+      "nameEn": "Column Capacity (Axial)",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "P_n = 0.85f_c(A_g - A_s) + A_s f_y",
+      "descriptionAr": "Axial capacity of short reinforced concrete column",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "column",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        },
+        {
+          "symbol": "A_g",
+          "nameEn": "Gross Area",
+          "unit": "mm²",
+          "defaultValue": 100000,
+          "min": 1000
+        },
+        {
+          "symbol": "A_s",
+          "nameEn": "Steel Area",
+          "unit": "mm²",
+          "defaultValue": 3000,
+          "min": 0
+        },
+        {
+          "symbol": "f_y",
+          "nameEn": "Steel Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 420,
+          "min": 200
+        }
+      ],
+      "formula": "0.85 * f_c * (A_g - A_s) + A_s * f_y",
+      "output": {
+        "symbol": "Pn",
+        "unit": "kN",
+        "precision": 0
+      },
+      "defaultResult": 3733500,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_development_length",
+      "nameAr": "الخرسانة — Development Length",
+      "nameEn": "Development Length",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "l_d = \\frac{f_y d_b}{1.4\\sqrt{f_c}}",
+      "descriptionAr": "Required development length for reinforcing bar",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "development",
+        "length"
+      ],
+      "variables": [
+        {
+          "symbol": "f_y",
+          "nameEn": "Steel Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 420,
+          "min": 200
+        },
+        {
+          "symbol": "d_b",
+          "nameEn": "Bar Diameter",
+          "unit": "mm",
+          "defaultValue": 20,
+          "min": 6
+        },
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        }
+      ],
+      "formula": "(f_y * d_b) / (1.4 * sqrt(f_c))",
+      "output": {
+        "symbol": "ld",
+        "unit": "mm",
+        "precision": 0
+      },
+      "defaultResult": 1095.4451150103323,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_modulus_elasticity",
+      "nameAr": "الخرسانة — Modulus of Elasticity (Concrete)",
+      "nameEn": "Modulus of Elasticity (Concrete)",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "E_c = 4700\\sqrt{f_c}",
+      "descriptionAr": "Elastic modulus of concrete",
+      "difficulty": "beginner",
+      "tags": [
+        "concrete",
+        "modulus",
+        "elasticity"
+      ],
+      "variables": [
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Compressive Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        }
+      ],
+      "formula": "4700 * sqrt(f_c)",
+      "output": {
+        "symbol": "Ec",
+        "unit": "MPa",
+        "precision": 0
+      },
+      "defaultResult": 25742.960202742808,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_tensile_strength",
+      "nameAr": "الخرسانة — Concrete Tensile Strength",
+      "nameEn": "Concrete Tensile Strength",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "f_t = 0.62\\sqrt{f_c}",
+      "descriptionAr": "Estimated tensile strength from compressive strength",
+      "difficulty": "beginner",
+      "tags": [
+        "concrete",
+        "tensile",
+        "strength"
+      ],
+      "variables": [
+        {
+          "symbol": "f_c",
+          "nameEn": "Compressive Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        }
+      ],
+      "formula": "0.62 * sqrt(f_c)",
+      "output": {
+        "symbol": "ft",
+        "unit": "MPa",
+        "precision": 2
+      },
+      "defaultResult": 3.39587985653203,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_cracking_moment",
+      "nameAr": "الخرسانة — Cracking Moment",
+      "nameEn": "Cracking Moment",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "M_{cr} = \\frac{f_t I_g}{y_t}",
+      "descriptionAr": "Moment at which concrete cracks",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "cracking",
+        "moment"
+      ],
+      "variables": [
+        {
+          "symbol": "f_t",
+          "nameEn": "Tensile Strength",
+          "unit": "MPa",
+          "defaultValue": 3.4,
+          "min": 0.1
+        },
+        {
+          "symbol": "I_g",
+          "nameEn": "Gross Moment of Inertia",
+          "unit": "mm⁴",
+          "defaultValue": 3125000000,
+          "min": 1000000
+        },
+        {
+          "symbol": "y_t",
+          "nameEn": "Distance to Tension Fiber",
+          "unit": "mm",
+          "defaultValue": 250,
+          "min": 10
+        }
+      ],
+      "formula": "(f_t * I_g) / y_t",
+      "output": {
+        "symbol": "Mcr",
+        "unit": "kN·m",
+        "precision": 2
+      },
+      "defaultResult": 42500000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_slab_thickness",
+      "nameAr": "الخرسانة — Minimum Slab Thickness",
+      "nameEn": "Minimum Slab Thickness",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "h_{min} = \\frac{L}{20}",
+      "descriptionAr": "Minimum thickness for one-way slab",
+      "difficulty": "beginner",
+      "tags": [
+        "concrete",
+        "slab",
+        "thickness"
+      ],
+      "variables": [
+        {
+          "symbol": "L",
+          "nameEn": "Span Length",
+          "unit": "mm",
+          "defaultValue": 4000,
+          "min": 1000
+        }
+      ],
+      "formula": "L / 20",
+      "output": {
+        "symbol": "h_min",
+        "unit": "mm",
+        "precision": 0
+      },
+      "defaultResult": 200,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_two_way_slab",
+      "nameAr": "الخرسانة — Two-Way Slab Thickness",
+      "nameEn": "Two-Way Slab Thickness",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "h_{min} = \\frac{L_n}{30}",
+      "descriptionAr": "Minimum thickness for two-way slab",
+      "difficulty": "beginner",
+      "tags": [
+        "concrete",
+        "slab",
+        "two-way"
+      ],
+      "variables": [
+        {
+          "symbol": "L_n",
+          "nameEn": "Clear Span",
+          "unit": "mm",
+          "defaultValue": 6000,
+          "min": 1000
+        }
+      ],
+      "formula": "L_n / 30",
+      "output": {
+        "symbol": "h_min",
+        "unit": "mm",
+        "precision": 0
+      },
+      "defaultResult": 200,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_punching_shear",
+      "nameAr": "الخرسانة — Punching Shear Stress",
+      "nameEn": "Punching Shear Stress",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "\\tau_v = \\frac{V_u}{b_0 d}",
+      "descriptionAr": "Shear stress around column in flat slab",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "punching",
+        "shear"
+      ],
+      "variables": [
+        {
+          "symbol": "V_u",
+          "nameEn": "Factored Shear",
+          "unit": "kN",
+          "defaultValue": 200,
+          "min": 1
+        },
+        {
+          "symbol": "b_0",
+          "nameEn": "Critical Perimeter",
+          "unit": "mm",
+          "defaultValue": 2000,
+          "min": 100
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Effective Depth",
+          "unit": "mm",
+          "defaultValue": 200,
+          "min": 50
+        }
+      ],
+      "formula": "V_u / (b_0 * d)",
+      "output": {
+        "symbol": "tau_v",
+        "unit": "MPa",
+        "precision": 3
+      },
+      "defaultResult": 0.0005,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_punching_capacity",
+      "nameAr": "الخرسانة — Punching Shear Capacity",
+      "nameEn": "Punching Shear Capacity",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "V_c = 0.33\\sqrt{f_c} \\times b_0 \\times d",
+      "descriptionAr": "Concrete punching shear capacity",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "punching",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        },
+        {
+          "symbol": "b_0",
+          "nameEn": "Critical Perimeter",
+          "unit": "mm",
+          "defaultValue": 2000,
+          "min": 100
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Effective Depth",
+          "unit": "mm",
+          "defaultValue": 200,
+          "min": 50
+        }
+      ],
+      "formula": "0.33 * sqrt(f_c) * b_0 * d",
+      "output": {
+        "symbol": "V_c",
+        "unit": "kN",
+        "precision": 1
+      },
+      "defaultResult": 722993.7759068193,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_bearing_capacity",
+      "nameAr": "الخرسانة — Bearing Capacity",
+      "nameEn": "Bearing Capacity",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "B_n = 0.85 f_c A_1",
+      "descriptionAr": "Concrete bearing strength",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "bearing",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        },
+        {
+          "symbol": "A1",
+          "nameEn": "Loaded Area",
+          "unit": "mm²",
+          "defaultValue": 50000,
+          "min": 100
+        }
+      ],
+      "formula": "0.85 * f_c * A1",
+      "output": {
+        "symbol": "B_n",
+        "unit": "kN",
+        "precision": 1
+      },
+      "defaultResult": 1275000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_anchor_pullout",
+      "nameAr": "الخرسانة — Anchor Pullout Capacity",
+      "nameEn": "Anchor Pullout Capacity",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "N_b = 10\\sqrt{f_c} h_{ef}^{1.5}",
+      "descriptionAr": "Concrete breakout capacity for anchor in tension",
+      "difficulty": "advanced",
+      "tags": [
+        "concrete",
+        "anchor",
+        "pullout"
+      ],
+      "variables": [
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        },
+        {
+          "symbol": "h_ef",
+          "nameEn": "Effective Embedment",
+          "unit": "mm",
+          "defaultValue": 150,
+          "min": 25
+        }
+      ],
+      "formula": "10 * sqrt(f_c) * h_ef^1.5",
+      "output": {
+        "symbol": "N_b",
+        "unit": "kN",
+        "precision": 2
+      },
+      "defaultResult": 100623.05898749054,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_deflection_immediate",
+      "nameAr": "الخرسانة — Immediate Deflection",
+      "nameEn": "Immediate Deflection",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "\\delta = \\frac{KM L^2}{E_c I_e}",
+      "descriptionAr": "Immediate deflection of concrete beam",
+      "difficulty": "advanced",
+      "tags": [
+        "concrete",
+        "deflection",
+        "immediate"
+      ],
+      "variables": [
+        {
+          "symbol": "K",
+          "nameEn": "Deflection Coefficient",
+          "unit": "",
+          "defaultValue": 5,
+          "min": 1
+        },
+        {
+          "symbol": "M",
+          "nameEn": "Moment",
+          "unit": "N·mm",
+          "defaultValue": 100000000,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Span Length",
+          "unit": "mm",
+          "defaultValue": 6000,
+          "min": 1000
+        },
+        {
+          "symbol": "E_c",
+          "nameEn": "Modulus of Elasticity",
+          "unit": "MPa",
+          "defaultValue": 25000,
+          "min": 1000
+        },
+        {
+          "symbol": "I_e",
+          "nameEn": "Effective Moment of Inertia",
+          "unit": "mm⁴",
+          "defaultValue": 2000000000,
+          "min": 1000000
+        }
+      ],
+      "formula": "(K * M * L^2) / (E_c * I_e)",
+      "output": {
+        "symbol": "delta",
+        "unit": "mm",
+        "precision": 2
+      },
+      "defaultResult": 360,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_effective_inertia",
+      "nameAr": "الخرسانة — Effective Moment of Inertia",
+      "nameEn": "Effective Moment of Inertia",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "I_e = \\left(\\frac{M_{cr}}{M_a}\\right)^3 I_g + \\left(1 - \\left(\\frac{M_{cr}}{M_a}\\right)^3\\right) I_{cr}",
+      "descriptionAr": "Branson's effective moment of inertia",
+      "difficulty": "advanced",
+      "tags": [
+        "concrete",
+        "inertia",
+        "effective"
+      ],
+      "variables": [
+        {
+          "symbol": "M_cr",
+          "nameEn": "Cracking Moment",
+          "unit": "kN·m",
+          "defaultValue": 30,
+          "min": 0.1
+        },
+        {
+          "symbol": "M_a",
+          "nameEn": "Applied Moment",
+          "unit": "kN·m",
+          "defaultValue": 50,
+          "min": 0.1
+        },
+        {
+          "symbol": "I_g",
+          "nameEn": "Gross Moment of Inertia",
+          "unit": "mm⁴",
+          "defaultValue": 3000000000,
+          "min": 1000000
+        },
+        {
+          "symbol": "I_cr",
+          "nameEn": "Cracked Moment of Inertia",
+          "unit": "mm⁴",
+          "defaultValue": 1000000000,
+          "min": 100000
+        }
+      ],
+      "formula": "(M_cr / M_a)^3 * I_g + (1 - (M_cr / M_a)^3) * I_cr",
+      "output": {
+        "symbol": "I_e",
+        "unit": "mm⁴",
+        "precision": 0
+      },
+      "defaultResult": 1432000000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_creep_coefficient",
+      "nameAr": "الخرسانة — Creep Coefficient",
+      "nameEn": "Creep Coefficient",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "\\phi_u = 2.35 K_h K_s",
+      "descriptionAr": "Ultimate creep coefficient estimation",
+      "difficulty": "advanced",
+      "tags": [
+        "concrete",
+        "creep",
+        "coefficient"
+      ],
+      "variables": [
+        {
+          "symbol": "K_h",
+          "nameEn": "Humidity Factor",
+          "unit": "",
+          "defaultValue": 1.2,
+          "min": 0.5,
+          "max": 2
+        },
+        {
+          "symbol": "K_s",
+          "nameEn": "Slump Factor",
+          "unit": "",
+          "defaultValue": 1,
+          "min": 0.5,
+          "max": 2
+        }
+      ],
+      "formula": "2.35 * K_h * K_s",
+      "output": {
+        "symbol": "phi_u",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 2.82,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_shrinkage",
+      "nameAr": "الخرسانة — Shrinkage Strain",
+      "nameEn": "Shrinkage Strain",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "\\varepsilon_{sh} = 0.0008 K_s K_h",
+      "descriptionAr": "Ultimate shrinkage strain",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "shrinkage",
+        "strain"
+      ],
+      "variables": [
+        {
+          "symbol": "K_s",
+          "nameEn": "Slump Factor",
+          "unit": "",
+          "defaultValue": 1,
+          "min": 0.5,
+          "max": 2
+        },
+        {
+          "symbol": "K_h",
+          "nameEn": "Humidity Factor",
+          "unit": "",
+          "defaultValue": 1.2,
+          "min": 0.5,
+          "max": 2
+        }
+      ],
+      "formula": "0.0008 * K_s * K_h",
+      "output": {
+        "symbol": "epsilon_sh",
+        "unit": "",
+        "precision": 6
+      },
+      "defaultResult": 0.00096,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_long_term_deflection",
+      "nameAr": "الخرسانة — Long-Term Deflection",
+      "nameEn": "Long-Term Deflection",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "\\delta_{lt} = \\lambda \\times \\delta_i",
+      "descriptionAr": "Additional deflection from creep and shrinkage",
+      "difficulty": "intermediate",
+      "tags": [
+        "concrete",
+        "deflection",
+        "long-term"
+      ],
+      "variables": [
+        {
+          "symbol": "lambda",
+          "nameEn": "Time-Dependent Factor",
+          "unit": "",
+          "defaultValue": 2,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "symbol": "delta_i",
+          "nameEn": "Immediate Deflection",
+          "unit": "mm",
+          "defaultValue": 5,
+          "min": 0
+        }
+      ],
+      "formula": "lambda * delta_i",
+      "output": {
+        "symbol": "delta_lt",
+        "unit": "mm",
+        "precision": 2
+      },
+      "defaultResult": 10,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_concrete_prestress_loss",
+      "nameAr": "الخرسانة — Prestress Loss (Elastic)",
+      "nameEn": "Prestress Loss (Elastic)",
+      "discipline": "civil",
+      "category": "concrete",
+      "categoryAr": "الخرسانة",
+      "latex": "\\Delta f_{es} = \\frac{E_s}{E_c} \\times f_{cir}",
+      "descriptionAr": "Elastic shortening loss in prestressed concrete",
+      "difficulty": "advanced",
+      "tags": [
+        "concrete",
+        "prestress",
+        "loss"
+      ],
+      "variables": [
+        {
+          "symbol": "E_s",
+          "nameEn": "Steel Modulus",
+          "unit": "MPa",
+          "defaultValue": 200000,
+          "min": 100000
+        },
+        {
+          "symbol": "E_c",
+          "nameEn": "Concrete Modulus",
+          "unit": "MPa",
+          "defaultValue": 30000,
+          "min": 10000
+        },
+        {
+          "symbol": "f_cir",
+          "nameEn": "Concrete Stress at Centroid",
+          "unit": "MPa",
+          "defaultValue": 15,
+          "min": 0
+        }
+      ],
+      "formula": "(E_s / E_c) * f_cir",
+      "output": {
+        "symbol": "delta_f_es",
+        "unit": "MPa",
+        "precision": 1
+      },
+      "defaultResult": 100,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_flexural_capacity",
+      "nameAr": "معادلات هندسية — Steel Beam Flexural Capacity",
+      "nameEn": "Steel Beam Flexural Capacity",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "M_p = F_y \\times Z",
+      "descriptionAr": "Plastic moment capacity of steel beam",
+      "difficulty": "intermediate",
+      "tags": [
+        "steel",
+        "flexural",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "F_y",
+          "nameEn": "Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 250,
+          "min": 100
+        },
+        {
+          "symbol": "Z",
+          "nameEn": "Plastic Section Modulus",
+          "unit": "mm³",
+          "defaultValue": 500000,
+          "min": 1000
+        }
+      ],
+      "formula": "F_y * Z",
+      "output": {
+        "symbol": "Mp",
+        "unit": "kN·m",
+        "precision": 2
+      },
+      "defaultResult": 125000000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_shear_capacity",
+      "nameAr": "معادلات هندسية — Steel Beam Shear Capacity",
+      "nameEn": "Steel Beam Shear Capacity",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "V_n = 0.6 F_y A_w",
+      "descriptionAr": "Shear capacity of steel beam",
+      "difficulty": "intermediate",
+      "tags": [
+        "steel",
+        "shear",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "F_y",
+          "nameEn": "Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 250,
+          "min": 100
+        },
+        {
+          "symbol": "A_w",
+          "nameEn": "Web Area",
+          "unit": "mm²",
+          "defaultValue": 3000,
+          "min": 100
+        }
+      ],
+      "formula": "0.6 * F_y * A_w",
+      "output": {
+        "symbol": "Vn",
+        "unit": "kN",
+        "precision": 2
+      },
+      "defaultResult": 450000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_column_capacity",
+      "nameAr": "معادلات هندسية — Steel Column Capacity",
+      "nameEn": "Steel Column Capacity",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "P_n = F_{cr} \\times A_g",
+      "descriptionAr": "Compressive capacity of steel column",
+      "difficulty": "intermediate",
+      "tags": [
+        "steel",
+        "column",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "F_cr",
+          "nameEn": "Critical Stress",
+          "unit": "MPa",
+          "defaultValue": 200,
+          "min": 50
+        },
+        {
+          "symbol": "A_g",
+          "nameEn": "Gross Area",
+          "unit": "mm²",
+          "defaultValue": 10000,
+          "min": 100
+        }
+      ],
+      "formula": "F_cr * A_g",
+      "output": {
+        "symbol": "Pn",
+        "unit": "kN",
+        "precision": 1
+      },
+      "defaultResult": 2000000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_connection_bolt_shear",
+      "nameAr": "معادلات هندسية — Bolt Shear Capacity",
+      "nameEn": "Bolt Shear Capacity",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "R_n = 0.5 F_u A_b n",
+      "descriptionAr": "Shear capacity of bolt",
+      "difficulty": "intermediate",
+      "tags": [
+        "steel",
+        "bolt",
+        "shear"
+      ],
+      "variables": [
+        {
+          "symbol": "F_u",
+          "nameEn": "Ultimate Tensile Strength",
+          "unit": "MPa",
+          "defaultValue": 400,
+          "min": 200
+        },
+        {
+          "symbol": "A_b",
+          "nameEn": "Bolt Area",
+          "unit": "mm²",
+          "defaultValue": 314,
+          "min": 10
+        },
+        {
+          "symbol": "n",
+          "nameEn": "Number of Shear Planes",
+          "unit": "",
+          "defaultValue": 1,
+          "min": 1
+        }
+      ],
+      "formula": "0.5 * F_u * A_b * n",
+      "output": {
+        "symbol": "Rn",
+        "unit": "kN",
+        "precision": 2
+      },
+      "defaultResult": 62800,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_connection_bolt_bearing",
+      "nameAr": "معادلات هندسية — Bolt Bearing Capacity",
+      "nameEn": "Bolt Bearing Capacity",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "R_n = 2.4 F_u d t",
+      "descriptionAr": "Bearing capacity of connected plate",
+      "difficulty": "intermediate",
+      "tags": [
+        "steel",
+        "bolt",
+        "bearing"
+      ],
+      "variables": [
+        {
+          "symbol": "F_u",
+          "nameEn": "Ultimate Tensile Strength",
+          "unit": "MPa",
+          "defaultValue": 400,
+          "min": 200
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Bolt Diameter",
+          "unit": "mm",
+          "defaultValue": 20,
+          "min": 5
+        },
+        {
+          "symbol": "t",
+          "nameEn": "Plate Thickness",
+          "unit": "mm",
+          "defaultValue": 10,
+          "min": 1
+        }
+      ],
+      "formula": "2.4 * F_u * d * t",
+      "output": {
+        "symbol": "Rn",
+        "unit": "kN",
+        "precision": 2
+      },
+      "defaultResult": 192000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_weld_capacity",
+      "nameAr": "معادلات هندسية — Fillet Weld Capacity",
+      "nameEn": "Fillet Weld Capacity",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "R_n = 0.6 F_{EXX} \\times 0.707 w L",
+      "descriptionAr": "Capacity of fillet weld",
+      "difficulty": "intermediate",
+      "tags": [
+        "steel",
+        "weld",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "F_EXX",
+          "nameEn": "Electrode Strength",
+          "unit": "MPa",
+          "defaultValue": 490,
+          "min": 200
+        },
+        {
+          "symbol": "w",
+          "nameEn": "Weld Size",
+          "unit": "mm",
+          "defaultValue": 8,
+          "min": 2
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Weld Length",
+          "unit": "mm",
+          "defaultValue": 100,
+          "min": 10
+        }
+      ],
+      "formula": "0.6 * F_EXX * 0.707 * w * L",
+      "output": {
+        "symbol": "Rn",
+        "unit": "kN",
+        "precision": 2
+      },
+      "defaultResult": 166286.4,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_tension_capacity",
+      "nameAr": "معادلات هندسية — Tension Member Capacity",
+      "nameEn": "Tension Member Capacity",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "P_n = \\min(F_y A_g, F_u A_e)",
+      "descriptionAr": "Tensile capacity of steel member",
+      "difficulty": "intermediate",
+      "tags": [
+        "steel",
+        "tension",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "F_y",
+          "nameEn": "Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 250,
+          "min": 100
+        },
+        {
+          "symbol": "A_g",
+          "nameEn": "Gross Area",
+          "unit": "mm²",
+          "defaultValue": 3000,
+          "min": 10
+        },
+        {
+          "symbol": "F_u",
+          "nameEn": "Ultimate Strength",
+          "unit": "MPa",
+          "defaultValue": 400,
+          "min": 200
+        },
+        {
+          "symbol": "A_e",
+          "nameEn": "Effective Net Area",
+          "unit": "mm²",
+          "defaultValue": 2500,
+          "min": 10
+        }
+      ],
+      "formula": "min(F_y * A_g, F_u * A_e)",
+      "output": {
+        "symbol": "Pn",
+        "unit": "kN",
+        "precision": 1
+      },
+      "defaultResult": 750000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_block_shear",
+      "nameAr": "معادلات هندسية — Block Shear Capacity",
+      "nameEn": "Block Shear Capacity",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "R_n = 0.6 F_u A_{nv} + F_u A_{nt}",
+      "descriptionAr": "Block shear rupture capacity",
+      "difficulty": "advanced",
+      "tags": [
+        "steel",
+        "block-shear",
+        "rupture"
+      ],
+      "variables": [
+        {
+          "symbol": "F_u",
+          "nameEn": "Ultimate Strength",
+          "unit": "MPa",
+          "defaultValue": 400,
+          "min": 200
+        },
+        {
+          "symbol": "A_nv",
+          "nameEn": "Net Shear Area",
+          "unit": "mm²",
+          "defaultValue": 2000,
+          "min": 10
+        },
+        {
+          "symbol": "A_nt",
+          "nameEn": "Net Tension Area",
+          "unit": "mm²",
+          "defaultValue": 500,
+          "min": 10
+        }
+      ],
+      "formula": "0.6 * F_u * A_nv + F_u * A_nt",
+      "output": {
+        "symbol": "Rn",
+        "unit": "kN",
+        "precision": 2
+      },
+      "defaultResult": 680000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_flange_local_buckling",
+      "nameAr": "معادلات هندسية — Flange Local Buckling",
+      "nameEn": "Flange Local Buckling",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\lambda_p = 0.38\\sqrt{\\frac{E}{F_y}}",
+      "descriptionAr": "Compactness limit for flange",
+      "difficulty": "advanced",
+      "tags": [
+        "steel",
+        "local-buckling",
+        "compactness"
+      ],
+      "variables": [
+        {
+          "symbol": "E",
+          "nameEn": "Modulus of Elasticity",
+          "unit": "MPa",
+          "defaultValue": 200000,
+          "min": 100000
+        },
+        {
+          "symbol": "F_y",
+          "nameEn": "Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 250,
+          "min": 100
+        }
+      ],
+      "formula": "0.38 * sqrt(E / F_y)",
+      "output": {
+        "symbol": "lambda_p",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 10.748023074035522,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_web_local_buckling",
+      "nameAr": "معادلات هندسية — Web Local Buckling",
+      "nameEn": "Web Local Buckling",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\lambda_p = 3.76\\sqrt{\\frac{E}{F_y}}",
+      "descriptionAr": "Compactness limit for web",
+      "difficulty": "advanced",
+      "tags": [
+        "steel",
+        "local-buckling",
+        "compactness"
+      ],
+      "variables": [
+        {
+          "symbol": "E",
+          "nameEn": "Modulus of Elasticity",
+          "unit": "MPa",
+          "defaultValue": 200000,
+          "min": 100000
+        },
+        {
+          "symbol": "F_y",
+          "nameEn": "Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 250,
+          "min": 100
+        }
+      ],
+      "formula": "3.76 * sqrt(E / F_y)",
+      "output": {
+        "symbol": "lambda_p",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 106.34885989045675,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_composite_beam",
+      "nameAr": "معادلات هندسية — Composite Beam Capacity",
+      "nameEn": "Composite Beam Capacity",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "M_n = A_s F_y \\left(\\frac{d}{2} + \\frac{a}{2}\\right)",
+      "descriptionAr": "Moment capacity of composite beam",
+      "difficulty": "advanced",
+      "tags": [
+        "steel",
+        "composite",
+        "beam"
+      ],
+      "variables": [
+        {
+          "symbol": "A_s",
+          "nameEn": "Steel Area",
+          "unit": "mm²",
+          "defaultValue": 5000,
+          "min": 100
+        },
+        {
+          "symbol": "F_y",
+          "nameEn": "Steel Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 250,
+          "min": 100
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Steel Beam Depth",
+          "unit": "mm",
+          "defaultValue": 400,
+          "min": 50
+        },
+        {
+          "symbol": "a",
+          "nameEn": "Slab Stress Block Depth",
+          "unit": "mm",
+          "defaultValue": 50,
+          "min": 10
+        }
+      ],
+      "formula": "A_s * F_y * (d / 2 + a / 2)",
+      "output": {
+        "symbol": "Mn",
+        "unit": "kN·m",
+        "precision": 2
+      },
+      "defaultResult": 281250000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_stud_capacity",
+      "nameAr": "معادلات هندسية — Shear Stud Capacity",
+      "nameEn": "Shear Stud Capacity",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Q_n = 0.5 A_{sc} \\sqrt{f_c E_c}",
+      "descriptionAr": "Capacity of shear connector",
+      "difficulty": "advanced",
+      "tags": [
+        "steel",
+        "stud",
+        "shear-connector"
+      ],
+      "variables": [
+        {
+          "symbol": "A_sc",
+          "nameEn": "Stud Cross-Sectional Area",
+          "unit": "mm²",
+          "defaultValue": 200,
+          "min": 10
+        },
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        },
+        {
+          "symbol": "E_c",
+          "nameEn": "Concrete Modulus",
+          "unit": "MPa",
+          "defaultValue": 25000,
+          "min": 10000
+        }
+      ],
+      "formula": "0.5 * A_sc * sqrt(f_c * E_c)",
+      "output": {
+        "symbol": "Qn",
+        "unit": "kN",
+        "precision": 2
+      },
+      "defaultResult": 86602.54037844385,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_steel_deflection_limit",
+      "nameAr": "معادلات هندسية — Deflection Limit (L/360)",
+      "nameEn": "Deflection Limit (L/360)",
+      "discipline": "civil",
+      "category": "steel-design",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\delta_{allow} = \\frac{L}{360}",
+      "descriptionAr": "Allowable deflection for floor beams",
+      "difficulty": "beginner",
+      "tags": [
+        "steel",
+        "deflection",
+        "limit"
+      ],
+      "variables": [
+        {
+          "symbol": "L",
+          "nameEn": "Span Length",
+          "unit": "mm",
+          "defaultValue": 6000,
+          "min": 1000
+        }
+      ],
+      "formula": "L / 360",
+      "output": {
+        "symbol": "delta_allow",
+        "unit": "mm",
+        "precision": 1
+      },
+      "defaultResult": 16.666666666666668,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_bearing_pressure",
+      "nameAr": "معادلات هندسية — Bearing Pressure (Centric Load)",
+      "nameEn": "Bearing Pressure (Centric Load)",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "q = \\frac{P}{A}",
+      "descriptionAr": "Uniform bearing pressure under footing",
+      "difficulty": "beginner",
+      "tags": [
+        "foundation",
+        "bearing",
+        "pressure"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Column Load",
+          "unit": "kN",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Footing Area",
+          "unit": "m²",
+          "defaultValue": 4,
+          "min": 0.1
+        }
+      ],
+      "formula": "P / A",
+      "output": {
+        "symbol": "q",
+        "unit": "kPa",
+        "precision": 1
+      },
+      "defaultResult": 250,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_bearing_eccentric",
+      "nameAr": "معادلات هندسية — Bearing Pressure (Eccentric Load)",
+      "nameEn": "Bearing Pressure (Eccentric Load)",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "q_{max} = \\frac{P}{A} + \\frac{Mc}{I}",
+      "descriptionAr": "Maximum bearing pressure with moment",
+      "difficulty": "intermediate",
+      "tags": [
+        "foundation",
+        "bearing",
+        "eccentric"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Column Load",
+          "unit": "kN",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Footing Area",
+          "unit": "m²",
+          "defaultValue": 4,
+          "min": 0.1
+        },
+        {
+          "symbol": "M",
+          "nameEn": "Moment",
+          "unit": "kN·m",
+          "defaultValue": 200,
+          "min": 0
+        },
+        {
+          "symbol": "c",
+          "nameEn": "Distance to Edge",
+          "unit": "m",
+          "defaultValue": 1,
+          "min": 0.1
+        },
+        {
+          "symbol": "I",
+          "nameEn": "Moment of Inertia",
+          "unit": "m⁴",
+          "defaultValue": 1.33,
+          "min": 0.01
+        }
+      ],
+      "formula": "(P / A) + (M * c) / I",
+      "output": {
+        "symbol": "q_max",
+        "unit": "kPa",
+        "precision": 1
+      },
+      "defaultResult": 400.37593984962405,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_isolated_footing",
+      "nameAr": "معادلات هندسية — Isolated Footing Size",
+      "nameEn": "Isolated Footing Size",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "A = \\frac{P}{q_{allow}}",
+      "descriptionAr": "Required footing area",
+      "difficulty": "beginner",
+      "tags": [
+        "foundation",
+        "isolated",
+        "size"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Column Load",
+          "unit": "kN",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "q_allow",
+          "nameEn": "Allowable Bearing Capacity",
+          "unit": "kPa",
+          "defaultValue": 200,
+          "min": 10
+        }
+      ],
+      "formula": "P / q_allow",
+      "output": {
+        "symbol": "A",
+        "unit": "m²",
+        "precision": 2
+      },
+      "defaultResult": 5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_pile_capacity",
+      "nameAr": "معادلات هندسية — Pile Capacity (Static)",
+      "nameEn": "Pile Capacity (Static)",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Q_u = Q_p + Q_s",
+      "descriptionAr": "Ultimate capacity of single pile",
+      "difficulty": "intermediate",
+      "tags": [
+        "foundation",
+        "pile",
+        "capacity"
+      ],
+      "variables": [
+        {
+          "symbol": "Q_p",
+          "nameEn": "End Bearing",
+          "unit": "kN",
+          "defaultValue": 500,
+          "min": 0
+        },
+        {
+          "symbol": "Q_s",
+          "nameEn": "Shaft Friction",
+          "unit": "kN",
+          "defaultValue": 300,
+          "min": 0
+        }
+      ],
+      "formula": "Q_p + Q_s",
+      "output": {
+        "symbol": "Qu",
+        "unit": "kN",
+        "precision": 0
+      },
+      "defaultResult": 800,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_end_bearing",
+      "nameAr": "معادلات هندسية — Pile End Bearing",
+      "nameEn": "Pile End Bearing",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Q_p = A_p \\times q_p",
+      "descriptionAr": "End bearing capacity of pile",
+      "difficulty": "intermediate",
+      "tags": [
+        "foundation",
+        "pile",
+        "end-bearing"
+      ],
+      "variables": [
+        {
+          "symbol": "A_p",
+          "nameEn": "Pile Tip Area",
+          "unit": "m²",
+          "defaultValue": 0.2,
+          "min": 0.01
+        },
+        {
+          "symbol": "q_p",
+          "nameEn": "End Bearing Capacity",
+          "unit": "kPa",
+          "defaultValue": 3000,
+          "min": 100
+        }
+      ],
+      "formula": "A_p * q_p",
+      "output": {
+        "symbol": "Qp",
+        "unit": "kN",
+        "precision": 0
+      },
+      "defaultResult": 600,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_group_efficiency",
+      "nameAr": "معادلات هندسية — Pile Group Efficiency",
+      "nameEn": "Pile Group Efficiency",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\eta = \\frac{Q_{group}}{n \\times Q_{single}}",
+      "descriptionAr": "Efficiency factor for pile group",
+      "difficulty": "advanced",
+      "tags": [
+        "foundation",
+        "pile",
+        "group"
+      ],
+      "variables": [
+        {
+          "symbol": "Q_group",
+          "nameEn": "Group Capacity",
+          "unit": "kN",
+          "defaultValue": 4000,
+          "min": 1
+        },
+        {
+          "symbol": "n",
+          "nameEn": "Number of Piles",
+          "unit": "",
+          "defaultValue": 4,
+          "min": 1
+        },
+        {
+          "symbol": "Q_single",
+          "nameEn": "Single Pile Capacity",
+          "unit": "kN",
+          "defaultValue": 1000,
+          "min": 1
+        }
+      ],
+      "formula": "(Q_group) / (n * Q_single)",
+      "output": {
+        "symbol": "eta",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 1,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_mat_thickness",
+      "nameAr": "معادلات هندسية — Mat Foundation Thickness",
+      "nameEn": "Mat Foundation Thickness",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "h = \\frac{V_u \\times 1000}{0.17\\sqrt{f_c} \\times b}",
+      "descriptionAr": "Minimum thickness for mat foundation",
+      "difficulty": "intermediate",
+      "tags": [
+        "foundation",
+        "mat",
+        "thickness"
+      ],
+      "variables": [
+        {
+          "symbol": "V_u",
+          "nameEn": "Factored Shear",
+          "unit": "kN/m",
+          "defaultValue": 200,
+          "min": 1
+        },
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        },
+        {
+          "symbol": "b",
+          "nameEn": "Width per Meter",
+          "unit": "mm",
+          "defaultValue": 1000,
+          "min": 100
+        }
+      ],
+      "formula": "(V_u * 1000) / (0.17 * sqrt(f_c) * b)",
+      "output": {
+        "symbol": "h",
+        "unit": "mm",
+        "precision": 0
+      },
+      "defaultResult": 214.79315980594745,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_settlement_immediate",
+      "nameAr": "معادلات هندسية — Immediate Settlement",
+      "nameEn": "Immediate Settlement",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "S_i = \\frac{qB(1-\\nu^2)}{E}",
+      "descriptionAr": "Elastic settlement of foundation",
+      "difficulty": "intermediate",
+      "tags": [
+        "foundation",
+        "settlement",
+        "immediate"
+      ],
+      "variables": [
+        {
+          "symbol": "q",
+          "nameEn": "Applied Pressure",
+          "unit": "kPa",
+          "defaultValue": 200,
+          "min": 1
+        },
+        {
+          "symbol": "B",
+          "nameEn": "Footing Width",
+          "unit": "m",
+          "defaultValue": 2,
+          "min": 0.1
+        },
+        {
+          "symbol": "nu",
+          "nameEn": "Poisson's Ratio",
+          "unit": "",
+          "defaultValue": 0.3,
+          "min": 0,
+          "max": 0.5
+        },
+        {
+          "symbol": "E",
+          "nameEn": "Soil Modulus",
+          "unit": "kPa",
+          "defaultValue": 30000,
+          "min": 1000
+        }
+      ],
+      "formula": "(q * B * (1 - nu^2)) / E",
+      "output": {
+        "symbol": "S_i",
+        "unit": "mm",
+        "precision": 2
+      },
+      "defaultResult": 0.012133333333333333,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_consolidation_settlement",
+      "nameAr": "معادلات هندسية — Consolidation Settlement",
+      "nameEn": "Consolidation Settlement",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "S_c = \\frac{C_c H}{1 + e_0} \\log_{10}\\left(\\frac{\\sigma_0 + \\Delta\\sigma}{\\sigma_0}\\right)",
+      "descriptionAr": "Primary consolidation settlement",
+      "difficulty": "advanced",
+      "tags": [
+        "foundation",
+        "settlement",
+        "consolidation"
+      ],
+      "variables": [
+        {
+          "symbol": "C_c",
+          "nameEn": "Compression Index",
+          "unit": "",
+          "defaultValue": 0.3,
+          "min": 0.01
+        },
+        {
+          "symbol": "H",
+          "nameEn": "Layer Thickness",
+          "unit": "m",
+          "defaultValue": 5,
+          "min": 0.1
+        },
+        {
+          "symbol": "e_0",
+          "nameEn": "Initial Void Ratio",
+          "unit": "",
+          "defaultValue": 0.8,
+          "min": 0.3
+        },
+        {
+          "symbol": "sigma_0",
+          "nameEn": "Initial Effective Stress",
+          "unit": "kPa",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "Deltasigma",
+          "nameEn": "Stress Increase",
+          "unit": "kPa",
+          "defaultValue": 50,
+          "min": 1
+        }
+      ],
+      "formula": "(C_c * H) / (1 + e_0) * log10((sigma_0 + Deltasigma) / sigma_0)",
+      "output": {
+        "symbol": "S_c",
+        "unit": "mm",
+        "precision": 2
+      },
+      "defaultResult": 0.14674271587973436,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_one_way_shear",
+      "nameAr": "معادلات هندسية — One-Way Shear Check",
+      "nameEn": "One-Way Shear Check",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "V_u = q_u \\left(\\frac{L}{2} - \\frac{a}{2} - d\\right) B",
+      "descriptionAr": "Shear check at distance d from column",
+      "difficulty": "intermediate",
+      "tags": [
+        "foundation",
+        "shear",
+        "one-way"
+      ],
+      "variables": [
+        {
+          "symbol": "q_u",
+          "nameEn": "Factored Bearing Pressure",
+          "unit": "kPa",
+          "defaultValue": 300,
+          "min": 1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Footing Length",
+          "unit": "m",
+          "defaultValue": 2.5,
+          "min": 0.1
+        },
+        {
+          "symbol": "a",
+          "nameEn": "Column Width",
+          "unit": "m",
+          "defaultValue": 0.4,
+          "min": 0.1
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Effective Depth",
+          "unit": "m",
+          "defaultValue": 0.4,
+          "min": 0.1
+        },
+        {
+          "symbol": "B",
+          "nameEn": "Footing Width",
+          "unit": "m",
+          "defaultValue": 2.5,
+          "min": 0.1
+        }
+      ],
+      "formula": "q_u * (L/2 - a/2 - d) * B",
+      "output": {
+        "symbol": "V_u",
+        "unit": "kN",
+        "precision": 1
+      },
+      "defaultResult": 487.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_two_way_shear",
+      "nameAr": "معادلات هندسية — Two-Way Shear Check",
+      "nameEn": "Two-Way Shear Check",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "V_u = q_u (BL - (a+d)(b+d))",
+      "descriptionAr": "Punching shear at column interface",
+      "difficulty": "intermediate",
+      "tags": [
+        "foundation",
+        "shear",
+        "two-way"
+      ],
+      "variables": [
+        {
+          "symbol": "q_u",
+          "nameEn": "Factored Bearing Pressure",
+          "unit": "kPa",
+          "defaultValue": 300,
+          "min": 1
+        },
+        {
+          "symbol": "B",
+          "nameEn": "Footing Width",
+          "unit": "m",
+          "defaultValue": 2.5,
+          "min": 0.1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Footing Length",
+          "unit": "m",
+          "defaultValue": 2.5,
+          "min": 0.1
+        },
+        {
+          "symbol": "a",
+          "nameEn": "Column Width",
+          "unit": "m",
+          "defaultValue": 0.4,
+          "min": 0.1
+        },
+        {
+          "symbol": "b",
+          "nameEn": "Column Depth",
+          "unit": "m",
+          "defaultValue": 0.4,
+          "min": 0.1
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Effective Depth",
+          "unit": "m",
+          "defaultValue": 0.4,
+          "min": 0.1
+        }
+      ],
+      "formula": "q_u * (b * L - (a + d) * (b + d))",
+      "output": {
+        "symbol": "V_u",
+        "unit": "kN",
+        "precision": 1
+      },
+      "defaultResult": 107.99999999999996,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_flexural_reinforcement",
+      "nameAr": "معادلات هندسية — Footing Flexural Reinforcement",
+      "nameEn": "Footing Flexural Reinforcement",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "A_s = \\frac{M_u}{\\phi f_y (d - a/2)}",
+      "descriptionAr": "Required reinforcement for footing",
+      "difficulty": "intermediate",
+      "tags": [
+        "foundation",
+        "reinforcement",
+        "flexural"
+      ],
+      "variables": [
+        {
+          "symbol": "M_u",
+          "nameEn": "Factored Moment",
+          "unit": "kN·m",
+          "defaultValue": 200,
+          "min": 1
+        },
+        {
+          "symbol": "phi",
+          "nameEn": "Strength Reduction Factor",
+          "unit": "",
+          "defaultValue": 0.9,
+          "min": 0.5,
+          "max": 1
+        },
+        {
+          "symbol": "f_y",
+          "nameEn": "Steel Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 420,
+          "min": 200
+        },
+        {
+          "symbol": "d",
+          "nameEn": "Effective Depth",
+          "unit": "mm",
+          "defaultValue": 400,
+          "min": 100
+        },
+        {
+          "symbol": "a",
+          "nameEn": "Stress Block Depth",
+          "unit": "mm",
+          "defaultValue": 50,
+          "min": 10
+        }
+      ],
+      "formula": "M_u / (phi * f_y * (d - a/2))",
+      "output": {
+        "symbol": "As",
+        "unit": "mm²",
+        "precision": 0
+      },
+      "defaultResult": 0.0014109347442680777,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_foundation_dowel_length",
+      "nameAr": "معادلات هندسية — Dowel Development Length",
+      "nameEn": "Dowel Development Length",
+      "discipline": "civil",
+      "category": "foundation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "l_d = \\frac{f_y d_b}{1.4\\sqrt{f_c}}",
+      "descriptionAr": "Development length for column dowels",
+      "difficulty": "intermediate",
+      "tags": [
+        "foundation",
+        "dowel",
+        "development"
+      ],
+      "variables": [
+        {
+          "symbol": "f_y",
+          "nameEn": "Steel Yield Strength",
+          "unit": "MPa",
+          "defaultValue": 420,
+          "min": 200
+        },
+        {
+          "symbol": "d_b",
+          "nameEn": "Bar Diameter",
+          "unit": "mm",
+          "defaultValue": 20,
+          "min": 6
+        },
+        {
+          "symbol": "f_c",
+          "nameEn": "Concrete Strength",
+          "unit": "MPa",
+          "defaultValue": 30,
+          "min": 15
+        }
+      ],
+      "formula": "(f_y * d_b) / (1.4 * sqrt(f_c))",
+      "output": {
+        "symbol": "ld",
+        "unit": "mm",
+        "precision": 0
+      },
+      "defaultResult": 1095.4451150103323,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_geo_bearing_capacity",
+      "nameAr": "معادلات هندسية — Terzaghi Bearing Capacity",
+      "nameEn": "Terzaghi Bearing Capacity",
+      "discipline": "civil",
+      "category": "geotechnical",
+      "categoryAr": "معادلات هندسية",
+      "latex": "q_{ult} = cN_c + qN_q + 0.5\\gamma B N_\\gamma",
+      "descriptionAr": "Ultimate bearing capacity of shallow foundation",
+      "difficulty": "advanced",
+      "tags": [
+        "geotechnical",
+        "bearing-capacity",
+        "terzaghi"
+      ],
+      "variables": [
+        {
+          "symbol": "c",
+          "nameEn": "Cohesion",
+          "unit": "kPa",
+          "defaultValue": 20,
+          "min": 0
+        },
+        {
+          "symbol": "N_c",
+          "nameEn": "Cohesion Factor",
+          "unit": "",
+          "defaultValue": 25,
+          "min": 1
+        },
+        {
+          "symbol": "q",
+          "nameEn": "Surcharge",
+          "unit": "kPa",
+          "defaultValue": 18,
+          "min": 0
+        },
+        {
+          "symbol": "N_q",
+          "nameEn": "Surcharge Factor",
+          "unit": "",
+          "defaultValue": 12,
+          "min": 1
+        },
+        {
+          "symbol": "gamma",
+          "nameEn": "Unit Weight",
+          "unit": "kN/m³",
+          "defaultValue": 18,
+          "min": 10
+        },
+        {
+          "symbol": "B",
+          "nameEn": "Footing Width",
+          "unit": "m",
+          "defaultValue": 2,
+          "min": 0.1
+        },
+        {
+          "symbol": "N_gamma",
+          "nameEn": "Width Factor",
+          "unit": "",
+          "defaultValue": 10,
+          "min": 0
+        }
+      ],
+      "formula": "c * N_c + q * N_q + 0.5 * gamma * B * N_gamma",
+      "output": {
+        "symbol": "q_ult",
+        "unit": "kPa",
+        "precision": 1
+      },
+      "defaultResult": 896,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_geo_lateral_pressure",
+      "nameAr": "معادلات هندسية — Lateral Earth Pressure",
+      "nameEn": "Lateral Earth Pressure",
+      "discipline": "civil",
+      "category": "geotechnical",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\sigma_h = K \\gamma H",
+      "descriptionAr": "Lateral pressure at depth",
+      "difficulty": "beginner",
+      "tags": [
+        "geotechnical",
+        "lateral",
+        "pressure"
+      ],
+      "variables": [
+        {
+          "symbol": "K",
+          "nameEn": "Earth Pressure Coefficient",
+          "unit": "",
+          "defaultValue": 0.33,
+          "min": 0.1
+        },
+        {
+          "symbol": "gamma",
+          "nameEn": "Soil Unit Weight",
+          "unit": "kN/m³",
+          "defaultValue": 18,
+          "min": 10
+        },
+        {
+          "symbol": "H",
+          "nameEn": "Depth",
+          "unit": "m",
+          "defaultValue": 3,
+          "min": 0.1
+        }
+      ],
+      "formula": "K * gamma * H",
+      "output": {
+        "symbol": "sigma_h",
+        "unit": "kPa",
+        "precision": 1
+      },
+      "defaultResult": 17.82,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_geo_slope_stability",
+      "nameAr": "معادلات هندسية — Factor of Safety (Slope)",
+      "nameEn": "Factor of Safety (Slope)",
+      "discipline": "civil",
+      "category": "geotechnical",
+      "categoryAr": "معادلات هندسية",
+      "latex": "FS = \\frac{cL + W\\cos\\alpha\\tan\\phi}{W\\sin\\alpha}",
+      "descriptionAr": "Slope stability factor of safety",
+      "difficulty": "advanced",
+      "tags": [
+        "geotechnical",
+        "slope",
+        "stability"
+      ],
+      "variables": [
+        {
+          "symbol": "c",
+          "nameEn": "Cohesion",
+          "unit": "kPa",
+          "defaultValue": 20,
+          "min": 0
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Failure Surface Length",
+          "unit": "m",
+          "defaultValue": 10,
+          "min": 1
+        },
+        {
+          "symbol": "W",
+          "nameEn": "Weight of Soil Mass",
+          "unit": "kN/m",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "alpha",
+          "nameEn": "Slope Angle",
+          "unit": "°",
+          "defaultValue": 30,
+          "min": 0,
+          "max": 90
+        },
+        {
+          "symbol": "phi",
+          "nameEn": "Friction Angle",
+          "unit": "°",
+          "defaultValue": 25,
+          "min": 0
+        }
+      ],
+      "formula": "(c * L + W * cos(alpha) * tan(phi)) / (W * sin(alpha))",
+      "output": {
+        "symbol": "FS",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": -2.003380569863835,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_geo_void_ratio",
+      "nameAr": "معادلات هندسية — Void Ratio",
+      "nameEn": "Void Ratio",
+      "discipline": "civil",
+      "category": "geotechnical",
+      "categoryAr": "معادلات هندسية",
+      "latex": "e = \\frac{V_v}{V_s}",
+      "descriptionAr": "Ratio of void volume to solid volume",
+      "difficulty": "beginner",
+      "tags": [
+        "geotechnical",
+        "void-ratio",
+        "soil"
+      ],
+      "variables": [
+        {
+          "symbol": "V_v",
+          "nameEn": "Volume of Voids",
+          "unit": "cm³",
+          "defaultValue": 50,
+          "min": 0
+        },
+        {
+          "symbol": "V_s",
+          "nameEn": "Volume of Solids",
+          "unit": "cm³",
+          "defaultValue": 100,
+          "min": 1
+        }
+      ],
+      "formula": "(V_v) / V_s",
+      "output": {
+        "symbol": "e",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_geo_porosity",
+      "nameAr": "معادلات هندسية — Porosity",
+      "nameEn": "Porosity",
+      "discipline": "civil",
+      "category": "geotechnical",
+      "categoryAr": "معادلات هندسية",
+      "latex": "n = \\frac{V_v}{V_t}",
+      "descriptionAr": "Ratio of void volume to total volume",
+      "difficulty": "beginner",
+      "tags": [
+        "geotechnical",
+        "porosity",
+        "soil"
+      ],
+      "variables": [
+        {
+          "symbol": "V_v",
+          "nameEn": "Volume of Voids",
+          "unit": "cm³",
+          "defaultValue": 50,
+          "min": 0
+        },
+        {
+          "symbol": "V_t",
+          "nameEn": "Total Volume",
+          "unit": "cm³",
+          "defaultValue": 150,
+          "min": 1
+        }
+      ],
+      "formula": "V_v / V_t",
+      "output": {
+        "symbol": "n",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.3333333333333333,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_geo_degree_saturation",
+      "nameAr": "معادلات هندسية — Degree of Saturation",
+      "nameEn": "Degree of Saturation",
+      "discipline": "civil",
+      "category": "geotechnical",
+      "categoryAr": "معادلات هندسية",
+      "latex": "S = \\frac{V_w}{V_v} \\times 100",
+      "descriptionAr": "Percentage of voids filled with water",
+      "difficulty": "beginner",
+      "tags": [
+        "geotechnical",
+        "saturation",
+        "soil"
+      ],
+      "variables": [
+        {
+          "symbol": "V_w",
+          "nameEn": "Volume of Water",
+          "unit": "cm³",
+          "defaultValue": 40,
+          "min": 0
+        },
+        {
+          "symbol": "V_v",
+          "nameEn": "Volume of Voids",
+          "unit": "cm³",
+          "defaultValue": 50,
+          "min": 0.1
+        }
+      ],
+      "formula": "(V_w / V_v) * 100",
+      "output": {
+        "symbol": "S",
+        "unit": "%",
+        "precision": 1
+      },
+      "defaultResult": 80,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_geo_dry_unit_weight",
+      "nameAr": "معادلات هندسية — Dry Unit Weight",
+      "nameEn": "Dry Unit Weight",
+      "discipline": "civil",
+      "category": "geotechnical",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\gamma_d = \\frac{\\gamma}{1 + w}",
+      "descriptionAr": "Weight of solids per unit volume",
+      "difficulty": "beginner",
+      "tags": [
+        "geotechnical",
+        "unit-weight",
+        "soil"
+      ],
+      "variables": [
+        {
+          "symbol": "gamma",
+          "nameEn": "Bulk Unit Weight",
+          "unit": "kN/m³",
+          "defaultValue": 18,
+          "min": 10
+        },
+        {
+          "symbol": "w",
+          "nameEn": "Water Content",
+          "unit": "",
+          "defaultValue": 0.15,
+          "min": 0
+        }
+      ],
+      "formula": "gamma / (1 + w)",
+      "output": {
+        "symbol": "gamma_d",
+        "unit": "kN/m³",
+        "precision": 2
+      },
+      "defaultResult": 15.65217391304348,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_geo_shear_strength",
+      "nameAr": "معادلات هندسية — Mohr-Coulomb Shear Strength",
+      "nameEn": "Mohr-Coulomb Shear Strength",
+      "discipline": "civil",
+      "category": "geotechnical",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\tau_f = c + \\sigma_n \\tan\\phi",
+      "descriptionAr": "Shear strength of soil",
+      "difficulty": "intermediate",
+      "tags": [
+        "geotechnical",
+        "shear",
+        "mohr-coulomb"
+      ],
+      "variables": [
+        {
+          "symbol": "c",
+          "nameEn": "Cohesion",
+          "unit": "kPa",
+          "defaultValue": 20,
+          "min": 0
+        },
+        {
+          "symbol": "sigma_n",
+          "nameEn": "Normal Stress",
+          "unit": "kPa",
+          "defaultValue": 100,
+          "min": 0
+        },
+        {
+          "symbol": "phi",
+          "nameEn": "Friction Angle",
+          "unit": "°",
+          "defaultValue": 30,
+          "min": 0
+        }
+      ],
+      "formula": "c + sigma_n * tan(phi)",
+      "output": {
+        "symbol": "tau_f",
+        "unit": "kPa",
+        "precision": 1
+      },
+      "defaultResult": -620.5331196646275,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hydraulic_manning",
+      "nameAr": "معادلات هندسية — Manning's Equation",
+      "nameEn": "Manning's Equation",
+      "discipline": "civil",
+      "category": "hydraulics",
+      "categoryAr": "معادلات هندسية",
+      "latex": "v = \\frac{1}{n} R^{2/3} S^{1/2}",
+      "descriptionAr": "Open channel flow velocity",
+      "difficulty": "intermediate",
+      "tags": [
+        "hydraulics",
+        "manning",
+        "channel"
+      ],
+      "variables": [
+        {
+          "symbol": "n",
+          "nameEn": "Manning's Roughness",
+          "unit": "",
+          "defaultValue": 0.013,
+          "min": 0.01
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Hydraulic Radius",
+          "unit": "m",
+          "defaultValue": 0.5,
+          "min": 0.01
+        },
+        {
+          "symbol": "S",
+          "nameEn": "Channel Slope",
+          "unit": "m/m",
+          "defaultValue": 0.001,
+          "min": 0.0001
+        }
+      ],
+      "formula": "(1/n) * R^(2/3) * S^(1/2)",
+      "output": {
+        "symbol": "v",
+        "unit": "m/s",
+        "precision": 3
+      },
+      "defaultResult": 1.532392380637864,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hydraulic_hazen_williams",
+      "nameAr": "معادلات هندسية — Hazen-Williams Equation",
+      "nameEn": "Hazen-Williams Equation",
+      "discipline": "civil",
+      "category": "hydraulics",
+      "categoryAr": "معادلات هندسية",
+      "latex": "v = 0.849 C R^{0.63} S^{0.54}",
+      "descriptionAr": "Flow velocity in pipes",
+      "difficulty": "intermediate",
+      "tags": [
+        "hydraulics",
+        "hazen-williams",
+        "pipe"
+      ],
+      "variables": [
+        {
+          "symbol": "C",
+          "nameEn": "Hazen-Williams Coefficient",
+          "unit": "",
+          "defaultValue": 100,
+          "min": 50
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Hydraulic Radius",
+          "unit": "m",
+          "defaultValue": 0.15,
+          "min": 0.01
+        },
+        {
+          "symbol": "S",
+          "nameEn": "Hydraulic Gradient",
+          "unit": "m/m",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        }
+      ],
+      "formula": "0.849 * C * R^(0.63) * S^(0.54)",
+      "output": {
+        "symbol": "v",
+        "unit": "m/s",
+        "precision": 3
+      },
+      "defaultResult": 2.137200088275226,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hydraulic_head_loss",
+      "nameAr": "معادلات هندسية — Darcy-Weisbach Head Loss",
+      "nameEn": "Darcy-Weisbach Head Loss",
+      "discipline": "civil",
+      "category": "hydraulics",
+      "categoryAr": "معادلات هندسية",
+      "latex": "h_f = f \\frac{L}{D} \\frac{v^2}{2g}",
+      "descriptionAr": "Head loss in pipe flow",
+      "difficulty": "intermediate",
+      "tags": [
+        "hydraulics",
+        "head-loss",
+        "darcy"
+      ],
+      "variables": [
+        {
+          "symbol": "f",
+          "nameEn": "Friction Factor",
+          "unit": "",
+          "defaultValue": 0.02,
+          "min": 0.001
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Pipe Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "D",
+          "nameEn": "Pipe Diameter",
+          "unit": "m",
+          "defaultValue": 0.3,
+          "min": 0.01
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 2,
+          "min": 0.1
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 1
+        }
+      ],
+      "formula": "f * (L/D) * (v^2 / (2*g))",
+      "output": {
+        "symbol": "h_f",
+        "unit": "m",
+        "precision": 3
+      },
+      "defaultResult": 1.3591573224600748,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hydraulic_reynolds",
+      "nameAr": "معادلات هندسية — Reynolds Number (Pipe)",
+      "nameEn": "Reynolds Number (Pipe)",
+      "discipline": "civil",
+      "category": "hydraulics",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Re = \\frac{\\rho v D}{\\mu}",
+      "descriptionAr": "Flow regime indicator",
+      "difficulty": "intermediate",
+      "tags": [
+        "hydraulics",
+        "reynolds",
+        "flow"
+      ],
+      "variables": [
+        {
+          "symbol": "rho",
+          "nameEn": "Fluid Density",
+          "unit": "kg/m³",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 2,
+          "min": 0
+        },
+        {
+          "symbol": "D",
+          "nameEn": "Pipe Diameter",
+          "unit": "m",
+          "defaultValue": 0.3,
+          "min": 0.01
+        },
+        {
+          "symbol": "mu",
+          "nameEn": "Dynamic Viscosity",
+          "unit": "Pa·s",
+          "defaultValue": 0.001,
+          "min": 0.0001
+        }
+      ],
+      "formula": "(rho * v * D) / mu",
+      "output": {
+        "symbol": "Re",
+        "unit": "",
+        "precision": 0
+      },
+      "defaultResult": 600000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hydraulic_flow_rate",
+      "nameAr": "معادلات هندسية — Flow Rate (Continuity)",
+      "nameEn": "Flow Rate (Continuity)",
+      "discipline": "civil",
+      "category": "hydraulics",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Q = A \\times v",
+      "descriptionAr": "Volumetric flow rate",
+      "difficulty": "beginner",
+      "tags": [
+        "hydraulics",
+        "flow-rate",
+        "continuity"
+      ],
+      "variables": [
+        {
+          "symbol": "A",
+          "nameEn": "Cross-Sectional Area",
+          "unit": "m²",
+          "defaultValue": 0.07,
+          "min": 0.0001
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 2,
+          "min": 0
+        }
+      ],
+      "formula": "A * v",
+      "output": {
+        "symbol": "Q",
+        "unit": "m³/s",
+        "precision": 4
+      },
+      "defaultResult": 0.14,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hydraulic_hydraulic_radius",
+      "nameAr": "معادلات هندسية — Hydraulic Radius",
+      "nameEn": "Hydraulic Radius",
+      "discipline": "civil",
+      "category": "hydraulics",
+      "categoryAr": "معادلات هندسية",
+      "latex": "R = \\frac{A}{P}",
+      "descriptionAr": "Ratio of area to wetted perimeter",
+      "difficulty": "beginner",
+      "tags": [
+        "hydraulics",
+        "radius",
+        "channel"
+      ],
+      "variables": [
+        {
+          "symbol": "A",
+          "nameEn": "Cross-Sectional Area",
+          "unit": "m²",
+          "defaultValue": 0.5,
+          "min": 0.001
+        },
+        {
+          "symbol": "P",
+          "nameEn": "Wetted Perimeter",
+          "unit": "m",
+          "defaultValue": 1.5,
+          "min": 0.01
+        }
+      ],
+      "formula": "A / P",
+      "output": {
+        "symbol": "R",
+        "unit": "m",
+        "precision": 4
+      },
+      "defaultResult": 0.3333333333333333,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hydraulic_orifice",
+      "nameAr": "معادلات هندسية — Orifice Flow",
+      "nameEn": "Orifice Flow",
+      "discipline": "civil",
+      "category": "hydraulics",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Q = C_d A \\sqrt{2gh}",
+      "descriptionAr": "Flow through orifice",
+      "difficulty": "intermediate",
+      "tags": [
+        "hydraulics",
+        "orifice",
+        "flow"
+      ],
+      "variables": [
+        {
+          "symbol": "C_d",
+          "nameEn": "Discharge Coefficient",
+          "unit": "",
+          "defaultValue": 0.62,
+          "min": 0.1,
+          "max": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Orifice Area",
+          "unit": "m²",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 1
+        },
+        {
+          "symbol": "h",
+          "nameEn": "Head",
+          "unit": "m",
+          "defaultValue": 3,
+          "min": 0.01
+        }
+      ],
+      "formula": "C_d * A * sqrt(2 * g * h)",
+      "output": {
+        "symbol": "Q",
+        "unit": "m³/s",
+        "precision": 5
+      },
+      "defaultResult": 0.04756656809146525,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hydraulic_weir",
+      "nameAr": "معادلات هندسية — Weir Flow (Rectangular)",
+      "nameEn": "Weir Flow (Rectangular)",
+      "discipline": "civil",
+      "category": "hydraulics",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Q = C_d L h^{3/2} \\sqrt{2g}",
+      "descriptionAr": "Flow over rectangular weir",
+      "difficulty": "intermediate",
+      "tags": [
+        "hydraulics",
+        "weir",
+        "flow"
+      ],
+      "variables": [
+        {
+          "symbol": "C_d",
+          "nameEn": "Discharge Coefficient",
+          "unit": "",
+          "defaultValue": 0.62,
+          "min": 0.1,
+          "max": 1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Weir Length",
+          "unit": "m",
+          "defaultValue": 2,
+          "min": 0.1
+        },
+        {
+          "symbol": "h",
+          "nameEn": "Head over Weir",
+          "unit": "m",
+          "defaultValue": 0.3,
+          "min": 0.01
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 1
+        }
+      ],
+      "formula": "C_d * L * h^(3/2) * sqrt(2*g)",
+      "output": {
+        "symbol": "Q",
+        "unit": "m³/s",
+        "precision": 4
+      },
+      "defaultResult": 0.9025121738791116,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hydraulic_specific_energy",
+      "nameAr": "معادلات هندسية — Specific Energy",
+      "nameEn": "Specific Energy",
+      "discipline": "civil",
+      "category": "hydraulics",
+      "categoryAr": "معادلات هندسية",
+      "latex": "E = y + \\frac{v^2}{2g}",
+      "descriptionAr": "Energy per unit weight of fluid",
+      "difficulty": "intermediate",
+      "tags": [
+        "hydraulics",
+        "specific-energy",
+        "open-channel"
+      ],
+      "variables": [
+        {
+          "symbol": "y",
+          "nameEn": "Flow Depth",
+          "unit": "m",
+          "defaultValue": 1,
+          "min": 0.01
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 2,
+          "min": 0
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 1
+        }
+      ],
+      "formula": "y + v^2 / (2*g)",
+      "output": {
+        "symbol": "E",
+        "unit": "m",
+        "precision": 3
+      },
+      "defaultResult": 1.2038735983690112,
+      "source": "prisma-equations"
+    }
+  ]
+}

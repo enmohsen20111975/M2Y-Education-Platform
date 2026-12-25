@@ -1,0 +1,1546 @@
+{
+  "discipline": "chemical",
+  "total": 34,
+  "categories": [
+    "energy-balance",
+    "fluid-flow",
+    "mass-balance",
+    "reaction-engineering",
+    "separation"
+  ],
+  "equations": [
+    {
+      "id": "eq_chem_mole_fraction",
+      "nameAr": "معادلات هندسية — Mole Fraction",
+      "nameEn": "Mole Fraction",
+      "discipline": "chemical",
+      "category": "mass-balance",
+      "categoryAr": "معادلات هندسية",
+      "latex": "x_i = \\frac{n_i}{n_{total}}",
+      "descriptionAr": "Mole fraction of component in mixture",
+      "difficulty": "beginner",
+      "tags": [
+        "mass-balance",
+        "mole",
+        "fraction"
+      ],
+      "variables": [
+        {
+          "symbol": "n_i",
+          "nameEn": "Moles of Component",
+          "unit": "mol",
+          "defaultValue": 2,
+          "min": 0
+        },
+        {
+          "symbol": "n_total",
+          "nameEn": "Total Moles",
+          "unit": "mol",
+          "defaultValue": 10,
+          "min": 0.1
+        }
+      ],
+      "formula": "n_i / n_total",
+      "output": {
+        "symbol": "x_i",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 0.2,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_mass_fraction",
+      "nameAr": "معادلات هندسية — Mass Fraction",
+      "nameEn": "Mass Fraction",
+      "discipline": "chemical",
+      "category": "mass-balance",
+      "categoryAr": "معادلات هندسية",
+      "latex": "w_i = \\frac{m_i}{m_{total}}",
+      "descriptionAr": "Mass fraction of component in mixture",
+      "difficulty": "beginner",
+      "tags": [
+        "mass-balance",
+        "mass",
+        "fraction"
+      ],
+      "variables": [
+        {
+          "symbol": "m_i",
+          "nameEn": "Mass of Component",
+          "unit": "kg",
+          "defaultValue": 5,
+          "min": 0
+        },
+        {
+          "symbol": "m_total",
+          "nameEn": "Total Mass",
+          "unit": "kg",
+          "defaultValue": 20,
+          "min": 0.1
+        }
+      ],
+      "formula": "m_i / m_total",
+      "output": {
+        "symbol": "w_i",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 0.25,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_conversion",
+      "nameAr": "معادلات هندسية — Conversion",
+      "nameEn": "Conversion",
+      "discipline": "chemical",
+      "category": "mass-balance",
+      "categoryAr": "معادلات هندسية",
+      "latex": "X = \\frac{N_{A0} - N_A}{N_{A0}}",
+      "descriptionAr": "Fraction of reactant converted",
+      "difficulty": "beginner",
+      "tags": [
+        "mass-balance",
+        "conversion",
+        "reactor"
+      ],
+      "variables": [
+        {
+          "symbol": "N_A0",
+          "nameEn": "Initial Moles of A",
+          "unit": "mol",
+          "defaultValue": 100,
+          "min": 0.1
+        },
+        {
+          "symbol": "N_A",
+          "nameEn": "Final Moles of A",
+          "unit": "mol",
+          "defaultValue": 20,
+          "min": 0
+        }
+      ],
+      "formula": "(N_A0 - N_A) / N_A0",
+      "output": {
+        "symbol": "X",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.8,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_yield",
+      "nameAr": "معادلات هندسية — Yield",
+      "nameEn": "Yield",
+      "discipline": "chemical",
+      "category": "mass-balance",
+      "categoryAr": "معادلات هندسية",
+      "latex": "Y = \\frac{m_{actual}}{m_{theoretical}}",
+      "descriptionAr": "Actual yield vs theoretical yield",
+      "difficulty": "beginner",
+      "tags": [
+        "mass-balance",
+        "yield",
+        "reaction"
+      ],
+      "variables": [
+        {
+          "symbol": "m_actual",
+          "nameEn": "Actual Mass Produced",
+          "unit": "kg",
+          "defaultValue": 45,
+          "min": 0
+        },
+        {
+          "symbol": "m_theoretical",
+          "nameEn": "Theoretical Mass",
+          "unit": "kg",
+          "defaultValue": 50,
+          "min": 0.1
+        }
+      ],
+      "formula": "m_actual / m_theoretical",
+      "output": {
+        "symbol": "Y",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.9,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_selectivity",
+      "nameAr": "معادلات هندسية — Selectivity",
+      "nameEn": "Selectivity",
+      "discipline": "chemical",
+      "category": "mass-balance",
+      "categoryAr": "معادلات هندسية",
+      "latex": "S = \\frac{N_D}{N_U}",
+      "descriptionAr": "Ratio of desired product to byproduct",
+      "difficulty": "intermediate",
+      "tags": [
+        "mass-balance",
+        "selectivity",
+        "reaction"
+      ],
+      "variables": [
+        {
+          "symbol": "N_D",
+          "nameEn": "Moles of Desired Product",
+          "unit": "mol",
+          "defaultValue": 80,
+          "min": 0
+        },
+        {
+          "symbol": "N_U",
+          "nameEn": "Moles of Undesired Product",
+          "unit": "mol",
+          "defaultValue": 20,
+          "min": 0.1
+        }
+      ],
+      "formula": "N_D / N_U",
+      "output": {
+        "symbol": "S",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 4,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_stoichiometric_ratio",
+      "nameAr": "معادلات هندسية — Stoichiometric Ratio",
+      "nameEn": "Stoichiometric Ratio",
+      "discipline": "chemical",
+      "category": "mass-balance",
+      "categoryAr": "معادلات هندسية",
+      "latex": "n_B = n_A \\times \\frac{\\nu_B}{\\nu_A}",
+      "descriptionAr": "Molar ratio from stoichiometry",
+      "difficulty": "beginner",
+      "tags": [
+        "mass-balance",
+        "stoichiometry",
+        "ratio"
+      ],
+      "variables": [
+        {
+          "symbol": "n_A",
+          "nameEn": "Moles of A",
+          "unit": "mol",
+          "defaultValue": 10,
+          "min": 0
+        },
+        {
+          "symbol": "nu_A",
+          "nameEn": "Stoichiometric Coefficient A",
+          "unit": "",
+          "defaultValue": 2,
+          "min": 1
+        },
+        {
+          "symbol": "nu_B",
+          "nameEn": "Stoichiometric Coefficient B",
+          "unit": "",
+          "defaultValue": 1,
+          "min": 1
+        }
+      ],
+      "formula": "n_A * (nu_B / nu_A)",
+      "output": {
+        "symbol": "n_B",
+        "unit": "mol",
+        "precision": 2
+      },
+      "defaultResult": 5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_limiting_reactant",
+      "nameAr": "معادلات هندسية — Limiting Reactant Excess",
+      "nameEn": "Limiting Reactant Excess",
+      "discipline": "chemical",
+      "category": "mass-balance",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\% excess = \\frac{n_{supplied} - n_{required}}{n_{required}} \\times 100",
+      "descriptionAr": "Percentage excess of reactant",
+      "difficulty": "intermediate",
+      "tags": [
+        "mass-balance",
+        "limiting",
+        "excess"
+      ],
+      "variables": [
+        {
+          "symbol": "n_supplied",
+          "nameEn": "Moles Supplied",
+          "unit": "mol",
+          "defaultValue": 15,
+          "min": 0
+        },
+        {
+          "symbol": "n_required",
+          "nameEn": "Moles Required",
+          "unit": "mol",
+          "defaultValue": 10,
+          "min": 0.1
+        }
+      ],
+      "formula": "((n_supplied - n_required) / n_required) * 100",
+      "output": {
+        "symbol": "excess",
+        "unit": "%",
+        "precision": 1
+      },
+      "defaultResult": 50,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_sensible_heat",
+      "nameAr": "الطاقة والقدرة — Sensible Heat",
+      "nameEn": "Sensible Heat",
+      "discipline": "chemical",
+      "category": "energy-balance",
+      "categoryAr": "الطاقة والقدرة",
+      "latex": "Q = m C_p \\Delta T",
+      "descriptionAr": "Heat required to change temperature",
+      "difficulty": "beginner",
+      "tags": [
+        "energy-balance",
+        "sensible-heat",
+        "temperature"
+      ],
+      "variables": [
+        {
+          "symbol": "m",
+          "nameEn": "Mass",
+          "unit": "kg",
+          "defaultValue": 100,
+          "min": 0
+        },
+        {
+          "symbol": "C_p",
+          "nameEn": "Specific Heat Capacity",
+          "unit": "J/(kg·K)",
+          "defaultValue": 4186,
+          "min": 1
+        },
+        {
+          "symbol": "DeltaT",
+          "nameEn": "Temperature Change",
+          "unit": "K",
+          "defaultValue": 50,
+          "min": 0
+        }
+      ],
+      "formula": "m * C_p * DeltaT",
+      "output": {
+        "symbol": "Q",
+        "unit": "J",
+        "precision": 0
+      },
+      "defaultResult": 20930000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_latent_heat_vaporization",
+      "nameAr": "الطاقة والقدرة — Latent Heat of Vaporization",
+      "nameEn": "Latent Heat of Vaporization",
+      "discipline": "chemical",
+      "category": "energy-balance",
+      "categoryAr": "الطاقة والقدرة",
+      "latex": "Q = m \\lambda_v",
+      "descriptionAr": "Heat required for phase change",
+      "difficulty": "beginner",
+      "tags": [
+        "energy-balance",
+        "latent-heat",
+        "phase-change"
+      ],
+      "variables": [
+        {
+          "symbol": "m",
+          "nameEn": "Mass",
+          "unit": "kg",
+          "defaultValue": 10,
+          "min": 0
+        },
+        {
+          "symbol": "lambda_v",
+          "nameEn": "Latent Heat of Vaporization",
+          "unit": "J/kg",
+          "defaultValue": 2260000,
+          "min": 1
+        }
+      ],
+      "formula": "m * lambda_v",
+      "output": {
+        "symbol": "Q",
+        "unit": "J",
+        "precision": 0
+      },
+      "defaultResult": 22600000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_heat_duty",
+      "nameAr": "الطاقة والقدرة — Heat Exchanger Duty",
+      "nameEn": "Heat Exchanger Duty",
+      "discipline": "chemical",
+      "category": "energy-balance",
+      "categoryAr": "الطاقة والقدرة",
+      "latex": "Q = \\dot{m}_{hot} C_{p,hot} (T_{hot,in} - T_{hot,out})",
+      "descriptionAr": "Heat transfer in heat exchanger",
+      "difficulty": "intermediate",
+      "tags": [
+        "energy-balance",
+        "heat-exchanger",
+        "duty"
+      ],
+      "variables": [
+        {
+          "symbol": "m_hot",
+          "nameEn": "Hot Stream Mass Flow",
+          "unit": "kg/s",
+          "defaultValue": 5,
+          "min": 0
+        },
+        {
+          "symbol": "C_p_hot",
+          "nameEn": "Hot Stream Heat Capacity",
+          "unit": "J/(kg·K)",
+          "defaultValue": 4000,
+          "min": 1
+        },
+        {
+          "symbol": "T_hot_in",
+          "nameEn": "Hot Inlet Temperature",
+          "unit": "K",
+          "defaultValue": 373,
+          "min": 0
+        },
+        {
+          "symbol": "T_hot_out",
+          "nameEn": "Hot Outlet Temperature",
+          "unit": "K",
+          "defaultValue": 323,
+          "min": 0
+        }
+      ],
+      "formula": "m_hot * C_p_hot * (T_hot_in - T_hot_out)",
+      "output": {
+        "symbol": "Q",
+        "unit": "W",
+        "precision": 0
+      },
+      "defaultResult": 1000000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_enthalpy_change",
+      "nameAr": "الطاقة والقدرة — Enthalpy Change",
+      "nameEn": "Enthalpy Change",
+      "discipline": "chemical",
+      "category": "energy-balance",
+      "categoryAr": "الطاقة والقدرة",
+      "latex": "\\Delta H = H_{final} - H_{initial}",
+      "descriptionAr": "Change in enthalpy for process",
+      "difficulty": "beginner",
+      "tags": [
+        "energy-balance",
+        "enthalpy",
+        "change"
+      ],
+      "variables": [
+        {
+          "symbol": "H_final",
+          "nameEn": "Final Enthalpy",
+          "unit": "kJ",
+          "defaultValue": 500
+        },
+        {
+          "symbol": "H_initial",
+          "nameEn": "Initial Enthalpy",
+          "unit": "kJ",
+          "defaultValue": 200
+        }
+      ],
+      "formula": "H_final - H_initial",
+      "output": {
+        "symbol": "delta_H",
+        "unit": "kJ",
+        "precision": 1
+      },
+      "defaultResult": 300,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_work_isentropic",
+      "nameAr": "الطاقة والقدرة — Isentropic Work",
+      "nameEn": "Isentropic Work",
+      "discipline": "chemical",
+      "category": "energy-balance",
+      "categoryAr": "الطاقة والقدرة",
+      "latex": "W_s = \\frac{\\gamma}{\\gamma-1} P_1 V_1 \\left[\\left(\\frac{P_2}{P_1}\\right)^{\\frac{\\gamma-1}{\\gamma}} - 1\\right]",
+      "descriptionAr": "Work for isentropic compression/expansion",
+      "difficulty": "advanced",
+      "tags": [
+        "energy-balance",
+        "isentropic",
+        "compression"
+      ],
+      "variables": [
+        {
+          "symbol": "gamma",
+          "nameEn": "Heat Capacity Ratio",
+          "unit": "",
+          "defaultValue": 1.4,
+          "min": 1
+        },
+        {
+          "symbol": "P1",
+          "nameEn": "Initial Pressure",
+          "unit": "Pa",
+          "defaultValue": 101325,
+          "min": 1
+        },
+        {
+          "symbol": "V1",
+          "nameEn": "Initial Volume",
+          "unit": "m³",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "P2",
+          "nameEn": "Final Pressure",
+          "unit": "Pa",
+          "defaultValue": 500000,
+          "min": 1
+        }
+      ],
+      "formula": "(gamma / (gamma - 1)) * P1 * V1 * ((P2/P1)^((gamma-1)/gamma) - 1)",
+      "output": {
+        "symbol": "W_s",
+        "unit": "J",
+        "precision": 0
+      },
+      "defaultResult": 20493.589080083086,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_efficiency_thermal",
+      "nameAr": "الطاقة والقدرة — Thermal Efficiency",
+      "nameEn": "Thermal Efficiency",
+      "discipline": "chemical",
+      "category": "energy-balance",
+      "categoryAr": "الطاقة والقدرة",
+      "latex": "\\eta = \\frac{W_{net}}{Q_{in}}",
+      "descriptionAr": "Efficiency of heat engine",
+      "difficulty": "beginner",
+      "tags": [
+        "energy-balance",
+        "efficiency",
+        "thermal"
+      ],
+      "variables": [
+        {
+          "symbol": "W_net",
+          "nameEn": "Net Work Output",
+          "unit": "J",
+          "defaultValue": 500,
+          "min": 0
+        },
+        {
+          "symbol": "Q_in",
+          "nameEn": "Heat Input",
+          "unit": "J",
+          "defaultValue": 1000,
+          "min": 1
+        }
+      ],
+      "formula": "W_net / Q_in",
+      "output": {
+        "symbol": "eta",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_carnot_efficiency",
+      "nameAr": "الطاقة والقدرة — Carnot Efficiency",
+      "nameEn": "Carnot Efficiency",
+      "discipline": "chemical",
+      "category": "energy-balance",
+      "categoryAr": "الطاقة والقدرة",
+      "latex": "\\eta_c = 1 - \\frac{T_{cold}}{T_{hot}}",
+      "descriptionAr": "Maximum theoretical efficiency",
+      "difficulty": "intermediate",
+      "tags": [
+        "energy-balance",
+        "carnot",
+        "efficiency"
+      ],
+      "variables": [
+        {
+          "symbol": "T_cold",
+          "nameEn": "Cold Reservoir Temperature",
+          "unit": "K",
+          "defaultValue": 300,
+          "min": 1
+        },
+        {
+          "symbol": "T_hot",
+          "nameEn": "Hot Reservoir Temperature",
+          "unit": "K",
+          "defaultValue": 600,
+          "min": 1
+        }
+      ],
+      "formula": "1 - T_cold / T_hot",
+      "output": {
+        "symbol": "eta_c",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_rate_zero_order",
+      "nameAr": "معادلات هندسية — Zero Order Reaction Rate",
+      "nameEn": "Zero Order Reaction Rate",
+      "discipline": "chemical",
+      "category": "reaction-engineering",
+      "categoryAr": "معادلات هندسية",
+      "latex": "r_A = k",
+      "descriptionAr": "Rate equation for zero order reaction",
+      "difficulty": "beginner",
+      "tags": [
+        "reaction",
+        "kinetics",
+        "zero-order"
+      ],
+      "variables": [
+        {
+          "symbol": "k",
+          "nameEn": "Rate Constant",
+          "unit": "mol/(m³·s)",
+          "defaultValue": 0.5,
+          "min": 0
+        }
+      ],
+      "formula": "k",
+      "output": {
+        "symbol": "r_A",
+        "unit": "mol/(m³·s)",
+        "precision": 4
+      },
+      "defaultResult": 0.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_rate_first_order",
+      "nameAr": "معادلات هندسية — First Order Reaction Rate",
+      "nameEn": "First Order Reaction Rate",
+      "discipline": "chemical",
+      "category": "reaction-engineering",
+      "categoryAr": "معادلات هندسية",
+      "latex": "r_A = k C_A",
+      "descriptionAr": "Rate equation for first order reaction",
+      "difficulty": "beginner",
+      "tags": [
+        "reaction",
+        "kinetics",
+        "first-order"
+      ],
+      "variables": [
+        {
+          "symbol": "k",
+          "nameEn": "Rate Constant",
+          "unit": "1/s",
+          "defaultValue": 0.1,
+          "min": 0
+        },
+        {
+          "symbol": "C_A",
+          "nameEn": "Concentration of A",
+          "unit": "mol/m³",
+          "defaultValue": 50,
+          "min": 0
+        }
+      ],
+      "formula": "k * C_A",
+      "output": {
+        "symbol": "r_A",
+        "unit": "mol/(m³·s)",
+        "precision": 4
+      },
+      "defaultResult": 5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_rate_second_order",
+      "nameAr": "معادلات هندسية — Second Order Reaction Rate",
+      "nameEn": "Second Order Reaction Rate",
+      "discipline": "chemical",
+      "category": "reaction-engineering",
+      "categoryAr": "معادلات هندسية",
+      "latex": "r_A = k C_A^2",
+      "descriptionAr": "Rate equation for second order reaction",
+      "difficulty": "beginner",
+      "tags": [
+        "reaction",
+        "kinetics",
+        "second-order"
+      ],
+      "variables": [
+        {
+          "symbol": "k",
+          "nameEn": "Rate Constant",
+          "unit": "m³/(mol·s)",
+          "defaultValue": 0.01,
+          "min": 0
+        },
+        {
+          "symbol": "C_A",
+          "nameEn": "Concentration of A",
+          "unit": "mol/m³",
+          "defaultValue": 50,
+          "min": 0
+        }
+      ],
+      "formula": "k * C_A^2",
+      "output": {
+        "symbol": "r_A",
+        "unit": "mol/(m³·s)",
+        "precision": 4
+      },
+      "defaultResult": 25,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_half_life_first",
+      "nameAr": "معادلات هندسية — Half-Life (First Order)",
+      "nameEn": "Half-Life (First Order)",
+      "discipline": "chemical",
+      "category": "reaction-engineering",
+      "categoryAr": "معادلات هندسية",
+      "latex": "t_{1/2} = \\frac{\\ln(2)}{k}",
+      "descriptionAr": "Half-life for first order reaction",
+      "difficulty": "beginner",
+      "tags": [
+        "reaction",
+        "half-life",
+        "first-order"
+      ],
+      "variables": [
+        {
+          "symbol": "k",
+          "nameEn": "Rate Constant",
+          "unit": "1/s",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        }
+      ],
+      "formula": "ln(2) / k",
+      "output": {
+        "symbol": "t_half",
+        "unit": "s",
+        "precision": 1
+      },
+      "defaultResult": 69.31471805599453,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_half_life_second",
+      "nameAr": "معادلات هندسية — Half-Life (Second Order)",
+      "nameEn": "Half-Life (Second Order)",
+      "discipline": "chemical",
+      "category": "reaction-engineering",
+      "categoryAr": "معادلات هندسية",
+      "latex": "t_{1/2} = \\frac{1}{k C_{A0}}",
+      "descriptionAr": "Half-life for second order reaction",
+      "difficulty": "intermediate",
+      "tags": [
+        "reaction",
+        "half-life",
+        "second-order"
+      ],
+      "variables": [
+        {
+          "symbol": "k",
+          "nameEn": "Rate Constant",
+          "unit": "m³/(mol·s)",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        },
+        {
+          "symbol": "C_A0",
+          "nameEn": "Initial Concentration",
+          "unit": "mol/m³",
+          "defaultValue": 50,
+          "min": 0.1
+        }
+      ],
+      "formula": "1 / (k * C_A0)",
+      "output": {
+        "symbol": "t_half",
+        "unit": "s",
+        "precision": 1
+      },
+      "defaultResult": 2,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_space_time",
+      "nameAr": "معادلات هندسية — Space Time",
+      "nameEn": "Space Time",
+      "discipline": "chemical",
+      "category": "reaction-engineering",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\tau = \\frac{V}{v_0}",
+      "descriptionAr": "Residence time in reactor",
+      "difficulty": "beginner",
+      "tags": [
+        "reaction",
+        "space-time",
+        "residence"
+      ],
+      "variables": [
+        {
+          "symbol": "V",
+          "nameEn": "Reactor Volume",
+          "unit": "m³",
+          "defaultValue": 10,
+          "min": 0.01
+        },
+        {
+          "symbol": "v_0",
+          "nameEn": "Volumetric Flow Rate",
+          "unit": "m³/s",
+          "defaultValue": 0.1,
+          "min": 0.001
+        }
+      ],
+      "formula": "V / v_0",
+      "output": {
+        "symbol": "tau",
+        "unit": "s",
+        "precision": 1
+      },
+      "defaultResult": 100,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_space_velocity",
+      "nameAr": "معادلات هندسية — Space Velocity",
+      "nameEn": "Space Velocity",
+      "discipline": "chemical",
+      "category": "reaction-engineering",
+      "categoryAr": "معادلات هندسية",
+      "latex": "SV = \\frac{v_0}{V}",
+      "descriptionAr": "Inverse of space time",
+      "difficulty": "beginner",
+      "tags": [
+        "reaction",
+        "space-velocity",
+        "flow"
+      ],
+      "variables": [
+        {
+          "symbol": "v_0",
+          "nameEn": "Volumetric Flow Rate",
+          "unit": "m³/s",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "V",
+          "nameEn": "Reactor Volume",
+          "unit": "m³",
+          "defaultValue": 10,
+          "min": 0.01
+        }
+      ],
+      "formula": "v_0 / V",
+      "output": {
+        "symbol": "SV",
+        "unit": "1/s",
+        "precision": 4
+      },
+      "defaultResult": 0.01,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_activation_energy",
+      "nameAr": "معادلات هندسية — Activation Energy from Rates",
+      "nameEn": "Activation Energy from Rates",
+      "discipline": "chemical",
+      "category": "reaction-engineering",
+      "categoryAr": "معادلات هندسية",
+      "latex": "E_a = R \\frac{T_1 T_2}{T_2 - T_1} \\ln\\frac{k_2}{k_1}",
+      "descriptionAr": "Calculate activation energy from two rate constants",
+      "difficulty": "intermediate",
+      "tags": [
+        "reaction",
+        "activation-energy",
+        "kinetics"
+      ],
+      "variables": [
+        {
+          "symbol": "R",
+          "nameEn": "Gas Constant",
+          "unit": "J/(mol·K)",
+          "defaultValue": 8.314,
+          "min": 1
+        },
+        {
+          "symbol": "T1",
+          "nameEn": "Temperature 1",
+          "unit": "K",
+          "defaultValue": 300,
+          "min": 1
+        },
+        {
+          "symbol": "T2",
+          "nameEn": "Temperature 2",
+          "unit": "K",
+          "defaultValue": 350,
+          "min": 1
+        },
+        {
+          "symbol": "k1",
+          "nameEn": "Rate Constant at T1",
+          "unit": "1/s",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        },
+        {
+          "symbol": "k2",
+          "nameEn": "Rate Constant at T2",
+          "unit": "1/s",
+          "defaultValue": 0.1,
+          "min": 0.0001
+        }
+      ],
+      "formula": "R * (T1 * T2) / (T2 - T1) * ln(k2 / k1)",
+      "output": {
+        "symbol": "E_a",
+        "unit": "J/mol",
+        "precision": 0
+      },
+      "defaultResult": 40201.75417262025,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_distillation_mccabe",
+      "nameAr": "معادلات هندسية — McCabe-Thiele Operating Line",
+      "nameEn": "McCabe-Thiele Operating Line",
+      "discipline": "chemical",
+      "category": "separation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "y = \\frac{R}{R+1}x + \\frac{x_D}{R+1}",
+      "descriptionAr": "Operating line for rectifying section",
+      "difficulty": "intermediate",
+      "tags": [
+        "separation",
+        "distillation",
+        "mccabe-thiele"
+      ],
+      "variables": [
+        {
+          "symbol": "R",
+          "nameEn": "Reflux Ratio",
+          "unit": "",
+          "defaultValue": 2,
+          "min": 0
+        },
+        {
+          "symbol": "x",
+          "nameEn": "Liquid Mole Fraction",
+          "unit": "",
+          "defaultValue": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "symbol": "x_D",
+          "nameEn": "Distillate Composition",
+          "unit": "",
+          "defaultValue": 0.95,
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "formula": "(R / (R + 1)) * x + x_D / (R + 1)",
+      "output": {
+        "symbol": "y",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 0.6499999999999999,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_min_reflux",
+      "nameAr": "معادلات هندسية — Minimum Reflux Ratio",
+      "nameEn": "Minimum Reflux Ratio",
+      "discipline": "chemical",
+      "category": "separation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "R_{min} = \\frac{x_D - y_q}{y_q - x_q}",
+      "descriptionAr": "Minimum reflux for infinite stages",
+      "difficulty": "intermediate",
+      "tags": [
+        "separation",
+        "distillation",
+        "reflux"
+      ],
+      "variables": [
+        {
+          "symbol": "x_D",
+          "nameEn": "Distillate Composition",
+          "unit": "",
+          "defaultValue": 0.95,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "symbol": "y_q",
+          "nameEn": "Vapor at q-line",
+          "unit": "",
+          "defaultValue": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "symbol": "x_q",
+          "nameEn": "Liquid at q-line",
+          "unit": "",
+          "defaultValue": 0.4,
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "formula": "(x_D - y_q) / (y_q - x_q)",
+      "output": {
+        "symbol": "R_min",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.8333333333333335,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_fenske",
+      "nameAr": "معادلات هندسية — Fenske Equation",
+      "nameEn": "Fenske Equation",
+      "discipline": "chemical",
+      "category": "separation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "N_{min} = \\frac{\\ln\\frac{x_D(1-x_B)}{x_B(1-x_D)}}{\\ln\\alpha_{avg}}",
+      "descriptionAr": "Minimum stages at total reflux",
+      "difficulty": "intermediate",
+      "tags": [
+        "separation",
+        "distillation",
+        "fenske"
+      ],
+      "variables": [
+        {
+          "symbol": "x_D",
+          "nameEn": "Distillate Composition",
+          "unit": "",
+          "defaultValue": 0.95,
+          "min": 0.01,
+          "max": 0.99
+        },
+        {
+          "symbol": "x_B",
+          "nameEn": "Bottoms Composition",
+          "unit": "",
+          "defaultValue": 0.05,
+          "min": 0.01,
+          "max": 0.99
+        },
+        {
+          "symbol": "alpha_avg",
+          "nameEn": "Average Relative Volatility",
+          "unit": "",
+          "defaultValue": 2.5,
+          "min": 1
+        }
+      ],
+      "formula": "log((x_D * (1 - x_B)) / (x_B * (1 - x_D))) / log(alpha_avg)",
+      "output": {
+        "symbol": "N_min",
+        "unit": "",
+        "precision": 1
+      },
+      "defaultResult": 6.426866226495532,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_absorption_factor",
+      "nameAr": "معادلات هندسية — Absorption Factor",
+      "nameEn": "Absorption Factor",
+      "discipline": "chemical",
+      "category": "separation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "A = \\frac{L}{mV}",
+      "descriptionAr": "Ratio for absorption column design",
+      "difficulty": "intermediate",
+      "tags": [
+        "separation",
+        "absorption",
+        "column"
+      ],
+      "variables": [
+        {
+          "symbol": "L",
+          "nameEn": "Liquid Flow Rate",
+          "unit": "mol/s",
+          "defaultValue": 100,
+          "min": 0.1
+        },
+        {
+          "symbol": "m",
+          "nameEn": "Equilibrium Constant",
+          "unit": "",
+          "defaultValue": 0.5,
+          "min": 0.01
+        },
+        {
+          "symbol": "V",
+          "nameEn": "Vapor Flow Rate",
+          "unit": "mol/s",
+          "defaultValue": 50,
+          "min": 0.1
+        }
+      ],
+      "formula": "L / (m * V)",
+      "output": {
+        "symbol": "A",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 4,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_stripping_factor",
+      "nameAr": "معادلات هندسية — Stripping Factor",
+      "nameEn": "Stripping Factor",
+      "discipline": "chemical",
+      "category": "separation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "S = \\frac{mV}{L}",
+      "descriptionAr": "Ratio for stripping column design",
+      "difficulty": "intermediate",
+      "tags": [
+        "separation",
+        "stripping",
+        "column"
+      ],
+      "variables": [
+        {
+          "symbol": "m",
+          "nameEn": "Equilibrium Constant",
+          "unit": "",
+          "defaultValue": 0.5,
+          "min": 0.01
+        },
+        {
+          "symbol": "V",
+          "nameEn": "Vapor Flow Rate",
+          "unit": "mol/s",
+          "defaultValue": 50,
+          "min": 0.1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Liquid Flow Rate",
+          "unit": "mol/s",
+          "defaultValue": 100,
+          "min": 0.1
+        }
+      ],
+      "formula": "m * V / L",
+      "output": {
+        "symbol": "S",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.25,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_htu",
+      "nameAr": "معادلات هندسية — Height of Transfer Unit",
+      "nameEn": "Height of Transfer Unit",
+      "discipline": "chemical",
+      "category": "separation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "HTU = \\frac{G}{K_y a}",
+      "descriptionAr": "HTU for packed column",
+      "difficulty": "intermediate",
+      "tags": [
+        "separation",
+        "packed-column",
+        "mass-transfer"
+      ],
+      "variables": [
+        {
+          "symbol": "G",
+          "nameEn": "Gas Molar Velocity",
+          "unit": "mol/(m²·s)",
+          "defaultValue": 10,
+          "min": 0.1
+        },
+        {
+          "symbol": "K_y",
+          "nameEn": "Mass Transfer Coefficient",
+          "unit": "mol/(m²·s)",
+          "defaultValue": 0.5,
+          "min": 0.001
+        },
+        {
+          "symbol": "a",
+          "nameEn": "Interfacial Area",
+          "unit": "m²/m³",
+          "defaultValue": 200,
+          "min": 10
+        }
+      ],
+      "formula": "G / (K_y * a)",
+      "output": {
+        "symbol": "HTU",
+        "unit": "m",
+        "precision": 3
+      },
+      "defaultResult": 0.1,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_ntu",
+      "nameAr": "معادلات هندسية — Number of Transfer Units",
+      "nameEn": "Number of Transfer Units",
+      "discipline": "chemical",
+      "category": "separation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "NTU = \\frac{y_{in} - y_{out}}{\\Delta y_{lm}}",
+      "descriptionAr": "NTU for mass transfer",
+      "difficulty": "intermediate",
+      "tags": [
+        "separation",
+        "ntu",
+        "mass-transfer"
+      ],
+      "variables": [
+        {
+          "symbol": "y_in",
+          "nameEn": "Inlet Gas Composition",
+          "unit": "",
+          "defaultValue": 0.1,
+          "min": 0
+        },
+        {
+          "symbol": "y_out",
+          "nameEn": "Outlet Gas Composition",
+          "unit": "",
+          "defaultValue": 0.01,
+          "min": 0
+        },
+        {
+          "symbol": "Deltay_lm",
+          "nameEn": "Log Mean Driving Force",
+          "unit": "",
+          "defaultValue": 0.03,
+          "min": 0.001
+        }
+      ],
+      "formula": "(y_in - y_out) / Deltay_lm",
+      "output": {
+        "symbol": "NTU",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 3.0000000000000004,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_settling_velocity",
+      "nameAr": "معادلات هندسية — Stokes Settling Velocity",
+      "nameEn": "Stokes Settling Velocity",
+      "discipline": "chemical",
+      "category": "separation",
+      "categoryAr": "معادلات هندسية",
+      "latex": "v_t = \\frac{g d_p^2 (\\rho_p - \\rho_f)}{18\\mu}",
+      "descriptionAr": "Terminal settling velocity for small particles",
+      "difficulty": "intermediate",
+      "tags": [
+        "separation",
+        "settling",
+        "stokes"
+      ],
+      "variables": [
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 0.1
+        },
+        {
+          "symbol": "d_p",
+          "nameEn": "Particle Diameter",
+          "unit": "m",
+          "defaultValue": 0.0001,
+          "min": 0.000001
+        },
+        {
+          "symbol": "rho_p",
+          "nameEn": "Particle Density",
+          "unit": "kg/m³",
+          "defaultValue": 2500,
+          "min": 1
+        },
+        {
+          "symbol": "rho_f",
+          "nameEn": "Fluid Density",
+          "unit": "kg/m³",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "mu",
+          "nameEn": "Fluid Viscosity",
+          "unit": "Pa·s",
+          "defaultValue": 0.001,
+          "min": 0.0001
+        }
+      ],
+      "formula": "(g * d_p^2 * (rho_p - rho_f)) / (18 * mu)",
+      "output": {
+        "symbol": "v_t",
+        "unit": "m/s",
+        "precision": 6
+      },
+      "defaultResult": 0.008175,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_friction_factor",
+      "nameAr": "معادلات هندسية — Fanning Friction Factor",
+      "nameEn": "Fanning Friction Factor",
+      "discipline": "chemical",
+      "category": "fluid-flow",
+      "categoryAr": "معادلات هندسية",
+      "latex": "f = \\frac{16}{Re}",
+      "descriptionAr": "Friction factor for laminar flow",
+      "difficulty": "beginner",
+      "tags": [
+        "fluid-flow",
+        "friction",
+        "laminar"
+      ],
+      "variables": [
+        {
+          "symbol": "Re",
+          "nameEn": "Reynolds Number",
+          "unit": "",
+          "defaultValue": 1000,
+          "min": 1
+        }
+      ],
+      "formula": "16 / Re",
+      "output": {
+        "symbol": "f",
+        "unit": "",
+        "precision": 5
+      },
+      "defaultResult": 0.016,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_pressure_drop",
+      "nameAr": "معادلات هندسية — Pressure Drop in Pipe",
+      "nameEn": "Pressure Drop in Pipe",
+      "discipline": "chemical",
+      "category": "fluid-flow",
+      "categoryAr": "معادلات هندسية",
+      "latex": "\\Delta P = \\frac{2f\\rho v^2 L}{D}",
+      "descriptionAr": "Pressure drop due to friction",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid-flow",
+        "pressure-drop",
+        "pipe"
+      ],
+      "variables": [
+        {
+          "symbol": "f",
+          "nameEn": "Friction Factor",
+          "unit": "",
+          "defaultValue": 0.005,
+          "min": 0.0001
+        },
+        {
+          "symbol": "rho",
+          "nameEn": "Fluid Density",
+          "unit": "kg/m³",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 2,
+          "min": 0.1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Pipe Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "D",
+          "nameEn": "Pipe Diameter",
+          "unit": "m",
+          "defaultValue": 0.1,
+          "min": 0.01
+        }
+      ],
+      "formula": "(2 * f * rho * v^2 * L) / D",
+      "output": {
+        "symbol": "delta_P",
+        "unit": "Pa",
+        "precision": 0
+      },
+      "defaultResult": 40000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_pump_power",
+      "nameAr": "معادلات هندسية — Pump Power",
+      "nameEn": "Pump Power",
+      "discipline": "chemical",
+      "category": "fluid-flow",
+      "categoryAr": "معادلات هندسية",
+      "latex": "P = \\frac{Q \\Delta P}{\\eta}",
+      "descriptionAr": "Power required for pumping",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid-flow",
+        "pump",
+        "power"
+      ],
+      "variables": [
+        {
+          "symbol": "Q",
+          "nameEn": "Volumetric Flow Rate",
+          "unit": "m³/s",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        },
+        {
+          "symbol": "DeltaP",
+          "nameEn": "Pressure Rise",
+          "unit": "Pa",
+          "defaultValue": 500000,
+          "min": 1000
+        },
+        {
+          "symbol": "eta",
+          "nameEn": "Pump Efficiency",
+          "unit": "",
+          "defaultValue": 0.7,
+          "min": 0.1,
+          "max": 1
+        }
+      ],
+      "formula": "(Q * DeltaP) / eta",
+      "output": {
+        "symbol": "P",
+        "unit": "W",
+        "precision": 0
+      },
+      "defaultResult": 7142.857142857143,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_chem_npsH",
+      "nameAr": "معادلات هندسية — NPSH Available",
+      "nameEn": "NPSH Available",
+      "discipline": "chemical",
+      "category": "fluid-flow",
+      "categoryAr": "معادلات هندسية",
+      "latex": "NPSH_a = \\frac{P_{suction} - P_{vapor}}{\\rho g} + \\frac{v^2}{2g} + z",
+      "descriptionAr": "Net positive suction head available",
+      "difficulty": "advanced",
+      "tags": [
+        "fluid-flow",
+        "npsh",
+        "pump"
+      ],
+      "variables": [
+        {
+          "symbol": "P_suction",
+          "nameEn": "Suction Pressure",
+          "unit": "Pa",
+          "defaultValue": 101325,
+          "min": 1000
+        },
+        {
+          "symbol": "P_vapor",
+          "nameEn": "Vapor Pressure",
+          "unit": "Pa",
+          "defaultValue": 3000,
+          "min": 0
+        },
+        {
+          "symbol": "rho",
+          "nameEn": "Fluid Density",
+          "unit": "kg/m³",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 1
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 2,
+          "min": 0
+        },
+        {
+          "symbol": "z",
+          "nameEn": "Elevation Head",
+          "unit": "m",
+          "defaultValue": 2
+        }
+      ],
+      "formula": "(P_suction - P_vapor) / (rho * g) + v^2 / (2 * g) + z",
+      "output": {
+        "symbol": "NPSHa",
+        "unit": "m",
+        "precision": 2
+      },
+      "defaultResult": 12.226809378185525,
+      "source": "prisma-equations"
+    }
+  ]
+}

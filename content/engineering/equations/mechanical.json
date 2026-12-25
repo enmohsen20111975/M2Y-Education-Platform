@@ -1,0 +1,3281 @@
+{
+  "discipline": "mechanical",
+  "total": 68,
+  "categories": [
+    "fluid-mechanics",
+    "heat-transfer",
+    "hvac",
+    "thermodynamics"
+  ],
+  "equations": [
+    {
+      "id": "eq_thermo_first_law",
+      "nameAr": "الديناميكا الحرارية — First Law of Thermodynamics",
+      "nameEn": "First Law of Thermodynamics",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "Q = \\Delta U + W",
+      "descriptionAr": "Energy conservation in thermodynamic processes",
+      "difficulty": "intermediate",
+      "tags": [
+        "thermodynamics",
+        "first-law",
+        "energy"
+      ],
+      "variables": [
+        {
+          "symbol": "DeltaU",
+          "nameEn": "Change in Internal Energy",
+          "unit": "J",
+          "defaultValue": 500,
+          "min": 0
+        },
+        {
+          "symbol": "W",
+          "nameEn": "Work Done",
+          "unit": "J",
+          "defaultValue": 300,
+          "min": 0
+        }
+      ],
+      "formula": "DeltaU + W",
+      "output": {
+        "symbol": "Q",
+        "unit": "J",
+        "precision": 1
+      },
+      "defaultResult": 800,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_work_isothermal",
+      "nameAr": "الديناميكا الحرارية — Isothermal Work",
+      "nameEn": "Isothermal Work",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "W = nRT \\ln\\frac{V_2}{V_1}",
+      "descriptionAr": "Work done in isothermal process",
+      "difficulty": "intermediate",
+      "tags": [
+        "thermodynamics",
+        "work",
+        "isothermal"
+      ],
+      "variables": [
+        {
+          "symbol": "n",
+          "nameEn": "Moles of Gas",
+          "unit": "mol",
+          "defaultValue": 1,
+          "min": 0.001
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Gas Constant",
+          "unit": "J/(mol·K)",
+          "defaultValue": 8.314,
+          "min": 0.001
+        },
+        {
+          "symbol": "T",
+          "nameEn": "Temperature",
+          "unit": "K",
+          "defaultValue": 300,
+          "min": 1
+        },
+        {
+          "symbol": "V1",
+          "nameEn": "Initial Volume",
+          "unit": "m³",
+          "defaultValue": 0.01,
+          "min": 0.001
+        },
+        {
+          "symbol": "V2",
+          "nameEn": "Final Volume",
+          "unit": "m³",
+          "defaultValue": 0.02,
+          "min": 0.001
+        }
+      ],
+      "formula": "n * R * T * ln(V2 / V1)",
+      "output": {
+        "symbol": "W",
+        "unit": "J",
+        "precision": 1
+      },
+      "defaultResult": 1728.8476977526154,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_work_isobaric",
+      "nameAr": "الديناميكا الحرارية — Isobaric Work",
+      "nameEn": "Isobaric Work",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "W = P \\times (V_2 - V_1)",
+      "descriptionAr": "Work done at constant pressure",
+      "difficulty": "beginner",
+      "tags": [
+        "thermodynamics",
+        "work",
+        "isobaric"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Pressure",
+          "unit": "Pa",
+          "defaultValue": 101325,
+          "min": 1
+        },
+        {
+          "symbol": "V1",
+          "nameEn": "Initial Volume",
+          "unit": "m³",
+          "defaultValue": 0.01,
+          "min": 0.001
+        },
+        {
+          "symbol": "V2",
+          "nameEn": "Final Volume",
+          "unit": "m³",
+          "defaultValue": 0.02,
+          "min": 0.001
+        }
+      ],
+      "formula": "P * (V2 - V1)",
+      "output": {
+        "symbol": "W",
+        "unit": "J",
+        "precision": 1
+      },
+      "defaultResult": 1013.25,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_entropy_change",
+      "nameAr": "الديناميكا الحرارية — Entropy Change",
+      "nameEn": "Entropy Change",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "\\Delta S = \\frac{Q_{rev}}{T}",
+      "descriptionAr": "Calculate entropy change for reversible process",
+      "difficulty": "intermediate",
+      "tags": [
+        "thermodynamics",
+        "entropy",
+        "reversible"
+      ],
+      "variables": [
+        {
+          "symbol": "Q_rev",
+          "nameEn": "Reversible Heat Transfer",
+          "unit": "J",
+          "defaultValue": 1000,
+          "min": 0
+        },
+        {
+          "symbol": "T",
+          "nameEn": "Temperature",
+          "unit": "K",
+          "defaultValue": 300,
+          "min": 1
+        }
+      ],
+      "formula": "Q_rev / T",
+      "output": {
+        "symbol": "delta_S",
+        "unit": "J/K",
+        "precision": 2
+      },
+      "defaultResult": 3.3333333333333335,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_internal_energy",
+      "nameAr": "الديناميكا الحرارية — Internal Energy Change",
+      "nameEn": "Internal Energy Change",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "\\Delta U = n \\times C_v \\times \\Delta T",
+      "descriptionAr": "Change in internal energy for ideal gas",
+      "difficulty": "intermediate",
+      "tags": [
+        "thermodynamics",
+        "internal-energy",
+        "ideal-gas"
+      ],
+      "variables": [
+        {
+          "symbol": "n",
+          "nameEn": "Moles of Gas",
+          "unit": "mol",
+          "defaultValue": 1,
+          "min": 0.001
+        },
+        {
+          "symbol": "C_v",
+          "nameEn": "Molar Heat Capacity at Constant Volume",
+          "unit": "J/(mol·K)",
+          "defaultValue": 20.8,
+          "min": 0.1
+        },
+        {
+          "symbol": "DeltaT",
+          "nameEn": "Temperature Change",
+          "unit": "K",
+          "defaultValue": 100,
+          "min": 0
+        }
+      ],
+      "formula": "n * C_v * DeltaT",
+      "output": {
+        "symbol": "delta_U",
+        "unit": "J",
+        "precision": 1
+      },
+      "defaultResult": 2080,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_enthalpy",
+      "nameAr": "الديناميكا الحرارية — Enthalpy Change",
+      "nameEn": "Enthalpy Change",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "\\Delta H = n \\times C_p \\times \\Delta T",
+      "descriptionAr": "Change in enthalpy for ideal gas",
+      "difficulty": "intermediate",
+      "tags": [
+        "thermodynamics",
+        "enthalpy",
+        "ideal-gas"
+      ],
+      "variables": [
+        {
+          "symbol": "n",
+          "nameEn": "Moles of Gas",
+          "unit": "mol",
+          "defaultValue": 1,
+          "min": 0.001
+        },
+        {
+          "symbol": "C_p",
+          "nameEn": "Molar Heat Capacity at Constant Pressure",
+          "unit": "J/(mol·K)",
+          "defaultValue": 29.1,
+          "min": 0.1
+        },
+        {
+          "symbol": "DeltaT",
+          "nameEn": "Temperature Change",
+          "unit": "K",
+          "defaultValue": 100,
+          "min": 0
+        }
+      ],
+      "formula": "n * C_p * DeltaT",
+      "output": {
+        "symbol": "delta_H",
+        "unit": "J",
+        "precision": 1
+      },
+      "defaultResult": 2910,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_otto_efficiency",
+      "nameAr": "الديناميكا الحرارية — Otto Cycle Efficiency",
+      "nameEn": "Otto Cycle Efficiency",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "\\eta = 1 - \\frac{1}{r^{\\gamma-1}}",
+      "descriptionAr": "Thermal efficiency of Otto cycle",
+      "difficulty": "intermediate",
+      "tags": [
+        "thermodynamics",
+        "otto",
+        "efficiency"
+      ],
+      "variables": [
+        {
+          "symbol": "r",
+          "nameEn": "Compression Ratio",
+          "unit": "",
+          "defaultValue": 8,
+          "min": 1
+        },
+        {
+          "symbol": "gamma",
+          "nameEn": "Heat Capacity Ratio",
+          "unit": "",
+          "defaultValue": 1.4,
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "formula": "1 - (1 / r^(gamma-1))",
+      "output": {
+        "symbol": "eta",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 0.5647247183519379,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_diesel_efficiency",
+      "nameAr": "الديناميكا الحرارية — Diesel Cycle Efficiency",
+      "nameEn": "Diesel Cycle Efficiency",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "\\eta = 1 - \\frac{1}{r^{\\gamma-1}} \\times \\frac{r_c^\\gamma - 1}{\\gamma(r_c - 1)}",
+      "descriptionAr": "Thermal efficiency of Diesel cycle",
+      "difficulty": "advanced",
+      "tags": [
+        "thermodynamics",
+        "diesel",
+        "efficiency"
+      ],
+      "variables": [
+        {
+          "symbol": "r",
+          "nameEn": "Compression Ratio",
+          "unit": "",
+          "defaultValue": 18,
+          "min": 1
+        },
+        {
+          "symbol": "rc",
+          "nameEn": "Cutoff Ratio",
+          "unit": "",
+          "defaultValue": 2.5,
+          "min": 1
+        },
+        {
+          "symbol": "gamma",
+          "nameEn": "Heat Capacity Ratio",
+          "unit": "",
+          "defaultValue": 1.4,
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "formula": "1 - (1 / (r^(gamma-1))) * ((rc^gamma - 1) / (gamma * (rc - 1)))",
+      "output": {
+        "symbol": "eta",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 0.6093650955573928,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_steam_quality",
+      "nameAr": "الديناميكا الحرارية — Steam Quality",
+      "nameEn": "Steam Quality",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "x = \\frac{h - h_f}{h_{fg}}",
+      "descriptionAr": "Calculate steam quality (dryness fraction)",
+      "difficulty": "intermediate",
+      "tags": [
+        "thermodynamics",
+        "steam",
+        "quality"
+      ],
+      "variables": [
+        {
+          "symbol": "h",
+          "nameEn": "Specific Enthalpy",
+          "unit": "kJ/kg",
+          "defaultValue": 2500,
+          "min": 0
+        },
+        {
+          "symbol": "h_f",
+          "nameEn": "Saturated Liquid Enthalpy",
+          "unit": "kJ/kg",
+          "defaultValue": 762,
+          "min": 0
+        },
+        {
+          "symbol": "h_fg",
+          "nameEn": "Latent Heat of Vaporization",
+          "unit": "kJ/kg",
+          "defaultValue": 2015,
+          "min": 1
+        }
+      ],
+      "formula": "(h - h_f) / h_fg",
+      "output": {
+        "symbol": "x",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 0.862531017369727,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_specific_volume",
+      "nameAr": "الديناميكا الحرارية — Specific Volume of Mixture",
+      "nameEn": "Specific Volume of Mixture",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "v = v_f + x(v_g - v_f)",
+      "descriptionAr": "Calculate specific volume of steam mixture",
+      "difficulty": "intermediate",
+      "tags": [
+        "thermodynamics",
+        "steam",
+        "specific-volume"
+      ],
+      "variables": [
+        {
+          "symbol": "v_f",
+          "nameEn": "Saturated Liquid Specific Volume",
+          "unit": "m³/kg",
+          "defaultValue": 0.001,
+          "min": 0
+        },
+        {
+          "symbol": "v_g",
+          "nameEn": "Saturated Vapor Specific Volume",
+          "unit": "m³/kg",
+          "defaultValue": 0.194,
+          "min": 0
+        },
+        {
+          "symbol": "x",
+          "nameEn": "Steam Quality",
+          "unit": "",
+          "defaultValue": 0.9,
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "formula": "v_f + x * (v_g - v_f)",
+      "output": {
+        "symbol": "v",
+        "unit": "m³/kg",
+        "precision": 6
+      },
+      "defaultResult": 0.17470000000000002,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_mass_flow",
+      "nameAr": "الديناميكا الحرارية — Mass Flow Rate",
+      "nameEn": "Mass Flow Rate",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "\\dot{m} = \\rho \\times A \\times v",
+      "descriptionAr": "Calculate mass flow rate through area",
+      "difficulty": "beginner",
+      "tags": [
+        "thermodynamics",
+        "mass-flow",
+        "continuity"
+      ],
+      "variables": [
+        {
+          "symbol": "rho",
+          "nameEn": "Density",
+          "unit": "kg/m³",
+          "defaultValue": 1.2,
+          "min": 0.001
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Cross-Sectional Area",
+          "unit": "m²",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Velocity",
+          "unit": "m/s",
+          "defaultValue": 10,
+          "min": 0
+        }
+      ],
+      "formula": "rho * A * v",
+      "output": {
+        "symbol": "m_dot",
+        "unit": "kg/s",
+        "precision": 4
+      },
+      "defaultResult": 0.12,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_compressibility",
+      "nameAr": "الديناميكا الحرارية — Compressibility Factor",
+      "nameEn": "Compressibility Factor",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "Z = \\frac{PV}{nRT}",
+      "descriptionAr": "Calculate compressibility factor for real gas",
+      "difficulty": "intermediate",
+      "tags": [
+        "thermodynamics",
+        "compressibility",
+        "real-gas"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Pressure",
+          "unit": "Pa",
+          "defaultValue": 10000000,
+          "min": 1
+        },
+        {
+          "symbol": "V",
+          "nameEn": "Volume",
+          "unit": "m³",
+          "defaultValue": 0.001,
+          "min": 0.0001
+        },
+        {
+          "symbol": "n",
+          "nameEn": "Moles of Gas",
+          "unit": "mol",
+          "defaultValue": 50,
+          "min": 0.001
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Gas Constant",
+          "unit": "J/(mol·K)",
+          "defaultValue": 8.314,
+          "min": 0.001
+        },
+        {
+          "symbol": "T",
+          "nameEn": "Temperature",
+          "unit": "K",
+          "defaultValue": 300,
+          "min": 1
+        }
+      ],
+      "formula": "(P * V) / (n * R * T)",
+      "output": {
+        "symbol": "Z",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 0.08018603159329644,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_thermo_humidity_ratio",
+      "nameAr": "الديناميكا الحرارية — Humidity Ratio",
+      "nameEn": "Humidity Ratio",
+      "discipline": "mechanical",
+      "category": "thermodynamics",
+      "categoryAr": "الديناميكا الحرارية",
+      "latex": "\\omega = 0.622 \\times \\frac{P_v}{P - P_v}",
+      "descriptionAr": "Calculate humidity ratio of moist air",
+      "difficulty": "intermediate",
+      "tags": [
+        "thermodynamics",
+        "humidity",
+        "psychrometrics"
+      ],
+      "variables": [
+        {
+          "symbol": "P_v",
+          "nameEn": "Vapor Pressure",
+          "unit": "Pa",
+          "defaultValue": 2000,
+          "min": 0
+        },
+        {
+          "symbol": "P",
+          "nameEn": "Total Pressure",
+          "unit": "Pa",
+          "defaultValue": 101325,
+          "min": 1000
+        }
+      ],
+      "formula": "0.622 * (P_v / (P - P_v))",
+      "output": {
+        "symbol": "omega",
+        "unit": "kg_v/kg_a",
+        "precision": 5
+      },
+      "defaultResult": 0.012524540649383338,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_reynolds",
+      "nameAr": "ميكانيكا الموائع — Reynolds Number",
+      "nameEn": "Reynolds Number",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "Re = \\frac{\\rho v D}{\\mu}",
+      "descriptionAr": "Determine flow regime (laminar/turbulent)",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "reynolds",
+        "flow-regime"
+      ],
+      "variables": [
+        {
+          "symbol": "rho",
+          "nameEn": "Fluid Density",
+          "unit": "kg/m³",
+          "defaultValue": 1000,
+          "min": 0.1
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 2,
+          "min": 0
+        },
+        {
+          "symbol": "D",
+          "nameEn": "Pipe Diameter",
+          "unit": "m",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "mu",
+          "nameEn": "Dynamic Viscosity",
+          "unit": "Pa·s",
+          "defaultValue": 0.001,
+          "min": 0.00001
+        }
+      ],
+      "formula": "(rho * v * D) / mu",
+      "output": {
+        "symbol": "Re",
+        "unit": "",
+        "precision": 0
+      },
+      "defaultResult": 200000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_darcy_weisbach",
+      "nameAr": "ميكانيكا الموائع — Darcy-Weisbach Equation",
+      "nameEn": "Darcy-Weisbach Equation",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "\\Delta P = f \\times \\frac{L}{D} \\times \\frac{\\rho v^2}{2}",
+      "descriptionAr": "Pressure loss due to friction in pipes",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "pressure-loss",
+        "friction"
+      ],
+      "variables": [
+        {
+          "symbol": "f",
+          "nameEn": "Friction Factor",
+          "unit": "",
+          "defaultValue": 0.02,
+          "min": 0.001
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Pipe Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 0.1
+        },
+        {
+          "symbol": "D",
+          "nameEn": "Pipe Diameter",
+          "unit": "m",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "rho",
+          "nameEn": "Fluid Density",
+          "unit": "kg/m³",
+          "defaultValue": 1000,
+          "min": 0.1
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 2,
+          "min": 0
+        }
+      ],
+      "formula": "f * (L/D) * (rho * v^2 / 2)",
+      "output": {
+        "symbol": "dP",
+        "unit": "Pa",
+        "precision": 0
+      },
+      "defaultResult": 40000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_head_loss",
+      "nameAr": "ميكانيكا الموائع — Head Loss (Darcy-Weisbach)",
+      "nameEn": "Head Loss (Darcy-Weisbach)",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "h_f = f \\times \\frac{L}{D} \\times \\frac{v^2}{2g}",
+      "descriptionAr": "Head loss due to friction",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "head-loss",
+        "friction"
+      ],
+      "variables": [
+        {
+          "symbol": "f",
+          "nameEn": "Friction Factor",
+          "unit": "",
+          "defaultValue": 0.02,
+          "min": 0.001
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Pipe Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 0.1
+        },
+        {
+          "symbol": "D",
+          "nameEn": "Pipe Diameter",
+          "unit": "m",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 2,
+          "min": 0
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 0.1
+        }
+      ],
+      "formula": "f * (L/D) * (v^2 / (2*g))",
+      "output": {
+        "symbol": "h_f",
+        "unit": "m",
+        "precision": 3
+      },
+      "defaultResult": 4.077471967380224,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_hazen_williams",
+      "nameAr": "ميكانيكا الموائع — Hazen-Williams Equation",
+      "nameEn": "Hazen-Williams Equation",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "v = 0.849 C \\left(\\frac{D}{4}\\right)^{0.63} \\left(\\frac{h_f}{L}\\right)^{0.54}",
+      "descriptionAr": "Empirical formula for water flow in pipes",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "hazen-williams",
+        "water"
+      ],
+      "variables": [
+        {
+          "symbol": "C",
+          "nameEn": "Hazen-Williams Coefficient",
+          "unit": "",
+          "defaultValue": 120,
+          "min": 40
+        },
+        {
+          "symbol": "D",
+          "nameEn": "Pipe Diameter",
+          "unit": "m",
+          "defaultValue": 0.15,
+          "min": 0.01
+        },
+        {
+          "symbol": "h_f",
+          "nameEn": "Head Loss",
+          "unit": "m",
+          "defaultValue": 5,
+          "min": 0.01
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Pipe Length",
+          "unit": "m",
+          "defaultValue": 100,
+          "min": 1
+        }
+      ],
+      "formula": "0.849 * C * (D/4)^0.63 * (h_f/L)^0.54",
+      "output": {
+        "symbol": "v",
+        "unit": "m/s",
+        "precision": 3
+      },
+      "defaultResult": 2.5537150579386356,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_manning",
+      "nameAr": "ميكانيكا الموائع — Manning's Equation",
+      "nameEn": "Manning's Equation",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "v = \\frac{1}{n} R^{2/3} S^{1/2}",
+      "descriptionAr": "Open channel flow velocity",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "manning",
+        "open-channel"
+      ],
+      "variables": [
+        {
+          "symbol": "n",
+          "nameEn": "Manning's Roughness Coefficient",
+          "unit": "",
+          "defaultValue": 0.013,
+          "min": 0.001
+        },
+        {
+          "symbol": "R",
+          "nameEn": "Hydraulic Radius",
+          "unit": "m",
+          "defaultValue": 0.5,
+          "min": 0.01
+        },
+        {
+          "symbol": "S",
+          "nameEn": "Channel Slope",
+          "unit": "m/m",
+          "defaultValue": 0.001,
+          "min": 0.0001
+        }
+      ],
+      "formula": "(1/n) * R^(2/3) * S^(1/2)",
+      "output": {
+        "symbol": "v",
+        "unit": "m/s",
+        "precision": 3
+      },
+      "defaultResult": 1.532392380637864,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_hydraulic_radius",
+      "nameAr": "ميكانيكا الموائع — Hydraulic Radius",
+      "nameEn": "Hydraulic Radius",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "R = \\frac{A}{P}",
+      "descriptionAr": "Calculate hydraulic radius for open channel",
+      "difficulty": "beginner",
+      "tags": [
+        "fluid",
+        "hydraulic-radius",
+        "channel"
+      ],
+      "variables": [
+        {
+          "symbol": "A",
+          "nameEn": "Cross-Sectional Area",
+          "unit": "m²",
+          "defaultValue": 2,
+          "min": 0.001
+        },
+        {
+          "symbol": "P",
+          "nameEn": "Wetted Perimeter",
+          "unit": "m",
+          "defaultValue": 4,
+          "min": 0.01
+        }
+      ],
+      "formula": "A / P",
+      "output": {
+        "symbol": "R",
+        "unit": "m",
+        "precision": 4
+      },
+      "defaultResult": 0.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_orifice",
+      "nameAr": "ميكانيكا الموائع — Orifice Flow",
+      "nameEn": "Orifice Flow",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "Q = C_d A \\sqrt{2gh}",
+      "descriptionAr": "Flow through an orifice",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "orifice",
+        "flow"
+      ],
+      "variables": [
+        {
+          "symbol": "C_d",
+          "nameEn": "Discharge Coefficient",
+          "unit": "",
+          "defaultValue": 0.62,
+          "min": 0.1,
+          "max": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Orifice Area",
+          "unit": "m²",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 0.1
+        },
+        {
+          "symbol": "h",
+          "nameEn": "Head",
+          "unit": "m",
+          "defaultValue": 5,
+          "min": 0.01
+        }
+      ],
+      "formula": "C_d * A * sqrt(2 * g * h)",
+      "output": {
+        "symbol": "Q",
+        "unit": "m³/s",
+        "precision": 5
+      },
+      "defaultResult": 0.06140817535149534,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_venturi",
+      "nameAr": "ميكانيكا الموائع — Venturi Meter Flow",
+      "nameEn": "Venturi Meter Flow",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "Q = C_d A_2 \\sqrt{\\frac{2(P_1 - P_2)}{\\rho(1 - (A_2/A_1)^2)}}",
+      "descriptionAr": "Flow measurement using venturi meter",
+      "difficulty": "advanced",
+      "tags": [
+        "fluid",
+        "venturi",
+        "flow-measurement"
+      ],
+      "variables": [
+        {
+          "symbol": "C_d",
+          "nameEn": "Discharge Coefficient",
+          "unit": "",
+          "defaultValue": 0.98,
+          "min": 0.1,
+          "max": 1
+        },
+        {
+          "symbol": "A1",
+          "nameEn": "Inlet Area",
+          "unit": "m²",
+          "defaultValue": 0.02,
+          "min": 0.0001
+        },
+        {
+          "symbol": "A2",
+          "nameEn": "Throat Area",
+          "unit": "m²",
+          "defaultValue": 0.01,
+          "min": 0.0001
+        },
+        {
+          "symbol": "P1",
+          "nameEn": "Inlet Pressure",
+          "unit": "Pa",
+          "defaultValue": 200000,
+          "min": 1000
+        },
+        {
+          "symbol": "P2",
+          "nameEn": "Throat Pressure",
+          "unit": "Pa",
+          "defaultValue": 150000,
+          "min": 1000
+        },
+        {
+          "symbol": "rho",
+          "nameEn": "Fluid Density",
+          "unit": "kg/m³",
+          "defaultValue": 1000,
+          "min": 0.1
+        }
+      ],
+      "formula": "C_d * A2 * sqrt((2 * (P1 - P2)) / (rho * (1 - (A2/A1)^2)))",
+      "output": {
+        "symbol": "Q",
+        "unit": "m³/s",
+        "precision": 5
+      },
+      "defaultResult": 0.11316065276116666,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_pump_power",
+      "nameAr": "ميكانيكا الموائع — Pump Power",
+      "nameEn": "Pump Power",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "P = \\frac{\\rho g Q H}{\\eta}",
+      "descriptionAr": "Power required by pump",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "pump",
+        "power"
+      ],
+      "variables": [
+        {
+          "symbol": "rho",
+          "nameEn": "Fluid Density",
+          "unit": "kg/m³",
+          "defaultValue": 1000,
+          "min": 0.1
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 0.1
+        },
+        {
+          "symbol": "Q",
+          "nameEn": "Flow Rate",
+          "unit": "m³/s",
+          "defaultValue": 0.05,
+          "min": 0.0001
+        },
+        {
+          "symbol": "H",
+          "nameEn": "Head",
+          "unit": "m",
+          "defaultValue": 30,
+          "min": 0.1
+        },
+        {
+          "symbol": "eta",
+          "nameEn": "Pump Efficiency",
+          "unit": "",
+          "defaultValue": 0.75,
+          "min": 0.1,
+          "max": 1
+        }
+      ],
+      "formula": "(rho * g * Q * H) / eta",
+      "output": {
+        "symbol": "P",
+        "unit": "W",
+        "precision": 0
+      },
+      "defaultResult": 19620,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_specific_speed",
+      "nameAr": "ميكانيكا الموائع — Pump Specific Speed",
+      "nameEn": "Pump Specific Speed",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "N_s = \\frac{N \\sqrt{Q}}{H^{0.75}}",
+      "descriptionAr": "Dimensionless specific speed for pump selection",
+      "difficulty": "advanced",
+      "tags": [
+        "fluid",
+        "pump",
+        "specific-speed"
+      ],
+      "variables": [
+        {
+          "symbol": "N",
+          "nameEn": "Pump Speed",
+          "unit": "rpm",
+          "defaultValue": 1450,
+          "min": 100
+        },
+        {
+          "symbol": "Q",
+          "nameEn": "Flow Rate",
+          "unit": "m³/s",
+          "defaultValue": 0.05,
+          "min": 0.001
+        },
+        {
+          "symbol": "H",
+          "nameEn": "Head",
+          "unit": "m",
+          "defaultValue": 30,
+          "min": 0.1
+        }
+      ],
+      "formula": "(N * sqrt(Q)) / H^0.75",
+      "output": {
+        "symbol": "Ns",
+        "unit": "",
+        "precision": 1
+      },
+      "defaultResult": 25.29368253530922,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_affinity_law_flow",
+      "nameAr": "ميكانيكا الموائع — Affinity Law - Flow",
+      "nameEn": "Affinity Law - Flow",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "Q_2 = Q_1 \\times \\frac{N_2}{N_1}",
+      "descriptionAr": "Flow-speed relationship for pumps",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "pump",
+        "affinity"
+      ],
+      "variables": [
+        {
+          "symbol": "Q1",
+          "nameEn": "Original Flow",
+          "unit": "m³/s",
+          "defaultValue": 0.05,
+          "min": 0.001
+        },
+        {
+          "symbol": "N1",
+          "nameEn": "Original Speed",
+          "unit": "rpm",
+          "defaultValue": 1450,
+          "min": 100
+        },
+        {
+          "symbol": "N2",
+          "nameEn": "New Speed",
+          "unit": "rpm",
+          "defaultValue": 1750,
+          "min": 100
+        }
+      ],
+      "formula": "Q1 * (N2 / N1)",
+      "output": {
+        "symbol": "Q2",
+        "unit": "m³/s",
+        "precision": 5
+      },
+      "defaultResult": 0.0603448275862069,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_affinity_law_head",
+      "nameAr": "ميكانيكا الموائع — Affinity Law - Head",
+      "nameEn": "Affinity Law - Head",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "H_2 = H_1 \\times \\left(\\frac{N_2}{N_1}\\right)^2",
+      "descriptionAr": "Head-speed relationship for pumps",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "pump",
+        "affinity"
+      ],
+      "variables": [
+        {
+          "symbol": "H1",
+          "nameEn": "Original Head",
+          "unit": "m",
+          "defaultValue": 30,
+          "min": 0.1
+        },
+        {
+          "symbol": "N1",
+          "nameEn": "Original Speed",
+          "unit": "rpm",
+          "defaultValue": 1450,
+          "min": 100
+        },
+        {
+          "symbol": "N2",
+          "nameEn": "New Speed",
+          "unit": "rpm",
+          "defaultValue": 1750,
+          "min": 100
+        }
+      ],
+      "formula": "H1 * (N2 / N1)^2",
+      "output": {
+        "symbol": "H2",
+        "unit": "m",
+        "precision": 2
+      },
+      "defaultResult": 43.697978596908435,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_affinity_law_power",
+      "nameAr": "ميكانيكا الموائع — Affinity Law - Power",
+      "nameEn": "Affinity Law - Power",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "P_2 = P_1 \\times \\left(\\frac{N_2}{N_1}\\right)^3",
+      "descriptionAr": "Power-speed relationship for pumps",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "pump",
+        "affinity"
+      ],
+      "variables": [
+        {
+          "symbol": "P1",
+          "nameEn": "Original Power",
+          "unit": "kW",
+          "defaultValue": 20,
+          "min": 0.1
+        },
+        {
+          "symbol": "N1",
+          "nameEn": "Original Speed",
+          "unit": "rpm",
+          "defaultValue": 1450,
+          "min": 100
+        },
+        {
+          "symbol": "N2",
+          "nameEn": "New Speed",
+          "unit": "rpm",
+          "defaultValue": 1750,
+          "min": 100
+        }
+      ],
+      "formula": "P1 * (N2 / N1)^3",
+      "output": {
+        "symbol": "P2",
+        "unit": "kW",
+        "precision": 2
+      },
+      "defaultResult": 35.15929312394932,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_minor_loss",
+      "nameAr": "ميكانيكا الموائع — Minor Loss",
+      "nameEn": "Minor Loss",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "h_m = K \\times \\frac{v^2}{2g}",
+      "descriptionAr": "Head loss through fittings and valves",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "minor-loss",
+        "fittings"
+      ],
+      "variables": [
+        {
+          "symbol": "K",
+          "nameEn": "Loss Coefficient",
+          "unit": "",
+          "defaultValue": 0.5,
+          "min": 0
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 2,
+          "min": 0
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 0.1
+        }
+      ],
+      "formula": "K * (v^2 / (2*g))",
+      "output": {
+        "symbol": "h_m",
+        "unit": "m",
+        "precision": 4
+      },
+      "defaultResult": 0.1019367991845056,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_friction_factor_laminar",
+      "nameAr": "ميكانيكا الموائع — Friction Factor (Laminar)",
+      "nameEn": "Friction Factor (Laminar)",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "f = \\frac{64}{Re}",
+      "descriptionAr": "Darcy friction factor for laminar flow",
+      "difficulty": "beginner",
+      "tags": [
+        "fluid",
+        "friction",
+        "laminar"
+      ],
+      "variables": [
+        {
+          "symbol": "Re",
+          "nameEn": "Reynolds Number",
+          "unit": "",
+          "defaultValue": 1500,
+          "min": 1
+        }
+      ],
+      "formula": "64 / Re",
+      "output": {
+        "symbol": "f",
+        "unit": "",
+        "precision": 5
+      },
+      "defaultResult": 0.042666666666666665,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_velocity_head",
+      "nameAr": "ميكانيكا الموائع — Velocity Head",
+      "nameEn": "Velocity Head",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "H_v = \\frac{v^2}{2g}",
+      "descriptionAr": "Kinetic energy head of flowing fluid",
+      "difficulty": "beginner",
+      "tags": [
+        "fluid",
+        "velocity-head",
+        "kinetic"
+      ],
+      "variables": [
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 3,
+          "min": 0
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 0.1
+        }
+      ],
+      "formula": "v^2 / (2*g)",
+      "output": {
+        "symbol": "H_v",
+        "unit": "m",
+        "precision": 4
+      },
+      "defaultResult": 0.4587155963302752,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_pressure_head",
+      "nameAr": "ميكانيكا الموائع — Pressure Head",
+      "nameEn": "Pressure Head",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "H_p = \\frac{P}{\\rho g}",
+      "descriptionAr": "Convert pressure to head",
+      "difficulty": "beginner",
+      "tags": [
+        "fluid",
+        "pressure-head",
+        "conversion"
+      ],
+      "variables": [
+        {
+          "symbol": "P",
+          "nameEn": "Pressure",
+          "unit": "Pa",
+          "defaultValue": 100000,
+          "min": 0
+        },
+        {
+          "symbol": "rho",
+          "nameEn": "Fluid Density",
+          "unit": "kg/m³",
+          "defaultValue": 1000,
+          "min": 0.1
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 0.1
+        }
+      ],
+      "formula": "P / (rho * g)",
+      "output": {
+        "symbol": "H_p",
+        "unit": "m",
+        "precision": 2
+      },
+      "defaultResult": 10.193679918450561,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_weir_rectangular",
+      "nameAr": "ميكانيكا الموائع — Rectangular Weir Flow",
+      "nameEn": "Rectangular Weir Flow",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "Q = 0.66 C_d L \\sqrt{2g} H^{1.5}",
+      "descriptionAr": "Flow over rectangular weir",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "weir",
+        "flow"
+      ],
+      "variables": [
+        {
+          "symbol": "C_d",
+          "nameEn": "Discharge Coefficient",
+          "unit": "",
+          "defaultValue": 0.62,
+          "min": 0.1,
+          "max": 1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Weir Length",
+          "unit": "m",
+          "defaultValue": 2,
+          "min": 0.1
+        },
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 0.1
+        },
+        {
+          "symbol": "H",
+          "nameEn": "Head Over Weir",
+          "unit": "m",
+          "defaultValue": 0.3,
+          "min": 0.01
+        }
+      ],
+      "formula": "0.66 * C_d * L * sqrt(2*g) * H^1.5",
+      "output": {
+        "symbol": "Q",
+        "unit": "m³/s",
+        "precision": 4
+      },
+      "defaultResult": 0.5956580347602137,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_fluid_stokes_law",
+      "nameAr": "ميكانيكا الموائع — Stokes' Law",
+      "nameEn": "Stokes' Law",
+      "discipline": "mechanical",
+      "category": "fluid-mechanics",
+      "categoryAr": "ميكانيكا الموائع",
+      "latex": "v = \\frac{2g(\\rho_p - \\rho_f)r^2}{9\\mu}",
+      "descriptionAr": "Terminal velocity of sphere in fluid",
+      "difficulty": "intermediate",
+      "tags": [
+        "fluid",
+        "stokes",
+        "settling"
+      ],
+      "variables": [
+        {
+          "symbol": "g",
+          "nameEn": "Gravity",
+          "unit": "m/s²",
+          "defaultValue": 9.81,
+          "min": 0.1
+        },
+        {
+          "symbol": "rho_p",
+          "nameEn": "Particle Density",
+          "unit": "kg/m³",
+          "defaultValue": 2500,
+          "min": 0.1
+        },
+        {
+          "symbol": "rho_f",
+          "nameEn": "Fluid Density",
+          "unit": "kg/m³",
+          "defaultValue": 1000,
+          "min": 0.1
+        },
+        {
+          "symbol": "r",
+          "nameEn": "Particle Radius",
+          "unit": "m",
+          "defaultValue": 0.001,
+          "min": 0.00001
+        },
+        {
+          "symbol": "mu",
+          "nameEn": "Dynamic Viscosity",
+          "unit": "Pa·s",
+          "defaultValue": 0.001,
+          "min": 0.00001
+        }
+      ],
+      "formula": "(2 * g * (rho_p - rho_f) * r^2) / (9 * mu)",
+      "output": {
+        "symbol": "v",
+        "unit": "m/s",
+        "precision": 6
+      },
+      "defaultResult": 3.2699999999999996,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_conduction_wall",
+      "nameAr": "انتقال الحرارة — Heat Transfer Through Wall",
+      "nameEn": "Heat Transfer Through Wall",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "Q = \\frac{kA(T_1 - T_2)}{L}",
+      "descriptionAr": "Steady-state conduction through plane wall",
+      "difficulty": "intermediate",
+      "tags": [
+        "heat-transfer",
+        "conduction",
+        "wall"
+      ],
+      "variables": [
+        {
+          "symbol": "k",
+          "nameEn": "Thermal Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 0.5,
+          "min": 0.01
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Wall Area",
+          "unit": "m²",
+          "defaultValue": 10,
+          "min": 0.1
+        },
+        {
+          "symbol": "T1",
+          "nameEn": "Hot Side Temperature",
+          "unit": "°C",
+          "defaultValue": 30,
+          "min": -50
+        },
+        {
+          "symbol": "T2",
+          "nameEn": "Cold Side Temperature",
+          "unit": "°C",
+          "defaultValue": 20,
+          "min": -50
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Wall Thickness",
+          "unit": "m",
+          "defaultValue": 0.2,
+          "min": 0.01
+        }
+      ],
+      "formula": "k * A * (T1 - T2) / L",
+      "output": {
+        "symbol": "Q",
+        "unit": "W",
+        "precision": 1
+      },
+      "defaultResult": 250,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_convection",
+      "nameAr": "انتقال الحرارة — Newton's Law of Cooling",
+      "nameEn": "Newton's Law of Cooling",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "Q = hA(T_s - T_f)",
+      "descriptionAr": "Convective heat transfer",
+      "difficulty": "beginner",
+      "tags": [
+        "heat-transfer",
+        "convection",
+        "newton"
+      ],
+      "variables": [
+        {
+          "symbol": "h",
+          "nameEn": "Heat Transfer Coefficient",
+          "unit": "W/(m²·K)",
+          "defaultValue": 25,
+          "min": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Surface Area",
+          "unit": "m²",
+          "defaultValue": 10,
+          "min": 0.01
+        },
+        {
+          "symbol": "T_s",
+          "nameEn": "Surface Temperature",
+          "unit": "°C",
+          "defaultValue": 80,
+          "min": -50
+        },
+        {
+          "symbol": "T_f",
+          "nameEn": "Fluid Temperature",
+          "unit": "°C",
+          "defaultValue": 20,
+          "min": -50
+        }
+      ],
+      "formula": "h * A * (T_s - T_f)",
+      "output": {
+        "symbol": "Q",
+        "unit": "W",
+        "precision": 1
+      },
+      "defaultResult": 15000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_thermal_resistance",
+      "nameAr": "انتقال الحرارة — Thermal Resistance",
+      "nameEn": "Thermal Resistance",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "R_{th} = \\frac{L}{kA}",
+      "descriptionAr": "Resistance to heat flow",
+      "difficulty": "beginner",
+      "tags": [
+        "heat-transfer",
+        "resistance",
+        "conduction"
+      ],
+      "variables": [
+        {
+          "symbol": "L",
+          "nameEn": "Material Thickness",
+          "unit": "m",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "k",
+          "nameEn": "Thermal Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 0.5,
+          "min": 0.01
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Area",
+          "unit": "m²",
+          "defaultValue": 1,
+          "min": 0.01
+        }
+      ],
+      "formula": "L / (k * A)",
+      "output": {
+        "symbol": "R_th",
+        "unit": "K/W",
+        "precision": 4
+      },
+      "defaultResult": 0.2,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_overall_coefficient",
+      "nameAr": "انتقال الحرارة — Overall Heat Transfer Coefficient",
+      "nameEn": "Overall Heat Transfer Coefficient",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "U = \\frac{1}{\\frac{1}{h_1} + \\frac{L}{k} + \\frac{1}{h_2}}",
+      "descriptionAr": "Combined heat transfer coefficient",
+      "difficulty": "intermediate",
+      "tags": [
+        "heat-transfer",
+        "overall",
+        "u-value"
+      ],
+      "variables": [
+        {
+          "symbol": "h1",
+          "nameEn": "Inner Convection Coefficient",
+          "unit": "W/(m²·K)",
+          "defaultValue": 50,
+          "min": 1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Wall Thickness",
+          "unit": "m",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "k",
+          "nameEn": "Thermal Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 0.5,
+          "min": 0.01
+        },
+        {
+          "symbol": "h2",
+          "nameEn": "Outer Convection Coefficient",
+          "unit": "W/(m²·K)",
+          "defaultValue": 25,
+          "min": 1
+        }
+      ],
+      "formula": "1 / (1/h1 + L/k + 1/h2)",
+      "output": {
+        "symbol": "U",
+        "unit": "W/(m²·K)",
+        "precision": 3
+      },
+      "defaultResult": 3.846153846153846,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_exchanger_ntu",
+      "nameAr": "انتقال الحرارة — NTU Method",
+      "nameEn": "NTU Method",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "NTU = \\frac{UA}{C_{min}}",
+      "descriptionAr": "Number of transfer units for heat exchanger",
+      "difficulty": "advanced",
+      "tags": [
+        "heat-transfer",
+        "heat-exchanger",
+        "ntu"
+      ],
+      "variables": [
+        {
+          "symbol": "U",
+          "nameEn": "Overall Heat Transfer Coefficient",
+          "unit": "W/(m²·K)",
+          "defaultValue": 500,
+          "min": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Heat Transfer Area",
+          "unit": "m²",
+          "defaultValue": 10,
+          "min": 0.1
+        },
+        {
+          "symbol": "C_min",
+          "nameEn": "Minimum Heat Capacity Rate",
+          "unit": "W/K",
+          "defaultValue": 2000,
+          "min": 1
+        }
+      ],
+      "formula": "U * A / C_min",
+      "output": {
+        "symbol": "NTU",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 2.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_effectiveness",
+      "nameAr": "انتقال الحرارة — Heat Exchanger Effectiveness",
+      "nameEn": "Heat Exchanger Effectiveness",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "\\varepsilon = \\frac{Q_{actual}}{Q_{max}}",
+      "descriptionAr": "Ratio of actual to maximum possible heat transfer",
+      "difficulty": "intermediate",
+      "tags": [
+        "heat-transfer",
+        "heat-exchanger",
+        "effectiveness"
+      ],
+      "variables": [
+        {
+          "symbol": "Q_actual",
+          "nameEn": "Actual Heat Transfer",
+          "unit": "W",
+          "defaultValue": 50000,
+          "min": 0
+        },
+        {
+          "symbol": "Q_max",
+          "nameEn": "Maximum Possible Heat Transfer",
+          "unit": "W",
+          "defaultValue": 75000,
+          "min": 1
+        }
+      ],
+      "formula": "Q_actual / Q_max",
+      "output": {
+        "symbol": "epsilon",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.6666666666666666,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_fins_efficiency",
+      "nameAr": "انتقال الحرارة — Fin Efficiency",
+      "nameEn": "Fin Efficiency",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "\\eta_{fin} = \\frac{\\tanh(mL)}{mL}",
+      "descriptionAr": "Efficiency of heat transfer fin",
+      "difficulty": "advanced",
+      "tags": [
+        "heat-transfer",
+        "fin",
+        "efficiency"
+      ],
+      "variables": [
+        {
+          "symbol": "m",
+          "nameEn": "Fin Parameter",
+          "unit": "1/m",
+          "defaultValue": 50,
+          "min": 0.1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Fin Length",
+          "unit": "m",
+          "defaultValue": 0.05,
+          "min": 0.001
+        }
+      ],
+      "formula": "tanh(m * L) / (m * L)",
+      "output": {
+        "symbol": "eta_fin",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 0.3946457192605721,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_fins_parameter",
+      "nameAr": "انتقال الحرارة — Fin Parameter",
+      "nameEn": "Fin Parameter",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "m = \\sqrt{\\frac{hP}{kA_c}}",
+      "descriptionAr": "Parameter for fin calculations",
+      "difficulty": "advanced",
+      "tags": [
+        "heat-transfer",
+        "fin",
+        "parameter"
+      ],
+      "variables": [
+        {
+          "symbol": "h",
+          "nameEn": "Heat Transfer Coefficient",
+          "unit": "W/(m²·K)",
+          "defaultValue": 50,
+          "min": 1
+        },
+        {
+          "symbol": "P",
+          "nameEn": "Perimeter",
+          "unit": "m",
+          "defaultValue": 0.04,
+          "min": 0.001
+        },
+        {
+          "symbol": "k",
+          "nameEn": "Thermal Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 200,
+          "min": 1
+        },
+        {
+          "symbol": "A_c",
+          "nameEn": "Cross-Sectional Area",
+          "unit": "m²",
+          "defaultValue": 0.0001,
+          "min": 0.00001
+        }
+      ],
+      "formula": "sqrt((h * P) / (k * A_c))",
+      "output": {
+        "symbol": "m",
+        "unit": "1/m",
+        "precision": 2
+      },
+      "defaultResult": 10,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_biot_number",
+      "nameAr": "انتقال الحرارة — Biot Number",
+      "nameEn": "Biot Number",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "Bi = \\frac{hL_c}{k}",
+      "descriptionAr": "Ratio of internal to external thermal resistance",
+      "difficulty": "intermediate",
+      "tags": [
+        "heat-transfer",
+        "biot",
+        "dimensionless"
+      ],
+      "variables": [
+        {
+          "symbol": "h",
+          "nameEn": "Heat Transfer Coefficient",
+          "unit": "W/(m²·K)",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "L_c",
+          "nameEn": "Characteristic Length",
+          "unit": "m",
+          "defaultValue": 0.05,
+          "min": 0.001
+        },
+        {
+          "symbol": "k",
+          "nameEn": "Thermal Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 50,
+          "min": 0.1
+        }
+      ],
+      "formula": "(h * L_c) / k",
+      "output": {
+        "symbol": "Bi",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 0.1,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_fourier_number",
+      "nameAr": "انتقال الحرارة — Fourier Number",
+      "nameEn": "Fourier Number",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "Fo = \\frac{\\alpha t}{L_c^2}",
+      "descriptionAr": "Dimensionless time for transient conduction",
+      "difficulty": "intermediate",
+      "tags": [
+        "heat-transfer",
+        "fourier",
+        "dimensionless"
+      ],
+      "variables": [
+        {
+          "symbol": "alpha",
+          "nameEn": "Thermal Diffusivity",
+          "unit": "m²/s",
+          "defaultValue": 0.00001,
+          "min": 1e-10
+        },
+        {
+          "symbol": "t",
+          "nameEn": "Time",
+          "unit": "s",
+          "defaultValue": 60,
+          "min": 0.1
+        },
+        {
+          "symbol": "L_c",
+          "nameEn": "Characteristic Length",
+          "unit": "m",
+          "defaultValue": 0.05,
+          "min": 0.001
+        }
+      ],
+      "formula": "(alpha * t) / L_c^2",
+      "output": {
+        "symbol": "Fo",
+        "unit": "",
+        "precision": 4
+      },
+      "defaultResult": 0.23999999999999996,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_nusselt_number",
+      "nameAr": "انتقال الحرارة — Nusselt Number",
+      "nameEn": "Nusselt Number",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "Nu = \\frac{hL}{k}",
+      "descriptionAr": "Ratio of convective to conductive heat transfer",
+      "difficulty": "intermediate",
+      "tags": [
+        "heat-transfer",
+        "nusselt",
+        "dimensionless"
+      ],
+      "variables": [
+        {
+          "symbol": "h",
+          "nameEn": "Heat Transfer Coefficient",
+          "unit": "W/(m²·K)",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "L",
+          "nameEn": "Characteristic Length",
+          "unit": "m",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "k",
+          "nameEn": "Thermal Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 0.6,
+          "min": 0.01
+        }
+      ],
+      "formula": "(h * L) / k",
+      "output": {
+        "symbol": "Nu",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 16.666666666666668,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_prandtl_number",
+      "nameAr": "انتقال الحرارة — Prandtl Number",
+      "nameEn": "Prandtl Number",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "Pr = \\frac{\\mu C_p}{k}",
+      "descriptionAr": "Ratio of momentum to thermal diffusivity",
+      "difficulty": "intermediate",
+      "tags": [
+        "heat-transfer",
+        "prandtl",
+        "dimensionless"
+      ],
+      "variables": [
+        {
+          "symbol": "mu",
+          "nameEn": "Dynamic Viscosity",
+          "unit": "Pa·s",
+          "defaultValue": 0.001,
+          "min": 0.00001
+        },
+        {
+          "symbol": "C_p",
+          "nameEn": "Specific Heat Capacity",
+          "unit": "J/(kg·K)",
+          "defaultValue": 4186,
+          "min": 1
+        },
+        {
+          "symbol": "k",
+          "nameEn": "Thermal Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 0.6,
+          "min": 0.01
+        }
+      ],
+      "formula": "mu * C_p / k",
+      "output": {
+        "symbol": "Pr",
+        "unit": "",
+        "precision": 2
+      },
+      "defaultResult": 6.976666666666667,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_rayleigh_number",
+      "nameAr": "انتقال الحرارة — Rayleigh Number",
+      "nameEn": "Rayleigh Number",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "Ra = Gr \\times Pr",
+      "descriptionAr": "Product of Grashof and Prandtl numbers",
+      "difficulty": "intermediate",
+      "tags": [
+        "heat-transfer",
+        "rayleigh",
+        "dimensionless"
+      ],
+      "variables": [
+        {
+          "symbol": "Gr",
+          "nameEn": "Grashof Number",
+          "unit": "",
+          "defaultValue": 100000000,
+          "min": 1
+        },
+        {
+          "symbol": "Pr",
+          "nameEn": "Prandtl Number",
+          "unit": "",
+          "defaultValue": 7,
+          "min": 0.1
+        }
+      ],
+      "formula": "Gr * Pr",
+      "output": {
+        "symbol": "Ra",
+        "unit": "",
+        "precision": 0
+      },
+      "defaultResult": 700000000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_thermal_diffusivity",
+      "nameAr": "انتقال الحرارة — Thermal Diffusivity",
+      "nameEn": "Thermal Diffusivity",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "\\alpha = \\frac{k}{\\rho C_p}",
+      "descriptionAr": "Rate of temperature change in material",
+      "difficulty": "beginner",
+      "tags": [
+        "heat-transfer",
+        "diffusivity",
+        "thermal"
+      ],
+      "variables": [
+        {
+          "symbol": "k",
+          "nameEn": "Thermal Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 50,
+          "min": 0.01
+        },
+        {
+          "symbol": "rho",
+          "nameEn": "Density",
+          "unit": "kg/m³",
+          "defaultValue": 7800,
+          "min": 1
+        },
+        {
+          "symbol": "C_p",
+          "nameEn": "Specific Heat Capacity",
+          "unit": "J/(kg·K)",
+          "defaultValue": 500,
+          "min": 1
+        }
+      ],
+      "formula": "k / (rho * C_p)",
+      "output": {
+        "symbol": "alpha",
+        "unit": "m²/s",
+        "precision": 8
+      },
+      "defaultResult": 0.00001282051282051282,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_time_constant",
+      "nameAr": "انتقال الحرارة — Thermal Time Constant",
+      "nameEn": "Thermal Time Constant",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "\\tau = \\frac{\\rho V C_p}{hA}",
+      "descriptionAr": "Time for temperature to change significantly",
+      "difficulty": "intermediate",
+      "tags": [
+        "heat-transfer",
+        "time-constant",
+        "transient"
+      ],
+      "variables": [
+        {
+          "symbol": "rho",
+          "nameEn": "Density",
+          "unit": "kg/m³",
+          "defaultValue": 7800,
+          "min": 1
+        },
+        {
+          "symbol": "V",
+          "nameEn": "Volume",
+          "unit": "m³",
+          "defaultValue": 0.001,
+          "min": 0.00001
+        },
+        {
+          "symbol": "C_p",
+          "nameEn": "Specific Heat Capacity",
+          "unit": "J/(kg·K)",
+          "defaultValue": 500,
+          "min": 1
+        },
+        {
+          "symbol": "h",
+          "nameEn": "Heat Transfer Coefficient",
+          "unit": "W/(m²·K)",
+          "defaultValue": 50,
+          "min": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Surface Area",
+          "unit": "m²",
+          "defaultValue": 0.1,
+          "min": 0.001
+        }
+      ],
+      "formula": "(rho * V * C_p) / (h * A)",
+      "output": {
+        "symbol": "tau",
+        "unit": "s",
+        "precision": 1
+      },
+      "defaultResult": 780,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_r_value",
+      "nameAr": "انتقال الحرارة — R-Value (Thermal Resistance)",
+      "nameEn": "R-Value (Thermal Resistance)",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "R = \\frac{L}{k}",
+      "descriptionAr": "Thermal resistance of insulation",
+      "difficulty": "beginner",
+      "tags": [
+        "heat-transfer",
+        "insulation",
+        "r-value"
+      ],
+      "variables": [
+        {
+          "symbol": "L",
+          "nameEn": "Insulation Thickness",
+          "unit": "m",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "k",
+          "nameEn": "Thermal Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 0.04,
+          "min": 0.01
+        }
+      ],
+      "formula": "L / k",
+      "output": {
+        "symbol": "R_value",
+        "unit": "m²·K/W",
+        "precision": 3
+      },
+      "defaultResult": 2.5,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat_composite_wall",
+      "nameAr": "انتقال الحرارة — Composite Wall Heat Transfer",
+      "nameEn": "Composite Wall Heat Transfer",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "Q = \\frac{A(T_1 - T_2)}{\\frac{L_1}{k_1} + \\frac{L_2}{k_2} + \\frac{L_3}{k_3}}",
+      "descriptionAr": "Heat transfer through multiple layers",
+      "difficulty": "intermediate",
+      "tags": [
+        "heat-transfer",
+        "composite",
+        "wall"
+      ],
+      "variables": [
+        {
+          "symbol": "A",
+          "nameEn": "Wall Area",
+          "unit": "m²",
+          "defaultValue": 10,
+          "min": 0.1
+        },
+        {
+          "symbol": "T1",
+          "nameEn": "Hot Side Temperature",
+          "unit": "°C",
+          "defaultValue": 30,
+          "min": -50
+        },
+        {
+          "symbol": "T2",
+          "nameEn": "Cold Side Temperature",
+          "unit": "°C",
+          "defaultValue": 20,
+          "min": -50
+        },
+        {
+          "symbol": "L1",
+          "nameEn": "Layer 1 Thickness",
+          "unit": "m",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "k1",
+          "nameEn": "Layer 1 Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 0.5,
+          "min": 0.01
+        },
+        {
+          "symbol": "L2",
+          "nameEn": "Layer 2 Thickness",
+          "unit": "m",
+          "defaultValue": 0.05,
+          "min": 0.001
+        },
+        {
+          "symbol": "k2",
+          "nameEn": "Layer 2 Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 0.04,
+          "min": 0.01
+        },
+        {
+          "symbol": "L3",
+          "nameEn": "Layer 3 Thickness",
+          "unit": "m",
+          "defaultValue": 0.1,
+          "min": 0.001
+        },
+        {
+          "symbol": "k3",
+          "nameEn": "Layer 3 Conductivity",
+          "unit": "W/(m·K)",
+          "defaultValue": 0.8,
+          "min": 0.01
+        }
+      ],
+      "formula": "A * (T1 - T2) / (L1/k1 + L2/k2 + L3/k3)",
+      "output": {
+        "symbol": "Q",
+        "unit": "W",
+        "precision": 1
+      },
+      "defaultResult": 63.492063492063494,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_heat Stanton_number",
+      "nameAr": "انتقال الحرارة — Stanton Number",
+      "nameEn": "Stanton Number",
+      "discipline": "mechanical",
+      "category": "heat-transfer",
+      "categoryAr": "انتقال الحرارة",
+      "latex": "St = \\frac{h}{\\rho v C_p}",
+      "descriptionAr": "Ratio of heat transferred to fluid capacity",
+      "difficulty": "intermediate",
+      "tags": [
+        "heat-transfer",
+        "stanton",
+        "dimensionless"
+      ],
+      "variables": [
+        {
+          "symbol": "h",
+          "nameEn": "Heat Transfer Coefficient",
+          "unit": "W/(m²·K)",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "rho",
+          "nameEn": "Fluid Density",
+          "unit": "kg/m³",
+          "defaultValue": 1.2,
+          "min": 0.1
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Flow Velocity",
+          "unit": "m/s",
+          "defaultValue": 10,
+          "min": 0.1
+        },
+        {
+          "symbol": "C_p",
+          "nameEn": "Specific Heat Capacity",
+          "unit": "J/(kg·K)",
+          "defaultValue": 1005,
+          "min": 1
+        }
+      ],
+      "formula": "h / (rho * v * C_p)",
+      "output": {
+        "symbol": "St",
+        "unit": "",
+        "precision": 5
+      },
+      "defaultResult": 0.008291873963515755,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_sensible_heat",
+      "nameAr": "التكييف — Sensible Heat Load",
+      "nameEn": "Sensible Heat Load",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "Q_s = 1.08 \\times CFM \\times \\Delta T",
+      "descriptionAr": "Heat load from temperature change",
+      "difficulty": "beginner",
+      "tags": [
+        "hvac",
+        "sensible",
+        "heat-load"
+      ],
+      "variables": [
+        {
+          "symbol": "CFM",
+          "nameEn": "Air Flow Rate",
+          "unit": "ft³/min",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "DeltaT",
+          "nameEn": "Temperature Difference",
+          "unit": "°F",
+          "defaultValue": 20,
+          "min": 0
+        }
+      ],
+      "formula": "1.08 * CFM * DeltaT",
+      "output": {
+        "symbol": "Q_s",
+        "unit": "BTU/h",
+        "precision": 0
+      },
+      "defaultResult": 21600,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_latent_heat",
+      "nameAr": "التكييف — Latent Heat Load",
+      "nameEn": "Latent Heat Load",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "Q_l = 0.68 \\times CFM \\times \\Delta W",
+      "descriptionAr": "Heat load from humidity change",
+      "difficulty": "beginner",
+      "tags": [
+        "hvac",
+        "latent",
+        "heat-load"
+      ],
+      "variables": [
+        {
+          "symbol": "CFM",
+          "nameEn": "Air Flow Rate",
+          "unit": "ft³/min",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "DeltaW",
+          "nameEn": "Humidity Ratio Difference",
+          "unit": "gr/lb",
+          "defaultValue": 30,
+          "min": 0
+        }
+      ],
+      "formula": "0.68 * CFM * DeltaW",
+      "output": {
+        "symbol": "Q_l",
+        "unit": "BTU/h",
+        "precision": 0
+      },
+      "defaultResult": 20400,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_total_heat",
+      "nameAr": "التكييف — Total Heat Load",
+      "nameEn": "Total Heat Load",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "Q_t = Q_s + Q_l",
+      "descriptionAr": "Combined sensible and latent heat",
+      "difficulty": "beginner",
+      "tags": [
+        "hvac",
+        "total",
+        "heat-load"
+      ],
+      "variables": [
+        {
+          "symbol": "Q_s",
+          "nameEn": "Sensible Heat",
+          "unit": "BTU/h",
+          "defaultValue": 20000,
+          "min": 0
+        },
+        {
+          "symbol": "Q_l",
+          "nameEn": "Latent Heat",
+          "unit": "BTU/h",
+          "defaultValue": 5000,
+          "min": 0
+        }
+      ],
+      "formula": "Q_s + Q_l",
+      "output": {
+        "symbol": "Q_t",
+        "unit": "BTU/h",
+        "precision": 0
+      },
+      "defaultResult": 25000,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_shr",
+      "nameAr": "التكييف — Sensible Heat Ratio",
+      "nameEn": "Sensible Heat Ratio",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "SHR = \\frac{Q_s}{Q_t}",
+      "descriptionAr": "Ratio of sensible to total heat",
+      "difficulty": "beginner",
+      "tags": [
+        "hvac",
+        "shr",
+        "ratio"
+      ],
+      "variables": [
+        {
+          "symbol": "Q_s",
+          "nameEn": "Sensible Heat",
+          "unit": "BTU/h",
+          "defaultValue": 20000,
+          "min": 0
+        },
+        {
+          "symbol": "Q_t",
+          "nameEn": "Total Heat",
+          "unit": "BTU/h",
+          "defaultValue": 25000,
+          "min": 1
+        }
+      ],
+      "formula": "Q_s / Q_t",
+      "output": {
+        "symbol": "SHR",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.8,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_duct_velocity",
+      "nameAr": "التكييف — Duct Air Velocity",
+      "nameEn": "Duct Air Velocity",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "v = \\frac{CFM}{A \\times 144}",
+      "descriptionAr": "Air velocity in duct",
+      "difficulty": "beginner",
+      "tags": [
+        "hvac",
+        "duct",
+        "velocity"
+      ],
+      "variables": [
+        {
+          "symbol": "CFM",
+          "nameEn": "Air Flow Rate",
+          "unit": "ft³/min",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "A",
+          "nameEn": "Duct Area",
+          "unit": "ft²",
+          "defaultValue": 2,
+          "min": 0.01
+        }
+      ],
+      "formula": "CFM / (A * 144)",
+      "output": {
+        "symbol": "v",
+        "unit": "ft/min",
+        "precision": 0
+      },
+      "defaultResult": 3.4722222222222223,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_duct_friction",
+      "nameAr": "التكييف — Duct Friction Loss",
+      "nameEn": "Duct Friction Loss",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "\\Delta P = 0.03 \\times \\frac{L}{100} \\times \\left(\\frac{v}{4005}\\right)^2",
+      "descriptionAr": "Pressure loss in ductwork",
+      "difficulty": "intermediate",
+      "tags": [
+        "hvac",
+        "duct",
+        "friction"
+      ],
+      "variables": [
+        {
+          "symbol": "L",
+          "nameEn": "Duct Length",
+          "unit": "ft",
+          "defaultValue": 100,
+          "min": 1
+        },
+        {
+          "symbol": "v",
+          "nameEn": "Air Velocity",
+          "unit": "ft/min",
+          "defaultValue": 1000,
+          "min": 100
+        }
+      ],
+      "formula": "0.03 * (L / 100) * (v / 4005)^2",
+      "output": {
+        "symbol": "dP",
+        "unit": "in. w.g.",
+        "precision": 3
+      },
+      "defaultResult": 0.0018703212744369162,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_equivalent_duct",
+      "nameAr": "التكييف — Equivalent Duct Diameter",
+      "nameEn": "Equivalent Duct Diameter",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "D_{eq} = \\frac{1.3(ab)^{0.625}}{(a+b)^{0.25}}",
+      "descriptionAr": "Convert rectangular to equivalent round duct",
+      "difficulty": "intermediate",
+      "tags": [
+        "hvac",
+        "duct",
+        "equivalent"
+      ],
+      "variables": [
+        {
+          "symbol": "a",
+          "nameEn": "Duct Width",
+          "unit": "in",
+          "defaultValue": 20,
+          "min": 1
+        },
+        {
+          "symbol": "b",
+          "nameEn": "Duct Height",
+          "unit": "in",
+          "defaultValue": 12,
+          "min": 1
+        }
+      ],
+      "formula": "1.3 * (a * b)^0.625 / (a + b)^0.25",
+      "output": {
+        "symbol": "D_eq",
+        "unit": "in",
+        "precision": 2
+      },
+      "defaultResult": 16.799172275102524,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_dew_point",
+      "nameAr": "التكييف — Dew Point Temperature",
+      "nameEn": "Dew Point Temperature",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "T_{dp} = T_{db} - \\frac{100 - RH}{5}",
+      "descriptionAr": "Temperature at which condensation occurs",
+      "difficulty": "intermediate",
+      "tags": [
+        "hvac",
+        "dew-point",
+        "psychrometrics"
+      ],
+      "variables": [
+        {
+          "symbol": "T_db",
+          "nameEn": "Dry Bulb Temperature",
+          "unit": "°C",
+          "defaultValue": 25,
+          "min": -50
+        },
+        {
+          "symbol": "RH",
+          "nameEn": "Relative Humidity",
+          "unit": "%",
+          "defaultValue": 60,
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "formula": "T_db - ((100 - RH) / 5)",
+      "output": {
+        "symbol": "T_dp",
+        "unit": "°C",
+        "precision": 1
+      },
+      "defaultResult": 17,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_wet_bulb",
+      "nameAr": "التكييف — Wet Bulb Depression",
+      "nameEn": "Wet Bulb Depression",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "WBD = T_{db} - T_{wb}",
+      "descriptionAr": "Difference between dry and wet bulb",
+      "difficulty": "beginner",
+      "tags": [
+        "hvac",
+        "wet-bulb",
+        "psychrometrics"
+      ],
+      "variables": [
+        {
+          "symbol": "T_db",
+          "nameEn": "Dry Bulb Temperature",
+          "unit": "°C",
+          "defaultValue": 30,
+          "min": -50
+        },
+        {
+          "symbol": "T_wb",
+          "nameEn": "Wet Bulb Temperature",
+          "unit": "°C",
+          "defaultValue": 22,
+          "min": -50
+        }
+      ],
+      "formula": "T_db - T_wb",
+      "output": {
+        "symbol": "WBD",
+        "unit": "°C",
+        "precision": 1
+      },
+      "defaultResult": 8,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_relative_humidity",
+      "nameAr": "التكييف — Relative Humidity",
+      "nameEn": "Relative Humidity",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "RH = \\frac{P_v}{P_s} \\times 100",
+      "descriptionAr": "Calculate relative humidity",
+      "difficulty": "intermediate",
+      "tags": [
+        "hvac",
+        "humidity",
+        "psychrometrics"
+      ],
+      "variables": [
+        {
+          "symbol": "P_v",
+          "nameEn": "Vapor Pressure",
+          "unit": "Pa",
+          "defaultValue": 1500,
+          "min": 0
+        },
+        {
+          "symbol": "P_s",
+          "nameEn": "Saturation Pressure",
+          "unit": "Pa",
+          "defaultValue": 2500,
+          "min": 1
+        }
+      ],
+      "formula": "(P_v / P_s) * 100",
+      "output": {
+        "symbol": "RH",
+        "unit": "%",
+        "precision": 1
+      },
+      "defaultResult": 60,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_enthalpy_air",
+      "nameAr": "التكييف — Air Enthalpy",
+      "nameEn": "Air Enthalpy",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "h = 0.24 T_{db} + W(1061 + 0.444 T_{db})",
+      "descriptionAr": "Total heat content of moist air",
+      "difficulty": "intermediate",
+      "tags": [
+        "hvac",
+        "enthalpy",
+        "psychrometrics"
+      ],
+      "variables": [
+        {
+          "symbol": "T_db",
+          "nameEn": "Dry Bulb Temperature",
+          "unit": "°F",
+          "defaultValue": 75,
+          "min": -50
+        },
+        {
+          "symbol": "W",
+          "nameEn": "Humidity Ratio",
+          "unit": "lb/lb",
+          "defaultValue": 0.01,
+          "min": 0
+        }
+      ],
+      "formula": "0.24 * T_db + W * (1061 + 0.444 * T_db)",
+      "output": {
+        "symbol": "h",
+        "unit": "BTU/lb",
+        "precision": 2
+      },
+      "defaultResult": 28.942999999999998,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_fan_law_flow",
+      "nameAr": "التكييف — Fan Law - Flow",
+      "nameEn": "Fan Law - Flow",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "CFM_2 = CFM_1 \\times \\frac{RPM_2}{RPM_1}",
+      "descriptionAr": "Flow-speed relationship for fans",
+      "difficulty": "intermediate",
+      "tags": [
+        "hvac",
+        "fan",
+        "affinity"
+      ],
+      "variables": [
+        {
+          "symbol": "CFM1",
+          "nameEn": "Original Flow",
+          "unit": "ft³/min",
+          "defaultValue": 1000,
+          "min": 1
+        },
+        {
+          "symbol": "RPM1",
+          "nameEn": "Original Speed",
+          "unit": "rpm",
+          "defaultValue": 1000,
+          "min": 100
+        },
+        {
+          "symbol": "RPM2",
+          "nameEn": "New Speed",
+          "unit": "rpm",
+          "defaultValue": 1200,
+          "min": 100
+        }
+      ],
+      "formula": "CFM1 * (RPM2 / RPM1)",
+      "output": {
+        "symbol": "CFM2",
+        "unit": "ft³/min",
+        "precision": 0
+      },
+      "defaultResult": 1200,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_fan_law_pressure",
+      "nameAr": "التكييف — Fan Law - Pressure",
+      "nameEn": "Fan Law - Pressure",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "SP_2 = SP_1 \\times \\left(\\frac{RPM_2}{RPM_1}\\right)^2",
+      "descriptionAr": "Pressure-speed relationship for fans",
+      "difficulty": "intermediate",
+      "tags": [
+        "hvac",
+        "fan",
+        "affinity"
+      ],
+      "variables": [
+        {
+          "symbol": "SP1",
+          "nameEn": "Original Static Pressure",
+          "unit": "in. w.g.",
+          "defaultValue": 1,
+          "min": 0.01
+        },
+        {
+          "symbol": "RPM1",
+          "nameEn": "Original Speed",
+          "unit": "rpm",
+          "defaultValue": 1000,
+          "min": 100
+        },
+        {
+          "symbol": "RPM2",
+          "nameEn": "New Speed",
+          "unit": "rpm",
+          "defaultValue": 1200,
+          "min": 100
+        }
+      ],
+      "formula": "SP1 * (RPM2 / RPM1)^2",
+      "output": {
+        "symbol": "SP2",
+        "unit": "in. w.g.",
+        "precision": 3
+      },
+      "defaultResult": 1.44,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_fan_law_power",
+      "nameAr": "التكييف — Fan Law - Power",
+      "nameEn": "Fan Law - Power",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "HP_2 = HP_1 \\times \\left(\\frac{RPM_2}{RPM_1}\\right)^3",
+      "descriptionAr": "Power-speed relationship for fans",
+      "difficulty": "intermediate",
+      "tags": [
+        "hvac",
+        "fan",
+        "affinity"
+      ],
+      "variables": [
+        {
+          "symbol": "HP1",
+          "nameEn": "Original Power",
+          "unit": "hp",
+          "defaultValue": 1,
+          "min": 0.01
+        },
+        {
+          "symbol": "RPM1",
+          "nameEn": "Original Speed",
+          "unit": "rpm",
+          "defaultValue": 1000,
+          "min": 100
+        },
+        {
+          "symbol": "RPM2",
+          "nameEn": "New Speed",
+          "unit": "rpm",
+          "defaultValue": 1200,
+          "min": 100
+        }
+      ],
+      "formula": "HP1 * (RPM2 / RPM1)^3",
+      "output": {
+        "symbol": "HP2",
+        "unit": "hp",
+        "precision": 3
+      },
+      "defaultResult": 1.7279999999999998,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_fan_efficiency",
+      "nameAr": "التكييف — Fan Efficiency",
+      "nameEn": "Fan Efficiency",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "\\eta = \\frac{CFM \\times SP}{6356 \\times HP}",
+      "descriptionAr": "Total efficiency of fan system",
+      "difficulty": "intermediate",
+      "tags": [
+        "hvac",
+        "fan",
+        "efficiency"
+      ],
+      "variables": [
+        {
+          "symbol": "CFM",
+          "nameEn": "Air Flow Rate",
+          "unit": "ft³/min",
+          "defaultValue": 10000,
+          "min": 1
+        },
+        {
+          "symbol": "SP",
+          "nameEn": "Static Pressure",
+          "unit": "in. w.g.",
+          "defaultValue": 2,
+          "min": 0.01
+        },
+        {
+          "symbol": "HP",
+          "nameEn": "Motor Power",
+          "unit": "hp",
+          "defaultValue": 5,
+          "min": 0.01
+        }
+      ],
+      "formula": "(CFM * SP) / (6356 * HP)",
+      "output": {
+        "symbol": "eta",
+        "unit": "",
+        "precision": 3
+      },
+      "defaultResult": 0.6293266205160478,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_ventilation_rate",
+      "nameAr": "التكييف — Ventilation Rate",
+      "nameEn": "Ventilation Rate",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "V_{ot} = (R_p \\times P_z) + (R_a \\times A_z)",
+      "descriptionAr": "Required outdoor air flow",
+      "difficulty": "intermediate",
+      "tags": [
+        "hvac",
+        "ventilation",
+        "ashrae"
+      ],
+      "variables": [
+        {
+          "symbol": "R_p",
+          "nameEn": "Rate per Person",
+          "unit": "CFM/person",
+          "defaultValue": 5,
+          "min": 0
+        },
+        {
+          "symbol": "P_z",
+          "nameEn": "Number of People",
+          "unit": "",
+          "defaultValue": 20,
+          "min": 0
+        },
+        {
+          "symbol": "R_a",
+          "nameEn": "Rate per Area",
+          "unit": "CFM/ft²",
+          "defaultValue": 0.06,
+          "min": 0
+        },
+        {
+          "symbol": "A_z",
+          "nameEn": "Floor Area",
+          "unit": "ft²",
+          "defaultValue": 1000,
+          "min": 0
+        }
+      ],
+      "formula": "(R_p * P_z) + (R_a * A_z)",
+      "output": {
+        "symbol": "V_ot",
+        "unit": "CFM",
+        "precision": 0
+      },
+      "defaultResult": 160,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_heat_gain_lights",
+      "nameAr": "التكييف — Heat Gain from Lighting",
+      "nameEn": "Heat Gain from Lighting",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "Q_{lights} = W \\times 3.412 \\times CLF",
+      "descriptionAr": "Heat generated by lighting fixtures",
+      "difficulty": "beginner",
+      "tags": [
+        "hvac",
+        "heat-gain",
+        "lighting"
+      ],
+      "variables": [
+        {
+          "symbol": "W",
+          "nameEn": "Lighting Power",
+          "unit": "W",
+          "defaultValue": 2000,
+          "min": 0
+        },
+        {
+          "symbol": "CLF",
+          "nameEn": "Cooling Load Factor",
+          "unit": "",
+          "defaultValue": 0.85,
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "formula": "W * 3.412 * CLF",
+      "output": {
+        "symbol": "Q_lights",
+        "unit": "BTU/h",
+        "precision": 0
+      },
+      "defaultResult": 5800.4,
+      "source": "prisma-equations"
+    },
+    {
+      "id": "eq_hvac_heat_gain_equipment",
+      "nameAr": "التكييف — Heat Gain from Equipment",
+      "nameEn": "Heat Gain from Equipment",
+      "discipline": "mechanical",
+      "category": "hvac",
+      "categoryAr": "التكييف",
+      "latex": "Q_{equip} = W \\times 3.412 \\times CLF",
+      "descriptionAr": "Heat generated by equipment",
+      "difficulty": "beginner",
+      "tags": [
+        "hvac",
+        "heat-gain",
+        "equipment"
+      ],
+      "variables": [
+        {
+          "symbol": "W",
+          "nameEn": "Equipment Power",
+          "unit": "W",
+          "defaultValue": 3000,
+          "min": 0
+        },
+        {
+          "symbol": "CLF",
+          "nameEn": "Cooling Load Factor",
+          "unit": "",
+          "defaultValue": 0.5,
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "formula": "W * 3.412 * CLF",
+      "output": {
+        "symbol": "Q_equip",
+        "unit": "BTU/h",
+        "precision": 0
+      },
+      "defaultResult": 5118,
+      "source": "prisma-equations"
+    }
+  ]
+}
