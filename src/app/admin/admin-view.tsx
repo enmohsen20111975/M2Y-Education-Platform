@@ -8,15 +8,18 @@ import { StatusBanner } from "@/components/shared/status-banner";
 import { useLocale } from "@/components/shared/shell/locale-provider";
 import { apiErrorMessage, fetchJson } from "@/lib/http-client";
 import { AuditPanel } from "./audit-panel";
+import { CONTENT_STUDIO_COPY } from "./content-studio-copy";
+import { ContentStudioPanel } from "./content-studio-panel";
 import { PaymentsPanel } from "./payments-panel";
 
 /**
  * Minimal admin console (Wave 4): pending-payment review (verify/reject to
  * unlock CMRP access) and the audit trail. Authorization is enforced
  * server-side on every API; this UI only reflects the SUPER_ADMIN role.
+ * W8-A adds the modular "إدارة المحتوى" Content Studio tab.
  */
 export function AdminView() {
-  const { copy } = useLocale();
+  const { locale, copy } = useLocale();
   const [state, setState] = useState<"loading" | "forbidden" | "unauthenticated" | "ready" | "error">("loading");
   const [error, setError] = useState<string | null>(null);
 
@@ -71,6 +74,16 @@ export function AdminView() {
         <h1 className="text-2xl font-bold tracking-tight">{copy.admin.title}</h1>
         <p className="text-sm text-muted-foreground">{copy.admin.subtitle}</p>
       </header>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg">{CONTENT_STUDIO_COPY[locale].tab}</CardTitle>
+          <CardDescription>{copy.admin.subtitle}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ContentStudioPanel />
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

@@ -1,11 +1,22 @@
 import { db } from "./client";
 import { ApiError } from "@/core/auth/errors";
 import type { CanonicalProductSlug } from "./products";
+import { recordAudit } from "./audit";
 
 /**
  * Canonical learning content DAL: courses → modules → lessons → assets.
  * Every course is bound to a product via productId (Constitution §8).
+ * W8-A: studio mutations carry a ContentActor and write AuditLog entries (§9).
  */
+
+export interface ContentActor {
+  id: string | null;
+  email: string | null;
+}
+
+async function auditContent(action: string, actor: ContentActor, entityType: string, entityId: string, metadata: Record<string, unknown>): Promise<void> {
+  await recordAudit({ actorId: actor.id, actorEmail: actor.email, action, entityType, entityId, metadata });
+}
 
 export const CONTENT_ASSET_KINDS = ["VIDEO", "PDF", "TEXT", "LINK", "IMAGE"] as const;
 export type ContentAssetKind = (typeof CONTENT_ASSET_KINDS)[number];
@@ -27,6 +38,8 @@ export async function createCourse(input: {
   titleEn?: string | null;
   description?: string | null;
   isPublished?: boolean;
+  /** Set by SUPER_ADMIN studio mutations → audits COURSE_CREATED. */
+  actor?: ContentActor;
 }): Promise<CourseDto> {
   const product = await db.product.findUnique({ where: { slug: input.productSlug } });
   if (!product) {
@@ -42,6 +55,11 @@ export async function createCourse(input: {
       isPublished: input.isPublished ?? false,
     },
   });
+  if (input.actor) {
+    await auditContent("COURSE_CREATED", input.actor, "Course", row.id, {
+      slug: row.slug, productSlug: input.productSlug, isPublished: row.isPublished,
+    });
+  }
   return row;
 }
 
@@ -115,6 +133,38 @@ export async function getCourseWithCurriculum(courseId: string): Promise<CourseC
   };
 }
 
+/** Admin studio listing: every course regardless of publish state. */
+export async function listAllCoursesAdmin(): Promise<CourseDto[]> {
+  return db.course.findMany({ orderBy: { createdAt: "desc" } });
+}
+
+/** Studio update (title/description/publish); Prisma skips undefined fields. Publish toggles get a dedicated action. */
+export async function updateCourse(input: {
+  courseId: string;
+  titleAr?: string;
+  titleEn?: string | null;
+  description?: string | null;
+  isPublished?: boolean;
+  actor: ContentActor;
+}): Promise<CourseDto> {
+  const existing = await db.course.findUnique({ where: { id: input.courseId } });
+  if (!existing) {
+    throw new ApiError("NOT_FOUND", 404, `Unknown course id: ${input.courseId}`);
+  }
+  const row = await db.course.update({
+    where: { id: input.courseId },
+    data: {
+      titleAr: input.titleAr,
+      titleEn: input.titleEn,
+      description: input.description,
+      isPublished: input.isPublished,
+    },
+  });
+  const action = input.isPublished === undefined ? "COURSE_UPDATED" : input.isPublished ? "COURSE_PUBLISHED" : "COURSE_UNPUBLISHED";
+  await auditContent(action, input.actor, "Course", row.id, { slug: row.slug, isPublished: row.isPublished });
+  return row;
+}
+
 export async function createModule(input: {
   courseId: string;
   titleAr: string;
@@ -171,6 +221,58 @@ export async function createLesson(input: {
     },
   });
   return { id: row.id, position: row.position };
+}
+
+/** Studio lesson creation scoped to a course: verifies the module belongs to courseId, audits LESSON_CREATED. */
+export async function createLessonInCourse(input: {
+  courseId: string;
+  moduleId: string;
+  titleAr: string;
+  titleEn?: string | null;
+  isPublished?: boolean;
+  actor: ContentActor;
+}): Promise<{ id: string; position: number }> {
+  const moduleRow = await db.module.findUnique({ where: { id: input.moduleId } });
+  if (!moduleRow || moduleRow.courseId !== input.courseId) {
+    throw new ApiError("NOT_FOUND", 404, "Module not found inside the given course.");
+  }
+  const lesson = await createLesson({
+    moduleId: input.moduleId,
+    titleAr: input.titleAr,
+    titleEn: input.titleEn,
+    isPublished: input.isPublished,
+  });
+  await auditContent("LESSON_CREATED", input.actor, "Lesson", lesson.id, {
+    courseId: input.courseId, moduleId: input.moduleId, position: lesson.position,
+  });
+  return lesson;
+}
+
+/** Studio lesson update scoped to a course: verifies ownership via the parent module, audits LESSON_UPDATED. */
+export async function updateLessonInCourse(input: {
+  courseId: string;
+  lessonId: string;
+  titleAr?: string;
+  titleEn?: string | null;
+  isPublished?: boolean;
+  actor: ContentActor;
+}) {
+  const lessonRow = await db.lesson.findUnique({ where: { id: input.lessonId }, include: { module: { select: { courseId: true } } } });
+  if (!lessonRow || lessonRow.module.courseId !== input.courseId) {
+    throw new ApiError("NOT_FOUND", 404, "Lesson not found inside the given course.");
+  }
+  const row = await db.lesson.update({
+    where: { id: input.lessonId },
+    data: {
+      titleAr: input.titleAr,
+      titleEn: input.titleEn,
+      isPublished: input.isPublished,
+    },
+  });
+  await auditContent("LESSON_UPDATED", input.actor, "Lesson", row.id, {
+    courseId: input.courseId, isPublished: row.isPublished,
+  });
+  return row;
 }
 
 export async function createContentAsset(input: {
