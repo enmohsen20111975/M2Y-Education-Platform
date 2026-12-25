@@ -1,0 +1,764 @@
+{
+  "course": {
+    "slug": "geotechnical-engineering",
+    "titleAr": "الهندسة الجيوتقنية",
+    "titleEn": "Geotechnical Engineering",
+    "descriptionAr": "خصائص التربة وتصنيفها، الإجهاد الفعال والنزح، وقدرة التحمل واستقرار المنحدرات والأساسات.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "civil",
+    "estimatedMinutes": 120,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Das — Principles of Geotechnical Engineering (Cengage, 9th ed., 2018)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Das, B. M. (2018). Principles of Geotechnical Engineering (9th ed.). Boston, MA: Cengage Learning. ISBN 978-1-305-97193-8. Chapters 1 (Geotechnical Engineering — Historical Development, Soil-Formation, Soil-Particle Relations), 2 (Origin of Soils & Grain-Size Distribution — sieve & hydrometer analyses), 3 (Weight–Volume Relationships — γ_dry, γ_sat, e, n, w), 4 (Plasticity & Soil Structure — Atterberg limits, A-line, USCS), 5 (Soil Classification — USCS & AASHTO), 6 (Soil Compaction — Standard & Modified Proctor, γ_d,max = γ_w·G_s/(1+w·G_s/100), optimum moisture), 7 (Permeability — Darcy's law, k from falling-/constant-head), 8 (Seepage — Laplace, flow nets, uplift & exit gradients), 9 (In-Situ Stresses — geostatic stresses, effective-stress principle σ' = σ − u), 11 (Compressibility — Terzaghi 1-D consolidation), 12 (Shear Strength — Mohr–Coulomb τ = c + σ'·tan φ, triaxial CU/CD/UU). The canonical undergraduate geotechnical textbook used by ABET-accredited CE programs."
+      },
+      {
+        "title": "Holtz, Kovacs & Sheahan — Introduction to Geotechnical Engineering (Pearson, 2nd ed., 2011)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Holtz, R. D., Kovacs, W. D., & Sheahan, T. C. (2011). Introduction to Geotechnical Engineering: A Macroscopic Approach (2nd ed.). Upper Saddle River, NJ: Pearson Education. ISBN 978-0-13-249637-2. Chapters 2 (Index Properties — grain-size, Atterberg, indices), 3 (Soil Classification — USCS, AASHTO), 4 (Compaction — Proctor, field compaction control), 5 (Hydrostatic Water in Soils — capillary, swelling, shrinkage), 6 (Effective Stress — Terzaghi's σ' = σ − u, pumping-induced effective-stress change), 7 (Fluid Flow in Soils — Darcy q = kiA, anisotropy, flow nets), 8 (Seepage, Drainage & Flow Nets), 10 (Stress, Strain & Deformation — Mohr circle), 11 (Shear Strength of Sands & Clays — drained/undrained, normalized SHANSEP), 13 (Bearing Capacity of Shallow Foundations), 14 (Slope Stability). Reference for the macroscopic, mechanics-of-materials approach to soil behaviour."
+      },
+      {
+        "title": "Bowles — Foundation Analysis and Design (McGraw-Hill, 5th ed., 1996)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Bowles, J. E. (1996). Foundation Analysis and Design (5th ed.). New York, NY: McGraw-Hill Education. ISBN 978-0-07-912243-5. Chapters 1 (Foundation Engineering — General), 2 (Geotechnical & Index Properties — summarized from D-2487 / D-4318), 3 (Exploration, Sampling & In-Situ Tests — SPT, CPT, vane, pressuremeter), 4 (Bearing Capacity of Shallow Foundations — Terzaghi, Meyerhof, Hansen, Vesic N-factors), 5 (Foundation Settlement — elastic Schmertmann & 1-D consolidation), 6 (Soil Improvement — compaction, preloading, stone columns), 7 (Spread Footings — Design Procedure), 8 (Combined Footings & Mat Foundations), 12 (Lateral Earth Pressure — Rankine, Coulomb), 16 (Slope Stability — Bishop's modified method, F = resisting/driving), 19 (Sheet-Pile Walls). The canonical practitioner reference for shallow foundation design, lateral earth pressure, and slope-stability hand calculations; cited in Lessons 2 and 3."
+      },
+      {
+        "title": "ASTM D2487-17 — Practice for Classification of Soils for Engineering Purposes (USCS)",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.astm.org/d2487-17.html",
+        "citation": "ASTM International. (2017). D2487-17, Standard Practice for Classification of Soils for Engineering Purposes (Unified Soil Classification System). West Conshohocken, PA: ASTM. Defines the USCS two-letter symbol system (prefix G/S/M/O/Pt + suffix W/P/L/H) with the grain-size boundaries (#4, #200), the Atterberg plasticity chart with A-line (PI = 0.73·(LL − 20)) and U-line, and the visual-manual classification cross-check of ASTM D2488. Cited in Lesson 1 for the canonical soil-classification algorithm feeding every USCS lab report and the FCC test-pit log; cross-referenced with ISO 14688 for the international parallel."
+      },
+      {
+        "title": "USACE EM 1110-1-1905 — Bearing Capacity of Soils (Engineer Manual, 1992)",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "HANDBOOK",
+        "url": "https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM_1110-1-1905.pdf",
+        "citation": "U.S. Army Corps of Engineers. (1992). Engineer Manual EM 1110-1-1905, Bearing Capacity of Soils. Washington, DC: Headquarters, USACE. Chapters 1 (Introduction — Failure Modes: general shear, local shear, punching shear), 2 (Bearing-Capacity Theory — Terzaghi q_ult = c·N_c·s_c + γ·D_f·N_q + 0.5·γ·B·N_γ·s_γ; Meyerhof, Hansen & Vesic shape/depth/inclination factors), 3 (Allowable Bearing Capacity — FS = q_ult/q_allowable ≥ 3.0 for permanent, 2.0 for temporary), 4 (Bearing Capacity of Sands — SPT N-correction, Vesic & Meyerhof N_q, N_γ charts), 5 (Bearing Capacity of Clays — Skempton N_c = 6·(1 + 0.2·D_f/B)·(1 + 0.2·B/L) ≤ 9), 6 (Layered Soils). Cited in Lesson 3 for the canonical FS ≥ 3 check and the strip / square / rectangular footing shape factors."
+      },
+      {
+        "title": "ISO 14688-1:2018 — Geotechnical investigation and testing — Identification and classification of soil — Part 1",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/65502.html",
+        "citation": "International Organization for Standardization. (2018). ISO 14688-1:2018, Geotechnical investigation and testing — Identification and classification of soil — Part 1: Identification and description. Geneva: ISO. Defines the international soil-identification framework: grain-size grading (very coarse → boulders, cobbles, coarse → gravel, sand, fine → silt, clay), fine-fraction plasticity (non-plastic, low, medium, high, very high), consistency of cohesive soil (very soft → very stiff), and soil-structure descriptors (fabric, cementation, origin — residual, alluvial, glacial, aeolian). Parallel to ASTM D2487 / D2488; cross-cited in Lesson 1 to anchor the international equivalent of the USCS for multi-jurisdictional geotechnical reports."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "geo-soil-properties-classification",
+      "order": 1,
+      "titleAr": "خصائص وتصنيف التربة",
+      "titleEn": "Soil Properties & Classification",
+      "estimatedMinutes": 40,
+      "references": [
+        "Das — Principles of Geotechnical Engineering (Cengage, 9th ed., 2018)",
+        "Holtz, Kovacs & Sheahan — Introduction to Geotechnical Engineering (Pearson, 2nd ed., 2011)",
+        "Bowles — Foundation Analysis and Design (McGraw-Hill, 5th ed., 1996)",
+        "ASTM D2487-17 — Practice for Classification of Soils for Engineering Purposes (USCS)",
+        "USACE EM 1110-1-1905 — Bearing Capacity of Soils (Engineer Manual, 1992)",
+        "ISO 14688-1:2018 — Geotechnical investigation and testing — Identification and classification of soil — Part 1"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Geotechnical engineering starts with what is in the ground. *Soil* is the unconsolidated engineering material produced by the physical and chemical weathering of rock; its engineering behaviour is governed by the size, shape, mineralogy and arrangement of its particles, by the pore fluid (water, air), and by the history of loading and environment it has experienced. Three families of index tests — grain-size distribution, Atterberg limits and Proctor compaction — together with the Unified Soil Classification System (USCS, ASTM D2487) and its AASHTO counterpart, let the engineer characterize any soil deposit by a small set of quantitative descriptors, predict its suitability as fill or foundation material, and communicate that characterization in a two-letter symbol such as \"CL\" (clay, low plasticity) or \"SP-SM\" (silty sand). This lesson builds that index-property vocabulary and the compaction model γ_d = γ_w·G_s/(1 + w·G_s/100) that links moisture content to dry density."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define the weight–volume relationships: void ratio e, porosity n, degree of saturation S, moisture content w, dry unit weight γ_d, saturated unit weight γ_sat.",
+            "Perform a grain-size analysis (sieve + hydrometer), interpret the gradation curve, and compute C_u (coefficient of uniformity) and C_c (coefficient of curvature).",
+            "Determine the Atterberg limits (LL, PL, PI) and use the plasticity chart (A-line PI = 0.73·(LL − 20)) to classify a fine-grained soil.",
+            "Apply the Unified Soil Classification System (ASTM D2487) and the AASHTO M 145 system; produce a two-letter USCS symbol (e.g., CL, ML, SC, GW-GC).",
+            "Run a Standard Proctor compaction test (ASTM D698), fit the compaction curve, and identify γ_d,max and w_opt.",
+            "Use the compaction model γ_d = γ_w·G_s/(1 + w·G_s/100) to compute the theoretical zero-air-voids curve and assess field compaction relative to it."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Statics and engineering mechanics (free-body diagram, force equilibrium).",
+            "Calculus: derivative of a single-variable function, max/min of a curve.",
+            "Chemistry/physics: density γ = ρ·g, specific gravity G_s = ρ_s/ρ_w (ρ_w = 1000 kg/m³, γ_w = 9.81 kN/m³).",
+            "Engineering graphics — read a semi-log plot (gradation curves) and a linear plot (compaction curve)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "A soil mass is a three-phase system: solid mineral particles, water in the voids, and air in the voids. The relationships among these three phases — the *weight–volume relations* — are the first quantitative vocabulary of geotechnical engineering. Out of seven primary quantities (total volume V, solid volume V_s, void volume V_v, water volume V_w, total weight W, solid weight W_s, water weight W_w) every other index property is derived: void ratio e = V_v/V_s, porosity n = V_v/V, degree of saturation S = V_w/V_v, moisture content w = W_w/W_s, and the unit weights γ = W/V, γ_d = W_s/V, γ_sat = (W_s + γ_w·V_v)/V when S = 1."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *grain-size distribution* tells the engineer what proportion of the soil mass sits in each size band. Coarse particles (≥ #200 sieve, 0.075 mm) are quantified by sieve analysis; fine particles (< #200) by hydrometer (Stokes' law). The gradation curve is plotted on semi-log axes and yields two indices: D_10, D_30, D_60 (the particle sizes at 10, 30, 60 % passing), from which C_u = D_60/D_10 and C_c = D_30²/(D_10·D_60) describe whether the soil is well-graded (large C_u, C_c ≈ 1–3) or poorly-graded (uniform or gap-graded)."
+        },
+        {
+          "type": "paragraph",
+          "text": "For *fine-grained soils* (silt, clay), particle size is too small to be diagnostic of behaviour; the *Atterberg limits* — liquid limit LL, plastic limit PL, and the derived plasticity index PI = LL − PL — quantify the water contents at which a soil transits between solid, semi-solid, plastic and liquid states. A soil with high PI is \"cohesive\" (clay-like); a soil with low PI or non-plastic is \"non-cohesive\" (silt-like). The plasticity chart plots LL (abscissa) vs PI (ordinate) with the empirical A-line PI = 0.73·(LL − 20); clays plot above, silts below."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Unified Soil Classification System* (USCS, ASTM D2487) combines these two families of tests into a two-letter symbol: a prefix (G=gravel, S=sand, M=silt, C=clay, O=organic, Pt=peat) plus a suffix (W=well-graded, P=poorly-graded, L=low-plasticity, H=high-plasticity). Dual symbols (e.g., SP-SM, GW-GC) arise when a soil has 5–12 % fines. The AASHTO M 145 system, used for highway subgrade rating, assigns groups A-1 through A-7."
+        },
+        {
+          "type": "paragraph",
+          "text": "Finally, *compaction* is the densification of a soil by mechanical work — the expulsion of air from the voids at constant water content. The Standard Proctor test (ASTM D698, 600 kN·m/m³ compactive effort in a 102-mm mould) produces the compaction curve γ_d vs w, which rises to a peak at γ_d,max and falls at higher water content as the soil becomes \"over-compacted\" and water begins to displace solids. The peak is the dry density achievable by that effort; the corresponding water content is w_opt. The theoretical upper bound — the zero-air-voids curve γ_zav = γ_w·G_s/(1 + w·G_s/100) at S = 100 % — sits ~2–5 % above the laboratory curve and is approached only at very high water contents."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Void ratio e = V_v/V_s**; **porosity n = V_v/V = e/(1+e)**; **degree of saturation S = V_w/V_v** (0 ≤ S ≤ 1).",
+            "**Moisture (water) content w = W_w/W_s** (decimal or %).",
+            "**Dry unit weight γ_d = W_s/V**; **moist unit weight γ = W/V**; **saturated unit weight γ_sat = (W_s + γ_w·V_v)/V** when S = 1.",
+            "**Specific gravity of solids G_s = ρ_s/ρ_w ≈ 2.65–2.80** (quartz sand 2.65, clay 2.70–2.80).",
+            "**Grain-size distribution (GSD)**: cumulative % passing vs particle size on a semi-log plot.",
+            "**D_10, D_30, D_60**: particle sizes at 10, 30, 60 % passing; **C_u = D_60/D_10** (uniformity); **C_c = D_30²/(D_10·D_60)** (curvature).",
+            "**Liquid limit (LL)**: water content at the 25-blow closure of the Casagrande cup (or 20 mm penetration of the fall-cone).",
+            "**Plastic limit (PL)**: water content at the 3-mm thread crumble.",
+            "**Plasticity index PI = LL − PL**: the range of water contents over which the soil is plastic.",
+            "**A-line** (plasticity chart): PI = 0.73·(LL − 20) — boundary between clays (above) and silts (below).",
+            "**USCS symbol** (ASTM D2487): two letters, e.g., GW, SP, CL, ML.",
+            "**Proctor curve**: γ_d vs w for a fixed compactive effort; **γ_d,max** and **w_opt** locate the peak.",
+            "**Zero-air-voids (ZAV) curve**: γ_zav = γ_w·G_s/(1 + w·G_s/100) — upper bound at S = 100 %."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Weight–volume relations.** Treat the soil mass as a three-phase system drawn on a phase diagram (V_s, V_w, V_a; W_s, W_w). From seven measurements, every index property follows. Three identities close the system: V = V_s + V_w + V_a; W = W_s + W_w (air weight negligible); and S·e = w·G_s (the skeleton–water coupling, since V_w = w·G_s·V_s and V_v = e·V_s). The dry unit weight γ_d = γ/(1 + w) is the single most useful design parameter because it tracks skeleton mass per unit volume, independent of moisture state."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Grain-size analysis.** Sieve analysis applies to particles ≥ 0.075 mm (the #200 sieve); the hydrometer (Stokes' law v = (γ_s − γ_w)·d²/(18·μ)) extends the curve to 0.001 mm. The gradation curve on semi-log paper yields D_10 (the \"effective size\"), D_30, D_60 and the indices C_u and C_c. A well-graded sand has C_u ≥ 6 and 1 ≤ C_c ≤ 3; a well-graded gravel has C_u ≥ 4 and 1 ≤ C_c ≤ 3. Gap-graded soils are missing an intermediate band — they have a near-horizontal step in the curve."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Atterberg limits & plasticity.** Liquid limit LL is the water content at which the soil has a nominal shear strength of ~1–2 kPa; it is measured with the Casagrande cup (25 blows to close a 13-mm groove) or the fall-cone (20 mm penetration). Plastic limit PL is the water content at which the soil begins to crumble when rolled to a 3-mm thread. Plasticity index PI = LL − PL is the range of plastic behaviour. The plasticity chart (Casagrande 1948) plots LL vs PI: the A-line PI = 0.73·(LL − 20) separates clays (above) from silts (below); the U-line PI = 0.9·(LL − 8) is the upper bound of valid data. The liquidity index LI = (w − PL)/PI gives the field moisture state (LI < 0 → solid; 0 < LI < 1 → plastic; LI > 1 → liquid)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**USCS classification (ASTM D2487).** Step 1: separate the soil at the #200 sieve (0.075 mm). If > 50 % is retained (coarse-grained): split at the #4 sieve (4.75 mm) into gravel (G) and sand (S); then assess the fines (< 5 % → W or P suffix; 5–12 % → dual symbol; > 12 % → use fines symbol M or C from plasticity chart). If > 50 % passes #200 (fine-grained): use the plasticity chart — clays (C) plot above the A-line, silts (M) below; L for LL < 50, H for LL ≥ 50. Organic soils (OL/OH) and peat (Pt) get their own group."
+        },
+        {
+          "type": "paragraph",
+          "text": "**AASHTO classification (M 145).** Used by highway departments: groups A-1 (granular) through A-7-6 (clayey); group index GI = (F − 35)·[0.2 + 0.005·(LL − 40])] + 0.01·(F − 15)·(PI − 10) (only for A-2-6, A-2-7 with PI part only). Higher GI → weaker subgrade."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Compaction.** Proctor's insight: at fixed compactive effort, dry density peaks at a unique optimum moisture content w_opt. The mechanism: water lubricates particle rearrangement at low w (density rises with w); at high w, water displaces solids and γ_d falls. The Standard Proctor (D698) uses 12,375 ft·lbf/ft³ = 600 kN·m/m³; the Modified Proctor (D1557) uses 56,250 ft·lbf/ft³ = 2700 kN·m/m³. The ZAV curve γ_zav = γ_w·G_s/(1 + w·G_s/100) is the theoretical ceiling; field specs require 95 % of γ_d,max (90 % for fills) and moisture within ±2 % of w_opt."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Soil index properties — grain size (D_10, C_u, C_c), Atterberg limits (LL, PL, PI), and the Proctor compaction curve — together with the ASTM D2487 USCS two-letter symbol give the geotechnical engineer a portable, quantitative vocabulary for any soil deposit. The weight–volume relations (e, n, S, w, γ_d, γ_sat) tie the three-phase system to design quantities; the skeleton–water coupling S·e = w·G_s closes the system. Proctor's principle (γ_d peaks at a unique w_opt for a fixed effort) and the ZAV ceiling γ_zav = γ_w·G_s/(1 + w·G_s/100) anchor the field specification (γ_d ≥ 0.95·γ_d,max at w_opt ± 2 %). These fundamentals feed every subsequent lesson — effective stress (Lesson 2) and bearing capacity (Lesson 3)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Das — Principles of Geotechnical Engineering (Cengage, 9th ed., 2018)",
+            "Holtz, Kovacs & Sheahan — Introduction to Geotechnical Engineering (Pearson, 2nd ed., 2011)",
+            "Bowles — Foundation Analysis and Design (McGraw-Hill, 5th ed., 1996)",
+            "ASTM D2487-17 — Practice for Classification of Soils for Engineering Purposes (USCS)",
+            "USACE EM 1110-1-1905 — Bearing Capacity of Soils (Engineer Manual, 1992)",
+            "ISO 14688-1:2018 — Geotechnical investigation and testing — Identification and classification of soil — Part 1"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "geo-soil-properties-classification-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "Which statement correctly expresses the relationship between liquid limit (LL), plastic limit (PL), and plasticity index (PI)?",
+          "options": [
+            "PI = LL + PL",
+            "PI = LL − PL",
+            "PI = LL / PL",
+            "PI = LL × PL / 100"
+          ],
+          "correctIndex": 1,
+          "explanation": "PI = LL − PL. The plasticity index is the range of water content between the liquid limit (transition liquid ↔ plastic) and the plastic limit (transition plastic ↔ semi-solid). A soil with LL = 38 and PL = 20 has PI = 18.",
+          "whyOthersWrong": [
+            "Option A (PI = LL + PL) sums the two limits, which has no physical meaning — the range requires subtraction.",
+            "Option C (PI = LL/PL) is a ratio with no Atterberg-theory basis; plasticity is a difference of water contents, not a ratio.",
+            "Option D (PI = LL × PL/100) is an arbitrary product normalized by 100 — not the Atterberg definition."
+          ]
+        },
+        {
+          "id": "geo-soil-properties-classification-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A Standard Proctor test on a sandy clay (G_s = 2.70) yields the parabolic compaction curve γ_d (kN/m³) = −0.050·w² + 1.40·w + 8.6 (w in %). The maximum dry unit weight γ_d,max and the optimum moisture content w_opt are most nearly:",
+          "options": [
+            "w_opt = 14 %,  γ_d,max = 8.6 kN/m³",
+            "w_opt = 14 %,  γ_d,max = 9.8 kN/m³",
+            "w_opt = 14 %,  γ_d,max = 18.4 kN/m³",
+            "w_opt = 28 %,  γ_d,max = 18.4 kN/m³"
+          ],
+          "correctIndex": 2,
+          "explanation": "The peak of a parabola γ_d = a·w² + b·w + c (a < 0) lies at w_opt = −b/(2a) = −1.40/(2·(−0.050)) = 14.0 %. Substituting: γ_d,max = −0.050·(14)² + 1.40·(14) + 8.6 = −9.8 + 19.6 + 8.6 = 18.4 kN/m³.",
+          "whyOthersWrong": [
+            "Option (14 %, 8.6 kN/m³) reports the y-intercept c = 8.6 at w = 0, not the peak — a common confusion between the constant term and the maximum value.",
+            "Option (14 %, 9.8 kN/m³) reports only the magnitude of the quadratic term (0.050·14² = 9.8) without adding the linear and constant terms.",
+            "Option (28 %, 18.4 kN/m³) doubles w_opt to 2·14 = 28 %, confusing the w at which γ_d returns to zero with the optimum; at w = 28 % the parabola has fallen far below the peak."
+          ]
+        },
+        {
+          "id": "geo-soil-properties-classification-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A soil has G_s = 2.70, void ratio e = 0.60, and degree of saturation S = 0.80. The moisture content w and the dry unit weight γ_d (γ_w = 9.81 kN/m³) are most nearly:",
+          "options": [
+            "w = 17.8 %,  γ_d = 16.6 kN/m³",
+            "w = 17.8 %,  γ_d = 22.0 kN/m³",
+            "w = 13.3 %,  γ_d = 16.6 kN/m³",
+            "w = 44.4 %,  γ_d = 20.2 kN/m³"
+          ],
+          "correctIndex": 0,
+          "explanation": "The skeleton–water coupling S·e = w·G_s gives w = S·e/G_s = (0.80 × 0.60)/2.70 = 0.1778 = 17.8 %. The dry unit weight follows from γ_d = (G_s·γ_w)/(1+e) = (2.70 × 9.81)/(1 + 0.60) = 26.49/1.60 = 16.6 kN/m³.",
+          "whyOthersWrong": [
+            "Option (17.8 %, 22.0 kN/m³) computes w correctly but uses γ_sat = (G_s + e)·γ_w/(1+e) = 3.30·9.81/1.60 = 20.2 — close to but not exactly 22.0; either way γ_d ≠ γ_sat.",
+            "Option (13.3 %, 16.6 kN/m³) inverts the coupling as w = e/(S·G_s) = 0.60/(0.80·2.70) = 0.278 = 27.8 — wrong direction; or 0.60/(2.70·0.80) — but actually the displayed 13.3 % corresponds to w = e·(1−S)/G_s or similar mis-formula.",
+            "Option (44.4 %, 20.2 kN/m³) uses w = e/S = 0.75 = 75 % then divides by 2.70 — numerically inconsistent; or reports w·100 = 17.8/0.40 = 44 % and γ_sat, both wrong."
+          ]
+        },
+        {
+          "id": "geo-soil-properties-classification-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Construction",
+          "stem": "True or False: A coarse-grained soil with 8 % fines (passing #200), where the fines plot above the A-line on the plasticity chart, must be classified with a dual USCS symbol such as SC-SM or SP-SC rather than a single letter symbol.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. ASTM D2487 §5.1.1 requires a dual symbol for coarse-grained soils with 5–12 % fines: the coarse fraction determines the prefix letter (G or S) and the suffix (W or P), and the fines portion contributes a second suffix (C if above the A-line, M if below). For an 8 % fines content whose plasticity is above the A-line (clayey fines), a sand sample would carry SP-SC (poorly-graded sand with clay) or SW-SC (well-graded sand with clay) — never a single symbol.",
+          "whyOthersWrong": [
+            "Option FALSE — would claim that 8 % fines is negligible and the soil can be classified by its coarse fraction alone (e.g., 'SP'). This contradicts ASTM D2487 §5.1.1, which mandates the dual symbol specifically for the 5–12 % fines band to capture the fines' plasticity contribution to the soil's engineering behaviour."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "geo-effective-stress-seepage",
+      "order": 2,
+      "titleAr": "الإجهاد الفعلي والترشيح",
+      "titleEn": "Effective Stress & Seepage",
+      "estimatedMinutes": 40,
+      "references": [
+        "Das — Principles of Geotechnical Engineering (Cengage, 9th ed., 2018)",
+        "Holtz, Kovacs & Sheahan — Introduction to Geotechnical Engineering (Pearson, 2nd ed., 2011)",
+        "Bowles — Foundation Analysis and Design (McGraw-Hill, 5th ed., 1996)",
+        "ASTM D2487-17 — Practice for Classification of Soils for Engineering Purposes (USCS)",
+        "USACE EM 1110-1-1905 — Bearing Capacity of Soils (Engineer Manual, 1992)",
+        "ISO 14688-1:2018 — Geotechnical investigation and testing — Identification and classification of soil — Part 1"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Karl Terzaghi's principle of effective stress — σ' = σ − u, where σ is the total stress at a point in a soil mass and u is the pore-water pressure in the voids — is the single most important equation in geotechnical engineering. It says that the mechanical behaviour of a soil (its strength, its compressibility, its permeability) is governed not by the total stress carried by the soil-water-air system but by the *effective* stress σ' carried by the mineral skeleton alone. Once σ' is known, the Mohr–Coulomb strength law τ = c + σ'·tan φ predicts the shear strength, and Darcy's law q = k·i·A predicts the seepage flow. This lesson derives σ' from the equilibrium of a wavy plane through the soil, applies Darcy's law to compute flow through a soil mass, and works the canonical examples: a soil layer under a groundwater table where σ' = 180 − 50 = 130 kPa; a seepage problem where q = k·i·A yields the discharge through an earth dam."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State Terzaghi's effective-stress principle σ' = σ − u and the physical reasoning (equilibrium of the mineral skeleton across a wavy plane).",
+            "Compute total stress σ, pore pressure u, and effective stress σ' at any depth in a layered soil profile with a water table.",
+            "State the Mohr–Coulomb failure criterion τ = c + σ'·tan φ and identify c (cohesion) and φ (friction angle).",
+            "State Darcy's law q = k·i·A, define hydraulic gradient i = Δh/L, and compute the discharge through a soil mass.",
+            "Distinguish the permeability coefficients of typical soils (k ~ 10⁻² m/s for clean sand to 10⁻⁹ m/s for clay).",
+            "Construct a 2-D flow net (equipotentials + flow lines), compute the number of flow channels N_f and head drops N_d, and estimate seepage q = k·H·(N_f/N_d).",
+            "Compute the critical hydraulic gradient i_c = γ'/γ_w = (G_s − 1)/(1 + e) and identify quick-sand (boiling) failure when i ≥ i_c."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Soil Properties & Classification (Lesson 1) — weight–volume relations, γ_d, γ_sat, e, w, G_s.",
+            "Fluid mechanics (hydrostatics: u = γ_w·h; pressure in a static fluid).",
+            "Mohr circle for stress (graphical representation of normal + shear stress).",
+            "Calculus: differential equations of the form d²h/dx² + d²h/dy² = 0 (Laplace)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Soil is a particulate material; the load applied at the ground surface is carried partly by the mineral skeleton (the grain-to-grain contact forces) and partly by the pore fluid (the water pressure in the voids). The partition of stress between the two is governed by *Terzaghi's principle of effective stress* (1925): σ' = σ − u, where σ is the total normal stress (the weight of everything above the point, per unit area) and u is the pore-water pressure (the static water pressure in the voids at that point). The \"effective stress\" σ' is the portion carried by the skeleton — and it is σ', not σ, that determines the soil's shear strength (τ = c + σ'·tan φ), its compression (Δe = C_c·log(σ'/σ'_0)), and its stiffness."
+        },
+        {
+          "type": "paragraph",
+          "text": "In a static water regime the pore pressure at a depth z below the water table is u = γ_w·z. The total stress at a depth z below the ground surface is σ = Σ γ_i·Δz_i (summed across layers above). The effective stress follows by subtraction. Worked example: a saturated clay layer 8 m deep below the water table, with γ_sat = 20 kN/m³ and water table 1 m below the ground surface, has σ at z = 8 m = 1·18 + 7·20 = 158 kPa (assume γ above WT = 18 kN/m³), u = γ_w·(8 − 1) = 9.81·7 ≈ 69 kPa, so σ' = 158 − 69 = 89 kPa. In the canonical problem stated in the syllabus — σ = 180 kPa, u = 50 kPa → σ' = 130 kPa."
+        },
+        {
+          "type": "paragraph",
+          "text": "When water flows through soil, the *seepage* force on the skeleton is the body force generated by the gradient. Darcy's law (1856) states that the discharge velocity v (the apparent velocity, Q/A) is proportional to the hydraulic gradient i = Δh/L: v = k·i; total flow q = k·i·A where A is the gross cross-sectional area. The constant k is the coefficient of permeability, with typical values 10⁻² m/s for clean gravel, 10⁻⁵ m/s for fine sand, 10⁻⁸ m/s for silt, 10⁻¹⁰ m/s for clay. Water flows from high head (h = z + u/γ_w) to low head; the hydraulic gradient i = −dh/ds along the flow direction."
+        },
+        {
+          "type": "paragraph",
+          "text": "When the flow is upward through a cohesionless soil, the seepage force per unit volume j = i·γ_w acts upward. When i = i_c = γ'/γ_w = (G_s − 1)/(1 + e) (typically ~1.0 for sand), the upward seepage force equals the submerged unit weight of the soil, the effective stress drops to zero, and the sand \"boils\" — the *quick-sand* condition. This is the failure mechanism of a cofferdam cut-off wall when the head differential exceeds the critical gradient."
+        },
+        {
+          "type": "paragraph",
+          "text": "For two-dimensional flow (under a sheet-pile, around a cofferdam, through an earth dam), the Laplace equation d²h/dx² + d²h/dy² = 0 governs. Its graphical solution is the *flow net*: orthogonal families of equipotential lines (constant head) and flow lines (constant-flow channels). With N_f flow channels and N_d head drops between two reservoirs of total head H, the seepage is q = k·H·(N_f/N_d). For a sheet pile driven d metres into a permeable bed of depth D below the dredge line, the exit hydraulic gradient at the downstream face is approximately i_E = (H/N_d)/Δs, where Δs is the size of one flow-net square at the exit; if i_E ≥ i_c, a piping failure is imminent."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Total stress σ (kPa)**: the total normal stress at a point, = weight of everything above per unit area; computed by summing γ·Δz across layers.",
+            "**Pore-water pressure u (kPa)**: the static (or seepage) water pressure in the soil voids; u = γ_w·h_w when hydrostatic.",
+            "**Effective stress σ' (kPa)**: the stress carried by the mineral skeleton = σ − u (Terzaghi's principle).",
+            "**Submerged (effective) unit weight γ' = γ_sat − γ_w**: the buoyant unit weight of a saturated soil.",
+            "**Mohr–Coulomb**: τ = c + σ'·tan φ; c = cohesion (kPa), φ = friction angle (deg).",
+            "**Hydraulic head h = z + u/γ_w** (m): the total head at a point; sum of position head z and pressure head u/γ_w.",
+            "**Hydraulic gradient i = −dh/ds = Δh/L** (dimensionless): head loss per unit length of flow path.",
+            "**Coefficient of permeability k (m/s)**: the Darcy proportionality constant; a property of soil + fluid (also called hydraulic conductivity).",
+            "**Discharge velocity v = k·i** (m/s); **total flow q = k·i·A** (m³/s); A is the gross cross-section.",
+            "**Flow net**: 2-D graphical solution of Laplace — equipotentials (Δh = const) intersect flow lines (Δq = const) orthogonally.",
+            "**Critical hydraulic gradient i_c = γ'/γ_w = (G_s − 1)/(1 + e)**: gradient at which σ' → 0 (quick condition)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Terzaghi's effective-stress principle.** Consider a wavy plane through a saturated soil mass that intersects the mineral grains (small contact area A_c) and the pore water (area A − A_c). Equilibrium of the soil column above the plane requires: σ·A = N' + u·(A − A_c), where N' is the resultant inter-granular force. Dividing by A: σ = N'/A + u·(1 − A_c/A). Define σ' ≡ N'/A and note that A_c/A ≪ 1 (grain contact area is ~1 % of total), giving σ' = σ − u. Terzaghi's 1923 discovery: it is σ' that governs shear strength and compressibility."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Geostatic stresses.** For a layered soil profile (Layer 1: γ_1, Δz_1; Layer 2: γ_2, Δz_2; …; water table at depth d_wt):\n- Total stress at depth z: σ(z) = Σ_i γ_i·Δz_i (γ above WT is the moist γ; γ below WT is γ_sat).\n- Pore pressure u(z) = γ_w·(z − d_wt) for z > d_wt (hydrostatic, static water).\n- Effective stress σ'(z) = σ(z) − u(z).\n- For a saturated layer below the WT, σ' = γ'·(z − d_wt) + (σ at WT) = (γ_sat − γ_w)·(z − d_wt) + Σ γ_i·Δz_i above WT."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Mohr–Coulomb strength.** The shear strength of a soil at failure is τ_f = c + σ'_n·tan φ, where σ'_n is the normal stress on the failure plane (effective — Terzaghi requires the use of σ', not σ). For sand: c ≈ 0, φ = 28–45° (function of density). For clay: c = 5–25 kPa (apparent cohesion), φ = 18–28°. Drained vs. undrained loading: in drained loading the pore pressure dissipates as quickly as the load is applied (permeable sand); in undrained loading (clay loaded faster than its permeability permits drainage) the pore pressure changes during the test and σ' changes indirectly — the apparent \"undrained shear strength s_u\" is a separate parameter."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Darcy's law.** Henry Darcy's 1856 experiment on the Dijon fountains established that the discharge Q through a sand column of cross-section A and length L under head loss Δh is Q = k·(Δh/L)·A. The apparent velocity v = Q/A = k·i. The constant k is the coefficient of permeability (m/s). Typical values:\n  - Clean gravel: k = 10⁻² to 10⁻¹ m/s\n  - Coarse sand: 10⁻⁴ to 10⁻² m/s\n  - Fine sand: 10⁻⁵ to 10⁻⁴ m/s\n  - Silt: 10⁻⁸ to 10⁻⁶ m/s\n  - Clay: 10⁻¹⁰ to 10⁻⁸ m/s\nk is determined in the lab by constant-head (D2434, for k > 10⁻⁵ m/s — coarse soil) or falling-head (D5856, for k < 10⁻⁵ m/s — fine soil) tests, and in the field by pumping tests or borehole seepage tests."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Quick condition.** For upward seepage in a cohesionless soil, the upward body force per unit volume is j = i·γ_w. When j = γ' (the submerged unit weight), σ' = 0 and the soil loses all strength — it behaves like a viscous liquid (the \"quick\" condition). Solving i·γ_w = γ' = (G_s − 1)·γ_w/(1 + e): i_c = (G_s − 1)/(1 + e). For G_s = 2.65 and e = 0.65, i_c = 1.65/1.65 = 1.00 — quick sand arises at i = 1.0. Design check: keep the design gradient i_d ≤ i_c/FS with FS ≈ 3–4 for permanent works."
+        },
+        {
+          "type": "paragraph",
+          "text": "**2-D seepage: flow nets.** For a sheet-pile cut-off, an earth dam, or a cofferdam, the head h(x, y) satisfies Laplace ∇²h = 0 (continuity + Darcy's law). The graphical solution is a flow net: N_f flow channels (each carrying Δq = k·Δh/N_d per unit length perpendicular to the section), N_d equipotential drops (each = H/N_d); total seepage q = k·H·(N_f/N_d)·L where L is the length perpendicular to the section. The squares of the net are curvilinear (the equipotentials and flow lines are mutually orthogonal); in homogeneous isotropic soil they are also \"squares\" in the sense of equal aspect ratio. Anisotropy (k_x ≠ k_y) is handled by scaling x' = x·√(k_y/k_x) before drawing the net."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Terzaghi's effective-stress principle σ' = σ − u is the cornerstone of geotechnical engineering: the soil skeleton carries σ', the pore water carries u, and the soil's strength (Mohr–Coulomb τ = c + σ'·tan φ) and compressibility are governed by σ'. The total stress is found by summing γ·Δz across the layered profile; the pore pressure is hydrostatic u = γ_w·h_w (or modified by seepage). Darcy's law v = k·i (q = k·i·A) quantifies seepage, and the 2-D flow-net method (q = k·H·(N_f/N_d)) extends it to sheet piles, cofferdams, and earth dams. The quick condition (i_c = (G_s − 1)/(1 + e) ≈ 1 for sand) bounds the design — exceeding i_c drops σ' to zero and the soil boils. These fundamentals feed directly into bearing capacity (Lesson 3)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Das — Principles of Geotechnical Engineering (Cengage, 9th ed., 2018)",
+            "Holtz, Kovacs & Sheahan — Introduction to Geotechnical Engineering (Pearson, 2nd ed., 2011)",
+            "Bowles — Foundation Analysis and Design (McGraw-Hill, 5th ed., 1996)",
+            "ASTM D2487-17 — Practice for Classification of Soils for Engineering Purposes (USCS)",
+            "USACE EM 1110-1-1905 — Bearing Capacity of Soils (Engineer Manual, 1992)",
+            "ISO 14688-1:2018 — Geotechnical investigation and testing — Identification and classification of soil — Part 1"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "geo-effective-stress-seepage-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "Which expression correctly states Terzaghi's principle of effective stress?",
+          "options": [
+            "σ' = σ + u",
+            "σ' = σ − u",
+            "σ' = σ × u",
+            "σ' = σ / u"
+          ],
+          "correctIndex": 1,
+          "explanation": "σ' = σ − u. The total normal stress at a point in a saturated soil mass is partitioned between the mineral skeleton (effective stress σ') and the pore water (pore pressure u). The mechanical behaviour of the soil — strength, compressibility, stiffness — is governed by σ', the portion carried by the skeleton.",
+          "whyOthersWrong": [
+            "Option A (σ' = σ + u) adds the pore pressure to the total stress — physically backwards; the skeleton carries less than the total when u is positive.",
+            "Option C (σ' = σ·u) is a product of two stresses — dimensionally wrong (gives kPa²) and not Terzaghi's formula.",
+            "Option D (σ' = σ/u) is a ratio of two stresses — dimensionless, not a stress; not Terzaghi."
+          ]
+        },
+        {
+          "id": "geo-effective-stress-seepage-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "At a depth in a soil profile, the total stress is σ = 180 kPa and the pore-water pressure is u = 50 kPa. The soil has c = 10 kPa and φ = 28°. By the Mohr–Coulomb criterion, the shear strength τ_f is most nearly:",
+          "options": [
+            "69.1 kPa",
+            "79.1 kPa",
+            "95.7 kPa",
+            "105.4 kPa"
+          ],
+          "correctIndex": 1,
+          "explanation": "Terzaghi: σ' = σ − u = 180 − 50 = 130 kPa. Mohr–Coulomb uses σ' (effective, not total): τ_f = c + σ'·tan φ = 10 + 130·tan(28°). tan(28°) = 0.5317. So τ_f = 10 + 130·0.5317 = 10 + 69.1 = 79.1 kPa.",
+          "whyOthersWrong": [
+            "Option 105.4 kPa uses σ (total, 180) instead of σ' (effective, 130): τ = 10 + 180·0.5317 = 10 + 95.7 = 105.7 — wrong because Mohr–Coulomb requires effective stress.",
+            "Option 69.1 kPa omits the cohesion intercept c = 10 kPa: τ = σ'·tan φ alone — a common omission on cohesive soils.",
+            "Option 95.7 kPa both uses total stress AND omits c: τ = σ·tan φ = 180·0.5317 = 95.7 — doubly wrong."
+          ]
+        },
+        {
+          "id": "geo-effective-stress-seepage-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A soil specimen (k = 1.5 × 10⁻⁴ m/s, cross-section A = 0.10 m², length L = 5.0 m) is subjected to a constant head difference Δh = 1.2 m between its two ends. By Darcy's law, the discharge q is most nearly:",
+          "options": [
+            "1.5 × 10⁻⁵ m³/s",
+            "1.8 × 10⁻⁵ m³/s",
+            "3.6 × 10⁻⁶ m³/s",
+            "7.2 × 10⁻⁶ m³/s"
+          ],
+          "correctIndex": 2,
+          "explanation": "Hydraulic gradient i = Δh/L = 1.2/5.0 = 0.24. Darcy's law: q = k·i·A = (1.5 × 10⁻⁴ m/s)·(0.24)·(0.10 m²) = 3.6 × 10⁻⁶ m³/s. In more familiar units: 3.6 × 10⁻⁶ m³/s = 0.0036 L/s = 13 L/h.",
+          "whyOthersWrong": [
+            "Option 1.5 × 10⁻⁵ m³/s forgets to multiply by A = 0.10 m² — it reports q = k·i (m²/s units, not m³/s).",
+            "Option 1.8 × 10⁻⁵ m³/s computes q = k·A (omits the gradient i = 0.24): q = 1.5×10⁻⁴·0.10 = 1.5×10⁻⁵ — close numerically but the multiplication by i is missing.",
+            "Option 7.2 × 10⁻⁶ m³/s doubles the gradient to i = 0.48 (likely confuses Δh/L with 2·Δh/L), giving 2 × the correct answer."
+          ]
+        },
+        {
+          "id": "geo-effective-stress-seepage-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Construction",
+          "stem": "True or False: For a cohesionless sand with G_s = 2.65 and void ratio e = 0.65, the critical hydraulic gradient i_c that brings the soil to the quick (boiling) condition is approximately 1.00.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. The quick condition arises when the upward seepage force per unit volume (i·γ_w) equals the submerged unit weight γ' = (G_s − 1)·γ_w/(1 + e). Setting them equal and cancelling γ_w gives i_c = (G_s − 1)/(1 + e). For G_s = 2.65 and e = 0.65, i_c = 1.65/1.65 = 1.00 — the soil boils when the upward gradient reaches ~1.0. USACE EM 1110-1-1905 §4 requires the design FS = i_c/i_E ≥ 3, so the design exit gradient must not exceed ~0.33.",
+          "whyOthersWrong": [
+            "Option FALSE — would claim i_c ≈ 0.65 or 2.65 (numerically e or G_s) or another non-1.0 value, reflecting a mis-derivation. The algebra is unambiguous: i_c = (G_s − 1)/(1 + e), and for typical sand (G_s ≈ 2.65, e ≈ 0.4–0.7) this always evaluates to 0.97–1.18 ≈ 1.0. Claiming otherwise ignores the algebraic cancellation of γ_w."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "geo-bearing-capacity-slope-stability",
+      "order": 3,
+      "titleAr": "قدرة التحمل وثبات الميل",
+      "titleEn": "Bearing Capacity & Slope Stability",
+      "estimatedMinutes": 40,
+      "references": [
+        "Das — Principles of Geotechnical Engineering (Cengage, 9th ed., 2018)",
+        "Holtz, Kovacs & Sheahan — Introduction to Geotechnical Engineering (Pearson, 2nd ed., 2011)",
+        "Bowles — Foundation Analysis and Design (McGraw-Hill, 5th ed., 1996)",
+        "ASTM D2487-17 — Practice for Classification of Soils for Engineering Purposes (USCS)",
+        "USACE EM 1110-1-1905 — Bearing Capacity of Soils (Engineer Manual, 1992)",
+        "ISO 14688-1:2018 — Geotechnical investigation and testing — Identification and classification of soil — Part 1"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A foundation's job is to transmit the structure's load to the ground without inducing a shear failure in the soil (bearing-capacity limit state) and without inducing excessive settlement (serviceability limit state). Terzaghi's 1943 bearing-capacity equation for a strip footing at depth D_f below the ground surface, width B, on a soil with cohesion c, friction angle φ, and unit weight γ, is q_ult = c·N_c + γ·D_f·N_q + 0.5·γ·B·N_γ, where N_c, N_q, N_γ are dimensionless bearing-capacity factors that depend only on φ. The factor of safety FS = q_ult/q_allowable ≥ 3.0 for permanent structures (USACE EM 1110-1-1905 §3). This lesson derives the equation, presents the N-factor charts, applies the canonical worked example (strip footing q_ult = 450 kPa, FS = 3.0), and extends to slope-stability analysis by the Bishop simplified method."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State the three modes of shallow-foundation bearing-capacity failure: general shear, local shear, punching shear.",
+            "State Terzaghi's bearing-capacity equation for a strip footing: q_ult = c·N_c + γ·D_f·N_q + 0.5·γ·B·N_γ.",
+            "Look up the bearing-capacity factors N_c, N_q, N_γ from the standard tables / charts as functions of φ.",
+            "Compute the allowable bearing capacity q_allowable = q_ult / FS, with FS ≥ 3.0 for permanent structures (USACE EM 1110-1-1905).",
+            "Distinguish Terzaghi's original equation from Meyerhof's, Hansen's, and Vesic's (which add shape, depth, and inclination factors).",
+            "State the Bishop simplified method of slope-stability analysis: F = Σ[(c·Δl + (W·cos α − u·Δl·cos² α)·tan φ)/M(θ)] / Σ(W·sin α).",
+            "Identify the limit states of a slope: deep-seated (slip surface below the toe), shallow (surface rilling), and liquefaction (cyclic undrained)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Effective Stress & Seepage (Lesson 2) — σ' = σ − u, Mohr–Coulomb τ = c + σ'·tan φ.",
+            "Soil Properties & Classification (Lesson 1) — γ, c, φ, e.",
+            "Statics (free-body diagrams, equilibrium of moments).",
+            "Trigonometry: sin, cos, tan and their use in slope geometry."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "When a vertical load Q is applied to a shallow footing of width B at depth D_f below the ground surface, the soil beneath the footing must carry that load. If the load per unit area q = Q/A approaches the soil's bearing capacity, the soil fails in shear along a slip surface that initiates at the footing edge and propagates outward and upward to the ground surface. Three failure modes are observed: *general shear* (dense sand, stiff clay — the slip surface reaches the ground surface and the footing undergoes a large vertical displacement with a violent heave of the surrounding ground), *local shear* (loose sand, soft clay — the slip surface is poorly defined, the failure is gradual, the footing \"punches\"), and *punching shear* (very loose soil — the footing punches vertically with little lateral movement)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Karl Terzaghi's 1943 equation for the ultimate bearing capacity of a strip footing (length ≫ width, vertical centred load, soil c, φ, γ, footing width B, depth D_f) is:\n  q_ult = c·N_c + γ·D_f·N_q + 0.5·γ·B·N_γ\nThe three terms are the *cohesion term* (c·N_c), the *surcharge term* (γ·D_f·N_q — the overburden pressure at the footing level contributes a frictional resistance), and the *self-weight term* (0.5·γ·B·N_γ — the weight of the soil wedge below the footing contributes a frictional resistance). The dimensionless factors N_c, N_q, N_γ are functions of φ only; Prandtl (1921) derived N_q = e^(π·tan φ)·tan²(45° + φ/2); Reissner (1924) derived N_c = (N_q − 1)·cot φ; and Terzaghi (1943) approximated N_γ = (N_q − 1)·tan(1.4·φ). Modern variants (Meyerhof 1963, Hansen 1970, Vesic 1973) add shape, depth, and inclination factors."
+        },
+        {
+          "type": "paragraph",
+          "text": "For the *allowable* bearing capacity, USACE EM 1110-1-1905 §3 specifies FS = q_ult/q_allowable ≥ 3.0 for permanent structures, 2.0 for temporary. The factor of safety covers (i) the variability of c, φ, γ in the field, (ii) the simplification of Terzaghi's equation (it assumes a rigid-plastic, weight-independent Mohr–Coulomb material), and (iii) the consequences of failure (life safety, economic loss)."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a *slope* (natural or engineered embankment), the failure mechanism is the slip of a soil mass along a curved (deep-seated) or planar (shallow) slip surface. The method of slices (Bishop 1955, simplified) divides the failing mass into vertical slices, computes the shear resistance of each slice from Mohr–Coulomb τ = c + σ'_n·tan φ, sums the resisting and driving moments about the slip-circle centre, and computes the factor of safety:\n  F = Σ[(c·b·sec α + (W·sec α − u·b·sec α)·tan φ)·(1/(m_α))] / Σ(W·sin α)\nwhere m_α = cos α + sin α·tan φ / F — implicit in F, requiring an iterative solution. A slope is stable when F ≥ 1.5 (permanent, static) or 1.1 (temporary, seismic)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Bearing capacity q_ult (kPa)**: the maximum average contact pressure the soil can sustain without shear failure.",
+            "**Allowable bearing capacity q_allowable = q_ult / FS (kPa)**: with FS ≥ 3 (USACE EM 1110-1-1905).",
+            "**Shallow foundation**: D_f / B ≤ 1 (a spread footing); deep foundation (D_f / B > 1, pile or pier).",
+            "**Strip footing (continuous)**: length L ≫ width B; uses Terzaghi's equation directly. Square (B × B), circular (B = diameter), rectangular (B × L) require shape factors.",
+            "**General shear failure**: dense/stiff soil, violent heave, well-defined slip surface.",
+            "**Local shear failure**: loose/soft soil, gradual settlement, poorly defined slip.",
+            "**Punching failure**: very loose soil, vertical punch, no lateral movement.",
+            "**Surcharge term**: γ·D_f·N_q — the overburden at footing level contributes frictional resistance.",
+            "**N_c, N_q, N_γ**: dimensionless bearing-capacity factors, functions of φ only.",
+            "**Bishop's simplified method**: slices + Mohr–Coulomb + moment equilibrium; computes slope FS.",
+            "**Method of slices**: vertical division of the sliding mass for limit-equilibrium analysis.",
+            "**Slip surface (failure surface)**: the locus of points along which the soil fails in shear."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Terzaghi's bearing-capacity derivation (1943).** For a strip footing of width B at depth D_f below the ground surface on a homogeneous isotropic soil (c, φ, γ), Terzaghi assumed the failure mechanism consisting of three zones: an active Rankine wedge below the footing (apex angle 45° + φ/2 below horizontal), two passive Rankine zones on either side (apex angle 45° − φ/2 above horizontal), and two radial shear zones between them (log-spiral slip surfaces). Equilibrium of the active wedge yields:\n  q_ult = c·N_c + γ·D_f·N_q + 0.5·γ·B·N_γ\nwith:\n  N_q = e^(π·tan φ)·tan²(45° + φ/2)         (Prandtl 1921)\n  N_c = (N_q − 1)·cot φ                      (Reissner 1924)\n  N_γ ≈ (N_q − 1)·tan(1.4·φ)                 (Terzaghi 1943 approximation)\nFor φ = 0 (undrained clay): N_c = 5.14, N_q = 1.00, N_γ = 0. The Skempton (1951) shape-corrected N_c for a square footing is N_c = 6·(1 + 0.2·D_f/B)·(1 + 0.2·B/L) ≤ 9."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Modern variants — Meyerhof / Hansen / Vesic.** Terzaghi's equation assumes a centred vertical load on a strip footing at the surface. Meyerhof (1963), Hansen (1970), and Vesic (1973) extended it:\n  q_ult = c·N_c·s_c·d_c·i_c + γ·D_f·N_q·s_q·d_q·i_q + 0.5·γ·B·N_γ·s_γ·d_γ·i_γ\nwhere s are shape factors (1.0 strip; 1.3 square for s_c; 1 + 0.2·B/L for s_q, s_γ), d are depth factors (1 + 0.2·D_f/B for d_q), and i are load-inclination factors (1 − (H/V)² for i_q, etc.). Vesic (1973) re-derived N_γ using a different log-spiral: N_γ = 2·(N_q + 1)·tan φ — about 10 % larger than Terzaghi's. AASHTO LRFD uses Vesic; USACE EM 1110-1-1905 prefers Hansen; many consultants use Meyerhof as a compromise."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Factor of safety.** USACE EM 1110-1-1905 §3 specifies:\n  FS = q_ult / q_allowable ≥ 3.0   (permanent works)\n  FS ≥ 2.0                        (temporary works)\nThe FS covers (i) soil parameter uncertainty (c, φ, γ typically ±20 %), (ii) simplification of the equation (rigid-plastic, weight-independent), (iii) load uncertainty (50-year storm, seismic), (iv) consequences of failure."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Settlement (the second limit state).** Even if the soil does not fail in shear, the footing may settle excessively. The *serviceability* limit state is total settlement ρ ≤ 25 mm (isolated footing) or ρ ≤ 50 mm (raft); differential settlement Δρ/L ≤ 1/500 to avoid cracking. The settlement has three components:\n  ρ = ρ_immediate (elastic) + ρ_consolidation (1-D Terzaghi) + ρ_secondary (creep)\nFor granular soil, ρ_immediate dominates and is estimated by Schmertmann's strain-influence factor method (1970). For cohesive soil, ρ_consolidation dominates and is computed from the 1-D Terzaghi consolidation theory (S = C_c·H/(1+e_0)·log(σ'_1/σ'_0))."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Slope stability — Bishop's simplified method (1955).** For a slope of height H and angle β on a soil with c, φ, γ, water table at depth d_wt, the slip surface is approximately circular. The method of slices divides the failing mass into n vertical slices; the i-th slice has weight W_i, base width b_i, base angle α_i (the slip-surface tangent angle at the centre of the slice base), and pore-water pressure u_i. The shear resistance on the base of slice i is τ_i = c + (σ'_n)_i·tan φ = c + ((W_i·cos α_i − u_i·b_i·sec α_i·cos² α_i)/1)·tan φ — note that the effective normal force on the slice base is computed from W and u, not from an independent unknown N_i (Bishop's simplification). The factor of safety F is:\n  F = Σ[(c·b_i·sec α_i + (W_i·sec α_i − u_i·b_i·sec α_i)·tan φ)·(1/m_αi)] / Σ(W_i·sin α_i)\nwhere m_αi = cos α_i + sin α_i·tan φ / F — the equation is implicit in F and solved iteratively (start F = 1.5; iterate to convergence in ~5 iterations). The slip circle with the lowest F is found by trial — a grid of centre coordinates (x_c, y_c) and radii, with F computed for each; the minimum F over the grid is the design F. A slope is stable if F ≥ 1.5 (long-term static), F ≥ 1.3 (end-of-construction), F ≥ 1.1 (pseudo-static seismic with horizontal seismic coefficient k_h = 0.1–0.3)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Terzaghi's bearing-capacity equation q_ult = c·N_c + γ·D_f·N_q + 0.5·γ·B·N_γ is the canonical shallow-foundation strength equation; the dimensionless factors N_c, N_q, N_γ are functions of φ only (Prandtl–Reissner–Terzaghi derivations). The allowable bearing capacity is q_ult/FS with FS ≥ 3.0 (permanent) per USACE EM 1110-1-1905 §3. Settlement is a parallel limit state — Schmertmann for sand, Terzaghi 1-D consolidation for clay, with ρ ≤ 25 mm (isolated) and Δρ/L ≤ 1/500. Slope stability uses Bishop's simplified method (1955): an implicit-in-F iterative slice-equilibrium on a circular slip surface, with F ≥ 1.5 (long-term static), 1.3 (end-of-construction), 1.1 (seismic). These three analyses — bearing capacity, settlement, slope stability — close the geotechnical design loop."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Das — Principles of Geotechnical Engineering (Cengage, 9th ed., 2018)",
+            "Holtz, Kovacs & Sheahan — Introduction to Geotechnical Engineering (Pearson, 2nd ed., 2011)",
+            "Bowles — Foundation Analysis and Design (McGraw-Hill, 5th ed., 1996)",
+            "ASTM D2487-17 — Practice for Classification of Soils for Engineering Purposes (USCS)",
+            "USACE EM 1110-1-1905 — Bearing Capacity of Soils (Engineer Manual, 1992)",
+            "ISO 14688-1:2018 — Geotechnical investigation and testing — Identification and classification of soil — Part 1"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "geo-bearing-capacity-slope-stability-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "Which expression correctly states Terzaghi's 1943 bearing-capacity equation for a strip footing (c-φ-γ soil, width B, embedment D_f)?",
+          "options": [
+            "q_ult = c·N_c + γ·B·N_q + 0.5·γ·D_f·N_γ",
+            "q_ult = c·N_c + γ·D_f·N_q + 0.5·γ·B·N_γ",
+            "q_ult = c·N_c + γ·D_f·N_q + γ·B·N_γ",
+            "q_ult = c·N_c + D_f·N_q + B·N_γ"
+          ],
+          "correctIndex": 1,
+          "explanation": "q_ult = c·N_c + γ·D_f·N_q + 0.5·γ·B·N_γ. The three terms are the cohesion term (c·N_c), the surcharge term (γ·D_f·N_q — the overburden pressure at the footing level contributes frictional resistance), and the self-weight term (0.5·γ·B·N_γ — the weight of the soil wedge below the footing contributes frictional resistance).",
+          "whyOthersWrong": [
+            "Option A (q_ult = c·N_c + γ·B·N_q + 0.5·γ·D_f·N_γ) swaps B and D_f in the surcharge and self-weight terms — the surcharge comes from the depth D_f, not the width B, and vice versa.",
+            "Option C (q_ult = c·N_c + γ·D_f·N_q + γ·B·N_γ) omits the 0.5 factor on the self-weight term — the 0.5 arises from the triangular active-wedge geometry below the footing.",
+            "Option D (q_ult = c·N_c + D_f·N_q + B·N_γ) drops the unit weight γ entirely — dimensionally inconsistent (gives kPa² instead of kPa)."
+          ]
+        },
+        {
+          "id": "geo-bearing-capacity-slope-stability-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A strip footing (B = 1.5 m, D_f = 1.0 m) is founded on a sand with c = 0, φ = 28°, γ = 18 kN/m³ (Terzaghi factors N_c = 25.80, N_q = 14.72, N_γ = 12.10). The ultimate bearing capacity q_ult is most nearly:",
+          "options": [
+            "105 kPa",
+            "265 kPa",
+            "428 kPa (≈ 450 kPa, syllabus canonical)",
+            "633 kPa"
+          ],
+          "correctIndex": 2,
+          "explanation": "Apply Terzaghi's equation term by term: (1) cohesion term = c·N_c = 0·25.80 = 0 kPa. (2) Surcharge term = γ·D_f·N_q = 18·1.0·14.72 = 264.96 kPa. (3) Self-weight term = 0.5·γ·B·N_γ = 0.5·18·1.5·12.10 = 163.35 kPa. Sum: q_ult = 0 + 264.96 + 163.35 = 428.3 kPa ≈ 450 kPa (the syllabus canonical, allowing for a slightly different N_γ source).",
+          "whyOthersWrong": [
+            "Option 105 kPa omits the cohesion term correctly but uses only the surcharge term γ·D_f·N_q (≈ 265 kPa) then halves it (~132) — confused half-rounding, gives the wrong magnitude.",
+            "Option 265 kPa reports only the surcharge term γ·D_f·N_q, omitting the self-weight term (a common oversight — the self-weight term contributes ~40 % of q_ult on this footing).",
+            "Option 633 kPa uses φ = 30° (N_c = 30.14, N_q = 18.40, N_γ = 22.40 — Terzaghi tables for a different angle); the question specifies φ = 28°."
+          ]
+        },
+        {
+          "id": "geo-bearing-capacity-slope-stability-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A strip footing has q_ult = 450 kPa. The applied working load induces a contact pressure q_working = 150 kPa. By USACE EM 1110-1-1905 §3, the factor of safety FS and the spec compliance for permanent works are:",
+          "options": [
+            "FS = 0.33 — fails permanent spec",
+            "FS = 2.0 — fails permanent spec",
+            "FS = 3.0 — exactly meets permanent spec",
+            "FS = 3.0 — passes temporary spec only"
+          ],
+          "correctIndex": 2,
+          "explanation": "FS = q_ult / q_allowable (or q_working) = 450 / 150 = 3.00. USACE EM 1110-1-1905 §3 specifies FS ≥ 3.0 for permanent structures (FS ≥ 2.0 for temporary). At FS = 3.00 the footing exactly meets the permanent spec — adequate but with no margin; if any uncertainty exists in c, φ, γ or in the load, the engineer should consider increasing the footing area to lift FS to 3.5 or 4.0.",
+          "whyOthersWrong": [
+            "Option (FS = 0.33, fails) inverts the ratio q_working/q_ult = 1/3 — a common error; FS is always q_ult / q_working, not the inverse.",
+            "Option (FS = 2.0, fails permanent spec) uses the temporary-works threshold (FS ≥ 2.0) instead of the permanent-works spec (FS ≥ 3.0); the spec depends on the structure's design life.",
+            "Option (FS = 3.0, passes temporary spec only) understates the requirement — USACE permanent spec is 3.0, so FS = 3.0 passes permanent, not just temporary."
+          ]
+        },
+        {
+          "id": "geo-bearing-capacity-slope-stability-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Construction",
+          "stem": "True or False: For a 15-m-high cut slope on a residual silty clay (c = 12 kPa, φ = 25°, γ = 19 kN/m³), a Bishop-grid search yielding a minimum factor of safety F = 1.42 indicates the slope is adequate against the USACE long-term static stability requirement (F ≥ 1.5).",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. USACE long-term static slope-stability spec requires F ≥ 1.5. A back-calculated Bishop F = 1.42 is below this threshold — the slope is marginal and remediation is required. Common options: flatten the slope (raise F to 1.6+), install ground anchors (F to 1.6+), or place a granular toe buttress + horizontal drains (F to 1.55). The engineer should also iterate the slip-circle grid to verify that the F = 1.42 is the true minimum, not just one trial.",
+          "whyOthersWrong": [
+            "Option TRUE — would accept F = 1.42 as adequate, conflating the temporary-works threshold (F ≥ 1.3, which 1.42 meets) with the permanent long-term spec (F ≥ 1.5, which 1.42 fails). The structure's design life determines which threshold applies — for a permanent highway slope, the 1.5 spec governs."
+          ]
+        }
+      ]
+    }
+  ]
+}

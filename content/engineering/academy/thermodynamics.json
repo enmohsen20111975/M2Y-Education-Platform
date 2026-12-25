@@ -53,7 +53,8 @@
         "url": "https://www.ashrae.org/technical-resources/ashrae-handbook",
         "citation": "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE). ASHRAE Handbook — HVAC Applications (2019 ed.). Atlanta, GA: ASHRAE. ISBN 978-1-936584-97-7. Chapters 1 (Residential & Commercial HVAC Load Calculations — cooling load temperature difference, CLTD/SCL/CLF method), 3 (Commercial & Public Buildings — air-handler selection), 5 (Cogeneration & CHP — topping & bottoming cycles), 7 (Solar Energy Utilization), 14 (Laboratories), 18 (Industrial Applications — process refrigeration, cold storage). The canonical reference for the vapor-compression refrigeration cycle parameters, cooling-load sizing, and HVAC application case study in Lesson 4."
       }
-    ]
+    ],
+    "discipline": "mechanical"
   },
   "lessons": [
     {

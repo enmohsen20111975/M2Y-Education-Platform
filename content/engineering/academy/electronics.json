@@ -1,0 +1,768 @@
+{
+  "course": {
+    "slug": "electronics",
+    "titleAr": "الإلكترونيات",
+    "titleEn": "Electronics",
+    "descriptionAr": "أشباه الموصلات والصمامات الثنائية، تحيز وتحليل الترانزستور BJT وMOSFET، ومكاملات التشغيل والتغذية الراجعة في الدوائر التناظرية.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "electrical",
+    "estimatedMinutes": 105,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Sedra & Smith — Microelectronic Circuits (Oxford, 8th ed., 2020)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Sedra, A. S., & Smith, K. C. (2020). Microelectronic Circuits (8th ed.). New York, NY: Oxford University Press. ISBN 978-0-19-085346-4. Chapters 1 (Signals & Amplifiers — frequency spectrum, amplification, decibel notation), 2 (Operational Ampleters — ideal op-amp, inverting & non-inverting configurations, summing, integrator), 3 (Semiconductor Diodes — PN junction, V-I characteristic, Zener, rectifier circuits), 4 (MOS Field-Effect Transistors — biasing, small-signal models, basic amplifier configurations), 5 (Bipolar Junction Transistors — biasing, hybrid-π model, CE/CB/CC), 6 (Differential & Multistage Amplifiers), 7 (Frequency Response — Miller effect, dominant-pole compensation), 8 (Feedback — series-shunt, shunt-series topologies), 9 (Output Stages & Power Amplifiers — Class A, B, AB), 10 (Analog Integrated Systems), 12 (Filters), 13 (Signal Generators). The canonical undergraduate microelectronics textbook used by ABET-accredited EE programs."
+      },
+      {
+        "title": "Boylestad & Nashelsky — Electronic Devices and Circuit Theory (Pearson, 11th ed., 2017)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Boylestad, R. L., & Nashelsky, L. (2017). Electronic Devices and Circuit Theory (11th ed.). Upper Saddle River, NJ: Pearson. ISBN 978-0-13-414742-3. Chapters 1 (Semiconductor Diodes — atom structure, covalent bonding, intrinsic/extrinsic Si, doping, PN junction, depletion region, diode V-I), 2 (Diode Applications — half-wave, full-wave, bridge rectifiers; filters; clipping & clamping), 3 (Bipolar Junction Transistors — transistor construction, α & β, CE/CB/CC configurations, biasing), 4 (DC Biasing — BJTs — fixed bias, voltage-divider bias), 5 (BJT AC Analysis — re model, hybrid-π, Zi, Zo, Av), 6 (Field-Effect Transistors — JFET, MOSFET construction & characteristics), 7 (FET Biasing), 8 (FET Amplifiers), 9 (Multistage, CC, Cascade), 12 (Op-Amp Applications — inverting, non-inverting, summing, integrator, differentiator), 14 (Power Supplies). Practitioner-friendly reference with extensive worked numerical examples."
+      },
+      {
+        "title": "Razavi — Fundamentals of Microelectronics (Wiley, 3rd ed., 2021)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Razavi, B. (2021). Fundamentals of Microelectronics (3rd ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-119-51343-1. Chapters 1 (Introduction to Microelectronics — why microelectronics, analog vs digital, circuit abstraction), 2 (Basic Physics of Semiconductors — doping, transport, PN junction), 3 (Diode Models & Circuits — constant-voltage, piecewise-linear, small-signal), 4 (Physics of Bipolar Transistors — band structure, I-V characteristics), 5 (Bipolar Amplifiers — biasing, large-signal vs small-signal, CE/CB/CC, gm = I_C/V_T), 6 (Physics of MOSFETs — threshold, triode & saturation regions, square-law I-V), 7 (CMOS Amplifiers — biasing, CS/CG/CD, gm = √(2·μ·C_ox·W/L·I_D)), 8 (Operational Amplifier as a Black Box), 9 (Cascode & Multistage), 10 (Differential Amplifiers), 11 (Feedback), 13 (Oscillators & PLL). Reference for the rigorous physics-of-devices treatment, complementary to Sedra/Smith."
+      },
+      {
+        "title": "Malvino & Bates — Electronic Principles (McGraw-Hill, 8th ed., 2015)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Malvino, A. P., & Bates, D. J. (2015). Electronic Principles (8th ed.). New York, NY: McGraw-Hill Education. ISBN 978-0-07-337388-1. Chapters 1 (Introduction — analog vs digital electronics, schematic symbols), 2 (Semiconductor Diodes — doping, PN junction, V-I, data sheets), 3 (Diode Circuits — half/full-wave rectifiers, filters, peak detector, clipper, clamper), 4 (Special-Purpose Diodes — Zener regulation, LED, Schottky, varactor, photodiode), 5 (Bipolar Transistors — α, β, β_DC, biasing), 6 (Transistor Amplifiers — CE/CB/CC, re model, voltage gain Av = −R_C/r_e'), 7 (JFETs), 8 (MOSFETs — D-mode, E-mode, biasing, CS/CG/CD), 9 (Op-Amp Basics), 14 (Negative Feedback), 15 (Linear Op-Amp Circuits), 16 (Active Filters). A classic practitioner reference with extensive worked numerical examples, complementary to Sedra/Smith."
+      },
+      {
+        "title": "IEEE Std 315-1975 (Reaffirmed 1993) — Graphic Symbols for Electrical and Electronic Diagrams",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://standards.ieee.org/ieee/315-1975/",
+        "citation": "Institute of Electrical and Electronics Engineers. (1975; Reaffirmed 1993). IEEE Std 315-1975, Graphic Symbols for Electrical and Electronic Diagrams (Including Reference Designation Letters). New York, NY: IEEE. Defines the canonical set of schematic symbols for the diode (triangle + bar), Zener (triangle + bar with bent cathode), LED (arrows), BJT (circle + arrow on emitter for NPN/PNP), MOSFET (gate arrow), op-amp (triangle with +/− inputs), and all passive components. Cross-referenced with IEC 60617 (the international equivalent used in Europe). Cited in all three lessons for schematic-reading conventions and reference designation letters (CR for diodes, Q for transistors, U for ICs, R for resistors, C for capacitors, L for inductors)."
+      },
+      {
+        "title": "IEEE Std 1076-2017 — VHDL Language Reference Manual",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "STANDARD",
+        "url": "https://standards.ieee.org/ieee/1076-2017/",
+        "citation": "Institute of Electrical and Electronics Engineers. (2017). IEEE Std 1076-2017, IEEE Standard VHDL Language Reference Manual. New York, NY: IEEE. ISBN 978-1-5044-4196-6. Defines the VHSIC (Very-High-Speed Integrated Circuits) Hardware Description Language used to describe digital circuits from RTL (Register-Transfer Level) down to gate level for synthesis and simulation. Sections 4 (Design Entities — entity/architecture split), 5 (Names & Scope), 14 (Signal Assignment — delay models delta & inertial), 16 (Concurrent & Sequential Statements), 19 (Predefined Environment — std_logic_1164, numeric_std), 23 (Protected Shares). Cited in Lessons 2 and 3 for the digital-circuit abstraction complementary to the analog small-signal analysis (FPGA implementation paths and CMOS logic design)."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "elec-semiconductor-devices",
+      "order": 1,
+      "titleAr": "أشباه الموصلات",
+      "titleEn": "Semiconductor Devices",
+      "estimatedMinutes": 35,
+      "references": [
+        "Sedra & Smith — Microelectronic Circuits (Oxford, 8th ed., 2020)",
+        "Boylestad & Nashelsky — Electronic Devices and Circuit Theory (Pearson, 11th ed., 2017)",
+        "Razavi — Fundamentals of Microelectronics (Wiley, 3rd ed., 2021)",
+        "Malvino & Bates — Electronic Principles (McGraw-Hill, 8th ed., 2015)",
+        "IEEE Std 315-1975 (Reaffirmed 1993) — Graphic Symbols for Electrical and Electronic Diagrams",
+        "IEEE Std 1076-2017 — VHDL Language Reference Manual"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A semiconductor is a crystalline solid (silicon, germanium, GaAs, SiC, GaN) whose conductivity sits between an insulator and a conductor and can be modulated by doping — adding trace impurities (B, P, As, Al) that introduce acceptor (p-type, holes) or donor (n-type, electrons) levels in the bandgap. Silicon's bandgap E_g = 1.12 eV at 300 K is the sweet spot for room-temperature devices: large enough to keep intrinsic carrier concentration n_i ≈ 1.5·10¹⁰ cm⁻³ (low leakage) but small enough that thermal excitation across the gap is appreciable (gives ∼10¹⁰ free carriers in pure Si, raised to ∼10¹⁶–10¹⁹ by doping). The fundamental device is the *PN junction* — a metallurgical boundary between p-type (holes abundant) and n-type (electrons abundant) material — which, at equilibrium, develops a built-in potential V_0 = (kT/q)·ln(N_A·N_D/n_i²) ≈ 0.6–0.8 V for Si and a depletion region of width W = √(2·ε_s·(V_0 − V)/(q·(1/N_A + 1/N_D))). Forward-biasing (p-side +, n-side −) shrinks W, lowers the barrier, and injects minority carriers; the Shockley diode equation I_D = I_S·(exp(qV/(n·kT)) − 1) captures the exponential V-I curve, with I_S ≈ 10⁻¹⁵ A (Si), n ≈ 1–2 ideality factor, and V_T = kT/q = 25.85 mV at 300 K. Reverse bias widens W and negligible current flows until avalanche breakdown at V_R ≈ 50–1000 V (rectifier diodes) or at the Zener voltage V_Z = 3.3–200 V (Zener diodes, exploited for voltage regulation). Specialized diodes — LED (radiative recombination at hν = E_g), Schottky (metal-semiconductor junction, low V_f ≈ 0.3 V, fast switching), varactor (voltage-controlled capacitor via the W(V) depletion width) — extend the diode's role from rectification to regulation, light emission, RF tuning, and photo-detection. This lesson builds the PN-junction and diode toolkit that Lessons 2 (BJT/MOSFET) and 3 (op-amps) extend to amplification."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Describe the band structure of intrinsic Si, explain the action of n-type (donor) and p-type (acceptor) dopants, and compute carrier concentrations n·p = n_i² at thermal equilibrium.",
+            "Derive the PN-junction built-in potential V_0 = (kT/q)·ln(N_A·N_D/n_i²) and the depletion-region width W(V) = √(2·ε_s·(V_0 − V)/(q·(1/N_A + 1/N_D))).",
+            "Apply the Shockley diode equation I_D = I_S·(exp(qV/(n·kT)) − 1), identifying I_S, V_T = kT/q, and the ideality factor n.",
+            "Analyze half-wave, full-wave, and bridge rectifier circuits; compute V_dc, V_r (ripple), PIV, and the filter capacitor required for a target ripple.",
+            "Apply the Zener diode as a voltage regulator: compute load regulation and line regulation with series resistor R_S.",
+            "Distinguish rectifier diodes (high PIV, slow), Schottky (low V_f, fast), Zener (reverse-breakdown regulator), LED (radiative recombination), varactor (W(V) capacitance), and photodiode (light-controlled current).",
+            "Read datasheet parameters for the 1N4148 small-signal, 1N4001 rectifier, 1N4733 Zener, and the LM7805 regulator."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Basic circuit analysis: Ohm's law V = IR; Thevenin/Norton equivalents; series/parallel resistor combinations.",
+            "Atomic physics: shell structure, valence electrons (Si: 4 valence, P: 5, B: 3); the band model (conduction band, valence band, bandgap).",
+            "Differential equations: the Shockley equation is exponential; first-order RC circuits for rectifier filters.",
+            "Decibel notation: 20·log₁₀(V_out/V_in) for voltage ratios."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Semiconductor devices form the foundation of every modern electronic system — the diode (rectification, regulation, light emission), the BJT (amplification, switching), the MOSFET (CMOS logic, switching), the op-amp (analog computation), and the IC (VLSI integration of millions of devices). At the atomic level, silicon's four valence electrons form covalent bonds in a diamond-cubic lattice; at 0 K all valence electrons are bound and Si is an insulator. At 300 K, thermal energy ionizes a few bonds producing free electrons (n) and an equal number of holes (p); intrinsic n_i = 1.5·10¹⁰ cm⁻³. Doping with phosphorus (5 valence electrons) leaves one extra electron per P atom — an n-type semiconductor with n ≈ N_D ≫ p (majority carriers are electrons). Doping with boron (3 valence electrons) leaves one missing bond per B atom — a p-type with p ≈ N_A. The *mass-action law* n·p = n_i² holds at equilibrium. When p-type meets n-type, the carrier-concentration gradient drives diffusion: holes diffuse from p to n, electrons from n to p, leaving a fixed *depletion region* of ionized donors and acceptors that creates a built-in electric field opposing further diffusion. Equilibrium is reached when drift (the field pushing carriers back) equals diffusion, at V_0 ≈ 0.7 V for typical Si junctions. Forward biasing the junction reduces V_0 to (V_0 − V), lowers the barrier, and the diode conducts exponentially per the Shockley equation. Reverse biasing increases V_0 to (V_0 + V_R), widens the depletion region, and stops conduction until breakdown. The Zener diode exploits the predictable reverse-breakdown voltage (V_Z = 3.3 V to 200 V) for voltage regulation; the LED exploits direct band-to-band radiative recombination (hν = E_g, GaAs red, GaN blue); the Schottky diode replaces the p-type with a metal (no holes, fast switching, V_f ≈ 0.3 V). Rectifier circuits (half-wave, full-wave, bridge) convert AC to DC, with V_dc, ripple, and PIV determined by the topology and filter capacitor."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Intrinsic carrier concentration** n_i [cm⁻³]: ~1.5·10¹⁰ cm⁻³ for Si at 300 K; doubles every ~8 K.",
+            "**Mass-action law**: n·p = n_i² at thermal equilibrium.",
+            "**Majority carrier**: electrons in n-type (n ≈ N_D); holes in p-type (p ≈ N_A).",
+            "**Minority carrier**: the opposite of the majority — small concentration (n_p0 = n_i²/N_A in p-type).",
+            "**Bandgap E_g** [eV]: 1.12 eV Si, 0.67 eV Ge, 1.42 eV GaAs, 3.4 eV SiC, 3.3 eV GaN.",
+            "**Built-in potential V_0** [V]: ≈0.6–0.8 V for Si at typical doping; kT/q·ln(N_A·N_D/n_i²).",
+            "**Depletion region** W [μm]: the space-charge zone free of mobile carriers; width grows as √(V_0 − V).",
+            "**Forward bias**: p-side +, n-side −; V > 0; conducts exponentially.",
+            "**Reverse bias**: p-side −, n-side +; V < 0; blocks until breakdown.",
+            "**Reverse-saturation current I_S** [A]: ≈10⁻¹⁵ A for small Si diode, 10⁻⁹ A for power diode; doubles every ~10 K.",
+            "**Thermal voltage V_T = kT/q** [mV]: 25.85 mV at 300 K.",
+            "**Ideality factor n**: 1 (diffusion-dominated, Shockley), 2 (recombination-dominated), 1–2 (mixed)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Band structure and doping.** At 0 K, Si is an insulator: all four valence electrons fill covalent bonds and the conduction band is empty. The bandgap E_g = 1.12 eV separates the valence-band top from the conduction-band bottom. At 300 K, kT ≈ 25.85 meV ≪ E_g, but thermal energy occasionally ionizes a bond: an electron jumps to the conduction band (n) and leaves a hole (p) in the valence band; n = p = n_i ≈ 1.5·10¹⁰ cm⁻³. Phosphorus doping (5 valence) introduces a donor level 45 meV below the conduction band — at 300 K essentially all donors ionize, so n ≈ N_D ≈ 10¹⁵–10¹⁸ cm⁻³, and p = n_i²/n falls to 10²–10⁵ cm⁻³ (minority). Boron doping (3 valence) creates an acceptor level 45 meV above the valence band, ionized to give p ≈ N_A. The *mass-action law* n·p = n_i² holds at equilibrium."
+        },
+        {
+          "type": "paragraph",
+          "text": "**PN junction equilibrium.** When p-type and n-type Si are joined (in the same crystal), holes diffuse from p to n, electrons from n to p, recombining in a thin region near the metallurgical junction. The ionized acceptors (negative, fixed) on the p-side and donors (positive, fixed) on the n-side create an internal electric field E = V_0/W pointing from n to p. Equilibrium (zero net current) requires drift = diffusion. Solving Poisson's equation in the depletion approximation gives the *built-in potential*:\n  V_0 = (kT/q)·ln(N_A·N_D/n_i²)\nFor N_A = 10¹⁸, N_D = 10¹⁶, n_i = 1.5·10¹⁰: V_0 = 0.0259·ln(10¹⁸·10¹⁶/2.25·10²⁰) = 0.0259·ln(4.44·10¹³) = 0.0259·31.02 = 0.803 V. Typical Si: 0.6–0.8 V. The depletion-region width:\n  W = √(2·ε_s·(V_0 − V)/(q·N_A·N_D·(1/N_A + 1/N_D)))\nwhere ε_s = 11.7·ε_0 = 11.7·8.854·10⁻¹⁴ F/cm = 1.035·10⁻¹² F/cm. For N_A = 10¹⁸, N_D = 10¹⁶, V = 0: W ≈ √(2·1.035·10⁻¹²·0.8/(1.6·10⁻¹⁹·10¹⁶·10¹⁸·(1/10¹⁸ + 1/10¹⁶))) ≈ 0.36 μm."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Forward bias (V > 0, p-side +).** V_0 reduces to (V_0 − V); the barrier shrinks; minority-carrier injection at the junction edges is exponential; the diode current follows Shockley:\n  I_D = I_S·(exp(qV/(n·kT)) − 1)\nwhere I_S is the reverse-saturation current (~10⁻¹⁵ A for small Si, ~10⁻⁹ A for power) and n the ideality factor (1 for diffusion-dominated, 2 for recombination). For V ≫ V_T (a few V_T): I_D ≈ I_S·exp(qV/(n·kT)). At V = 0.7 V, n = 1, T = 300 K: exp(0.7/0.0259) = exp(27) ≈ 5.3·10¹¹ — the diode current is roughly I_S·5·10¹¹ = 0.5 mA for I_S = 10⁻¹⁵ A."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Reverse bias (V < 0, p-side −).** V_0 increases to (V_0 + |V_R|); W grows; only the small I_S flows (minority-carrier drift). At reverse V_R ≥ V_br (breakdown), two mechanisms cause avalanche or Zener breakdown — both designed into the Zener diode (V_Z = 3.3–200 V)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Zener regulation.** A Zener diode in series with a resistor R_S, with V_in varying, holds V_out ≈ V_Z (in the breakdown region where dV/dI ≈ r_z ≈ 5–50 Ω). The line regulation ΔV_out/ΔV_in ≈ r_z/(R_S + r_z); load regulation ΔV_out/ΔI_L = −r_z."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Half-wave rectifier.** For a sinusoidal input v_in = V_m·sin(ωt), the diode conducts only on the + half-cycle; the output is the + half-cycle with average V_dc = V_m/π ≈ 0.318·V_m. A filter capacitor C charges to V_m and discharges through R_L at the load time constant R_L·C; ripple V_r ≈ V_m/(2·f·R_L·C) for full-wave and V_r ≈ V_m/(f·R_L·C) for half-wave (f = 60 Hz line)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Full-wave bridge rectifier.** Four diodes (D1–D4) steer both half-cycles to the load in the same direction; V_dc = 2·V_m/π ≈ 0.637·V_m; ripple frequency = 2·f_line = 120 Hz; PIV per diode = V_m. Required for almost all line-powered DC supplies."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Specialized diodes.** Zener: reverse-bias regulator (3.3–200 V); LED: forward-biased radiative recombination (GaAs IR, GaP green, GaN blue, InGaN white); Schottky: metal-semiconductor (V_f ≈ 0.3 V, fast, used in switching supplies); varactor: W(V) voltage-controlled capacitance for RF tuning; photodiode: light → reverse current (solar cell, light meter)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Semiconductor devices build from the PN junction: doping creates n-type (electrons) and p-type (holes); the junction develops a built-in potential V_0 = (kT/q)·ln(N_A·N_D/n_i²) and depletion width W(V) = √(2·ε_s·(V_0 − V)/(...)). The Shockley equation I_D = I_S·(exp(V/(n·V_T)) − 1) captures the exponential V-I curve (V_T = 25.85 mV at 300 K). Half-wave rectifiers deliver V_dc = V_m/π with ripple at line frequency and PIV = 2V_m; full-wave bridge delivers V_dc = 2V_m/π with ripple at 2f and PIV = V_m. Zener diodes exploit reverse breakdown (V_Z = 3.3–200 V) for voltage regulation with line regulation ≈ r_z/R_S and load regulation ≈ r_z. Schottky diodes (V_f = 0.3 V, fast) serve switching supplies; LEDs (forward-biased radiative recombination) emit at hν = E_g. IEEE Std 315 defines the schematic symbols; IEEE Std 1076 (VHDL) defines the digital-circuit complement."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sedra & Smith — Microelectronic Circuits (Oxford, 8th ed., 2020)",
+            "Boylestad & Nashelsky — Electronic Devices and Circuit Theory (Pearson, 11th ed., 2017)",
+            "Razavi — Fundamentals of Microelectronics (Wiley, 3rd ed., 2021)",
+            "Malvino & Bates — Electronic Principles (McGraw-Hill, 8th ed., 2015)",
+            "IEEE Std 315-1975 (Reaffirmed 1993) — Graphic Symbols for Electrical and Electronic Diagrams",
+            "IEEE Std 1076-2017 — VHDL Language Reference Manual"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "elec-semiconductor-devices-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "At thermal equilibrium (no current, no illumination), the product of the free-electron concentration n and the hole concentration p in a semiconductor equals:",
+          "options": [
+            "n + p = n_i² (sum)",
+            "n · p = n_i² (product)",
+            "n − p = n_i (difference)",
+            "n · p = 0 (no carriers)"
+          ],
+          "correctIndex": 1,
+          "explanation": "The mass-action law is a direct consequence of the equilibrium statistics of electrons and holes in a semiconductor. The Fermi level moves with doping, but the product n·p = N_C·N_V·exp(−E_g/kT) = n_i² remains constant at a given temperature. For Si at 300 K, n_i = 1.5·10¹⁰ cm⁻³, so n·p = 2.25·10²⁰ cm⁻⁶. An n-type sample doped at N_D = 10¹⁶ cm⁻³ has n = 10¹⁶ and p = n_i²/n = 2.25·10⁴ cm⁻³ — holes are the minority carriers (concentration is 10¹²× lower than electrons), but the product remains 2.25·10²⁰. The law breaks down only under non-equilibrium conditions (current flow, illumination, transient).",
+          "whyOthersWrong": [
+            "Option 'n + p = n_i²' (sum instead of product) is dimensionally consistent (cm⁻³ × cm⁻³ = cm⁻⁶) but the law is a PRODUCT, not a sum — the sum is NOT conserved.",
+            "Option 'n − p = n_i' is wrong both in form (subtraction) and dimension (n_i is a concentration cm⁻³, n − p is also cm⁻³ — but the law is multiplicative, not subtractive).",
+            "Option 'n·p = 0 (no carriers)' is wrong — there are always thermally-generated carriers; pure Si at 300 K has n = p = 1.5·10¹⁰ cm⁻³ (about 10 billion per cm³)."
+          ]
+        },
+        {
+          "id": "elec-semiconductor-devices-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A half-wave rectifier is driven by a 60 Hz transformer secondary with peak voltage V_m = 15 V. With a 100 μF filter capacitor and a 1 kΩ load, what are the DC output voltage V_dc (with filter, approximate), the peak-to-peak ripple V_r(pp), and the peak inverse voltage (PIV) across the diode?",
+          "options": [
+            "V_dc = 4.77 V, V_r(pp) = 2.5 V, PIV = 15 V",
+            "V_dc = 14 V, V_r(pp) = 2.5 V, PIV = 30 V",
+            "V_dc = 14 V, V_r(pp) = 1.25 V, PIV = 15 V",
+            "V_dc = 9.55 V, V_r(pp) = 1.25 V, PIV = 30 V"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply the half-wave rectifier formulas: V_r(pp) = V_m/(f·R_L·C) where f is the line frequency (60 Hz), R_L the load, C the filter, V_m the secondary peak. Substitute: V_r = 15/(60·1,000·0.0001) = 15/6 = 2.5 V. The DC output with filter is approximately V_dc ≈ V_m − V_r/2 = 15 − 1.25 = 13.75 V ≈ 14 V. The peak inverse voltage (PIV) for a half-wave rectifier is special: when v_in reaches −V_m, the diode's anode sees −V_m and the cathode (connected to the charged filter capacitor at +V_m) sees +V_m, so the total reverse voltage across the diode = V_m − (−V_m) = 2·V_m = 30 V. The 1N4001 (V_RRM = 50 V) handles this comfortably. Note the half-wave PIV is twice the full-wave PIV (= V_m only) — a disadvantage of the half-wave topology along with its lower V_dc.",
+          "whyOthersWrong": [
+            "Option 'V_dc = 4.77 V, V_r = 2.5 V, PIV = 15 V' uses V_dc = V_m/π (the NO-FILTER half-wave formula) — but the question specifies 'with filter' which charges the capacitor to ~V_m; also PIV for half-wave is 2V_m, not V_m.",
+            "Option 'V_dc = 14 V, V_r = 1.25 V, PIV = 15 V' has the right V_dc (cap charges to V_m) but uses V_r/2 = 1.25 V instead of V_r(pp) = 2.5 V (mixes peak ripple with peak-to-peak), and uses PIV = V_m instead of 2V_m for half-wave.",
+            "Option 'V_dc = 9.55 V, V_r = 1.25 V, PIV = 30 V' uses V_dc = 2V_m/π (full-wave formula on half-wave data) and V_r/2 (peak vs pp) but gets the PIV = 30 V correct."
+          ]
+        },
+        {
+          "id": "elec-semiconductor-devices-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Manufacturing",
+          "stem": "A 5.1-V Zener regulator (1N4733, I_ZT = 49 mA, I_ZK = 1 mA, r_z = 7 Ω, P_max = 1 W) regulates a load drawing 0–20 mA. The input voltage varies 12–17 V. The minimum series resistor R_S that keeps I_Z ≤ I_Zmax (= 49 mA) at the worst case (V_in_max, no load) is most nearly:",
+          "options": [
+            "100 Ω",
+            "220 Ω",
+            "270 Ω",
+            "470 Ω"
+          ],
+          "correctIndex": 2,
+          "explanation": "Identify the worst case: maximum input voltage (17 V) with minimum load (0 mA) gives the highest I_Z. Apply Ohm's law: I_Z = (V_in,max − V_Z)/R_S ≤ I_Zmax. Solve for R_S,min: R_S ≥ (V_in,max − V_Z)/I_Zmax = (17 − 5.1)/0.049 = 11.9/0.049 = 242.9 Ω. Choose the next standard E24 value: R_S = 270 Ω. Verify the OTHER limit (min line, max load): I_Z = (V_in,min − V_Z)/R_S − I_L,max = (12 − 5.1)/270 − 0.020 = 25.6 − 20 = 5.6 mA ≥ I_ZK = 1 mA ✓ — Zener stays in regulation. Power: P_Z,max = V_Z·I_Z,max = 5.1·44.1 = 225 mW ≤ 1 W ✓. The 270 Ω resistor dissipates P_R = I²·R = (44.1 mA)²·270 = 526 mW — use 1-W rated. The line regulation is r_z/R_S = 7/270 = 2.6% (acceptable for 5 V logic); load regulation is r_z = 7 Ω (ΔV_out = 7·ΔI_L = 7·20 mA = 0.14 V — a 2.7% load-regulation swing).",
+          "whyOthersWrong": [
+            "Option 100 Ω fails: I_Z = (17 − 5.1)/100 = 119 mA ≫ 49 mA — Zener exceeds I_Zmax and burns out (P_Z = 5.1·119 = 607 mW; the resistor dissipates I²·R = (119 mA)²·100 = 1.42 W — exceeds 1 W rating).",
+            "Option 220 Ω is just under the limit: I_Z = (17 − 5.1)/220 = 54 mA > 49 mA — fails I_Zmax; close but exceeds rated I_ZT.",
+            "Option 470 Ω is conservative but over-spec'd: I_Z at min-line/max-load = (12 − 5.1)/470 − 20 = 14.7 − 20 = −5.3 mA — Zener OUT of regulation (negative I_Z); the 270 Ω choice optimizes the design to stay in regulation across the entire input/load envelope."
+          ]
+        },
+        {
+          "id": "elec-semiconductor-devices-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Manufacturing",
+          "stem": "True or False: A Schottky diode (1N5817) has a lower forward voltage drop (V_f ≈ 0.3 V) than a silicon PN-junction diode (1N4001, V_f ≈ 0.7 V) AND a faster switching speed (no reverse-recovery time) — making it the preferred choice for high-frequency switch-mode power supplies.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. The Schottky diode replaces the p-type semiconductor with a metal (e.g., platinum-silicide on n-type Si). The metal-semiconductor junction has no holes (the metal has no band structure for holes), so conduction is by majority carriers (electrons) only — there is NO minority-carrier charge storage during forward bias. When the diode switches off, there is NO reverse-recovery time (the t_rr of a PN junction is the time to sweep out the stored minority charge). This makes Schottky diodes the standard rectifier in switch-mode power supplies (SMPS) operating at 100+ kHz — a PN-junction rectifier's 1–5 μs t_rr would be too slow. The lower V_f (0.3 V vs 0.7 V) also reduces conduction loss (P = V_f·I — saves 0.4 V × 5 A = 2 W per diode in a 5 A supply, a 4-W total saving in a bridge). Two caveats: (1) Schottky reverse leakage is higher (μA vs nA), doubling every 10 °C — at 100 °C the 1N5817 has I_R ≈ 1 mA, significant in battery designs; (2) Schottky V_RRM is typically lower (20–100 V vs 50–1000 V for PN) — for high-voltage SMPS, the silicon PN with a 5-ns ultra-fast recovery (e.g., MUR120) is used instead.",
+          "whyOthersWrong": [
+            "Option FALSE would be correct only if the Schottky had a comparable reverse-recovery time to a PN — but the absence of minority-carrier storage is the defining Schottky advantage; the statement is correct as stated."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "elec-bjt-mosfet",
+      "order": 2,
+      "titleAr": "الترانزستور ثنائي القطبية والموسفت",
+      "titleEn": "BJT & MOSFET",
+      "estimatedMinutes": 35,
+      "references": [
+        "Sedra & Smith — Microelectronic Circuits (Oxford, 8th ed., 2020)",
+        "Boylestad & Nashelsky — Electronic Devices and Circuit Theory (Pearson, 11th ed., 2017)",
+        "Razavi — Fundamentals of Microelectronics (Wiley, 3rd ed., 2021)",
+        "Malvino & Bates — Electronic Principles (McGraw-Hill, 8th ed., 2015)",
+        "IEEE Std 315-1975 (Reaffirmed 1993) — Graphic Symbols for Electrical and Electronic Diagrams",
+        "IEEE Std 1076-2017 — VHDL Language Reference Manual"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "The bipolar junction transistor (BJT, 1947 — Bardeen, Brattain, Shockley, Nobel Prize 1956) and the metal-oxide-semiconductor field-effect transistor (MOSFET, 1959 — Atalla & Kahng) are the two transistors that built modern electronics. The BJT is a three-terminal (B, C, E) current-controlled current source: a small base current I_B controls a large collector current I_C = β·I_B (β = 100–400 for small-signal). The three configurations — common-emitter (CE, voltage gain A_v = −g_m·R_C), common-collector (CC or emitter follower, A_v ≈ 1, low output impedance), and common-base (CB, current gain ≈ 1, used at RF) — serve every amplification role from audio to RF. The MOSFET is a voltage-controlled current source: gate voltage V_GS controls drain current I_D via the field-induced channel (K = μ·C_ox·W/L for the transconductance parameter; in saturation I_D = K·(V_GS − V_T)²). The CMOS inverter (NMOS pull-down + PMOS pull-up) is the basis of all digital VLSI (a billion transistors per chip in modern CPUs). Both devices are biased into their active (linear) region for amplification — the BJT with V_CE ≥ V_CE,sat and the MOSFET with V_DS ≥ V_GS − V_T (saturation, the constant-current region). The small-signal models — the BJT hybrid-π (g_m, r_π, r_o) and the MOSFET (g_m, r_o) — linearize the device around its operating point, enabling AC analysis with the same Ohm/KVL/KCL toolkit as passive circuits. The transconductance g_m = I_C/V_T (BJT) or g_m = √(2·K·I_D) (MOSFET, saturation) is the key parameter; the BJT's g_m for a given I_D exceeds the MOSFET's by 5–10× — making the BJT preferred for high-gain analog (op-amp input stages) and the MOSFET for high-input-impedance (CMOS logic, RF power amplifiers). This lesson builds the bias + small-signal + amplifier-configurations toolkit that Lesson 3 (op-amps) extends to multi-transistor feedback amplifiers."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Describe the construction, symbol (IEEE 315), and modes of operation of NPN and PNP BJTs; NMOS and PMOS MOSFETs.",
+            "Apply the Ebers-Moll model and the active-region I_C = I_S·(exp(V_BE/V_T) − 1) (V_CE ≥ V_CE,sat ≈ 0.2 V) with current gain β = I_C/I_B.",
+            "Bias a BJT using fixed-bias, collector-feedback, and voltage-divider (most stable) configurations; compute the Q-point (I_C, V_CE).",
+            "Bias a MOSFET using fixed-bias, voltage-divider, and current-source configurations; compute the Q-point (I_D, V_DS) in the saturation region (V_DS ≥ V_GS − V_T).",
+            "Apply the BJT hybrid-π small-signal model (g_m = I_C/V_T, r_π = β/g_m, r_o = V_A/I_C) and the MOSFET model (g_m = √(2·K·I_D), r_o = 1/(λ·I_D)).",
+            "Analyze the three BJT amplifier configurations: CE (A_v = −g_m·R_C, high gain, inverting), CC (A_v ≈ 1, low Z_out, non-inverting buffer), CB (A_v ≈ g_m·R_C, non-inverting, current gain ≈ 1, RF).",
+            "Analyze the three MOSFET configurations: CS (common-source, A_v = −g_m·R_D), CD (common-drain, A_v ≈ 1), CG (common-gate, RF).",
+            "Apply the CMOS inverter transfer characteristic (V_OH = V_DD, V_OL = 0, switching at V_M ≈ V_DD/2) and compute noise margins NM_H = V_OH − V_IH and NM_L = V_IL − V_OL."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Semiconductor devices (Lesson 1): PN junction, Shockley equation, I_S, V_T.",
+            "Circuit analysis: KVL/KCL, Thevenin/Norton equivalents, small-signal linearization.",
+            "Differential equations: first-order RC transients; exponential response of MOS capacitor.",
+            "AC circuit analysis: phasors, reactance, low-frequency vs high-frequency behavior."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Transistors are the controlled switches and amplifiers that built modern electronics — every IC, every radio, every computer is a network of millions to billions of transistors. The BJT (1947) was the first; it dominated analog design through the 1970s and remains the choice for high-speed analog (RF front-ends, op-amp input stages). The MOSFET (1959) was the second; it dominates digital (CMOS) and high-power applications (the power MOSFET in switch-mode supplies, motor drives, EV inverters). Both share the same physics of PN junctions but differ in the control variable: I_B (current) for BJT, V_GS (voltage) for MOSFET. The BJT is built from two back-to-back PN junctions (E-B and B-C); in active region the E-B is forward biased (injects minority carriers into the base) and the B-C is reverse biased (collects them); the collector current is I_C = I_S·(exp(V_BE/V_T) − 1) with current gain β = I_C/I_B ≈ 100–400. The MOSFET uses a metal gate separated by a thin oxide (SiO₂) from the semiconductor; the gate voltage modulates the surface inversion charge that forms the channel between source and drain; in saturation I_D = K·(V_GS − V_T)² with transconductance parameter K = μ·C_ox·W/L (μ = carrier mobility, C_ox = oxide capacitance per unit area, W/L = aspect ratio). Both devices are biased into the active (linear) region for amplification — the bias network sets the DC operating point (Q-point), and small-signal analysis linearizes the device around the Q-point for AC analysis. The hybrid-π model (g_m, r_π, r_o) for BJT and (g_m, r_o) for MOSFET are the workhorse small-signal models. The three configurations (CE/CB/CC for BJT; CS/CG/CD for MOSFET) provide the gain/buffer/RF trade-offs; the common-emitter (CE) with A_v = −g_m·R_C is the workhorse voltage amplifier."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**NPN / PNP**: BJT with n-p-n or p-n-p doping order; arrows on the IEEE 315 symbol point in the direction of conventional current.",
+            "**Base (B), Collector (C), Emitter (E)**: the three terminals of a BJT.",
+            "**β (h_FE)**: DC current gain = I_C/I_B; typically 100–400 small-signal, 20–100 power.",
+            "**α = β/(β+1)**: common-base current gain, ≈ 0.99.",
+            "**V_BE** [V]: base-emitter forward drop, ≈ 0.6–0.7 V for Si (active region).",
+            "**V_CE,sat** [V]: collector-emitter saturation voltage, ≈ 0.2 V (switch on).",
+            "**Active region** (BJT): V_BE on, V_BC off; I_C = β·I_B = I_S·exp(V_BE/V_T).",
+            "**Saturation region** (BJT): V_BE and V_BC both on; V_CE ≈ V_CE,sat; switch ON.",
+            "**Cutoff** (BJT): V_BE < 0.5 V; I_C ≈ 0; switch OFF.",
+            "**NMOS / PMOS**: MOSFET with n-channel or p-channel; arrow points IN for NMOS (substrate p), OUT for PMOS.",
+            "**Gate (G), Drain (D), Source (S)**: the three terminals of a MOSFET.",
+            "**V_T** [V]: threshold voltage, ≈ 1 V (NMOS) or −1 V (PMOS).",
+            "**K = μ·C_ox·W/L** [A/V²]: MOSFET transconductance parameter; μ_n = 1350 cm²/V·s (NMOS), μ_p = 480 cm²/V·s (PMOS) — explains the 2–3× current-drive advantage of NMOS.",
+            "**Triode region** (MOSFET): V_DS < V_GS − V_T; channel fully formed, ohmic I-V.",
+            "**Saturation region** (MOSFET): V_DS ≥ V_GS − V_T; channel pinched at drain end, constant-current I_D = K·(V_GS − V_T)² (also called \"active\" region in some texts — but to distinguish from BJT \"active\", use \"saturation\" for MOSFET).",
+            "**CMOS inverter**: PMOS pull-up + NMOS pull-down; the basis of digital VLSI."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**BJT construction and operation.** An NPN transistor is a sandwich of n-p-n Si: the heavily-doped n+ emitter injects electrons into the thin (≈0.5 μm), lightly-doped p base; the n collector (with reverse-biased B-C junction) collects the electrons that traverse the base. The active region (E-B forward, B-C reverse) has I_C = I_S·(exp(V_BE/V_T) − 1), I_B = I_C/β, I_E = I_C + I_B = I_C·(1 + 1/β). V_BE ≈ 0.6–0.7 V at typical operating points (10 μA to 10 mA). For β = 200, a 10-μA base current controls a 2-mA collector current — current amplification of 200×."
+        },
+        {
+          "type": "paragraph",
+          "text": "**BJT biasing.** The Q-point (I_C, V_CE) is set by the DC bias network and must be thermally stable (β varies 5× across temperature and unit-to-unit). Three classic bias topologies: (1) *Fixed bias* — R_B from V_CC to base; I_B = (V_CC − V_BE)/R_B, I_C = β·I_B — simple but unstable (β-sensitive); (2) *Collector-feedback bias* — R_B from collector to base; provides negative feedback that compensates for β variation; (3) *Voltage-divider bias* (most stable) — R1/R2 form a divider at the base, R_E provides emitter degeneration; the Q-point is nearly β-independent (S = 1 + R_B/R_E = stability factor, lower is better). For V_CC = 12 V, R1 = 47 kΩ, R2 = 10 kΩ, R_E = 1 kΩ, R_C = 2.2 kΩ: V_B = 12·10/(47+10) = 2.1 V; V_E = V_B − 0.7 = 1.4 V; I_E = 1.4 mA; I_C ≈ 1.4 mA; V_C = 12 − 1.4·2.2 = 8.9 V; V_CE = V_C − V_E = 8.9 − 1.4 = 7.5 V (mid-supply, optimum for swing)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**BJT small-signal hybrid-π model.** Linearizing around the Q-point: g_m = dI_C/dV_BE = I_C/V_T (e.g., g_m = 1.4 mA/25.85 mV = 54 mS at I_C = 1.4 mA); r_π = β/g_m = 200/0.054 = 3.7 kΩ (input resistance at base); r_o = V_A/I_C (Early effect output resistance, V_A = 50–150 V). The small-signal equivalent circuit is a voltage-controlled current source g_m·v_be (collector) with input resistance r_π (base-emitter) and output resistance r_o (collector-emitter)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Three BJT amplifier configurations.** *CE (common-emitter)*: input at base, output at collector, emitter common (AC ground via bypass cap); A_v = −g_m·(R_C ‖ r_o) ≈ −g_m·R_C (inverting, high gain ~100×); R_in = r_π; R_out ≈ R_C. Used for general-purpose voltage amplification. *CC (common-collector, emitter follower)*: input at base, output at emitter, collector at AC ground; A_v = R_E/(r_e + R_E) ≈ 1 (non-inverting buffer, low Z_out ≈ 1/g_m); used to drive low-impedance loads. *CB (common-base)*: input at emitter, output at collector, base at AC ground; A_v = g_m·R_C (non-inverting, current gain α ≈ 1); used at RF (low input impedance matches transmission lines)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**MOSFET construction and operation.** An NMOS is a p-Si substrate with two n+ regions (source and drain) and a metal gate separated by a thin SiO₂ (20 nm in 90 nm CMOS). With V_GS < V_T (≈1 V) no channel exists (cutoff); with V_GS ≥ V_T the channel forms and I_D depends on V_DS: in *triode* (V_DS < V_GS − V_T) the channel is fully formed and I_D = K·[2(V_GS − V_T)V_DS − V_DS²]; in *saturation* (V_DS ≥ V_GS − V_T) the channel pinches off at the drain end and I_D = (K/2)·(V_GS − V_T)² (constant current, the active amplifier region). The transconductance parameter K = μ_n·C_ox·W/L — μ_n = 1350 cm²/V·s (NMOS), μ_p = 480 cm²/V·s (PMOS), so for the same W/L, NMOS drives 2.8× the current of PMOS."
+        },
+        {
+          "type": "paragraph",
+          "text": "**MOSFET biasing.** The Q-point (I_D, V_DS) in saturation: V_GS ≥ V_T and V_DS ≥ V_GS − V_T (overdrive). Voltage-divider bias with R_S source degeneration gives thermal stability (similar to BJT R_E). For V_DD = 10 V, R1 = R2 = 1 MΩ, R_S = 1 kΩ, R_D = 2 kΩ, V_T = 1 V, K = 1 mA/V²: V_G = 5 V; V_S = V_G − V_GS; assume V_GS = 2 V ⇒ V_S = 3 V, I_D = 3 mA; check: I_D = (K/2)(V_GS − V_T)² = 0.5·1·1² = 0.5 mA — inconsistent (assumed 3 mA); iterate: I_D = (K/2)(V_GS − V_T)² and V_GS = V_G − I_D·R_S = 5 − I_D; (K/2)(5 − I_D − 1)² = I_D ⇒ 0.5·(4 − I_D)² = I_D ⇒ I_D = 1.5 mA (quadratic, solve); V_DS = V_DD − I_D·(R_S + R_D) = 10 − 1.5·3 = 5.5 V ✓ (saturation: V_DS = 5.5 ≥ V_GS − V_T = 5 − 1.5·1 − 1 = 2.5 ✓)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**MOSFET small-signal model.** g_m = √(2·K·I_D) = dI_D/dV_GS (in saturation); r_o = 1/(λ·I_D) with λ = channel-length modulation (0.01–0.1 V⁻¹); the model is a voltage-controlled current source g_m·v_gs (drain) with infinite input resistance at the gate (no DC gate current). For I_D = 1.5 mA, K = 1 mA/V²: g_m = √(2·10⁻³·1.5·10⁻³) = √3·10⁻⁶·2 = 1.73 mS."
+        },
+        {
+          "type": "paragraph",
+          "text": "**CMOS inverter.** PMOS pull-up + NMOS pull-down, gates tied as input, drains tied as output. Transfer characteristic: V_in < V_T,N ⇒ NMOS off, PMOS on (linear), V_out = V_DD (logic 1); V_in > V_DD − |V_T,P| ⇒ PMOS off, NMOS on, V_out = 0 (logic 0); V_in ≈ V_M ≈ V_DD/2 (where |V_GS,P| = |V_GS,N|) ⇒ both in saturation, gain = −(g_m,N + g_m,P)·r_o,N‖r_o,P ≈ −50. Switching threshold V_M is when both devices in saturation and I_D,N = I_D,P; with V_T,N = |V_T,P| and matched W/L: V_M ≈ V_DD/2 (matched inverter); with W_P/L_P = 2.5·W_N/L_N (typical for symmetric noise margins). Noise margins: NM_H = V_OH − V_IH = V_DD − V_IL; NM_L = V_IL − V_OL = V_IH − 0."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "BJTs and MOSFETs are the active devices that built modern electronics. The BJT is a current-controlled current source (I_C = β·I_B = I_S·exp(V_BE/V_T)) with high g_m = I_C/V_T (38.7 mS at 1 mA); the MOSFET is voltage-controlled (I_D = (K/2)(V_GS − V_T)² in saturation) with lower g_m = √(2·K·I_D) but infinite DC input resistance. Voltage-divider bias with R_E (BJT) or R_S (MOSFET) provides β/K-independent Q-points. The hybrid-π small-signal model (g_m, r_π = β/g_m, r_o = V_A/I_C) for BJT and (g_m, r_o = 1/(λ·I_D), R_gate = ∞) for MOSFET enable AC analysis. The three configurations — CE/CB/CC (BJT) and CS/CG/CD (MOSFET) — deliver voltage gain, current buffer, and RF front-end, respectively. The CE voltage gain A_v = −g_m·R_C is the workhorse formula. CMOS (PMOS + NMOS inverter) is the basis of all digital VLSI; matched sizing (W_P = 2.5·W_N) gives symmetric noise margins around V_M ≈ V_DD/2."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sedra & Smith — Microelectronic Circuits (Oxford, 8th ed., 2020)",
+            "Boylestad & Nashelsky — Electronic Devices and Circuit Theory (Pearson, 11th ed., 2017)",
+            "Razavi — Fundamentals of Microelectronics (Wiley, 3rd ed., 2021)",
+            "Malvino & Bates — Electronic Principles (McGraw-Hill, 8th ed., 2015)",
+            "IEEE Std 315-1975 (Reaffirmed 1993) — Graphic Symbols for Electrical and Electronic Diagrams",
+            "IEEE Std 1076-2017 — VHDL Language Reference Manual"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "elec-bjt-mosfet-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "The BJT small-signal transconductance g_m at the quiescent point I_C = 1 mA (with V_T = 25.85 mV at 300 K) is most nearly:",
+          "options": [
+            "1 mS",
+            "25.85 mS",
+            "38.7 mS",
+            "200 mS"
+          ],
+          "correctIndex": 2,
+          "explanation": "The BJT small-signal transconductance is defined as g_m = dI_C/dV_BE evaluated at the Q-point. Differentiating the Ebers-Moll equation I_C = I_S·exp(V_BE/V_T) gives g_m = I_C/V_T. At I_C = 1 mA and V_T = 25.85 mV (300 K): g_m = 1 mA / 25.85 mV = 1/25.85 mA/mV = 0.0387 S = 38.7 mS. The transconductance is linear in I_C — doubling I_C doubles g_m (a key BJT property). For a 2N3904 at I_C = 1 mA, β = 200, the small-signal parameters are: g_m = 38.7 mS; r_π = β/g_m = 200/38.7 mS = 5.17 kΩ; r_o = V_A/I_C = 100/1 mA = 100 kΩ (for V_A = 100 V).",
+          "whyOthersWrong": [
+            "Option 1 mS is too low by 38× — would correspond to I_C = 25.85 μA, not 1 mA.",
+            "Option 25.85 mS would be I_C = 25.85·25.85 = 668 μA — not the rated 1 mA; confused with V_T numerically.",
+            "Option 200 mS would require I_C = 5.17 mA — 5× too high."
+          ]
+        },
+        {
+          "id": "elec-bjt-mosfet-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A common-emitter (CE) BJT amplifier has g_m = 40 mS, R_C = 5 kΩ, source resistance R_S = 1 kΩ, R_in (base-to-ground) = 5 kΩ, and load R_L = 10 kΩ (r_o = ∞). The loaded voltage gain A_v = v_out/v_source is most nearly:",
+          "options": [
+            "−40",
+            "−111",
+            "−200",
+            "−333"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply the loaded CE amplifier formula. Two loading effects: (1) the source voltage divider with R_in: v_b/v_s = R_in/(R_in + R_S) = 5/(5+1) = 0.833; (2) the load R_L in parallel with R_C: R_eff = R_C ‖ R_L = 5 ‖ 10 = 3.33 kΩ. The unloaded CE gain is A_v,unloaded = −g_m·R_C = −0.040·5 = −200. The loaded gain is A_v,loaded = −g_m·R_eff·(v_b/v_s) = −0.040·3,333·0.833 = −111. So the source and load loading reduce the gain from −200 (unloaded) to −111 (loaded) — a 44% reduction. This is the realistic case the CE amplifier designer faces; the formula A_v = −g_m·R_C alone overestimates the actual gain by 80%.",
+          "whyOthersWrong": [
+            "Option −40 reports g_m alone (in mS = 1/Ω) without multiplying by R — has wrong dimensions (would be A_v in 1/Ω, dimensionally inconsistent with a voltage ratio).",
+            "Option −200 is the UNLOADED gain (A_v = −g_m·R_C with R_S = 0, R_L = ∞); the question specifies R_S = 1 kΩ and R_L = 10 kΩ.",
+            "Option −333 reports −g_m·R_eff·1.0 (without the source-divider factor v_b/v_s = 0.833) — forgets the R_in loading."
+          ]
+        },
+        {
+          "id": "elec-bjt-mosfet-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "An NMOS transistor with K = 1 mA/V² and V_T = 1 V is biased at V_GS = 3 V and V_DS = 5 V. The drain current I_D and small-signal transconductance g_m are most nearly:",
+          "options": [
+            "I_D = 1 mA, g_m = 1 mS",
+            "I_D = 2 mA, g_m = 2 mS",
+            "I_D = 4 mA, g_m = 4 mS",
+            "I_D = 2 mA, g_m = 0.5 mS"
+          ],
+          "correctIndex": 1,
+          "explanation": "Step 1 — Region check: V_DS = 5 V vs V_GS − V_T = 3 − 1 = 2 V. Since V_DS (5 V) ≥ V_GS − V_T (2 V), the transistor is in SATURATION (the constant-current active region for amplification). Step 2 — Drain current: I_D = (K/2)·(V_GS − V_T)² = (1 mA/V² / 2)·(2 V)² = 0.5·4 = 2 mA. Step 3 — Transconductance: g_m = dI_D/dV_GS = K·(V_GS − V_T) = 1·10⁻³·2 = 2 mS (equivalently, g_m = √(2·K·I_D) = √(2·10⁻³·2·10⁻³) = √(4·10⁻⁶) = 2·10⁻³ S = 2 mS). The MOSFET's g_m of 2 mS at I_D = 2 mA is much lower than the BJT's g_m of 77 mS at the same I_C = 2 mA (g_m,BJT = I_C/V_T = 2/25.85·10⁻³·10⁻³ = 77.4 mS) — about 40× lower — the principal reason op-amp input stages use BJTs (not MOSFETs) for high-gain analog.",
+          "whyOthersWrong": [
+            "Option 'I_D = 1 mA, g_m = 1 mS' uses the wrong region (triode, where I_D = K·(V_GS − V_T)·V_DS − K·V_DS²/2) and the wrong g_m formula.",
+            "Option 'I_D = 4 mA, g_m = 4 mS' uses I_D = K·(V_GS − V_T)² (forgot the 1/2 factor) and g_m = K·(V_GS − V_T)·2 (doubled).",
+            "Option 'I_D = 2 mA, g_m = 0.5 mS' uses the right I_D = 2 mA but g_m = K/2·(V_GS − V_T) = 0.5·2 = 1 mS — should be g_m = K·(V_GS − V_T) = 2 mS (factor of 2 off)."
+          ]
+        },
+        {
+          "id": "elec-bjt-mosfet-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Manufacturing",
+          "stem": "True or False: For a matched CMOS inverter (V_T,N = |V_T,P| and W_P = 2.5·W_N to compensate for the lower hole mobility μ_p ≈ 480 vs μ_n ≈ 1350 cm²/V·s), the switching threshold V_M ≈ V_DD/2 and the noise margins are symmetric (NM_H = NM_L).",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. The matched-CMOS condition requires that the PMOS deliver the same current as the NMOS at the symmetric bias point. Since I_D = (K/2)(V_GS − V_T)² = (μ·C_ox·W/L·0.5)·(V_GS − V_T)², and the gate-source voltages are equal-magnitude at V_in = V_DD/2 (V_GS,N = V_DD/2; V_GS,P = −V_DD/2), the requirement reduces to matching K:N and K:P. With μ_n = 1350 cm²/V·s (about 2.8× μ_p = 480 cm²/V·s), matching K requires W_P/L_P = (μ_n/μ_p)·W_N/L_N ≈ 2.8·W_N/L_N — typically rounded to 2.5–3 in 7 nm FinFET nodes. With this matching, the symmetric operating point V_in = V_DD/2 produces I_D,N = I_D,P (both in saturation, equal current), so V_M = V_DD/2. The transfer curve is symmetric around V_M: V_OH = V_DD, V_OL = 0; with the matched sizing, V_IH = V_DD − V_IL, giving NM_H = V_OH − V_IH = V_DD − V_IH = V_IL = NM_L. The typical values are NM_H = NM_L ≈ 0.4·V_DD (e.g., 0.28 V at V_DD = 0.7 V in 7 nm FinFET, or 1.6 V at V_DD = 5 V in older 0.5 μm CMOS).",
+          "whyOthersWrong": [
+            "Option FALSE would be correct if the inverter were UNMATCHED (W_P = W_N) — then the PMOS's lower μ_p makes it weaker, and V_M shifts toward V_DD (e.g., V_M = 0.65·V_DD), giving asymmetric noise margins (NM_H < NM_L). The statement specifies the matched condition W_P = 2.5·W_N, so the symmetry holds."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "elec-op-amps-feedback",
+      "order": 3,
+      "titleAr": "المكبرات التشغيلية والتغذية الراجعة",
+      "titleEn": "Op-Amps & Feedback",
+      "estimatedMinutes": 35,
+      "references": [
+        "Sedra & Smith — Microelectronic Circuits (Oxford, 8th ed., 2020)",
+        "Boylestad & Nashelsky — Electronic Devices and Circuit Theory (Pearson, 11th ed., 2017)",
+        "Razavi — Fundamentals of Microelectronics (Wiley, 3rd ed., 2021)",
+        "Malvino & Bates — Electronic Principles (McGraw-Hill, 8th ed., 2015)",
+        "IEEE Std 315-1975 (Reaffirmed 1993) — Graphic Symbols for Electrical and Electronic Diagrams",
+        "IEEE Std 1076-2017 — VHDL Language Reference Manual"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "The operational amplifier (op-amp) — a high-gain (A_OL ≈ 10⁵–10⁶) direct-coupled differential amplifier with negative feedback — is the most versatile analog building block ever invented. The ideal op-amp has infinite open-loop gain A_OL, infinite input impedance (no input current), zero output impedance, infinite bandwidth, and zero offset (V_out = 0 with V_in = 0). With these idealizations, two 'golden rules' follow: (1) the input terminals draw no current; (2) negative feedback drives the differential input voltage to zero (V_+ = V_−, 'virtual short'). These rules let us analyze the inverting amplifier (A_v = −R_f/R_in), non-inverting (A_v = 1 + R_f/R_in), summing (V_out = −(R_f/R_1·V_1 + R_f/R_2·V_2 + ...)), integrator (V_out = −1/(R·C)·∫V_in dt), and differentiator. Real op-amps deviate: finite A_OL (LM741: 2·10⁵), finite input impedance (LM741: 2 MΩ), finite output current (LM741: 25 mA), finite slew rate (LM741: 0.5 V/μs), finite gain-bandwidth product GBW = A_OL·f_3dB = 1 MHz (LM741). The closed-loop bandwidth f_cl = GBW/A_cl — so a 100× (40 dB) inverting amp has f_cl = 1 MHz/100 = 10 kHz. Negative feedback trades gain for bandwidth (and linearity, and input/output impedance) — the key insight of H. W. Bode (1945) and Harold Black's 1927 feedback amplifier. The four feedback topologies (series-shunt, shunt-shunt, series-series, shunt-series) describe how the feedback network samples the output (voltage or current) and returns to the input (series or shunt) — the inverting and non-inverting op-amp circuits are series-shunt and shunt-shunt respectively. This lesson builds the ideal-op-amp + closed-loop + feedback toolkit that ties together Lessons 1 and 2 (the input stage of an op-amp is a BJT/MOSFET differential pair)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State the ideal op-amp properties (A_OL = ∞, Z_in = ∞, Z_out = 0, BW = ∞, V_os = 0) and the two golden rules (no input current, virtual short with negative feedback).",
+            "Derive the inverting amplifier gain A_v = −R_f/R_in, input impedance Z_in = R_in, output impedance Z_out ≈ 0.",
+            "Derive the non-inverting gain A_v = 1 + R_f/R_in (the voltage follower at R_f = 0).",
+            "Derive the summing amplifier V_out = −R_f·Σ(V_i/R_i) and the difference amplifier V_out = (R_2/R_1)·(V_+ − V_−).",
+            "Derive the integrator V_out = −(1/RC)·∫V_in dt and the differentiator V_out = −RC·(dV_in/dt); identify their frequency-domain transfer functions (V_out/V_in = −1/(jωRC), V_out/V_in = −jωRC).",
+            "Compute the closed-loop bandwidth f_cl = GBW/A_cl from the gain-bandwidth product GBW.",
+            "Apply the slew-rate limit: SR = max|dV_out/dt|; for a sinusoidal V_out = V_p·sin(2πf·t), the full-power bandwidth is f_FP = SR/(2π·V_p).",
+            "Distinguish the four feedback topologies (series-shunt voltage amp, shunt-shunt transimpedance, series-series transconductance, shunt-series current amp) and identify the input/output impedances boosted by feedback (1 + A·β).",
+            "Identify real op-amp non-idealities: input offset voltage V_os (LM741: 1 mV), input bias current I_B (LM741: 80 nA), CMRR (LM741: 90 dB), PSRR (LM741: 30 μV/V), noise (LM741: 20 nV/√Hz at 1 kHz)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "BJT & MOSFET (Lesson 2): the input differential pair of an op-amp is a BJT (LM741) or MOSFET (TL081) source-coupled pair.",
+            "Circuit analysis: KVL/KCL, Thevenin/Norton, ideal voltage/current sources.",
+            "Laplace transforms (introductory) for the integrator/differentiator frequency response.",
+            "Decibel notation: A_v,dB = 20·log₁₀(A_v); power gain dB = 10·log₁₀(P_out/P_in)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "The op-amp is the analog building block that replaced the discrete-transistor audio/RF amplifier in the 1960s (Fairchild μA709 in 1965, LM741 in 1968 — still in production). 'Operational' refers to its ability to perform mathematical operations (sum, difference, integrate, differentiate, multiply, divide) by external resistor/capacitor selection. The ideal op-amp has differential inputs (V_+, V_−) with infinite gain, infinite input impedance, zero output impedance, infinite bandwidth, and zero offset; the output is V_out = A_OL·(V_+ − V_−). With A_OL = ∞, any small input difference would saturate the output; negative feedback (a fraction β of V_out returned to V_−) reduces the effective gain to A_cl = A_OL/(1 + A_OL·β) ≈ 1/β (the closed-loop gain), which is set entirely by external passive components. The two golden rules (no input current, virtual short) let us analyze any inverting/non-inverting/summing/integrating circuit in minutes. Real op-amps deviate with finite GBW (LM741: 1 MHz; modern precision: 100 MHz+), finite slew rate (LM741: 0.5 V/μs; high-speed: 5000 V/μs), input offset (LM741: 1 mV; precision: 1 μV), bias current (LM741: 80 nA; CMOS: 1 pA), and CMRR (LM741: 90 dB; precision: 140 dB). Harold Black's 1927 negative-feedback amplifier (patent 2,102,671, 1937) is the foundational invention — feedback trades open-loop gain for closed-loop stability, linearity, and bandwidth. The four feedback topologies (Blackman, 1945) classify amplifiers by output-sense (voltage vs current) and input-return (series vs shunt); the inverting op-amp is shunt-shunt (samples output voltage via R_f, returns current to the inverting node), the non-inverting is series-shunt (samples output voltage, returns to the non-inverting input)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Op-amp (operational amplifier)**: high-gain differential amplifier with negative feedback.",
+            "**Open-loop gain A_OL** [V/V]: 10⁵–10⁶ (LM741: 200,000); dB = 100–120.",
+            "**Closed-loop gain A_cl** [V/V]: set by external resistors; A_cl = 1/β (typical 1–1000).",
+            "**Feedback factor β**: fraction of V_out returned to the inverting input (R_in/(R_in + R_f) for non-inverting).",
+            "**Inverting input (V_−)**: the input that, when V_in is applied there, produces a 180° phase shift in V_out.",
+            "**Non-inverting input (V_+)**: the input producing 0° phase shift.",
+            "**Virtual short**: with negative feedback and high A_OL, V_+ ≈ V_− (no actual voltage difference, but not a hardwired short).",
+            "**Virtual ground**: in an inverting amp with V_+ = 0 (grounded), V_− = 0 too — the inverting node is a 'virtual ground'.",
+            "**Slew rate (SR)** [V/μs]: max|dV_out/dt|; LM741: 0.5 V/μs; LM7171: 4100 V/μs.",
+            "**Gain-bandwidth product (GBW)** [MHz]: A_OL × f_3dB = constant; LM741 GBW = 1 MHz.",
+            "**Full-power bandwidth (f_FP)**: max f for full-amplitude output without slew-induced distortion; f_FP = SR/(2π·V_p).",
+            "**CMRR** [dB]: common-mode rejection ratio, 80–140 dB; CMRR = 20·log₁₀(A_d/A_cm).",
+            "**PSRR** [dB or μV/V]: power-supply rejection; LM741: 30 μV/V (75 dB at DC)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ideal op-amp and golden rules.** V_out = A_OL·(V_+ − V_−); with A_OL → ∞, finite V_out requires V_+ − V_− → 0, the *virtual short* (golden rule 2). Combined with infinite input impedance (no input current — golden rule 1), the analysis is trivial: the inverting node of an inverting amp is a virtual ground; the current through R_in (V_in/R_in) must equal the current through R_f (−V_out/R_f), giving V_out = −(R_f/R_in)·V_in. The closed-loop gain A_v = −R_f/R_in is set entirely by external resistors — independent of A_OL (as long as A_OL ≫ |A_v|)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Inverting amplifier.** V_+ grounded (V_+ = 0); V_− = V_+ = 0 (virtual short); current through R_in = V_in/R_in (since V_− = 0); same current through R_f = −V_out/R_f; KCL at V_−: V_in/R_in + (−V_out)/R_f = 0 ⇒ V_out = −(R_f/R_in)·V_in. A_v = −R_f/R_in (e.g., R_f = 100 kΩ, R_in = 1 kΩ ⇒ A_v = −100, the classic 100× inverting amp). Input impedance: R_in (since V_− is a virtual ground, the source sees R_in to ground). Output impedance: ≈ 0 (op-amp's low Z_out)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Non-inverting amplifier.** V_in applied to V_+; V_− = V_+ = V_in (virtual short); voltage divider from V_out through R_f and R_in gives V_− = V_out·R_in/(R_in + R_f); setting V_− = V_in: V_in = V_out·R_in/(R_in + R_f) ⇒ V_out = (1 + R_f/R_in)·V_in. A_v = 1 + R_f/R_in (always ≥ 1, non-inverting). With R_f = 0 (and R_in open), A_v = 1 — the *voltage follower* (buffer with Z_in = ∞ and Z_out = 0)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Summing amplifier.** Multiple inputs V_1, V_2, ..., V_n through R_1, R_2, ..., R_n to the inverting node (virtual ground). KCL: Σ(V_i/R_i) + (−V_out/R_f) = 0 ⇒ V_out = −R_f·Σ(V_i/R_i). With R_1 = R_2 = ... = R: V_out = −(R_f/R)·ΣV_i (the binary-weighted DAC uses R_i = R, R/2, R/4, ... and V_i = digital bits)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Difference amplifier.** V_1 to inverting through R_1; V_2 to non-inverting through R_3 with R_4 to ground; with R_1 = R_3 and R_2 = R_4 = R_f: V_out = (R_f/R_1)·(V_2 − V_1). Used in instrumentation (low-side current sense, bridge sensors)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Integrator.** Replace R_f with C in the inverting amp: V_out = −(1/RC)·∫V_in dt. In the frequency domain, V_out/V_in = −1/(jωRC) — a low-pass filter (output falls at 20 dB/decade above f_c = 1/(2πRC)). Used in analog computers, ramp generators (V_in = constant → V_out = linear ramp)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Differentiator.** Replace R_in with C: V_out = −RC·(dV_in/dt). V_out/V_in = −jωRC (high-pass, rises at 20 dB/decade). UNSTABLE at high frequency (gain rises with f, amplifies noise) — practical versions add a series R to limit the high-f gain."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Gain-bandwidth product.** The open-loop gain A_OL(f) is a single-pole low-pass: A_OL(f) = A_OL,0/(1 + jf/f_3dB). The product A_OL(f)·f = A_OL,0·f_3dB = GBW = constant for f ≫ f_3dB. The closed-loop gain A_cl with feedback factor β has f_cl = β·GBW = GBW/A_cl. So an LM741 (GBW = 1 MHz) with A_cl = 100 has f_cl = 10 kHz; the same op-amp with A_cl = 10 has f_cl = 100 kHz. Above f_cl, the closed-loop gain falls at −20 dB/decade."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Slew rate and full-power bandwidth.** Real op-amps have a finite max|dV_out/dt| (SR), usually due to internal compensation capacitor charge rate. For a sinusoidal V_out = V_p·sin(2πf·t), the max|dV/dt| occurs at the zero crossing = 2π·f·V_p; SR limits the largest f·V_p that the op-amp can sustain without distortion: f_FP = SR/(2π·V_p). For LM741 (SR = 0.5 V/μs) at V_p = 10 V: f_FP = 0.5·10⁶/(2π·10) = 7.96 kHz — above this, the sinusoid becomes triangular (slew-limited)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Four feedback topologies.** (1) Series-shunt: voltage amplifier, samples output voltage (shunt at output via voltage divider), returns to non-inverting input (series at input, raises input impedance by 1+A·β). The non-inverting amp is series-shunt. (2) Shunt-shunt: transimpedance amplifier, samples output voltage, returns current to inverting input (shunt at input, lowers input impedance). The inverting amp is shunt-shunt (at input). (3) Series-series: transconductance amplifier (V-to-I). (4) Shunt-series: current amplifier (I-to-I). The feedback always reduces the gain sensitivity to A_OL (Black's insight): dA_cl/A_cl = (1/(1+A·β))·dA_OL/A_OL — a 10× variation in A_OL produces only 1% variation in A_cl (at A_OL·β = 100)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Real op-amp non-idealities.** Input offset voltage V_os (1 mV LM741, 1 μV MAX4239 precision); input bias currents I_B (80 nA LM741 BJT, 1 pA TL081 JFET, 0.001 pA CMOS); CMRR (90 dB LM741, 140 dB AD8629); PSRR (75 dB DC); noise (20 nV/√Hz at 1 kHz LM741; 1 nV/√Hz for low-noise types); thermal noise of R_f (4·k·T·R)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "The ideal op-amp (A_OL = ∞, Z_in = ∞, Z_out = 0, BW = ∞) with negative feedback yields two golden rules: no input current, and V_+ = V_− (virtual short). The inverting amplifier A_v = −R_f/R_in and non-inverting A_v = 1 + R_f/R_in are the workhorse gain formulas; the summing amplifier V_out = −R_f·Σ(V_i/R_i), difference V_out = (R_f/R_1)·(V_2 − V_1), integrator V_out = −1/(RC)·∫V_in dt, and differentiator V_out = −RC·dV_in/dt extend the toolkit to analog computation. Real op-amps trade ideal specs: GBW = constant gives f_cl = GBW/A_cl (closed-loop BW shrinks with gain); slew rate SR limits f_FP = SR/(2π·V_p); bias current I_B, offset V_os, CMRR, and noise set the precision floor. Negative feedback desensitizes the gain to A_OL variations (Black's insight: dA_cl/A_cl = (1/(1+A·β))·dA_OL/A_OL), boosts Z_in by (1+A·β) and reduces Z_out by the same factor — the four topologies (series-shunt, shunt-shunt, series-series, shunt-series) classify by output-sense and input-return."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sedra & Smith — Microelectronic Circuits (Oxford, 8th ed., 2020)",
+            "Boylestad & Nashelsky — Electronic Devices and Circuit Theory (Pearson, 11th ed., 2017)",
+            "Razavi — Fundamentals of Microelectronics (Wiley, 3rd ed., 2021)",
+            "Malvino & Bates — Electronic Principles (McGraw-Hill, 8th ed., 2015)",
+            "IEEE Std 315-1975 (Reaffirmed 1993) — Graphic Symbols for Electrical and Electronic Diagrams",
+            "IEEE Std 1076-2017 — VHDL Language Reference Manual"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "elec-op-amps-feedback-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "For an ideal op-amp with negative feedback, the two 'golden rules' that simplify circuit analysis are:",
+          "options": [
+            "No input current + V_+ = V_− (virtual short)",
+            "No input current + V_out = 0",
+            "V_+ = V_− + I_in = I_out",
+            "Z_in = 0 + V_out = A·V_in"
+          ],
+          "correctIndex": 0,
+          "explanation": "An ideal op-amp has A_OL = ∞, Z_in = ∞, Z_out = 0, BW = ∞. (1) Z_in = ∞ ⇒ no input current can flow into either input terminal — Golden Rule 1. (2) With negative feedback, the output settles to a finite value V_out = A_OL·(V_+ − V_−); for finite V_out, (V_+ − V_−) = V_out/A_OL → 0 as A_OL → ∞; so V_+ = V_− — Golden Rule 2 (the 'virtual short'). The virtual short is NOT a hardwired connection (no current flows through it) — it's a property forced by the feedback. With these two rules, we can write KCL at the inverting node and solve the closed-loop gain in one line — the entire analytical power of the ideal-op-amp model.",
+          "whyOthersWrong": [
+            "Option 'no input current + V_out = 0' is wrong on rule 2 — the output is NOT zero; the output is whatever value makes V_+ = V_−.",
+            "Option 'V_+ = V_− + I_in = I_out' is wrong on both — V_+ = V_− is correct, but I_in ≠ I_out in general (the op-amp's internal gain sets I_out from V_+, not I_in).",
+            "Option 'Z_in = 0 + V_out = A·V_in' is wrong — Z_in = ∞ (not 0), and the open-loop V_out = A·V_in is the OPEN-loop equation; with feedback it's V_out = (1/β)·V_in."
+          ]
+        },
+        {
+          "id": "elec-op-amps-feedback-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "An ideal op-amp inverting amplifier has R_in = 1 kΩ and R_f = 100 kΩ. The closed-loop voltage gain A_v and the input impedance Z_in (seen by the source) are:",
+          "options": [
+            "A_v = 100, Z_in = ∞",
+            "A_v = −100, Z_in = 1 kΩ",
+            "A_v = −100, Z_in = ∞",
+            "A_v = −1, Z_in = 100 kΩ"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply the inverting amplifier derivation. V_+ is grounded (V_+ = 0); by Golden Rule 2 (virtual short), V_− = V_+ = 0 — the inverting node is a 'virtual ground'. By Golden Rule 1, no current flows into V_−, so the current through R_in (= V_in/R_in, since V_− = 0) must equal the current through R_f (from V_− = 0 to V_out = (0 − V_out)/R_f). KCL at V_−: V_in/R_in + (0 − V_out)/R_f = 0 ⇒ V_out = −(R_f/R_in)·V_in ⇒ A_v = −R_f/R_in = −100/1 = −100. The input impedance Z_in is what the source sees looking into R_in: since V_− is a virtual ground (held at 0 V by the feedback), the source drives into R_in connected to ground (virtual). So Z_in = R_in = 1 kΩ. This is the principal drawback of the inverting topology — the source must be able to drive 1 kΩ; for high-impedance sensors (microphones, photodiodes), the non-inverting topology (Z_in ≈ ∞) is preferred.",
+          "whyOthersWrong": [
+            "Option (A_v = 100, Z_in = ∞) is the NON-INVERTING amplifier result (A_v = 1 + R_f/R_in, Z_in = ∞); the question specifies the INVERTING topology.",
+            "Option (A_v = −100, Z_in = ∞) is internally inconsistent — the inverting Z_in = R_in (not ∞); ∞ is the non-inverting Z_in.",
+            "Option (A_v = −1, Z_in = 100 kΩ) confuses the gain with 1/R_f·R_in (inverted ratio) and the Z_in with R_f; the correct gain is R_f/R_in = 100, and Z_in = R_in = 1 kΩ."
+          ]
+        },
+        {
+          "id": "elec-op-amps-feedback-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A non-inverting op-amp amplifier uses an LM741 (GBW = 1 MHz, SR = 0.5 V/μs) with R_in = 1 kΩ and R_f = 99 kΩ (giving A_v = 1 + R_f/R_in = 100). For a 10-V peak sinusoidal output at f = 20 kHz, will the bandwidth and slew rate both accommodate the signal?",
+          "options": [
+            "Both OK (bandwidth ≥ 20 kHz, slew ≥ 1.26 V/μs)",
+            "Bandwidth FAILS (f_cl = 10 kHz < 20 kHz), slew FAILS (0.5 < 1.26 V/μs)",
+            "Bandwidth FAILS, slew OK",
+            "Bandwidth OK, slew FAILS"
+          ],
+          "correctIndex": 1,
+          "explanation": "Check both the closed-loop bandwidth and the slew rate against the signal. (1) Bandwidth: f_cl = GBW/A_cl = 1 MHz/100 = 10 kHz. The signal is at 20 kHz — above f_cl, so the gain has fallen by approximately 1/√(1 + (f/f_cl)²) at high frequencies within the dominant-pole region: |A_v(20kHz)| ≈ A_cl·f_cl/f = 100·10/20 = 50 (down 6 dB from the nominal 100×). So the bandwidth does NOT accommodate the signal — gain is reduced to 50× at 20 kHz. (2) Slew rate: the max|dV/dt| of a 10-V peak, 20-kHz sinusoid is 2π·f·V_p = 2π·20,000·10 = 1.26·10⁶ V/s = 1.26 V/μs. The LM741's SR = 0.5 V/μs — half the required rate. The output is slew-limited; the sinusoid becomes a triangle (the dV/dt caps at 0.5 V/μs). Conclusion: BOTH the bandwidth and the slew rate fail to accommodate the 10-V p, 20-kHz signal — the LM741 is the wrong op-amp for this application. Switch to the NE5532 (GBW = 10 MHz ⇒ f_cl = 100 kHz ✓; SR = 9 V/μs > 1.26 V/μs ✓) — the dual-criteria design passes both checks.",
+          "whyOthersWrong": [
+            "Option 'Bandwidth OK (f_cl = 10 kHz ≥ 20 kHz), slew rate OK' is wrong on both: 10 kHz < 20 kHz (f_cl is BELOW the signal), and 0.5 V/μs < 1.26 V/μs (slew rate is below the required).",
+            "Option 'Bandwidth FAILS, slew rate OK' is half-right (BW fails) but wrong on slew — the slew rate of 0.5 V/μs is half the required 1.26 V/μs.",
+            "Option 'Bandwidth OK, slew rate FAILS' is half-right (slew fails) but wrong on bandwidth — f_cl = 10 kHz is below the 20-kHz signal."
+          ]
+        },
+        {
+          "id": "elec-op-amps-feedback-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Manufacturing",
+          "stem": "True or False: Negative feedback in an op-amp amplifier ALWAYS reduces the closed-loop gain below the open-loop gain AND desensitizes the closed-loop gain to variations in the open-loop gain A_OL — a 10× variation in A_OL produces only a small (1/(1 + A_OL·β)) variation in A_cl.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. Harold Black's 1927 feedback theorem gives A_cl = A_OL/(1 + A_OL·β). (1) Reduction: since 1 + A_OL·β > 1 (β > 0 for negative feedback), A_cl = A_OL/(1 + A_OL·β) < A_OL — the closed-loop gain is ALWAYS less than the open-loop gain. This is the price of stability. (2) Desensitization: differentiate A_cl = A_OL/(1 + A_OL·β) with respect to A_OL: dA_cl/dA_OL = 1/(1 + A_OL·β)². Divide by A_cl/A_OL = 1/(1 + A_OL·β): (dA_cl/A_cl)/(dA_OL/A_OL) = 1/(1 + A_OL·β) — the variation in A_cl is 1/(1 + A_OL·β) of the variation in A_OL. For A_OL = 200,000, β = 1/100 (A_cl = 100): A_OL·β = 2000, so dA_cl/A_cl = 1/2000 of dA_OL/A_OL. A 10× A_OL variation (say from 100,000 to 1,000,000 — temperature or process shift) gives a 0.05% variation in A_cl — essentially zero. This is why a 5%-tolerance LM741 (A_OL = 100k–500k) delivers an A_cl accurate to 0.01% when set by 0.1%-tolerance resistors. The same feedback also boosts Z_in by (1 + A·β), reduces Z_out by (1 + A·β), and extends the BW by (1 + A·β) — Black's insight transformed electronics.",
+          "whyOthersWrong": [
+            "Option FALSE would be correct only if A_cl = A_OL (open-loop without feedback) — but with negative feedback, both the gain reduction AND the desensitization hold by Black's theorem. The statement is correct as written."
+          ]
+        }
+      ]
+    }
+  ]
+}

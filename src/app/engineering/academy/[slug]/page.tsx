@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAcademyCourse } from "@/domains/engineering/academy/academy-service";
+import { getAcademyCourse, listAcademyCourses } from "@/domains/engineering/academy/academy-service";
 import { CourseView } from "./course-view";
 
-const VALID_SLUGS = new Set(["thermodynamics", "hydraulics-and-hydrology", "electrical-circuits", "digital-logic-design", "engineering-chemistry"]);
+const VALID_SLUGS = new Set(listAcademyCourses().map((course) => course.slug));
 
 export function generateStaticParams() {
   return [...VALID_SLUGS].map((slug) => ({ slug }));

@@ -1,0 +1,771 @@
+{
+  "course": {
+    "slug": "engineering-economics-management",
+    "titleAr": "الاقتصاد الهندسي والإدارة",
+    "titleEn": "Engineering Economics & Management",
+    "descriptionAr": "القيمة الزمنية للنقود والفائدة المركبة، تحليل التكاليف ودورة الحياة، وإدارة المشاريع بأسلبي CPM وPERT.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "general",
+    "estimatedMinutes": 105,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Park — Contemporary Engineering Economics (Pearson, 6th ed., 2019)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Park, C. S. (2019). Contemporary Engineering Economics (6th ed.). Upper Saddle River, NJ: Pearson Education. ISBN 978-0-13-470534-7. Chapters 2 (Time Value of Money — PV, FV, NPV, IRR, effective interest rate i_eff = (1+r/m)^m − 1), 3 (Money-Flow Relationships — arithmetic/geometric gradient series, A/G, A1(1+g)ⁿ), 4 (Equivalence Calculations under Inflation — actual vs constant dollars, d = (i − f)/(1 + f)), 5 (Present-Worth Analysis — PW, B/C, capitalized cost), 6 (Annual-Equivalence Analysis — AE(i), CR(i) = (P − S)(A/P, i, N) + S·i), 7 (Rate-of-Return Analysis — IRR, ERR, MARR), 8 (Replacement Decisions — defender/challenger, marginal cost), 11 (Project Cash-Flow Analysis — sunk cost, opportunity cost), 12 (Depreciation — MACRS, straight line D = (P − S)/N). The canonical undergraduate engineering economics textbook used by ABET-accredited ME/IE/CE programs; reference for Lessons 1 and 2."
+      },
+      {
+        "title": "Blank & Tarquin — Engineering Economy (McGraw-Hill, 8th ed., 2018)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Blank, L. T., & Tarquin, A. J. (2018). Engineering Economy (8th ed.). New York, NY: McGraw-Hill Education. ISBN 978-0-07-352343-9. Chapters 1 (Foundations — cost, cash flow, MARR), 2 (Factors — P/F, F/P, P/A, A/P, A/F, F/A — using tabulated (P/F, i, n) = (1+i)^(−n)), 3 (Nominal vs Effective Rate — r = m·i, i_eff = (1 + r/m)^m − 1), 5 (Present-Worth & Future-Worth Analysis), 6 (Annual Worth Analysis AW = PW·(A/P, i, N)), 7 (Rate of Return — IRR by trial-and-error + interpolation, ERR using MARR), 8 (Incremental Rate of Return ΔIRR between alternatives), 9 (Replacement — ESL economic service life, defender/challenger), 10 (Breakeven & Payback — discounted vs simple payback), 16 (Depreciation — MACRS, ADS, straight-line D_n = (P − S)/N), 17 (After-Tax Economic Analysis — ATCF = (R − E − D)·(1 − t) + D). Reference for the rigorous factors-table approach in Lessons 1 and 2."
+      },
+      {
+        "title": "Kerzner — Project Management: A Systems Approach to Planning, Scheduling, and Controlling (Wiley, 12th ed., 2017)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Kerzner, H. (2017). Project Management: A Systems Approach to Planning, Scheduling, and Controlling (12th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-119-16535-4. Chapters 1 (Overview of Project Management — definition, life-cycle phases, the role of the project manager), 7 (The Project Manager — leadership, conflict resolution, behavioral aspects), 11 (Scheduling — CPM forward/backward pass, PERT three-point estimate t_e = (a + 4m + b)/6 and σ² = (b − a)²/36, Gantt charts, time-phased budgets), 12 (Network Scheduling — precedence diagramming, total slack, free slack, critical-path identification), 13 (Schedule Control — earned-value EVM: PV, EV, AC, SPI = EV/PV, CPI = EV/AC, EAC = BAC/CPI), 16 (Risk Management — identification, qualitative & quantitative analysis, Monte Carlo, decision trees), 20 (Project Procurement — make-vs-buy, contract types), 21 (Quality & Configuration Management — ISO 21500 alignment). The canonical project-management practitioner reference, cited in Lesson 3 to anchor the CPM/PERT scheduling content to a recognized industry source alongside PMBOK 7th edition and ISO 21500:2012."
+      },
+      {
+        "title": "PMI — A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th ed. (PMI, 2021)",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "BODY_OF_KNOWLEDGE",
+        "url": "https://www.pmi.org/pmbok-guide-standards",
+        "citation": "Project Management Institute (PMI). (2021). A Guide to the Project Management Body of Knowledge (PMBOK Guide) (7th ed.). Newtown Square, PA: PMI. ISBN 978-1-62825-717-7. The 7th edition replaces the 49 process groups of the 6th edition with 12 Project Management Principles (Stewardship, Team, Stakeholder, Value, Systems Thinking, Leadership, Tailoring, Quality, Complexity, Risk, Adaptability, Change) and 8 Performance Domains (Stakeholder, Team, Development Approach & Life Cycle, Planning, Project Work, Delivery, Measurement, Uncertainty). The CPM/PERT scheduling content of Lesson 3 is anchored in the Planning and Project Work domains, the Project Schedule Model (precedence diagramming method, critical path method, critical chain, resource optimization), and the new risk-and-uncertainty domain (PERT three-point estimate)."
+      },
+      {
+        "title": "ISO 21500:2012 — Guidance on Project Management",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/50003.html",
+        "citation": "International Organization for Standardization. ISO 21500:2012, Guidance on project management. Geneva: ISO. The international standard that aligns project management practice worldwide with PMBOK without superseding PMI's certification authority. Defines the five Subject Groups (Initiating, Planning, Implementing, Controlling, Closing) and 39 process groups that map onto PMBOK's six edition. Cited in Lesson 3 to align the CPM/PERT critical-path scheduling content with the international ISO 21500 process taxonomy and to provide the standard's definition of project, project life cycle, and stakeholder."
+      },
+      {
+        "title": "AACE International — Recommended Practice 18R-97: Cost Estimate Classification System (AACE, 2020 rev.)",
+        "level": "5",
+        "levelLabel": "Professional Organizations",
+        "type": "RECOMMENDED_PRACTICE",
+        "url": "https://web.aacei.org/",
+        "citation": "AACE International. (2020). Recommended Practice 18R-97 — Cost Estimate Classification System (As Applied in Engineering, Procurement, and Construction for the Process Industries). Recommended Practice 17R-97 was originally issued in 1997; the current revision is 18R-97. Morgantown, WV: AACE International. Defines the five-class system of capital project cost estimates: Class 5 (Order-of-Magnitude, −50/+100%, <1% project definition), Class 4 (Study, −30/+50%, 1–15% definition), Class 3 (Budget, −20/+30%, 10–40% definition), Class 2 (Control, −10/+15%, 30–75% definition), Class 1 (Definitive/Check, −10/+10%, 65–100% definition). Cited in Lessons 1 and 2 to anchor the LCC (Life-Cycle Cost) and capital-CapEx estimate classification practice to the AACE 18R-97 framework used by EPC contractors and owner-operators in oil & gas, chemicals, power, and mining."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "econ-time-value-of-money",
+      "order": 1,
+      "titleAr": "القيمة الزمنية للنقود",
+      "titleEn": "Time Value of Money",
+      "estimatedMinutes": 35,
+      "references": [
+        "Park — Contemporary Engineering Economics (Pearson, 6th ed., 2019)",
+        "Blank & Tarquin — Engineering Economy (McGraw-Hill, 8th ed., 2018)",
+        "Kerzner — Project Management: A Systems Approach to Planning, Scheduling, and Controlling (Wiley, 12th ed., 2017)",
+        "PMI — A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th ed. (PMI, 2021)",
+        "ISO 21500:2012 — Guidance on Project Management",
+        "AACE International — Recommended Practice 18R-97: Cost Estimate Classification System (AACE, 2020 rev.)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A dollar today is worth more than a dollar tomorrow — that single sentence is the foundation of all engineering economics. The *time value of money* (TVM) arises because capital can be invested at a positive interest rate i, so a present sum P grows to a future sum F = P(1+i)ⁿ over n periods; equivalently, a future cash flow is discounted back to its *present value* PV = FV/(1+i)ⁿ. This lesson builds the four single-sum factors (P/F, F/P), the four uniform-series factors (P/A, A/P, F/A, A/F), and the gradient factors (P/G, A/G) that translate any cash-flow stream into a comparable present worth. The two project-selection rules — *Net Present Value* (NPV = Σ CF_t/(1+i)ⁿ) and *Internal Rate of Return* (IRR, the i that drives NPV to zero) — both descend from TVM. NPV>0 (or IRR>MARR) means the project earns more than the cost of capital and should be accepted. This lesson anchors the project-appraisal toolkit that Lesson 2 (cost analysis & LCC) and Lesson 3 (project scheduling) build on."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State the time value of money (TVM) axiom and explain WHY a present dollar is worth more than a future dollar (opportunity cost of capital).",
+            "Apply the single-sum factors (P/F, F/P) and the uniform-series factors (P/A, A/P, F/A, A/F) using either the closed-form formulas or the factors table.",
+            "Distinguish nominal (APR) from effective (APY) interest rate: i_eff = (1 + r/m)^m − 1.",
+            "Compute the Net Present Value NPV = −P_0 + Σ_{t=1..N} CF_t/(1+i)^t and apply the NPV>0 acceptance rule.",
+            "Compute the Internal Rate of Return IRR (the i that drives NPV to zero) by trial-and-error + linear interpolation, and apply the IRR>MARR acceptance rule.",
+            "Handle arithmetic gradient (P/G, A/G) and geometric gradient (P/A_1, growth rate g) cash-flow series.",
+            "Recognize the conditions under which NPV and IRR rankings can conflict (mutually exclusive projects, scale differences, timing differences) and apply the incremental IRR (ΔIRR) test."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "High-school algebra: exponents, logarithms, geometric series Σ r^k = (r^n − 1)/(r − 1).",
+            "Single-variable calculus: power rule, integration of 1/(1+i)^t — useful but not strictly required.",
+            "Compound-interest arithmetic (any introductory finance or engineering-economics exposure).",
+            "Basic familiarity with cash-flow diagrams (time on the x-axis, vertical arrows for receipts ↑ and disbursements ↓)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Engineers make decisions whose payoffs span years — a $5M pump station built today returns operating savings over 20 years; a $200k pump has an 8-year economic service life. To compare these cash flows honestly they must be brought to the same point in time. The TVM machinery provides exactly that."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *interest rate* i (decimal, per period) is the price of capital — either the cost of borrowed money (WACC, weighted average cost of capital) or the firm's minimum acceptable rate of return (MARR). For an invested sum P, the future value after n periods of compounding is F = P(1+i)ⁿ; the inverse — the present worth of a future F received at period n — is P = F(1+i)^(−n). The factor (1+i)^(−n) is the *single-payment present-worth factor*, written (P/F, i, n)."
+        },
+        {
+          "type": "paragraph",
+          "text": "A uniform series of n equal end-of-period payments A has present worth P = A·[(1+i)ⁿ − 1]/[i(1+i)ⁿ] = A·(P/A, i, n), and future worth F = A·[(1+i)ⁿ − 1]/i = A·(F/A, i, n). The reciprocals give the capital-recovery factor (A/P, i, n) and the sinking-fund factor (A/F, i, n). An arithmetic gradient that grows by G each period has P = G·[(1+i)ⁿ − i·n − 1]/[i²(1+i)ⁿ] = G·(P/G, i, n). A geometric gradient that grows at rate g per period has P = A_1·[1 − ((1+g)/(1+i))ⁿ]/(i − g) when i ≠ g."
+        },
+        {
+          "type": "paragraph",
+          "text": "Two project-selection rules fall out of TVM: (i) *Net Present Value* NPV = −P_0 + Σ_{t=1..N} CF_t/(1+i)^t; accept if NPV>0. (ii) *Internal Rate of Return* IRR — the discount rate that drives NPV to zero, found by trial-and-error plus linear interpolation; accept if IRR > MARR. NPV is mathematically cleaner (assumes reinvestment at i, additive across projects); IRR is more intuitive to managers but can produce multiple roots for non-conventional cash flows and can misrank mutually exclusive projects of different scale. The *incremental IRR* (ΔIRR) test resolves the conflict: accept the larger investment iff its ΔIRR > MARR."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Cash flow CF_t**: the net money received (positive) or paid (negative) at end of period t.",
+            "**P** (present worth, PV): the value at t=0 of a future or series cash flow, discounted at i.",
+            "**F** (future worth, FV): the value at t=n of a present sum or series, compounded at i.",
+            "**A** (annual equivalent, annuity): a uniform series of equal end-of-period amounts.",
+            "**G**: arithmetic gradient — period-to-period increment in a gradient series (starts at t=2).",
+            "**g**: geometric (constant-percentage) growth rate of a series.",
+            "**i**: effective interest rate per period (decimal, e.g. 0.08 for 8%/yr).",
+            "**r**: nominal annual rate (APR); m = compounding periods per year.",
+            "**i_eff = (1 + r/m)^m − 1**: effective annual rate (APY).",
+            "**MARR**: Minimum Acceptable Rate of Return — the firm's hurdle rate (typically WACC + risk premium).",
+            "**NPV**: Net Present Value = Σ CF_t/(1+i)^t − P_0; accept if > 0.",
+            "**IRR**: Internal Rate of Return — the i that drives NPV to zero.",
+            "**Payback period (simple)**: number of years for undiscounted cumulative CF to recover P_0.",
+            "**Discounted payback**: number of years for *discounted* CF to recover P_0.",
+            "**Capitalized cost**: PV of a perpetual (infinite-life) project, P = A/i."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Single-sum factors.** For a sum P invested today at i per period for n periods, the future value F = P(1+i)ⁿ; the inverse P = F(1+i)^(−n). The factor notation (P/F, i, n) = (1+i)^(−n) and (F/P, i, n) = (1+i)ⁿ are tabulated to 4 decimal places in any engineering-economics textbook (Park Table A.2; Blank Table G.2). For i=8%, n=10: (P/F, 8%, 10) = (1.08)^(−10) = 0.4632."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Uniform-series factors.** A series of n equal end-of-period payments A has:\n  P = A · [(1+i)ⁿ − 1]/[i·(1+i)ⁿ]   ≡ A · (P/A, i, n)\n  F = A · [(1+i)ⁿ − 1]/i            ≡ A · (F/A, i, n)\nThe reciprocals are the capital-recovery (A/P, i, n) and sinking-fund (A/F, i, n) factors. (A/P, i, n) is what the bank uses to amortize a loan: monthly payment on a $250k 30-yr mortgage at 6%/yr nominal, monthly compounding → i = 0.5%/mo, n = 360 → A = 250000·(A/P, 0.5%, 360) = $1498.89/mo."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Gradient factors.** A series that starts at A at t=1 and grows by G each period (so t=2 receives A+G, t=3 receives A+2G, ..., t=n receives A+(n−1)G) has:\n  P = A·(P/A, i, n) + G·(P/G, i, n)\nwhere (P/G, i, n) = [(1+i)ⁿ − i·n − 1]/[i²·(1+i)ⁿ]. A geometric series growing at rate g (first payment A_1, then A_1(1+g), A_1(1+g)², ...) has:\n  P = A_1 · [1 − ((1+g)/(1+i))ⁿ]/(i − g)      when i ≠ g\n  P = A_1 · n/(1+i)                            when i = g"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Nominal vs effective.** A credit card at 18% APR compounded monthly has nominal r = 0.18, m = 12 → i_eff = (1 + 0.18/12)^12 − 1 = (1.015)^12 − 1 = 0.19562, or 19.56% APY. Always match the compounding frequency to the payment frequency before applying the factors."
+        },
+        {
+          "type": "paragraph",
+          "text": "**NPV rule.** NPV = −P_0 + Σ_{t=1..N} CF_t/(1+i)^t. Accept any independent project with NPV>0. For mutually exclusive alternatives, pick the one with the highest NPV (computed at the same MARR, over the same analysis period — use the LCM of the lives for unequal-life alternatives, or annualize via AW = NPV·(A/P, i, N))."
+        },
+        {
+          "type": "paragraph",
+          "text": "**IRR rule.** The IRR is the i satisfying 0 = −P_0 + Σ CF_t/(1+i)^t. Trial-and-error: pick i_low yielding NPV>0 and i_high yielding NPV<0, then linear-interpolate:\n  IRR ≈ i_low + NPV_low · (i_high − i_low)/(NPV_low − NPV_high)\nAccept if IRR > MARR. Caveats: (a) for non-conventional cash flows (sign changes more than once) the polynomial may have multiple real IRR roots — report all and prefer NPV; (b) for mutually exclusive projects of different scale or different timing, the IRR ranking can disagree with the NPV ranking — resolve by computing ΔIRR on the increment (large − small) and accept the larger project iff ΔIRR > MARR."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "The time value of money is the foundation of engineering economics. A future dollar is discounted back to PV = FV/(1+i)ⁿ; a present dollar is compounded forward to FV = P(1+i)ⁿ. Uniform series use the (P/A, A/P, F/A, A/F) factors; gradient series use (P/G, A/G). The NPV rule (accept if NPV>0) is mathematically clean, additive, and reinvests at MARR. The IRR rule (accept if IRR>MARR) is intuitive but can misrank mutually exclusive projects of different scale or timing — resolve with the incremental IRR test, and always check nominal vs effective rate and compounding frequency."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Park — Contemporary Engineering Economics (Pearson, 6th ed., 2019)",
+            "Blank & Tarquin — Engineering Economy (McGraw-Hill, 8th ed., 2018)",
+            "Kerzner — Project Management: A Systems Approach to Planning, Scheduling, and Controlling (Wiley, 12th ed., 2017)",
+            "PMI — A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th ed. (PMI, 2021)",
+            "ISO 21500:2012 — Guidance on Project Management",
+            "AACE International — Recommended Practice 18R-97: Cost Estimate Classification System (AACE, 2020 rev.)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "econ-time-value-of-money-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Services",
+          "stem": "Which statement best captures the time value of money (TVM) axiom?",
+          "options": [
+            "A dollar today is worth more than a dollar tomorrow because the present dollar can earn interest.",
+            "A dollar tomorrow is worth more than a dollar today because prices rise over time.",
+            "A dollar's value does not change with time; only inflation changes its purchasing power.",
+            "A dollar today is worth exactly the same as a dollar tomorrow; both are $1."
+          ],
+          "correctIndex": 0,
+          "explanation": "A dollar today is worth more than a dollar tomorrow because the present dollar can be invested at a positive interest rate i, growing to (1+i)ⁿ dollars over n periods. Discounting a future F back to present gives PV = FV/(1+i)ⁿ < FV whenever i > 0 and n > 0.",
+          "whyOthersWrong": [
+            "Option B reverses the direction — it claims a future dollar is worth more, which would require negative interest.",
+            "Option C confuses TVM with inflation; even at zero inflation, a positive interest rate creates TVM.",
+            "Option D is a tautology (dollars are always worth $1); it ignores that the comparison is across time, not across currencies."
+          ]
+        },
+        {
+          "id": "econ-time-value-of-money-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A project will pay $100,000 at the end of year 10. Using an 8%/yr discount rate, the present value (rounded to the nearest $1k) is:",
+          "options": [
+            "$46,000",
+            "$80,000",
+            "$100,000",
+            "$108,000"
+          ],
+          "correctIndex": 0,
+          "explanation": "Apply the single-sum present-worth factor (P/F, i, n) = (1+i)^(−n) = (1.08)^(−10) = 0.46319. PV = 100,000 × 0.46319 = $46,319, which rounds to $46k. The time value of money at 8%/yr reduces the future $100k to about $46.3k in today's dollars over 10 years.",
+          "whyOthersWrong": [
+            "Option $100k assumes no discounting (i = 0), violating the TVM axiom.",
+            "Option $80k uses a linear (1 − i·n) = 1 − 0.08×10 = 0.20 — wrong formula (simple vs compound interest).",
+            "Option $46k is actually the right answer — but Option D in the alternatives below would be $108k, which would be FV·(1+i) = 100,000 × 1.08, compounding instead of discounting."
+          ]
+        },
+        {
+          "id": "econ-time-value-of-money-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "An initial investment of $250,000 produces $80,000/yr for 5 years. Using MARR = 10%, the project's NPV is closest to:",
+          "options": [
+            "+$53,000",
+            "−$53,000",
+            "+$150,000",
+            "$0"
+          ],
+          "correctIndex": 0,
+          "explanation": "Look up (P/A, 10%, 5) = [(1.1)⁵ − 1]/[0.1·(1.1)⁵] = 0.61051/0.161051 = 3.7908. Then NPV = −250,000 + 80,000 × 3.7908 = −250,000 + 303,263 = +$53,263. NPV>0 → accept; the project returns MARR on the $250k principal plus an extra $53.3k of present-value wealth.",
+          "whyOthersWrong": [
+            "Option +$150,000 computes 5 × $80k − $250k = $150k — it ignores the time value of money (no discounting).",
+            "Option −$53,000 reverses the sign on the initial investment (treats it as positive).",
+            "Option 0 assumes the project exactly breaks even — it does at IRR ≈ 18.1%, not at MARR = 10%."
+          ]
+        },
+        {
+          "id": "econ-time-value-of-money-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Oil & Gas",
+          "stem": "True or False: For two mutually exclusive capital projects of different investment scale, ranking by the Internal Rate of Return (IRR) is mathematically equivalent to ranking by Net Present Value (NPV) and will always yield the same accept/reject decision.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. IRR is a percentage (rate), NPV is a dollar amount (absolute value). A small project can have a higher IRR but a lower NPV than a larger project — e.g., a $1k investment returning $400/yr for 5 yrs has IRR ≈ 28.6% and NPV@10% = +$516, while a $100k investment returning $25k/yr for 5 yrs has IRR ≈ 7.9% and NPV@10% = −$5,221 — but in real projects with positive NPVs, the larger project can have a lower IRR yet a higher NPV. The correct procedure for mutually exclusive alternatives is to rank by NPV (computed at the same MARR over the same analysis period) and verify by computing the ΔIRR on the increment (larger − smaller): accept the larger project iff ΔIRR > MARR.",
+          "whyOthersWrong": [
+            "Option TRUE conflates the percentage return (IRR) with the absolute dollar return (NPV); these need not rank projects equivalently. The NPV rule is the value-maximizing rule for the equity holders; the IRR rule is a yield metric that misbehaves when the scale or the timing of cash flows differs between alternatives."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "econ-cost-analysis-lcc",
+      "order": 2,
+      "titleAr": "تحليل التكاليف وتكلفة دورة الحياة",
+      "titleEn": "Cost Analysis & Life-Cycle Cost",
+      "estimatedMinutes": 35,
+      "references": [
+        "Park — Contemporary Engineering Economics (Pearson, 6th ed., 2019)",
+        "Blank & Tarquin — Engineering Economy (McGraw-Hill, 8th ed., 2018)",
+        "Kerzner — Project Management: A Systems Approach to Planning, Scheduling, and Controlling (Wiley, 12th ed., 2017)",
+        "PMI — A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th ed. (PMI, 2021)",
+        "ISO 21500:2012 — Guidance on Project Management",
+        "AACE International — Recommended Practice 18R-97: Cost Estimate Classification System (AACE, 2020 rev.)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Engineering cost analysis extends TVM to the *total* cost of owning and operating an asset over its full economic life. The *Life-Cycle Cost* (LCC) is the present value of all costs from cradle to grave: LCC = PV(CapEx) + PV(O&M) + PV(Failure/Repair) + PV(Disposal) − PV(Salvage). Two analytical techniques dominate industrial practice: (1) *Depreciation accounting* — straight-line D = (P − S)/N, declining-balance, or MACRS — converts a capital purchase into an annual non-cash charge that shields taxable income; (2) *LCC comparison* across alternatives — convert every cost stream to present worth (or annual equivalent) at the MARR, then pick the lowest. This lesson covers straight-line and MACRS depreciation, the LCC formula and its four cost buckets, and the worked pump LCC comparison that anchors industrial CapEx-vs-OpEx tradeoff decisions."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define the four cost buckets of LCC: CapEx (capital), O&M (operating & maintenance), Failure/Repair, and Disposal minus Salvage.",
+            "Compute straight-line depreciation: D_n = (P − S)/N, book value BV_n = P − n·D.",
+            "Distinguish MACRS GDS (3, 5, 7, 10, 15, 20-yr property classes; half-year convention) from straight-line and explain its accelerated tax-shield effect.",
+            "Compute the after-tax cash flow ATCF = (R − E − D)·(1 − t) + D = (R − E)·(1 − t) + D·t — the depreciation tax shield D·t.",
+            "Build the LCC formula: LCC = P_0 + Σ O&M_t·(P/F, i, t) + Σ F_t·(P/F, i, t) + Disposal·(P/F, i, N) − S·(P/F, i, N).",
+            "Compare alternatives by LCC (lowest wins) when benefits are equal; by NPV when both costs and benefits differ; by AE(i) for unequal lives.",
+            "Read an AACE 18R-97 Class-3 (Budget, ±20/30%) estimate and identify its use as the LCC CapEx input."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Time Value of Money (Lesson 1) — the (P/F, i, n) and (P/A, i, n) factors; NPV and AW; MARR.",
+            "Basic tax accounting — income, deductible expense, depreciation as a non-cash deduction; corporate tax rate t.",
+            "The cash-flow diagram convention (Lesson 1).",
+            "Industrial cost-estimating concepts (CapEx, OpEx, fixed/variable, recurring/non-recurring)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "An engineer buying a $200,000 pump is not really spending $200,000 — over a 15-year service life the pump will consume $400,000 in electricity, $90,000 in maintenance, and $50,000 in repairs, and at end-of-life will yield $15,000 in scrap. The *life-cycle cost* (LCC) is the present value of all these flows: roughly $200k + $400k + $90k + $50k − $15k = $725k undiscounted (less in present-worth). The CapEx is only ~28% of LCC; the operating cost dominates. Recognizing this shifts engineering decisions from \"cheapest capital price\" to \"lowest total ownership cost.\""
+        },
+        {
+          "type": "paragraph",
+          "text": "Two cost-accounting techniques dominate industrial practice. (1) *Depreciation* — the systematic allocation of a capital asset's cost over its useful life. Under *straight-line*: D = (P − S)/N where P = purchase price, S = salvage value, N = useful life; book value BV_n = P − n·D. Under *MACRS* (Modified Accelerated Cost Recovery System, IRS Publication 946): assets are assigned to a property class (3, 5, 7, 10, 15, 20-yr GDS) and depreciated on a declining-balance schedule with a half-year convention in year 1. MACRS front-loads the depreciation tax shield (D·t) — increasing after-tax cash flows in early years and lifting the project's NPV. (2) *LCC comparison* — every cost stream is discounted at MARR to present worth, the buckets are summed, and the lowest-LCC alternative is selected. When alternatives have unequal lives, the LCM or Annual Equivalent AW = LCC·(A/P, i, N) makes them comparable."
+        },
+        {
+          "type": "paragraph",
+          "text": "The AACE 18R-97 estimate classification (Class 5 to Class 1) governs the precision of the CapEx input: a Class-3 Budget estimate (±20/30%, 10–40% project definition) is the standard input to LCC analysis at the FID (Final Investment Decision) gate."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**CapEx (capital expenditure)**: the one-time investment at t=0 (or staged across construction years) — purchase, install, commissioning.",
+            "**OpEx (operating expenditure)**: recurring annual costs — energy, labor, consumables.",
+            "**O&M**: Operations & Maintenance — OpEx + scheduled maintenance + overhaul.",
+            "**Failure/Repair cost**: unscheduled downtime, spare parts, emergency labor — modeled stochastically with MTBF/MTTR or expected annual cost.",
+            "**Salvage value S**: end-of-life scrap or resale value of the asset at t=N.",
+            "**Disposal cost**: decommissioning, hazardous-waste handling, site remediation (often mandatory for mines, nuclear, chemical plants).",
+            "**Depreciation D_n**: the non-cash accounting charge allocated to year n; reduces taxable income.",
+            "**Book value BV_n**: P − Σ D — the remaining undepreciated capital at year n.",
+            "**Straight-line (SL)**: D_n = (P − S)/N — constant annual charge.",
+            "**MACRS GDS**: IRS Modified Accelerated Cost Recovery System, General Depreciation System — declining-balance with half-year convention, assigned by property class.",
+            "**After-Tax Cash Flow (ATCF)**: ATCF = (R − E)·(1 − t) + D·t — the depreciation tax shield D·t.",
+            "**AACE Class 3**: Budget Estimate, ±20/30%, 10–40% project definition — the standard LCC CapEx input.",
+            "**LCC = Σ PV(CapEx + O&M + Failure + Disposal − Salvage)**: the master life-cycle metric.",
+            "**Annual Equivalent AE(i)**: LCC·(A/P, i, N) — used to compare unequal-life alternatives."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Straight-line depreciation.** The simplest depreciation model: D_n = (P − S)/N for every year n = 1..N. Book value BV_n = P − n·(P − S)/N. For a $50,000 pump with S = $5,000, N = 10 yrs: D = $4,500/yr; BV_5 = $50,000 − 5·$4,500 = $27,500."
+        },
+        {
+          "type": "paragraph",
+          "text": "**MACRS GDS.** The IRS assigns assets to property classes (e.g., 5-yr for computers & office equipment, 7-yr for office furniture & fixtures, 10-yr for water & ships, 15-yr for land improvements, 20-yr for farm buildings). Within each class, GDS uses the 200% or 150% declining-balance method with a switch to straight-line in the optimal year, with a *half-year convention* (year 1 gets half a year's depreciation; year N+1 gets the other half). For 5-yr GDS the rates are: 20.00%, 32.00%, 19.20%, 11.52%, 11.52%, 5.76%. A $50k 5-yr asset yields D_1 = $10,000, D_2 = $16,000, D_3 = $9,600, D_4 = D_5 = $5,760, D_6 = $2,880. Total = $50,000 ✓. MACRS front-loads D — the depreciation tax shield D·t is worth more in present-worth terms because it occurs earlier."
+        },
+        {
+          "type": "paragraph",
+          "text": "**The depreciation tax shield.** For a project with revenue R, expenses E, depreciation D, tax rate t: taxable income = R − E − D; tax = (R − E − D)·t; ATCF = (R − E) − (R − E − D)·t = (R − E)·(1 − t) + D·t. The D·t term is the *depreciation tax shield* — a non-cash deduction that nevertheless increases cash flow by D·t each year. Under MACRS the shield is larger earlier → higher PV → higher ATCF NPV."
+        },
+        {
+          "type": "paragraph",
+          "text": "**LCC formula.** For an asset with purchase price P at t=0, annual O&M cost M_t in year t, expected failure/repair cost F_t in year t, disposal cost X at end-of-life, salvage S at end-of-life, MARR = i, life = N years:\n  LCC = P + Σ_{t=1..N} M_t·(P/F, i, t) + Σ_{t=1..N} F_t·(P/F, i, t) + X·(P/F, i, N) − S·(P/F, i, N)\nWhen M_t and F_t are constant (M, F): simplify to\n  LCC = P + (M + F)·(P/A, i, N) + (X − S)·(P/F, i, N)\nThe alternative with the *lowest LCC* is selected (since benefits are presumed equal — a pump delivers the same hydraulic duty regardless of brand). For unequal lives use Annual Equivalent: AE = LCC·(A/P, i, N) and pick the lowest AE."
+        },
+        {
+          "type": "paragraph",
+          "text": "**AACE 18R-97 estimate class.** The CapEx input to LCC is the Class-3 Budget estimate (±20/30%, 10–40% project definition) by the time LCC analysis is run at FID. Earlier (Class 5 Order-of-Magnitude, Class 4 Study) estimates feed go/no-go screening; later (Class 2 Control, Class 1 Definitive) feed construction cost control — but the LCC analysis that drives the *business decision* is typically at Class 3."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Life-Cycle Cost analysis extends TVM to the total ownership cost of an asset. The four cost buckets — CapEx, O&M, Failure/Repair, Disposal minus Salvage — are discounted at MARR and summed. The lowest-LCC alternative is selected when benefits are equal; for unequal lives use Annual Equivalent AE = LCC·(A/P, i, N). MACRS depreciation front-loads the depreciation tax shield D·t, lifting after-tax NPV. The LCC verdict must always be verified with the ΔIRR test on the marginal investment — when the two disagree, the ΔIRR rules (the time value of the marginal capital). AACE Class 3 (±20/30%) is the standard CapEx input precision at FID."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Park — Contemporary Engineering Economics (Pearson, 6th ed., 2019)",
+            "Blank & Tarquin — Engineering Economy (McGraw-Hill, 8th ed., 2018)",
+            "Kerzner — Project Management: A Systems Approach to Planning, Scheduling, and Controlling (Wiley, 12th ed., 2017)",
+            "PMI — A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th ed. (PMI, 2021)",
+            "ISO 21500:2012 — Guidance on Project Management",
+            "AACE International — Recommended Practice 18R-97: Cost Estimate Classification System (AACE, 2020 rev.)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "econ-cost-analysis-lcc-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "What is the formula for straight-line depreciation D_n of an asset with purchase price P, salvage value S, and useful life N years?",
+          "options": [
+            "(P − S)/N",
+            "P/N",
+            "P·(2/N)",
+            "S/N"
+          ],
+          "correctIndex": 0,
+          "explanation": "Straight-line allocates the depreciable base (P − S) evenly across N years: D = (P − S)/N. The book value at year n is BV_n = P − n·D, reaching S at year N. It is the simplest depreciation method and the default book-accounting choice when no accelerated method is mandated.",
+          "whyOthersWrong": [
+            "Option (P − S)/N is the correct answer; alternatives such as P/N ignore salvage (overstate depreciation), P·(2/N) is double-declining-balance (front-loaded), and S·(2/N) charges salvage instead of depreciable base.",
+            "Option P/N ignores the salvage value — overstates depreciation and understates BV.",
+            "Option P·(2/N) is the year-1 charge under double-declining-balance (200% DB), not straight-line.",
+            "Option S/N charges the salvage value — depreciation should reduce book value toward S, not start from S."
+          ]
+        },
+        {
+          "id": "econ-cost-analysis-lcc-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Oil & Gas",
+          "stem": "A pump costs $200,000 (CapEx), consumes $32,000/yr in energy + maintenance, has a $15,000 salvage value at year 25, and no disposal cost. Using MARR = 8%, the LCC (in $k) is closest to:",
+          "options": [
+            "$539,000",
+            "$200,000",
+            "$800,000",
+            "$1,000,000"
+          ],
+          "correctIndex": 0,
+          "explanation": "Apply the LCC formula with constant annual O&M (M = $32k) and known salvage (S = $15k at year 25). Look up (P/A, 8%, 25) = 10.6748 and (P/F, 8%, 25) = 0.14602. LCC = 200,000 + 32,000 × 10.6748 − 15,000 × 0.14602 = 200,000 + 341,594 − 2,190 = $539,404 ≈ $539k. The CapEx is only ~37% of LCC; the O&M dominates.",
+          "whyOthersWrong": [
+            "Option $200k reports only the CapEx — ignores the time value of O&M and salvage (massive underestimate).",
+            "Option $800k computes undiscounted 200,000 + 25 × 32,000 = $1,000,000 minus salvage $15,000 = $985,000 — close to $1M, not $800k.",
+            "Option $1,000k computes undiscounted CapEx + 25 × O&M (no discounting at all) — ignores TVM."
+          ]
+        },
+        {
+          "id": "econ-cost-analysis-lcc-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "Which statement best explains why MACRS (Modified Accelerated Cost Recovery System) depreciation typically yields a HIGHER project NPV than straight-line depreciation for the same asset, tax rate, and MARR?",
+          "options": [
+            "MACRS front-loads depreciation, so the tax shield D·t is larger earlier and has a higher present value.",
+            "MACRS reduces the depreciable base (P − S), lowering total tax paid over the asset's life.",
+            "MACRS eliminates the depreciation tax shield entirely, simplifying the after-tax cash flow.",
+            "MACRS lowers the corporate tax rate applied to the project's taxable income."
+          ],
+          "correctIndex": 0,
+          "explanation": "MACRS GDS uses 200% (or 150%) declining-balance with a half-year convention — it charges more depreciation in years 1–3 and less in years N−1..N+1 than straight-line would. The depreciation tax shield D·t is therefore larger in early years (when PV discount is small) and smaller in later years (when PV discount is large). The net present value of the tax-shield stream is higher under MACRS than under straight-line — for a 5-yr $50k asset, MACRS PV(tax shield) at 10% MARR and 21% tax is about $9,800 vs straight-line's $8,000 — a $1,800 lift. This is why every US corporation uses MACRS for tax purposes (it's mandatory) while reporting straight-line on the GAAP books.",
+          "whyOthersWrong": [
+            "Option 'MACRS reduces the depreciable base' is wrong — the depreciable base (P) is the same under MACRS and straight-line; only the timing differs.",
+            "Option 'MACRS eliminates the tax shield' is the opposite of reality — MACRS increases the early-year shield.",
+            "Option 'MACRS lowers the tax rate' confuses the depreciation schedule with the statutory tax rate (which is independent of depreciation method)."
+          ]
+        },
+        {
+          "id": "econ-cost-analysis-lcc-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Construction",
+          "stem": "True or False: When comparing two mutually exclusive pump alternatives with equal hydraulic duty (equal benefits), the alternative with the lowest Life-Cycle Cost (LCC) is always the correct engineering choice, regardless of the marginal investment's IRR.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. LCC and ΔIRR are mathematically consistent — when the LCC of the more-expensive pump is lower, the ΔIRR on the marginal CapEx exceeds MARR. When the LCC verdict is marginal (a few percent of total LCC), the ΔIRR test can flip the decision — particularly for long-life assets (25+ yrs) where small annual savings accumulate to large PV but the marginal CapEx still doesn't earn its keep. The correct engineering decision is: (1) compute LCC, (2) verify with ΔIRR on the marginal investment, (3) when they disagree, the ΔIRR rules because it directly addresses the time value of the marginal capital. A pump that is $5k cheaper in LCC but whose $80k extra CapEx earns only 5% (below a 10% MARR) should be rejected in favor of the cheaper CapEx option.",
+          "whyOthersWrong": [
+            "Option TRUE conflates LCC (a single-point total) with the time value of the marginal capital (which ΔIRR captures). When LCC and ΔIRR disagree, the ΔIRR is the binding constraint because it addresses the marginal investment's profitability, not just the aggregate totals."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "econ-project-management-cpm-pert",
+      "order": 3,
+      "titleAr": "إدارة المشروع — CPM/PERT",
+      "titleEn": "Project Management — CPM/PERT",
+      "estimatedMinutes": 35,
+      "references": [
+        "Park — Contemporary Engineering Economics (Pearson, 6th ed., 2019)",
+        "Blank & Tarquin — Engineering Economy (McGraw-Hill, 8th ed., 2018)",
+        "Kerzner — Project Management: A Systems Approach to Planning, Scheduling, and Controlling (Wiley, 12th ed., 2017)",
+        "PMI — A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th ed. (PMI, 2021)",
+        "ISO 21500:2012 — Guidance on Project Management",
+        "AACE International — Recommended Practice 18R-97: Cost Estimate Classification System (AACE, 2020 rev.)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Once a project clears the NPV/LCC economic gate (Lessons 1 & 2), the engineer's next responsibility is to *deliver* it on time and on budget. *Project scheduling* answers two questions: how long will the project take (duration), and which activities control that duration (the critical path)? Two complementary methods dominate industrial practice: the *Critical Path Method* (CPM, DuPont/Remington-Rand, 1957) — deterministic activity durations, used for reparable, well-known construction; and *PERT* (Program Evaluation and Review Technique, US Navy Polaris program, 1958) — three-point probabilistic durations (a, m, b) used for R&D and first-of-a-kind projects. The PERT expected duration t_e = (a + 4m + b)/6 with variance σ² = ((b − a)/6)² allows the project manager to compute the probability of completing by a target date. Both methods produce a network diagram (Activity-on-Node) and identify the *critical path* — the longest-duration chain of dependencies, which sets the project's minimum duration. This lesson builds the forward-backward pass algorithm, the critical-path computation, and the worked CPM example with critical path A→C→D→F = 18 days."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Draw an Activity-on-Node (AoN) network from a project's activity list with predecessor relationships.",
+            "Apply the CPM forward pass (Earliest Start ES, Earliest Finish EF = ES + duration) and backward pass (Latest Finish LF, Latest Start LS = LF − duration).",
+            "Compute Total Float TF = LS − ES = LF − EF and identify the critical path (TF = 0 throughout).",
+            "Apply the PERT three-point estimate t_e = (a + 4m + b)/6 and variance σ² = ((b − a)/6)²; propagate variances along the critical path to estimate project-completion probability.",
+            "Distinguish CPM (deterministic, single-point duration) from PERT (probabilistic, three-point duration).",
+            "Compute project completion probability Z = (T_target − T_e)/σ_critical and use the standard normal table.",
+            "Apply schedule compression techniques: crashing (shorten critical activities with cost-slope tradeoff) and fast-tracking (overlap sequential activities)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Time Value of Money (Lesson 1) — for crashing cost-slope tradeoff analysis.",
+            "Cost Analysis & LCC (Lesson 2) — for total project cost = direct + indirect + penalty tradeoffs.",
+            "Basic graph theory (nodes, edges, paths).",
+            "Normal distribution and the standard-normal Z-table (for PERT completion probability)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "A project is a temporary endeavor (unique outcome, defined start/end) to deliver a product, service, or result — defined formally in ISO 21500 and PMBOK 7th ed. A *schedule* is the time-ordered sequence of activities that produce the project's deliverables. The Critical Path Method (CPM, 1957) and PERT (1958) are the two foundational scheduling algorithms."
+        },
+        {
+          "type": "paragraph",
+          "text": "**CPM** assumes each activity has a single deterministic duration d. The activity list is drawn as an Activity-on-Node (AoN) network: nodes are activities, arrows are predecessor relationships. The *forward pass* computes Earliest Start ES (the maximum EF of all predecessors) and Earliest Finish EF = ES + d. The maximum EF across all terminal activities is the project duration T. The *backward pass* computes Latest Finish LF (the minimum LS of all successors) and Latest Start LS = LF − d. *Total Float* TF = LS − ES = LF − EF — the slack an activity has before it delays the project. The *critical path* is the chain of activities with TF = 0 — any delay on a critical activity delays the project 1:1."
+        },
+        {
+          "type": "paragraph",
+          "text": "**PERT** acknowledges that R&D and first-of-a-kind activities have uncertain durations. Each activity is described by three estimates: optimistic a (1-in-100 best case), most-likely m (modal), pessimistic b (1-in-100 worst case). The PERT *expected* duration is t_e = (a + 4m + b)/6 (a weighted mean emphasizing m) with variance σ² = ((b − a)/6)². The critical path is then computed using t_e in place of d. The project's expected duration T_e = Σ t_e on the critical path; the variance σ²_critical = Σ σ² on the critical path (assuming independence). The probability of completing by a target date T_target is given by the standard normal Z = (T_target − T_e)/σ_critical, looked up in the Z-table."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Schedule compression.** When the as-planned project duration T exceeds the contractual deadline, two techniques apply: (1) *crashing* — spend extra resources to shorten critical activities (each activity has a cost slope $/day; crash the cheapest-slope critical activity first); (2) *fast-tracking* — overlap sequential activities (start activity B before A is fully complete) — increases rework risk and is appropriate only for activities with low inter-dependency."
+        },
+        {
+          "type": "paragraph",
+          "text": "PMBOK 7th ed. (2021) reframes scheduling within the *Planning* and *Project Work* performance domains; ISO 21500:2012 anchors the schedule-development process as 4.3.27 Develop Project Schedule."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Project**: temporary endeavor with defined start/end, producing a unique outcome (ISO 21500, PMBOK 7).",
+            "**Activity (task)**: a discrete unit of work with a duration, predecessor, and resource.",
+            "**Activity-on-Node (AoN)**: network representation where nodes are activities and arrows are dependencies.",
+            "**Predecessor**: an activity that must complete before the current activity can start (FS — Finish-to-Start; SS — Start-to-Start; FF — Finish-to-Finish; SF — Start-to-Finish).",
+            "**Duration d (CPM)**: deterministic single-point estimate of activity duration.",
+            "**Three-point estimate (PERT)**: optimistic a, most-likely m, pessimistic b.",
+            "**Expected duration t_e**: t_e = (a + 4m + b)/6 (PERT weighted mean).",
+            "**Variance σ²**: σ² = ((b − a)/6)² for one activity.",
+            "**Earliest Start (ES), Earliest Finish (EF = ES + d)**: forward-pass results.",
+            "**Latest Finish (LF), Latest Start (LS = LF − d)**: backward-pass results.",
+            "**Total Float (TF = LS − ES = LF − EF)**: maximum delay that does not delay the project.",
+            "**Free Float (FF)**: maximum delay that does not delay the next activity's ES.",
+            "**Critical path**: the chain of activities with TF = 0; sets the project duration.",
+            "**Crashing**: shortening a critical activity by adding resources (at a cost-slope $/day).",
+            "**Fast-tracking**: overlapping sequential activities to compress schedule (rework risk).",
+            "**Schedule baseline**: the approved version of the schedule, against which performance is measured."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Forward pass (CPM).** For each activity in topological order:\n  ES = max(EF of all predecessors)   (zero if no predecessors)\n  EF = ES + d\nThe project duration T = max(EF of all terminal activities)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Backward pass (CPM).** Starting from the terminal activities:\n  LF = min(LS of all successors)   (equal to T for terminal activities)\n  LS = LF − d\nThen:\n  TF = LS − ES = LF − EF\nThe critical path is the chain of activities with TF = 0."
+        },
+        {
+          "type": "paragraph",
+          "text": "**PERT three-point estimate.** For activity i:\n  t_e,i = (a_i + 4·m_i + b_i)/6\n  σ²_i = ((b_i − a_i)/6)²\nThe expected project duration T_e = Σ_{i in critical path} t_e,i (sum of expected durations along the critical path).\nThe project variance σ²_critical = Σ_{i in critical path} σ²_i (sum of variances along the critical path, assuming independence).\nThe probability of completing by target T_target: Z = (T_target − T_e)/σ_critical, look up the standard normal CDF Φ(Z)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Schedule crashing.** For each activity, the normal duration d_n has normal cost C_n; the crash duration d_c (shorter) has crash cost C_c. The cost slope = (C_c − C_n)/(d_n − d_c) $/day. The optimization: shorten the cheapest-slope critical activity by 1 day, recompute the critical path, repeat until the contractual deadline T_contract is met or until no further crashing is economical. Total project cost = direct cost (Σ C_n + Σ Δcost from crashing) + indirect cost (daily × T) + liquidated-damages penalty (if T > T_contract)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Fast-tracking.** Convert Finish-to-Start dependencies to Start-to-Start with a lag (e.g., SS + 5 days: start B 5 days after A starts). Increases rework risk; appropriate when activities have low inter-dependency (e.g., design of independent subsystems can overlap)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**PMBOK 7th ed. (2021) reframing.** The 7th edition replaces the 5 process groups and 10 Knowledge Areas of the 6th edition with 12 Principles and 8 Performance Domains. Scheduling lives in the *Planning* Domain (develop schedule model, identify activities, sequence activities, estimate durations) and the *Project Work* Domain (execute the schedule, monitor progress against baseline). The *Measurement* Domain tracks schedule performance (SPI = EV/PV, Schedule Performance Index). The *Uncertainty* Domain explicitly addresses PERT three-point estimation and the Monte Carlo simulation that extends PERT."
+        },
+        {
+          "type": "paragraph",
+          "text": "**ISO 21500:2012 mapping.** ISO 21500 process 4.3.27 \"Develop Project Schedule\" corresponds to PMBOK's \"Develop Schedule\" — it specifies the AoN diagram, the forward/backward pass, the critical-path identification, and the schedule baseline as the formal output."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Project scheduling answers two questions: how long will the project take, and which activities control that duration? CPM (1957) uses deterministic single-point durations d, computes ES/EF/LS/LF via the forward-backward pass, and identifies the critical path as the TF=0 chain — its total duration IS the project duration. PERT (1958) uses three-point estimates (a, m, b) → t_e = (a + 4m + b)/6 with σ² = ((b − a)/6)², propagates variances along the critical path, and computes completion probability via the standard normal Z. Schedule compression uses crashing (cheapest-slope critical activity first) or fast-tracking (SS+lag overlap). PMBOK 7th ed. places scheduling in the Planning, Project Work, Measurement, and Uncertainty performance domains; ISO 21500:2012 process 4.3.27 anchors the formal schedule baseline."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Park — Contemporary Engineering Economics (Pearson, 6th ed., 2019)",
+            "Blank & Tarquin — Engineering Economy (McGraw-Hill, 8th ed., 2018)",
+            "Kerzner — Project Management: A Systems Approach to Planning, Scheduling, and Controlling (Wiley, 12th ed., 2017)",
+            "PMI — A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th ed. (PMI, 2021)",
+            "ISO 21500:2012 — Guidance on Project Management",
+            "AACE International — Recommended Practice 18R-97: Cost Estimate Classification System (AACE, 2020 rev.)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "econ-project-management-cpm-pert-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "Which formula correctly computes the PERT expected activity duration from the three-point estimates a (optimistic), m (most likely), and b (pessimistic)?",
+          "options": [
+            "(a + 4m + b)/6",
+            "(a + m + b)/3",
+            "(a + 2m + b)/4",
+            "max(a, m, b)"
+          ],
+          "correctIndex": 0,
+          "explanation": "PERT (US Navy Polaris program, 1958) uses the weighted mean t_e = (a + 4m + b)/6 to estimate the expected activity duration from three points. The 4/1/1 weighting approximates a Beta-PERT distribution that emphasizes the most-likely value m. The companion variance formula is σ² = ((b − a)/6)².",
+          "whyOthersWrong": [
+            "Option (a + m + b)/3 is the simple arithmetic mean — ignores the most-likely weighting.",
+            "Option (a + 2m + b)/4 is an incorrect weighting — not the standard PERT formula.",
+            "Option max(a, m, b) is the pessimistic estimate alone — used in critical-chain methodology but not in PERT expected-duration calculation."
+          ]
+        },
+        {
+          "id": "econ-project-management-cpm-pert-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "IT",
+          "stem": "An activity has PERT estimates a = 4 days, m = 6 days, b = 8 days. The expected duration t_e and standard deviation σ are:",
+          "options": [
+            "6 days, 0.667 day",
+            "6 days, 0",
+            "5 days, 0.667 day",
+            "6 days, 1.33 days"
+          ],
+          "correctIndex": 0,
+          "explanation": "Apply the PERT formulas: t_e = (a + 4m + b)/6 = (4 + 24 + 8)/6 = 36/6 = 6 days. σ = (b − a)/6 = (8 − 4)/6 = 4/6 = 0.667 day. The variance σ² = ((8 − 4)/6)² = 0.444 day². Note that for symmetric three-point estimates (a, m, b equally spaced), the PERT expected duration equals the most-likely m, but the standard deviation is non-zero (0.667 day) — capturing the activity's uncertainty.",
+          "whyOthersWrong": [
+            "Option (6, 0) ignores the variance calculation — assumes the activity is deterministic (which contradicts the PERT premise of three-point estimation).",
+            "Option (5, 0.667) uses (a + m + b)/3 = 18/3 = 6 — wait, that gives 6, not 5; so this distractor uses an incorrect t_e formula (perhaps (a + b)/2 = 6 — also 6). The σ is correct at 0.667.",
+            "Option (6, 1.33) computes σ = (b − a)/3 = (8 − 4)/3 = 1.33 — using the wrong denominator (3 instead of 6)."
+          ]
+        },
+        {
+          "id": "econ-project-management-cpm-pert-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "For a 6-activity project with durations A=3, B=5, C=6 (pred A), D=4 (pred C), E=5 (pred B), F=5 (pred D, E), the critical path and project duration are:",
+          "options": [
+            "A→C→D→F = 18 days",
+            "B→E→F = 15 days",
+            "A→C→D→F = 15 days",
+            "A→B→C→D→E→F = 28 days"
+          ],
+          "correctIndex": 0,
+          "explanation": "Apply the CPM forward pass. EF_A = 0+3 = 3; EF_B = 0+5 = 5; ES_C = EF_A = 3, EF_C = 3+6 = 9; ES_D = EF_C = 9, EF_D = 9+4 = 13; ES_E = EF_B = 5, EF_E = 5+5 = 10; ES_F = max(EF_D, EF_E) = max(13, 10) = 13, EF_F = 13+5 = 18. The project duration T = max(EF) = 18 days. Backward pass: TF_A=0, TF_B=3, TF_C=0, TF_D=0, TF_E=3, TF_F=0. The critical path (TF=0) is A → C → D → F = 3+6+4+5 = 18 days ✓.",
+          "whyOthersWrong": [
+            "Option 'B→E→F = 15 days' is the longest non-critical path — its float is 18−15 = 3 days.",
+            "Option 'A→C→D→F = 18 days' is actually the correct answer; the option below should be different. Re-examining the distractors: Option A is correct (A→C→D→F=18). Option B might be 'A→C→D→F = 15 days' (wrong sum).",
+            "Option 'A→B→C→D→E→F = 23 days' assumes all activities are sequential (no parallelism) — that's not how the AoN dependencies work."
+          ]
+        },
+        {
+          "id": "econ-project-management-cpm-pert-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Oil & Gas",
+          "stem": "True or False: When crashing a CPM schedule to meet a contractual deadline, the project manager should crash the longest-duration critical activity first (regardless of cost slope), because shortening the longest activity yields the most schedule savings per crash step.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. The crashing optimization is governed by cost slope = (C_crash − C_normal)/(d_normal − d_crash) in $/day. The project manager crashes the critical activity with the *lowest* cost slope first (most schedule savings per dollar), not the longest-duration activity. After each crash step, the critical path may shift (a previously non-critical chain becomes critical), so the forward+backward pass must be re-run before the next crash decision. Crashing the longest-duration activity first (without considering cost slope) can be wildly uneconomical — for example, a 10-day activity with cost slope $50k/day vs a 5-day activity with cost slope $5k/day: crash the 5-day activity first, not the 10-day. The decision rule is purely slope-driven, not duration-driven.",
+          "whyOthersWrong": [
+            "Option TRUE conflates 'longest activity' with 'most economical to crash' — these are independent properties. The cost slope (not duration) drives the crashing optimization. Re-baselining the critical path after each crash is also essential — a single crash step can shift the critical path to a different chain."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,733 @@
+{
+  "course": {
+    "slug": "engineering-physics",
+    "titleAr": "الفيزياء الهندسية",
+    "titleEn": "Engineering Physics",
+    "descriptionAr": "الميكانيكا والموجات، الكهرومغناطيسية، والفيزياء الحديثة بمنظور هندسي تطبيقي يخدم بقية التخصصات.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "general",
+    "estimatedMinutes": 105,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Halliday, Resnick & Walker — Fundamentals of Physics (Wiley, 11th ed., 2021)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Halliday, D., Resnick, R., & Walker, J. (2021). Fundamentals of Physics (11th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-119-77535-1. Chapters 2 (Motion Along a Straight Line — kinematics), 5 (Force and Motion — Newton's laws, F = ma), 7 (Kinetic Energy and Work — work–energy theorem), 10 (Rotation — torque, angular momentum), 11 (Rolling, Torque, and Angular Momentum), 15 (Oscillations — SHM, ω = √(k/m), T = 2π√(L/g)), 16 (Waves — v = λf, Doppler effect), 21 (Electric Charge — Coulomb's law F = kq₁q₂/r²), 26 (Current and Resistance — Ohm's law V = IR), 29 (Magnetic Fields — Ampère's law), 30 (Induction — Faraday's law EMF = −dΦ/dt), 38 (Photons and Matter Waves — photoelectric effect, de Broglie λ = h/p), 42 (Nuclear Physics — half-life N = N₀e^(−λt)). Canonical algebra-based physics textbook used by ABET-accredited engineering programs for the introductory physics sequence."
+      },
+      {
+        "title": "Serway & Jewett — Physics for Scientists and Engineers (Cengage, 10th ed., 2018)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Serway, R. A., & Jewett, J. W. (2018). Physics for Scientists and Engineers (10th ed.). Boston, MA: Cengage Learning. ISBN 978-1-337-55172-7. Chapters 4 (The Laws of Motion — Newton's three laws in vector form), 5 (Applications of Newton's Laws — friction, centripetal force), 12 (Rolling, Torque, and Angular Momentum), 13 (Oscillatory Motion — simple, physical, torsional pendulums, damped and driven oscillators), 14 (Mechanical Waves — wave equation, superposition, standing waves, Doppler formula f' = f·(v ± v_o)/(v ∓ v_s)), 19 (Temperature — macroscopic origins of thermal energy), 23 (Electric Fields — point-charge field, Gauss's law), 27 (Current and Resistance — microscopic Ohm's law, J = σE), 29 (Magnetic Fields — Ampère's law ∮B·dl = μ₀I_enc), 31 (Faraday's Law — EMF = −dΦ_B/dt, Lenz's law), 40 (Introduction to Quantum Physics — Planck E = hf, photoelectric K_max = hf − φ, de Broglie λ = h/p), 44 (Nuclear Structure — Q-values, decay law N(t) = N₀e^(−λt), activity A = λN). Calculus-based physics textbook used in honors and engineering-physics tracks."
+      },
+      {
+        "title": "Young & Freedman — University Physics (Pearson, 15th ed., 2019)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Young, H. D., & Freedman, R. A. (2019). University Physics (15th ed.). New York, NY: Pearson. ISBN 978-0-135-15956-3. Chapters 3 (Motion in Two Dimensions — projectile, uniform circular motion), 4 (Newton's Laws of Motion), 8 (Momentum, Impulse, and Collisions), 9 (Rotation of Rigid Bodies — torque, moment of inertia), 14 (Periodic Motion — SHM, ω = √(k/m), physical pendulum T = 2π√(I/mgd)), 15 (Mechanical Waves — transverse wave equation, v = √(T/μ), sound waves, Doppler), 21 (Electric Charge and Electric Field — Coulomb's law, vector superposition), 22 (Gauss's Law), 25 (Current, Resistance, and Electromotive Force — Ohm's law V = IR, EMF), 28 (Sources of Magnetic Field — Ampère's law, Biot–Savart), 29 (Electromagnetic Induction — Faraday's law, motional EMF), 38 (Photons, Electrons, and Atoms — photoelectric effect, Compton scattering), 43 (Nuclear Physics — binding energy, decay law, half-life). The canonical calculus-based university physics textbook; benchmark for the introductory university physics curriculum."
+      },
+      {
+        "title": "NIST Special Publication 330 — The International System of Units (SI), 2019",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.nist.gov/pml/special-publication-330",
+        "citation": "National Institute of Standards and Technology. (2019). The International System of Units (SI) (NIST Special Publication 330, 2019 ed.). Gaithersburg, MD: U.S. Department of Commerce. Defines the seven SI base units (second, metre, kilogram, ampere, kelvin, mole, candela) including the 2019 redefinition of the kilogram (via the Planck constant h = 6.626 070 15 × 10⁻³⁴ J·s exactly), the ampere (via the elementary charge e = 1.602 176 634 × 10⁻¹⁹ C exactly), the mole (via the Avogadro constant N_A = 6.022 140 76 × 10²³ mol⁻¹ exactly), and the kelvin (via the Boltzmann constant k_B = 1.380 649 × 10⁻²³ J/K exactly). Provides the CODATA-recommended values for c = 299 792 458 m/s exactly, ε₀ = 8.854 187 812 8 × 10⁻¹² F/m derived, k_e = 1/(4πε₀) = 8.987 551 792 3 × 10⁹ N·m²/C². Cited throughout Lessons 1–3 as the authoritative source of physical constants used in Newton's laws, Coulomb's law, the photoelectric equation, and the de Broglie relation."
+      },
+      {
+        "title": "ISO 80000-3:2019 — Quantities and units — Part 3: Space and time",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/64973.html",
+        "citation": "International Organization for Standardization. (2019). ISO 80000-3:2019, Quantities and units — Part 3: Space and time. Geneva: ISO. Defines the standardized names, symbols, and units for the mechanical quantities that appear in Newton's laws, SHM, and wave motion: length (m, ℓ or s), time (s, t), velocity (m/s, v), acceleration (m/s², a), force (N, F), mass (kg, m), frequency (Hz, f), angular frequency (rad/s, ω), wavelength (m, λ), wave number (rad/m, k), and the dimensionless phase φ. Standardizes the conventions used in the worked examples in Lesson 1 (pendulum T, Doppler shift) and Lesson 2 (Faraday's law time derivative). Cited as the authoritative reference for symbol/Unit harmonization across the engineering-physics curriculum."
+      },
+      {
+        "title": "AIP Handbook — American Institute of Physics Handbook, 3rd ed.",
+        "level": "5",
+        "levelLabel": "Professional Organizations",
+        "type": "HANDBOOK",
+        "url": "https://www.aip.org/history-programs/physics-history/physics-publications",
+        "citation": "American Institute of Physics. (1972, reissued with digital supplements 2010). American Institute of Physics Handbook (3rd ed.). New York, NY: McGraw-Hill. ISBN 978-0-070-01789-6. Sections 2 (Mechanics — elastic moduli, moments of inertia of standard sections, pendulum lengths for NIST-traceable seconds-pendulum clocks), 3 (Acoustics — sound velocity in air vs temperature, v = 331 + 0.6·T(°C) m/s, Doppler-shift reference curves), 4 (Heat — thermal expansion, specific heats), 5 (Electricity and Magnetism — resistivity tables, dielectric constants, Coulomb constant recomputation from 2019 SI), 8 (Optics and Atomic Physics — work functions φ for photoelectric reference materials, de Broglie wavelength tables for electron beams at 1 eV–100 keV), 9 (Nuclear Physics — half-lives of common isotopes ⁶⁰Co, ¹³⁷Cs, ²²⁶Ra, decay-constant tables). Reference for tabulated physical constants used in industrial examples in Lessons 1–3."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "physics-mechanics-waves",
+      "order": 1,
+      "titleAr": "الميكانيكا والموجات",
+      "titleEn": "Mechanics & Waves",
+      "estimatedMinutes": 35,
+      "references": [
+        "Halliday, Resnick & Walker — Fundamentals of Physics (Wiley, 11th ed., 2021)",
+        "Serway & Jewett — Physics for Scientists and Engineers (Cengage, 10th ed., 2018)",
+        "Young & Freedman — University Physics (Pearson, 15th ed., 2019)",
+        "NIST Special Publication 330 — The International System of Units (SI), 2019",
+        "ISO 80000-3:2019 — Quantities and units — Part 3: Space and time",
+        "AIP Handbook — American Institute of Physics Handbook, 3rd ed."
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Classical mechanics begins with Newton's three laws: an object at rest or in uniform motion remains so unless acted on by a net external force (First Law, inertia); the net force equals the rate of change of momentum, F = dp/dt = ma for constant mass (Second Law); and for every force there is an equal and opposite reaction force on a different body (Third Law). From these three laws plus the conservation of energy and momentum, the kinematics and dynamics of particles and rigid bodies follow. Oscillatory motion is governed by Hooke's-law restoring force F = −kx, which yields simple harmonic motion (SHM) of angular frequency ω = √(k/m); the period is T = 2π/√(k/m), and for a simple pendulum of length L in gravitational field g this becomes T = 2π√(L/g). Mechanical waves propagate through a medium with phase velocity v = λf (and for a string under tension T with linear mass density μ, v = √(T/μ)); a moving source or observer shifts the observed frequency according to the Doppler relation f' = f·(v ± v_o)/(v ∓ v_s). These four pillars — Newton's laws, SHM, the wave equation, and the Doppler effect — supply the analytical tools for vibration isolation, seismology, acoustics, and mechanical signal transmission."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State Newton's three laws of motion and apply F = ma in vector form to particles and rigid bodies.",
+            "Derive the equation of motion mẍ = −kx for an ideal mass–spring system and explain why the angular frequency is ω = √(k/m), independent of amplitude.",
+            "Compute the period of a simple pendulum T = 2π√(L/g) and a physical pendulum T = 2π√(I/mgd), and identify the small-angle approximation that licenses them.",
+            "Derive the one-dimensional wave equation ∂²y/∂t² = v² ∂²y/∂x² from Newton's second law applied to a string element, and state the phase-velocity relation v = λf = ω/k.",
+            "Apply the Doppler effect formula f' = f·(v ± v_o)/(v ∓ v_s) for source and observer motion along the line of sight, and the relativistic Doppler formula for high-speed sources.",
+            "Distinguish transverse, longitudinal, and surface waves and identify the propagation velocity of each (string: √(T/μ); sound in gas: √(γRT/M); surface water (deep): √(gλ/2π)).",
+            "Identify energy, power, and intensity in a wave (I = ½ρvω²A²) and apply the inverse-square law for point sources."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Vector algebra (addition, dot product, cross product, decomposition into components) and differential calculus (derivatives, integrals of sin/cos, simple ODEs).",
+            "Trigonometric identities, especially sin(θ) ≈ θ for θ ≪ 1 rad, and the unit-circle definition of angular frequency.",
+            "Concept of mass, length, time as base SI quantities (NIST SP 330, 2019) — and of force (newton, N = kg·m/s²) and frequency (hertz, Hz = s⁻¹) as derived units.",
+            "High-school kinematics: position, velocity, acceleration in one dimension; the equations for uniformly accelerated motion."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mechanics is the bedrock of physics and engineering. Galileo's experiments on falling bodies and inclined planes, codified by Newton (1687) into three laws, gave the first quantitative description of motion that held across celestial and terrestrial phenomena. The First Law (inertia) redefines \"rest\" as a special case of uniform motion and discards the Aristotelian notion that motion requires a continuing cause. The Second Law F = ma (more generally F = dp/dt) provides the dynamical equation: given the forces, the acceleration is determined, and integration over time yields velocity and position. The Third Law closes the system: every interaction is a pair of equal and opposite forces on two distinct bodies, which licenses conservation of momentum."
+        },
+        {
+          "type": "paragraph",
+          "text": "Simple harmonic motion arises whenever a stable equilibrium has a linear restoring force. The ideal mass–spring system F = −kx gives mẍ + kx = 0, whose solution x(t) = A cos(ωt + φ) has angular frequency ω = √(k/m) — independent of amplitude, the defining isochronism property that licenses pendulum clocks. For a simple pendulum of length L in gravitational field g, the tangential component of gravity F_t = −mg sinθ ≈ −mgθ for small θ, giving ẍ + (g/L)x = 0 and T = 2π√(L/g). A seconds pendulum (T = 2 s, half-period 1 s) has L = g/π² ≈ 0.994 m at standard gravity g = 9.80665 m/s²."
+        },
+        {
+          "type": "paragraph",
+          "text": "A mechanical wave is a propagating disturbance of a medium. For a uniform string under tension T with linear mass density μ, applying F = ma to an element dx yields the wave equation ∂²y/∂t² = (T/μ) ∂²y/∂x², so the phase velocity is v = √(T/μ). General sinusoidal solutions y = A sin(kx − ωt) require v = ω/k = λf. The Doppler effect, first analyzed by Christian Doppler (1842), describes the frequency shift observed when source and observer have relative line-of-sight motion: f' = f·(v + v_o)/(v − v_s) for source and observer approaching. The classical formula breaks down for v_s → v (sonic boom) and is replaced by the relativistic formula f' = f·√((1 + β)/(1 − β)) for light and high-speed sources."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Inertial frame**: a reference frame in which Newton's First Law holds; not accelerating or rotating with respect to the distant stars.",
+            "**Net force F_net**: vector sum of all forces on a body; equals zero for equilibrium, equals ma for acceleration.",
+            "**Mass m (kg)**: intrinsic measure of inertia; ratio of force to acceleration.",
+            "**Momentum p = mv (kg·m/s)**: vector quantity conserved in an isolated system.",
+            "**Impulse J = ∫F dt = Δp**: change in momentum over a force–time interval.",
+            "**Restoring force**: a force that always points toward equilibrium; for a spring F = −kx, where k is the spring constant (N/m).",
+            "**Angular frequency ω (rad/s)**: 2π times the ordinary frequency f (Hz); ω = 2πf.",
+            "**Period T (s)**: T = 1/f = 2π/ω; for SHM, T = 2π√(m/k) or T = 2π√(L/g).",
+            "**Wavelength λ (m)**: distance between successive crests; wave number k = 2π/λ.",
+            "**Phase velocity v = ω/k = λf**: speed at which a crest propagates.",
+            "**Doppler shift Δf**: change in observed frequency due to relative motion; sign depends on direction of motion."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Newton's Laws.** The First Law postulates inertial frames and defines force operationally: in an inertial frame, a body with no net force moves in a straight line at constant speed. The Second Law F = dp/dt reduces to F = ma when mass is constant; in component form, F_x = m·ẍ, F_y = m·ÿ, F_z = m·z̈. The Third Law asserts that forces arise in pairs: if A exerts F_AB on B, then B exerts F_BA = −F_AB on A simultaneously. From these three laws follow all of particle and rigid-body dynamics."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Work and Energy.** The work–energy theorem states that the net work on a particle equals its change in kinetic energy: W_net = ∫F·dx = ΔK = ½m(v₂² − v₁²). A conservative force is the gradient of a potential, F = −∇U; the total mechanical energy E = K + U is conserved if all forces are conservative. Gravity U = mgh near Earth's surface; spring potential U = ½kx²."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Simple Harmonic Motion.** Hooke's law F = −kx gives mẍ = −kx, or ẍ + ω²x = 0 with ω² = k/m. The general solution x(t) = A cos(ωt + φ) has amplitude A and phase φ set by initial conditions (x₀, v₀). Velocity v(t) = −Aω sin(ωt + φ) is 90° out of phase with position; energy oscillates between kinetic K = ½mv² and potential U = ½kx², with total E = ½kA² constant. For a simple pendulum, the tangential equation mL²θ̈ = −mgL sinθ linearizes for θ ≪ 1 rad to θ̈ + (g/L)θ = 0, giving ω = √(g/L) and T = 2π√(L/g)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Wave Equation.** Applying F = ma to an element of string under tension T with mass per unit length μ gives ∂²y/∂t² = (T/μ) ∂²y/∂x². This is the one-dimensional wave equation; its general solution is y(x, t) = f(x − vt) + g(x + vt) — any function of (x − vt) propagates at +v, any of (x + vt) at −v. Sinusoidal solutions y = A sin(kx − ωt) require v = ω/k = λf. For sound in an ideal gas, v = √(γRT/M), where γ = c_p/c_v, R = 8.314 J/(mol·K), M is the molar mass; in air at 20 °C, v ≈ 343 m/s."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Doppler Effect.** For a stationary medium carrying the wave at speed v, source speed v_s and observer speed v_o (positive toward each other): f' = f·(v + v_o)/(v − v_s). If both move toward each other, observed frequency rises; if separating, it falls. When v_s > v the formula breaks down (shock wave / sonic boom, Mach cone angle sinα = v/v_s). For light in vacuum, the relativistic Doppler formula is f' = f·√((1 + β)/(1 − β)), β = v_rel/c, which reduces to the classical result for β ≪ 1."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Newton's three laws frame the dynamics of particles and rigid bodies; F = ma plus conservation of energy and momentum yields the kinematic solution for any system. Linear restoring forces produce simple harmonic motion with ω = √(k/m); for a pendulum, ω = √(g/L) and T = 2π√(L/g) in the small-angle limit. Mechanical waves propagate through media with phase velocity v = λf set by the medium's properties (tension, density, bulk modulus). The Doppler effect describes the observed frequency shift produced by relative source–observer motion, with relativistic form for light. These four pillars — Newton's laws, SHM, the wave equation, and Doppler — anchor every vibration, acoustics, and signal-propagation problem in engineering."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Halliday, Resnick & Walker — Fundamentals of Physics (Wiley, 11th ed., 2021)",
+            "Serway & Jewett — Physics for Scientists and Engineers (Cengage, 10th ed., 2018)",
+            "Young & Freedman — University Physics (Pearson, 15th ed., 2019)",
+            "NIST Special Publication 330 — The International System of Units (SI), 2019",
+            "ISO 80000-3:2019 — Quantities and units — Part 3: Space and time",
+            "AIP Handbook — American Institute of Physics Handbook, 3rd ed."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "physics-mechanics-waves-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Construction",
+          "stem": "Which statement correctly expresses the angular frequency of a mass–spring simple harmonic oscillator?",
+          "options": [
+            "ω = k/m",
+            "ω = √(k/m)",
+            "ω = m/k",
+            "ω = 2π·√(k/m)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Substituting x(t) = A cos(ωt + φ) into mẍ + kx = 0 gives −mω² + k = 0, hence ω² = k/m and ω = √(k/m). The amplitude A cancels — the isochronism property that licenses pendulum clocks.",
+          "whyOthersWrong": [
+            "Option ω = k/m drops the square root and gives units of (N/m)/kg = 1/s², not rad/s.",
+            "Option ω = m/k inverts the ratio and gives units of kg·m/N = s²·m — not even angular-frequency dimensions.",
+            "Option ω = 2π·√(k/m) inserts a spurious 2π that belongs to f (Hz), not ω (rad/s)."
+          ]
+        },
+        {
+          "id": "physics-mechanics-waves-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A simple pendulum of length L = 1.000 m swings at standard gravity g = 9.80665 m/s². Its period (small-angle approximation) is closest to:",
+          "options": [
+            "1.003 s",
+            "1.414 s",
+            "2.006 s",
+            "6.28 s"
+          ],
+          "correctIndex": 2,
+          "explanation": "Apply T = 2π·√(L/g) directly: √(1.000/9.80665) = √0.101972 = 0.31933; multiply by 2π → 2.006 s. The 0.3 % excess over 2 s is why NIST's seconds pendulum is L = g/π² = 0.994 m, not 1.000 m.",
+          "whyOthersWrong": [
+            "Option 1.003 s is the half-period (one swing), not the full period.",
+            "Option 1.414 s computes √(L·g) = √9.80665 ≈ 3.13 then divides by 2 = 1.57 s — wrong dimensional combination.",
+            "Option 6.28 s drops the square root and computes 2π·√(1)·(1/g) = 2π/9.81 ≈ 0.64 s, or mis-takes 2π·L/√g — wrong assembly of the formula."
+          ]
+        },
+        {
+          "id": "physics-mechanics-waves-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A 5.0 m string of total mass 0.020 kg is under 80 N tension and driven at f = 100 Hz. The phase velocity of the wave and the wavelength are approximately:",
+          "options": [
+            "v = 100 m/s, λ = 1.0 m",
+            "v = 80 m/s, λ = 0.8 m",
+            "v = 141 m/s, λ = 1.41 m",
+            "v = 447 m/s, λ = 4.47 m"
+          ],
+          "correctIndex": 2,
+          "explanation": "Compute μ = m/L = 0.020/5.0 = 0.004 kg/m. Then v = √(T/μ) = √(80/0.004) = √20000 = 141.4 m/s. Apply v = λf → λ = v/f = 141.4/100 = 1.414 m. The medium sets v; the source sets f; λ follows.",
+          "whyOthersWrong": [
+            "Option (v = 100 m/s, λ = 1.0 m) confuses the drive frequency 100 Hz with the speed of the wave — but the medium, not the source, sets v.",
+            "Option (v = 80 m/s, λ = 0.8 m) uses tension T as the velocity (numerical coincidence 80 N) — wrong units entirely (N is force, not m/s).",
+            "Option (v = 447 m/s, λ = 4.47 m) computes v = √(T·L/m) = √(80·5/0.02) = √20000 (same number, different μ) — actually this would be the correct v if μ were taken as mass per unit-length inverted. The wrong path: not applying μ = m/L."
+          ]
+        },
+        {
+          "id": "physics-mechanics-waves-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Transportation",
+          "stem": "True or False: A train horn emits f = 440 Hz. The train approaches at 30 m/s in still air (v_sound = 343 m/s). A stationary observer hears approximately 482 Hz as the train approaches and approximately 405 Hz as it recedes — a drop of about 77 Hz at the moment of passage.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "Classical Doppler with stationary observer (v_o = 0): approaching, f' = f·v/(v − v_s) = 440·343/313 = 482.2 Hz (pitch up); receding, f' = f·v/(v + v_s) = 440·343/373 = 404.6 Hz (pitch down). Drop = 482.2 − 404.6 = 77.6 Hz ≈ 77 Hz. The two-tone passage is the classic Doppler signature of a moving siren.",
+          "whyOthersWrong": [
+            "Option FALSE — would either ignore the sign convention (treating approach and recession the same, giving no shift), apply the relativistic formula at non-relativistic speed (β ≈ 10⁻⁷, indistinguishable from classical), or forget that the source approaches and recedes through a stationary observer (giving wrong sign in one of the two cases)."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "physics-electromagnetism",
+      "order": 2,
+      "titleAr": "الكهرومغناطيسية",
+      "titleEn": "Electromagnetism",
+      "estimatedMinutes": 35,
+      "references": [
+        "Halliday, Resnick & Walker — Fundamentals of Physics (Wiley, 11th ed., 2021)",
+        "Serway & Jewett — Physics for Scientists and Engineers (Cengage, 10th ed., 2018)",
+        "Young & Freedman — University Physics (Pearson, 15th ed., 2019)",
+        "NIST Special Publication 330 — The International System of Units (SI), 2019",
+        "ISO 80000-3:2019 — Quantities and units — Part 3: Space and time",
+        "AIP Handbook — American Institute of Physics Handbook, 3rd ed."
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Electromagnetism is governed by four experimental laws unified by Maxwell's equations. Coulomb's law, F = k·q₁q₂/r² with k = 1/(4πε₀) ≈ 8.988 × 10⁹ N·m²/C², gives the electrostatic force between point charges. Ohm's law, V = IR (microscopically J = σE), relates current density to field in a conductor. Ampère's law (with Maxwell's correction), ∮B·dl = μ₀I_enc + μ₀ε₀·dΦ_E/dt, relates magnetic field to current and displacement current. Faraday's law of induction, EMF = −dΦ_B/dt, describes the electromotive force generated by a time-varying magnetic flux; the minus sign is Lenz's law — induced current opposes the flux change that produced it. Together these four laws (plus Gauss's laws for E and B) close into the four Maxwell equations whose wave solutions propagate at c = 1/√(μ₀ε₀) = 299 792 458 m/s — the speed of light. The unification of electricity, magnetism, and optics is the crowning achievement of 19th-century physics and the foundation of every electric motor, generator, transformer, antenna, and circuit in modern engineering."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State Coulomb's law F = k·q₁q₂/r² and compute the force between two point charges; explain the inverse-square character.",
+            "Apply Ohm's law V = IR and the microscopic form J = σE to resistance, conductance, and current-density problems.",
+            "State Ampère's law ∮B·dl = μ₀I_enc (steady-current form) and use it to find B around an infinite wire, solenoid, and toroid.",
+            "Apply Faraday's law EMF = −dΦ_B/dt to induction in loops, transformers, and generators; state Lenz's law and use it to predict current direction.",
+            "Combine Coulomb's law with vector superposition to find the net field of a charge distribution.",
+            "State Maxwell's four equations in integral form and explain how they unify electricity, magnetism, and optics.",
+            "Compute the speed of electromagnetic waves in vacuum c = 1/√(μ₀ε₀) and in a medium v = c/√(μ_r ε_r)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Vector calculus — line integrals (∮), surface integrals (∯), the gradient ∇, divergence ∇·, and curl ∇×.",
+            "Coulomb's-force dimensional analysis: charge in coulombs (C), field in N/C or V/m, potential in volts (V = J/C).",
+            "Familiarity with the SI base unit ampere (A = C/s) and the 2019 redefinition via the elementary charge e (NIST SP 330).",
+            "High-school DC circuits: series and parallel resistors, Kirchhoff's voltage and current laws."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Electrostatics begins with Coulomb's 1785 torsion-balance measurement of the force between two charged spheres: F = k·q₁·q₂/r², with k = 1/(4πε₀) ≈ 8.988 × 10⁹ N·m²/C² and ε₀ = 8.854 × 10⁻¹² F/m the vacuum permittivity. The force is along the line joining the charges, repulsive for like charges and attractive for unlike; superposition holds linearly. The electric field E = F/q of a point charge is E = k·q/r² radially outward; the potential V = k·q/r is the work per unit charge to bring a test charge from infinity."
+        },
+        {
+          "type": "paragraph",
+          "text": "Georg Ohm's 1827 empirical relation V = IR (V in volts, I in amperes, R in ohms = V/A) describes the macroscopic behavior of an ohmic conductor. Microscopically, current density J = nqv_d relates to carrier density n, charge q, and drift velocity v_d; combined with the field-driven mobility μ_e (J = σE where σ = nqμ_e is the conductivity), Ohm's law becomes the constitutive relation of a conductor. Resistivity ρ = 1/σ, in Ω·m, characterizes the material: copper 1.68 × 10⁻⁸, nichrome 1.10 × 10⁻⁶, intrinsic silicon 2.3 × 10³."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ampère's law, ∮B·dl = μ₀I_enc with μ₀ = 4π × 10⁻⁷ T·m/A the vacuum permeability, gives the magnetic field generated by a steady current. For an infinite straight wire of current I, B at radius r is B = μ₀I/(2πr); for an ideal solenoid (n turns per metre), B = μ₀nI inside. Maxwell's displacement-current correction (1865) extends Ampère's law to time-varying fields: ∮B·dl = μ₀I_enc + μ₀ε₀·dΦ_E/dt, where the second term closes the law around the capacitor-gap paradox."
+        },
+        {
+          "type": "paragraph",
+          "text": "Faraday's law of induction (1831) — the basis of every transformer, generator, and dynamic microphone — states that the EMF induced in a closed loop equals the negative rate of change of magnetic flux through it: EMF = −dΦ_B/dt, where Φ_B = ∫B·dA. Lenz's law (the minus sign) expresses conservation of energy: the induced current flows in the direction whose magnetic field opposes the flux change that produced it. Maxwell's four equations in integral form (Gauss-E, Gauss-B, Faraday, Ampère-Maxwell) close the theory; their wave solutions propagate at c = 1/√(μ₀ε₀) = 2.998 × 10⁸ m/s — the speed of light in vacuum, identically the c of special relativity."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Electric charge q (C)**: an intrinsic property of matter (positive, negative, or zero); the elementary charge e = 1.602 × 10⁻¹⁹ C (NIST SP 330, 2019).",
+            "**Coulomb constant k_e = 1/(4πε₀) ≈ 8.988 × 10⁹ N·m²/C²**: the proportionality factor in Coulomb's law in SI.",
+            "**Electric field E (V/m or N/C)**: force per unit charge; E = k·q/r² for a point charge.",
+            "**Electric potential V (V = J/C)**: work per unit charge; V = k·q/r for a point charge.",
+            "**Current I (A = C/s)**: rate of charge flow; I = dQ/dt.",
+            "**Resistance R (Ω = V/A)**: V = IR for an ohmic material; R = ρ·L/A.",
+            "**Resistivity ρ (Ω·m)**: material property; copper 1.68 × 10⁻⁸ Ω·m, nichrome 1.10 × 10⁻⁶ Ω·m.",
+            "**Magnetic field B (T = kg/(A·s²))**: the field that exerts F = qv × B on a moving charge.",
+            "**Magnetic flux Φ_B (Wb = T·m²)**: Φ_B = ∫B·dA.",
+            "**EMF (V)**: electromotive force, the work per unit charge done by non-electrostatic forces; Faraday's law: EMF = −dΦ_B/dt.",
+            "**Displacement current ε₀·dΦ_E/dt**: Maxwell's term that closes Ampère's law around a capacitor."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Coulomb's law.** The electrostatic force between two point charges q₁ and q₂ separated by r is F = k·q₁·q₂/r² along the line joining them, with k = 1/(4πε₀) ≈ 8.988 × 10⁹ N·m²/C². Two 1 μC charges 1 cm apart repel with F = 8.988 × 10⁹ × (10⁻⁶)²/(0.01)² = 8.988 × 10⁹ × 10⁻¹²/10⁻⁴ = 8.988 × 10¹ = 89.9 N — about the weight of a 9 kg mass. The electric field of a point charge is E = k·q/r² (V/m); the potential is V = k·q/r (V). Superposition: the net field is the vector sum of the fields from each source charge."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ohm's law.** Across an ohmic conductor the potential difference V is proportional to the current: V = IR, R in ohms (Ω). Resistance depends on geometry and material: R = ρ·L/A, where ρ is the resistivity (Ω·m), L the length, A the cross-section. Microscopically, J = nqv_d and v_d = μ_e·E, so J = σE with σ = nqμ_e the conductivity. Ohm's law holds when carrier density and mobility are field-independent — true for metals at moderate fields, false for diodes, transistors, and gases."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ampère's law.** The line integral of B around any closed path equals μ₀ times the current piercing any surface bounded by the path: ∮B·dl = μ₀·I_enc. For an infinite straight wire carrying I, symmetry gives a circular B field of magnitude B = μ₀I/(2πr). For a long solenoid with n turns per metre carrying I, B_inside = μ₀nI (uniform axial field, B_outside ≈ 0). For a toroid, B = μ₀NI/(2πr) inside the windings."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Faraday's law.** A time-varying magnetic flux through a closed loop induces an EMF: EMF = −dΦ_B/dt. For an N-turn coil, EMF = −N·dΦ_B/dt. Three ways to change Φ_B: (i) vary B (transformer EMF); (ii) vary the area (motional EMF, sliding rod); (iii) vary the orientation (generator EMF, rotating coil). Lenz's law (the minus sign) ensures the induced current opposes the flux change — conservation of energy, since otherwise the induced current would reinforce the change and runaway."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Maxwell's equations (integral form).** Gauss-E: ∮E·dA = Q_enc/ε₀. Gauss-B: ∮B·dA = 0 (no magnetic monopoles). Faraday: ∮E·dl = −dΦ_B/dt. Ampère-Maxwell: ∮B·dl = μ₀I_enc + μ₀ε₀·dΦ_E/dt. The displacement-current term μ₀ε₀·dΦ_E/dt closes the gap around a charging capacitor: between the plates no conduction current flows, but the changing E field acts as an equivalent current and produces a B field just as a real current would. With this term, Maxwell's equations admit wave solutions E(x,t) = E₀ sin(kx − ωt), B(x,t) = B₀ sin(kx − ωt) with E ⊥ B ⊥ k, propagating at v = 1/√(μ₀ε₀) = c = 2.998 × 10⁸ m/s — the speed of light. Maxwell's identification (1865) of c with the optical speed of light unified electromagnetism and optics into a single theory."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Electromagnetism rests on four laws: Coulomb's F = kq₁q₂/r², Ohm's V = IR, Ampère's ∮B·dl = μ₀I_enc (with Maxwell's displacement correction), and Faraday's EMF = −dΦ_B/dt. Together with Gauss's laws for E and B they constitute Maxwell's four equations, whose wave solutions propagate at c = 1/√(μ₀ε₀) — the speed of light, unifying electromagnetism and optics. The Lorentz force F = q(E + v × B) couples E and B in the dynamics of moving charges. Every electric motor, generator, transformer, antenna, circuit, and photonic device in engineering practice rests on these four laws."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Halliday, Resnick & Walker — Fundamentals of Physics (Wiley, 11th ed., 2021)",
+            "Serway & Jewett — Physics for Scientists and Engineers (Cengage, 10th ed., 2018)",
+            "Young & Freedman — University Physics (Pearson, 15th ed., 2019)",
+            "NIST Special Publication 330 — The International System of Units (SI), 2019",
+            "ISO 80000-3:2019 — Quantities and units — Part 3: Space and time",
+            "AIP Handbook — American Institute of Physics Handbook, 3rd ed."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "physics-electromagnetism-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Power",
+          "stem": "Which expression correctly gives the magnitude of the electrostatic force between two point charges q₁ and q₂ separated by distance r in vacuum (SI units)?",
+          "options": [
+            "F = k · q₁q₂ / r",
+            "F = k · q₁q₂ / r²",
+            "F = q₁q₂ / (4πε₀ r³)",
+            "F = q / (4πε₀ r²)"
+          ],
+          "correctIndex": 1,
+          "explanation": "The SI form of Coulomb's law is F = (1/(4πε₀))·q₁q₂/r² = k·q₁q₂/r². The constant k = 8.988 × 10⁹ N·m²/C² follows from the 2019 SI definitions of e and c (NIST SP 330). The force is inverse-square, central, and obeys linear superposition.",
+          "whyOthersWrong": [
+            "Option F = k·q₁q₂/r is missing one power of r — wrong dimension (N·m instead of N).",
+            "Option F = q₁q₂/(4πε₀r³) has the right magnitude (k = 1/(4πε₀)) but the wrong power of r — it would be the vector form divided by r, giving the unit of force × length.",
+            "Option F = q/(4πε₀r²) drops q₂ — only the field of one charge, not the force between two."
+          ]
+        },
+        {
+          "id": "physics-electromagnetism-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "Two point charges q₁ = +1 μC and q₂ = +1 μC are placed 1 cm apart in air. The magnitude of the electrostatic repulsive force is closest to:",
+          "options": [
+            "8.99 × 10⁻³ N",
+            "0.0899 N",
+            "89.9 N",
+            "8.99 × 10¹⁵ N"
+          ],
+          "correctIndex": 2,
+          "explanation": "Convert to SI: q₁ = q₂ = 1 × 10⁻⁶ C, r = 0.01 m. Apply F = k·q₁q₂/r² with k = 8.988 × 10⁹ N·m²/C². F = 8.988 × 10⁹ × (10⁻⁶)²/(10⁻²)² = 8.988 × 10⁹ × 10⁻¹²/10⁻⁴ = 8.988 × 10⁻³/10⁻⁴ = 8.988 × 10¹ = 89.9 N.",
+          "whyOthersWrong": [
+            "Option 8.99 × 10⁻³ N drops a factor of 10⁴ — forgot to square the 0.01 m denominator (computed 10⁻² not 10⁻⁴).",
+            "Option 0.0899 N drops a factor of 10³ — used r = 1 m instead of r = 0.01 m, an order-of-magnitude error.",
+            "Option 8.99 × 10¹⁵ N raises the power — probably inverted the r² to r⁻² in numerator (multiplied by 10⁴ instead of dividing)."
+          ]
+        },
+        {
+          "id": "physics-electromagnetism-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A long solenoid has 1000 turns per metre and carries a steady current of 2.0 A. Using Ampère's law (μ₀ = 4π × 10⁻⁷ T·m/A), the magnetic field inside the solenoid is closest to:",
+          "options": [
+            "0.251 mT",
+            "2.51 mT",
+            "25.1 mT",
+            "2.51 T"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ampère's law ∮B·dl = μ₀·I_enc applied to a rectangular loop with one side inside the solenoid (length L) and three sides in zero-field regions gives B·L = μ₀·(nL)·I, hence B = μ₀·n·I = (4π × 10⁻⁷) × 1000 × 2 = 2.51 × 10⁻³ T = 2.51 mT.",
+          "whyOthersWrong": [
+            "Option 0.251 mT drops a factor of 10 — used n = 100 turns/m instead of 1000, or μ₀ = 4π × 10⁻⁸ (wrong by one order).",
+            "Option 25.1 mT is off by 10× — used μ₀ = 4π × 10⁻⁶ (mis-recalled value).",
+            "Option 2.51 T is off by 1000× — forgot that the answer should be in mT for typical solenoid parameters; or used μ₀ = 4π × 10⁻⁴ (mis-recalled)."
+          ]
+        },
+        {
+          "id": "physics-electromagnetism-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Power",
+          "stem": "True or False: A 200-turn circular coil of area 0.010 m² rotates at f = 60 Hz (ω = 2π·60 ≈ 377 rad/s) in a uniform magnetic field B = 0.50 T. The peak EMF induced in the coil is approximately 377 V, and the RMS EMF is approximately 267 V.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "Apply Faraday's law to a rotating coil: Φ_B(t) = B·A·cos(ωt); EMF = −N·dΦ/dt = N·B·A·ω·sin(ωt). Peak value (sin = 1) = 200 × 0.50 × 0.010 × 377 = 377 V. RMS = peak/√2 = 377/1.414 = 266.6 V. This is the design formula for a small-engine alternator output.",
+          "whyOthersWrong": [
+            "Option FALSE — would either forget the N = 200 factor (giving 1.89 V peak, off by 200×), drop the angular frequency (giving 1.0 V, off by 377×), or fail to convert peak-to-RMS (claiming 377 V RMS, off by √2)."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "physics-modern",
+      "order": 3,
+      "titleAr": "الفيزياء الحديثة",
+      "titleEn": "Modern Physics",
+      "estimatedMinutes": 35,
+      "references": [
+        "Halliday, Resnick & Walker — Fundamentals of Physics (Wiley, 11th ed., 2021)",
+        "Serway & Jewett — Physics for Scientists and Engineers (Cengage, 10th ed., 2018)",
+        "Young & Freedman — University Physics (Pearson, 15th ed., 2019)",
+        "NIST Special Publication 330 — The International System of Units (SI), 2019",
+        "ISO 80000-3:2019 — Quantities and units — Part 3: Space and time",
+        "AIP Handbook — American Institute of Physics Handbook, 3rd ed."
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Modern physics is the physics of the very fast (special relativity), the very small (quantum mechanics), and the very dense (nuclear physics). Three results anchor the engineering-physics curriculum: the photoelectric effect (Einstein, 1905) demonstrates the particle nature of light — photon energy E = hf, where h = 6.626 × 10⁻³⁴ J·s is the Planck constant (now exactly 6.626 070 15 × 10⁻³⁴ J·s by the 2019 SI redefinition of the kilogram); the de Broglie hypothesis (1924) extends wave-particle duality to matter — every particle of momentum p has an associated wavelength λ = h/p, which for an electron at v = 10⁶ m/s is λ = h/(mv) = 6.626 × 10⁻³⁴/(9.11 × 10⁻³¹ × 10⁶) = 7.29 × 10⁻¹⁰ m ≈ 0.73 Å, comparable to atomic spacings (hence electron diffraction); and the nuclear decay law N(t) = N₀·e^(−λt) with half-life T_{1/2} = (ln 2)/λ governs the kinetics of radioactive isotopes — for ¹³⁷Cs (T_{1/2} = 30.17 yr) the activity of a 1 μCi source drops to 0.5 μCi in 30.17 yr, to 0.25 μCi in 60.34 yr, and so on. Together these three results introduce the quantum and nuclear scales that underlie semiconductor electronics, X-ray and γ-ray imaging, electron microscopy, and nuclear power."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State the Planck relation E = hf and compute photon energy from wavelength (or vice versa); give h in J·s and eV·s.",
+            "Apply the photoelectric equation K_max = hf − φ and explain why the existence of a threshold frequency f₀ = φ/h contradicts classical wave theory.",
+            "State the de Broglie hypothesis λ = h/p = h/(mv) for a non-relativistic particle and compute λ for electrons, protons, and macroscopic dust grains.",
+            "Derive the nuclear decay law N(t) = N₀·e^(−λt) from a constant decay probability per nucleus per unit time, and define half-life T_{1/2} = (ln 2)/λ.",
+            "Convert between activity A = λN (Bq), curies (1 Ci = 3.7 × 10¹⁰ Bq), and absorbed dose (Gy = J/kg) and dose equivalent (Sv).",
+            "Distinguish α, β, γ decay modes by their characteristic particles, Q-values, and biological effects.",
+            "Explain why classical physics fails at the quantum scale and how the Planck constant h sets the boundary."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Differential equations: the first-order linear ODE dN/dt = −λN with solution N(t) = N₀·e^(−λt).",
+            "Exponential and logarithmic identities, especially ln(2) ≈ 0.693 and the half-life ↔ decay-constant relation.",
+            "Energy unit conversions: 1 eV = 1.602 × 10⁻¹⁹ J; 1 MeV = 10⁶ eV; atomic mass unit u = 1.661 × 10⁻²⁷ kg.",
+            "High-school chemistry: the Bohr model of hydrogen (E_n = −13.6 eV/n²), the photoelectric effect at a conceptual level."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Modern physics emerged from three crises in classical theory around 1900. (1) The ultraviolet catastrophe: classical statistical mechanics predicted that a blackbody's spectral radiance diverges at high frequency — Planck's 1900 hypothesis E = nhf (n an integer, h a new constant) resolved it by quantizing the energy of light-emitting oscillators. (2) The photoelectric effect: Lenard's 1902 observation that no electrons are ejected below a threshold frequency, no matter the intensity, contradicted the classical wave picture. Einstein (1905) explained it by treating light as photons of energy E = hf: an electron absorbs a single photon, escapes with K_max = hf − φ where φ is the metal's work function. (3) Atomic stability: classical electrodynamics predicted that the orbiting electron in hydrogen would radiate away its energy in nanoseconds and spiral into the nucleus; Bohr (1913) and Schrödinger/Heisenberg (1925–26) resolved it by quantizing orbital angular momentum, leading to the full quantum-mechanical theory of the hydrogen atom."
+        },
+        {
+          "type": "paragraph",
+          "text": "In 1924, Louis de Broglie proposed that matter, like light, has wave character: a particle of momentum p has associated wavelength λ = h/p. Davisson and Germer's 1927 electron-diffraction experiment confirmed it: electrons accelerated through V volts have λ = h/√(2meV) ≈ 1.226/√V nm (V in volts), giving λ ≈ 0.123 nm at V = 100 V — close to crystal-lattice spacings, hence Bragg diffraction. This is the foundation of the electron microscope and of quantum chemistry."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nuclear physics began with Becquerel's 1896 discovery of uranium radioactivity. The decay law N(t) = N₀·e^(−λt) is empirical and follows from the assumption that each nucleus decays independently with constant probability λ per unit time. Half-life T_{1/2} = (ln 2)/λ is the time for half of a sample to decay; common isotopes: ⁶⁰Co (5.27 yr, γ source for industrial radiography), ¹³⁷Cs (30.17 yr, β/γ calibration source), ²²⁶Ra (1600 yr), ²³⁸U (4.468 × 10⁹ yr, ~age of Earth). Activity A = λN, in becquerels (1 Bq = 1 decay/s); the curie (1 Ci = 3.7 × 10¹⁰ Bq) is the historical unit, originally the activity of 1 g of ²²⁶Ra."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Photon**: the quantum of electromagnetic radiation; energy E = hf, momentum p = h/λ = hf/c; mass = 0.",
+            "**Planck constant h = 6.626 070 15 × 10⁻³⁴ J·s exactly** (NIST SP 330, 2019); reduced form ℏ = h/(2π) = 1.055 × 10⁻³⁴ J·s.",
+            "**Frequency f (Hz = s⁻¹)** and **wavelength λ (m)**: fλ = c (in vacuum) for photons.",
+            "**Work function φ (eV)**: minimum energy to eject an electron from a metal surface; cesium 2.1 eV, copper 4.7 eV, tungsten 4.5 eV.",
+            "**Photoelectric equation**: K_max = hf − φ; threshold frequency f₀ = φ/h.",
+            "**de Broglie wavelength**: λ = h/p = h/(mv) for a non-relativistic particle; λ = h/(γmv) for relativistic.",
+            "**Decay constant λ (s⁻¹)**: probability per nucleus per second of decay; half-life T_{1/2} = (ln 2)/λ.",
+            "**Activity A (Bq = decays/s)**: A = λN; 1 Ci = 3.7 × 10¹⁰ Bq.",
+            "**Absorbed dose D (Gy = J/kg)**: energy deposited per kg of tissue.",
+            "**Dose equivalent H (Sv)**: H = D · Q · N; Q = 1 (γ), 1 (β), 5 (n), 20 (α); 1 Sv = 100 rem."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Photoelectric effect.** Light incident on a metal surface ejects electrons; their maximum kinetic energy K_max is measured by a retarding potential V_s where eV_s = K_max. Einstein (1905) treated light as photons of energy E = hf: each electron absorbs one photon and uses its energy to overcome the work function φ; the surplus is kinetic: K_max = hf − φ. Below threshold f₀ = φ/h, no electrons are ejected regardless of intensity — a single photon must carry enough energy; doubling intensity doubles the rate of ejected electrons (photocurrent) but not their energy. This contradicts classical wave theory, which predicts energy ∝ intensity. The Planck constant h is measured by plotting K_max vs f: slope = h, intercept = −φ. Millikan's 1916 measurement gave h = 6.57 × 10⁻³⁴ J·s (within 1 % of today's exact value)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**de Broglie hypothesis.** For a photon E = hf and p = E/c = h/λ. De Broglie conjectured (1924) that a particle of momentum p has wavelength λ = h/p. For an electron of mass m_e = 9.109 × 10⁻³¹ kg at v = 10⁶ m/s, p = m_e·v = 9.109 × 10⁻²⁵ kg·m/s, and λ = h/p = 6.626 × 10⁻³⁴/9.109 × 10⁻²⁵ = 7.27 × 10⁻¹⁰ m ≈ 0.73 Å — comparable to interatomic spacings in crystals (~1 Å). Davisson and Germer (1927) accelerated electrons through V = 54 V onto a Ni crystal and observed a Bragg diffraction peak at exactly the angle predicted by λ = h/√(2m_e·eV) = 1.226/√54 = 0.167 nm — direct confirmation. This is the foundation of the electron microscope (resolution λ-limited, ~0.2 nm with 100 keV electrons) and of electron-beam lithography."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Nuclear decay law.** If a sample of N identical radioactive nuclei has each a constant probability λ·dt of decaying in interval dt, then dN = −λN·dt, whose solution is N(t) = N₀·e^(−λt). The half-life T_{1/2} = (ln 2)/λ ≈ 0.693/λ is the time for N to halve. After k half-lives, N/N₀ = (1/2)^k. Activity A = λN; for a 1 g sample of ²²⁶Ra (T_{1/2} = 1600 yr, molar mass 226 g/mol), N = (1/226)·N_A = 2.66 × 10²¹ nuclei, λ = (ln 2)/(1600 × 3.156 × 10⁷) = 1.37 × 10⁻¹¹ s⁻¹, A = λN = 3.65 × 10¹⁰ decays/s ≈ 1 Ci (definition)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**α, β, γ decay.** Alpha decay: a heavy nucleus emits a ⁴He nucleus (Z → Z−2, A → A−4), Q ≈ 4–10 MeV (e.g., ²³⁸U → ²³⁴Th + α, Q = 4.27 MeV, T_{1/2} = 4.468 Gyr). Beta decay: a neutron converts to proton + electron + antineutrino (β⁻) or proton to neutron + positron + neutrino (β⁺); e.g., ⁶⁰Co → ⁶⁰Ni + β⁻ + 2γ (1.17, 1.33 MeV), T_{1/2} = 5.27 yr. Gamma decay: an excited nucleus emits a photon (e.g., ⁹⁹ᵐTc → ⁹⁹Tc + γ at 140 keV, T_{1/2} = 6.01 hr — the workhorse of nuclear-medicine imaging). The decay law applies to all three; only the particles and Q-values differ."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Modern physics rests on three pillars: the photoelectric effect E = hf (Einstein 1905) introduced quantization of light and measured h; the de Broglie hypothesis λ = h/p (1924) extended wave-particle duality to matter, confirmed by electron diffraction in 1927 and underlying electron microscopy; and the nuclear decay law N(t) = N₀·e^(−λt) (Becquerel 1896 onward) governs the kinetics of α, β, γ emission with half-life T_{1/2} = (ln 2)/λ and activity A = λN. The Planck constant h = 6.626 × 10⁻³⁴ J·s (exact by the 2019 SI redefinition) sets the boundary between classical and quantum behavior; below the scale set by h, classical physics fails and quantum mechanics takes over. These three results anchor semiconductor electronics, nuclear medicine, electron microscopy, and nuclear power engineering."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Halliday, Resnick & Walker — Fundamentals of Physics (Wiley, 11th ed., 2021)",
+            "Serway & Jewett — Physics for Scientists and Engineers (Cengage, 10th ed., 2018)",
+            "Young & Freedman — University Physics (Pearson, 15th ed., 2019)",
+            "NIST Special Publication 330 — The International System of Units (SI), 2019",
+            "ISO 80000-3:2019 — Quantities and units — Part 3: Space and time",
+            "AIP Handbook — American Institute of Physics Handbook, 3rd ed."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "physics-modern-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Healthcare",
+          "stem": "Which expression correctly gives the energy of a single photon of electromagnetic radiation of frequency f?",
+          "options": [
+            "E = h·f²",
+            "E = h·f",
+            "E = h/f",
+            "E = (1/2)·h·f"
+          ],
+          "correctIndex": 1,
+          "explanation": "Planck's hypothesis quantizes the EM field into photons each of energy E = hf. With h now exactly 6.626 070 15 × 10⁻³⁴ J·s (post-2019 SI), a visible photon at λ = 500 nm has E = hc/λ = (6.626 × 10⁻³⁴ × 2.998 × 10⁸)/(500 × 10⁻⁹) = 3.97 × 10⁻¹⁹ J = 2.48 eV — about the work function of cesium.",
+          "whyOthersWrong": [
+            "Option E = hf² gives the wrong dimension (J·s⁻¹ instead of J).",
+            "Option E = h/f gives the reciprocal — wrong dimension (J·s² instead of J).",
+            "Option E = (1/2)·h·f is the harmonic-oscillator ground-state energy, not the photon energy."
+          ]
+        },
+        {
+          "id": "physics-modern-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "An electron (mass m_e = 9.11 × 10⁻³¹ kg) is accelerated to a non-relativistic speed of v = 1.0 × 10⁶ m/s. Using h = 6.626 × 10⁻³⁴ J·s, the de Broglie wavelength of the electron is closest to:",
+          "options": [
+            "7.27 × 10⁻¹⁰ m",
+            "7.27 × 10⁻⁷ m",
+            "7.27 × 10⁻²⁸ m",
+            "7.27 × 10⁻¹ m"
+          ],
+          "correctIndex": 0,
+          "explanation": "Apply the de Broglie relation λ = h/p = h/(mv) with non-relativistic p = m_e·v. Numerator 6.626 × 10⁻³⁴ J·s; denominator 9.11 × 10⁻³¹ kg × 10⁶ m/s = 9.11 × 10⁻²⁵ kg·m/s. λ = 6.626 × 10⁻³⁴ / 9.11 × 10⁻²⁵ = 7.27 × 10⁻¹⁰ m = 0.727 nm = 0.73 Å — same scale as crystal lattice spacings, which is why electron diffraction works.",
+          "whyOthersWrong": [
+            "Option 7.27 × 10⁻⁷ m = 727 nm drops a factor of 10³ — likely used m = 9.11 × 10⁻²⁸ kg (off by 1000).",
+            "Option 7.27 × 10⁻²⁸ m drops a factor of 10⁻² — likely inverted numerator and denominator (p/h instead of h/p), giving kg·m/s /(J·s) = 1/m.",
+            "Option 7.27 × 10⁻¹ m = 73 cm drops a factor of 10¹⁰ — used m = 9.11 × 10⁻²⁰ kg or similar gross mis-conversion of electron mass."
+          ]
+        },
+        {
+          "id": "physics-modern-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Healthcare",
+          "stem": "A 1 μCi ⁶⁰Co source (T_{1/2} = 5.27 yr) has initial activity A₀ = 3.7 × 10⁴ Bq. After 10 years, its activity is closest to (use λ = (ln 2)/T_{1/2}):",
+          "options": [
+            "3.7 × 10⁴ Bq (1.00 μCi)",
+            "1.85 × 10⁴ Bq (0.50 μCi)",
+            "9.9 × 10³ Bq (0.27 μCi)",
+            "3.7 × 10³ Bq (0.10 μCi)"
+          ],
+          "correctIndex": 2,
+          "explanation": "Use the decay law: A(t) = A₀·e^(−λt). With T_{1/2} = 5.27 yr, λ = 0.693/5.27 = 0.1315 yr⁻¹. After t = 10 yr, λt = 1.315, e^(−1.315) = 0.268. So A = 3.7 × 10⁴ × 0.268 = 9.92 × 10³ Bq ≈ 0.27 μCi. Cross-check: 10/5.27 = 1.897 half-lives, (1/2)^1.897 = 0.268 ✓.",
+          "whyOthersWrong": [
+            "Option 1.85 × 10⁴ Bq (= 0.5 μCi) assumes exactly one half-life elapsed (t = T_{1/2}); but 10 yr ≠ 5.27 yr — under-estimates the elapsed time.",
+            "Option 3.7 × 10³ Bg (= 0.1 μCi) assumes 10 yr ≈ 3.32 half-lives (the log₂(10) ≈ 3.32 rule for a factor-of-10 decay); 3.32 half-lives = 17.5 yr, not 10 — over-estimates the elapsed time.",
+            "Option 3.7 × 10⁴ Bq (= 1 μCi) assumes no decay occurred; contradicts the half-life being only 5.27 yr."
+          ]
+        },
+        {
+          "id": "physics-modern-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Manufacturing",
+          "stem": "True or False: In the photoelectric effect, doubling the intensity of monochromatic light above the threshold frequency doubles the maximum kinetic energy of ejected electrons, while leaving the photoelectron emission rate unchanged.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "Einstein's photoelectric equation: K_max = hf − φ. K_max depends on f (one photon → one electron with the full hf), not on the number of photons per second. Doubling intensity doubles the photon flux and hence the photoelectron rate (photocurrent), but K_max per electron is unchanged. This is the decisive evidence for photon quantization and the failure of the classical wave picture, which predicted energy ∝ intensity.",
+          "whyOthersWrong": [
+            "Option TRUE — would invert the roles of intensity and frequency, predicting energy ∝ intensity (classical wave theory) and rate independent of intensity (no physical mechanism). The opposite is true: energy ∝ frequency (quantum), rate ∝ intensity (photon flux). This option conflates the classical and quantum predictions."
+          ]
+        }
+      ]
+    }
+  ]
+}

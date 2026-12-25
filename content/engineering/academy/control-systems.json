@@ -1,0 +1,820 @@
+{
+  "course": {
+    "slug": "control-systems",
+    "titleAr": "أنظمة التحكم",
+    "titleEn": "Control Systems",
+    "descriptionAr": "دالات التحويل والمخططات الصندوقية وتجزيدها، الاستجابة الزمنية ومعايير الاستقرار، وتحكم PID والاستجابة الترددية للأنظمة الخطية.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "electrical",
+    "estimatedMinutes": 115,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Ogata — Modern Control Engineering (Pearson, 5th ed., 2010)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Ogata, K. (2010). Modern Control Engineering (5th ed.). Upper Saddle River, NJ: Pearson/Prentice Hall. ISBN 978-0-13-615673-4. Chapters 1 (Introduction — feedback, open- vs closed-loop, the design process), 2 (Mathematical Modeling of Dynamic Systems — Laplace transform, transfer functions, state-space), 3 (Mathematical Modeling of Mechanical & Electrical Systems), 4 (Transient-Response Analysis — first/second-order systems, Routh stability), 5 (Basic Control Actions & Response — P/PI/PID), 7 (Control-Systems Analysis & Design by Frequency Response — Bode, Nyquist, gain/phase margin), 8 (PID Controllers & Modified PID Schemes — Ziegler–Nichols tuning), 10 (Control-Systems Design — lead/lag compensation). The canonical undergraduate control-systems textbook used by ABET-accredited EE/ME programs."
+      },
+      {
+        "title": "Nise — Control Systems Engineering (Wiley, 7th ed., 2019)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Nise, N. S. (2019). Control Systems Engineering (7th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-119-47421-3. Chapters 1 (Introduction), 2 (Modeling in the Frequency Domain — Laplace, transfer functions), 3 (Modeling in the Time Domain — state space), 4 (Time Response — first/second-order, %OS, Ts, Tp, Tr, steady-state error), 5 (Reduction of Multiple Subsystems — block-diagram algebra, signal-flow graphs, Mason's rule), 6 (Stability — Routh–Hurwitz), 7 (Steady-State Errors — type/position/velocity/error constants), 8 (Root Locus), 9 (Frequency Response — Bode plots), 10 (Nyquist criterion & design), 11 (Design via Frequency Response — lead/lag/PID), 12 (Design via State Space). Reference for the rigorous second-order transient-response formulas and the block-diagram reduction rules used in Lessons 1–2."
+      },
+      {
+        "title": "Dorf & Bishop — Modern Control Systems (Pearson, 13th ed., 2017)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Dorf, R. C., & Bishop, R. H. (2017). Modern Control Systems (13th ed.). Hoboken, NJ: Pearson. ISBN 978-0-13-440824-9. Chapters 2 (Mathematical Models of Systems — Laplace, transfer functions, block diagrams), 3 (State-Variable Models), 4 (Feedback Control System Characteristics — sensitivity, disturbance rejection, steady-state error), 5 (Performance of Feedback Control Systems — %OS, Ts, ITAE), 6 (Stability — Routh–Hurwitz), 7 (Root-Locus), 8 (Frequency Response — Bode, gain/phase margin), 9 (Stability in the Frequency Domain — Nyquist), 10 (Design of Feedback Control Systems — PID, lead/lag, prefilter), 11 (State-Variable Feedback), 13 (Digital Control). Practitioner reference with extensive MATLAB/Simulink examples."
+      },
+      {
+        "title": "Franklin, Powell & Emami-Naeini — Feedback Control of Dynamic Systems (Pearson, 8th ed., 2019)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Franklin, G. F., Powell, J. D., & Emami-Naeini, A. (2019). Feedback Control of Dynamic Systems (8th ed.). Hoboken, NJ: Pearson. ISBN 978-0-13-349659-1. Chapters 1 (Introduction — history, control objectives), 2 (Dynamic Models — mechanical, electrical, electromechanical), 3 (Dynamic Response — second-order pole/zero, %OS, Ts, dominant poles), 4 (Basic Properties of Feedback — sensitivity, disturbance rejection, steady-state error), 5 (Stability — Routh, the basic concept), 6 (Design of a PID Controller — Ziegler–Nichols, internal model control), 7 (Frequency-Response Design — Bode, lead/lag, gain/phase margin), 8 (State-Space Design), 9 (Digital Control). Reference for the unified design philosophy linking PID tuning to internal-model control and frequency-domain specifications."
+      },
+      {
+        "title": "ISA-5.1-2022 — Instrumentation Symbols and Identification",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.isa.org/standards-and-publications/isa-standards",
+        "citation": "International Society of Automation. ISA-5.1-2022, Instrumentation Symbols and Identification. Research Triangle Park, NC: ISA. Defines the symbolic conventions for instrument-loop diagrams (P&IDs), function-identifier letters (e.g., FT = flow transmitter, FIC = flow-indicating controller, FV = flow valve), tag numbering, line-types (solid for process, dashed for signal, balloon-bubble for instruments), and the standard ISA block-diagram symbols (summing junction, controller, feedback) used in control-loop documentation. Cited in Lesson 1 to align the transfer-function / block-diagram conventions with the control-room documentation that operators and instrumentation engineers actually use."
+      },
+      {
+        "title": "IEEE Std 812-1991 (R2012) — IEEE Standard Definitions of Terms for Measurement and Control",
+        "level": "5",
+        "levelLabel": "Professional Organizations",
+        "type": "STANDARD",
+        "url": "https://standards.ieee.org/",
+        "citation": "Institute of Electrical and Electronics Engineers. IEEE Std 812-1991 (R2012), IEEE Standard Definitions of Terms for Measurement and Control. Piscataway, NJ: IEEE. Defines the standardized vocabulary for measurement, control, and instrumentation engineering — terms for sensor, transducer, transmitter, actuator, controller, set-point, manipulated variable, controlled variable, disturbance, feedback, feedforward, gain, time constant, settling time, overshoot, stability, robustness. The IEEE Instrumentation & Measurement Society's authoritative glossary for control-systems terminology; cited in Lesson 3 to ground the PID/frequency-response vocabulary used throughout the discipline."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "cs-transfer-functions-block-diagrams",
+      "order": 1,
+      "titleAr": "دالات التحويل والمخططات الصندوقية",
+      "titleEn": "Transfer Functions & Block Diagrams",
+      "estimatedMinutes": 35,
+      "references": [
+        "Ogata — Modern Control Engineering (Pearson, 5th ed., 2010)",
+        "Nise — Control Systems Engineering (Wiley, 7th ed., 2019)",
+        "Dorf & Bishop — Modern Control Systems (Pearson, 13th ed., 2017)",
+        "Franklin, Powell & Emami-Naeini — Feedback Control of Dynamic Systems (Pearson, 8th ed., 2019)",
+        "ISA-5.1-2022 — Instrumentation Symbols and Identification",
+        "IEEE Std 812-1991 (R2012) — IEEE Standard Definitions of Terms for Measurement and Control"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A control system is an interconnection of components that drives a plant output to track a reference input in the presence of disturbances. The dominant linear-time-invariant (LTI) representation is the *transfer function* G(s) = Y(s)/R(s), defined as the ratio of the Laplace transform of the output to that of the input, assuming zero initial conditions. The Laplace transform converts a linear constant-coefficient ODE in the time domain into an algebraic equation in the complex frequency variable s; the transfer function is therefore a compact representation of the system's input-output dynamics. *Block-diagram algebra* lets the engineer reduce a network of components (sensor, controller, actuator, plant) to a single equivalent transfer function — series connections multiply, parallel connections add, feedback connections yield the closed-loop form G/(1±GH). The distinction between *open-loop* (no feedback path) and *closed-loop* (feedback of the measured output) is the central architectural choice in control-system design: open-loop is simpler and unconditional-stable but cannot suppress disturbances or plant uncertainty; closed-loop trades added complexity and a stability condition for disturbance rejection, sensitivity reduction, reference tracking, and robustness. This lesson develops the Laplace-transform toolkit, the transfer-function form, block-diagram algebra, and the open-/closed-loop distinction, with a worked first-order step response that anchors every later result."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define the Laplace transform L{f(t)} = ∫₀^∞ f(t)·e^{-st} dt and apply it to the step, ramp, impulse, exponential, and sinusoid inputs.",
+            "Derive the transfer function G(s) = Y(s)/R(s) of an LTI system from its input-output ODE, assuming zero initial conditions.",
+            "Apply the three block-diagram algebra rules — series (cascade) multiply, parallel (summing) add, feedback (G/(1±GH)) — to reduce a multi-block diagram to a single closed-loop transfer function.",
+            "Distinguish open-loop and closed-loop architectures; quantify the closed-loop benefits (sensitivity reduction, disturbance rejection, reference tracking) against the stability cost.",
+            "Compute the unit-step response of a first-order system G(s) = K/(τs+1) and identify the DC gain K and time constant τ.",
+            "Use ISA-5.1 tag symbols (FT, FIC, FV) and IEEE Std 812 vocabulary to label a control loop professionally."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Differential equations (linear, constant-coefficient ODEs; characteristic equation; homogeneous + particular solutions).",
+            "Complex numbers (Cartesian ↔ polar, magnitude, phase, complex exponentials e^{jωt}).",
+            "Partial-fraction decomposition (cover-up method) for inverse Laplace.",
+            "Polynomials: roots, factoring, and the characteristic equation sⁿ + aₙ₋₁sⁿ⁻¹ + ... + a₀.",
+            "Elementary circuit/mechanical modeling (mass-spring-damper, RC/RL/RLC) to ground transfer-function examples."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Laplace transform maps a time-domain signal f(t) to a complex-frequency-domain function F(s) via the integral F(s) = ∫₀^∞ f(t)·e^{-st} dt, where s = σ + jω is the complex frequency variable. For linear constant-coefficient systems, the transform converts a differential equation into an algebraic equation, replacing differentiation by multiplication by s and integration by division by s. With zero initial conditions, the input-output ODE aₙy⁽ⁿ⁾ + ... + a₀y = bₘu⁽ᵐ⁾ + ... + b₀u transforms to (aₙsⁿ + ... + a₀)·Y(s) = (bₘsᵐ + ... + b₀)·U(s), so the *transfer function* G(s) = Y(s)/U(s) is the ratio of the input polynomial to the output polynomial. Poles (roots of denominator) govern stability and transient response; zeros (roots of numerator) shape the initial response and the DC gain."
+        },
+        {
+          "type": "paragraph",
+          "text": "A *block diagram* represents a system as boxes (transfer functions) connected by directed arrows (signals). Three canonical interconnections reduce any LTI diagram: (i) **series** G_eq = G₁·G₂, (ii) **parallel** G_eq = G₁ + G₂, (iii) **feedback** G_eq = G/(1 ± GH) where +1 in the denominator denotes negative feedback and −1 positive feedback. By repeated application, a complex multi-loop diagram collapses to a single closed-loop transfer function T(s) = Y(s)/R(s)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Open-loop* control uses no measurement of the output — the controller commands the actuator based only on the reference. It is simple and unconditionally stable (if the plant is stable), but cannot compensate for plant parameter drift, load disturbances, or sensor noise. *Closed-loop* (feedback) control measures the output, computes the error e = r − y, and adjusts the actuator to drive e → 0. Feedback buys disturbance rejection, sensitivity reduction, and reference tracking, at the cost of a stability analysis (the closed-loop characteristic equation 1 + G_OL(s) = 0 must have all roots in the left-half plane)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**LTI system**: linear (superposition holds) and time-invariant (parameters do not vary with time); the universe of transfer-function analysis.",
+            "**Laplace transform**: integral transform F(s) = ∫₀^∞ f(t)·e^{-st} dt mapping time domain → complex-frequency domain.",
+            "**Transfer function G(s)**: ratio Y(s)/R(s) under zero initial conditions; a rational polynomial G(s) = N(s)/D(s).",
+            "**Poles**: roots of D(s); they determine stability (must all lie in the left half-plane) and natural response modes e^{pᵢt}.",
+            "**Zeros**: roots of N(s); they shape the transient and the DC gain but do not affect stability.",
+            "**DC gain**: G(0) = lim_{s→0} G(s) — the steady-state output per unit step input.",
+            "**Open-loop**: no output measurement is fed back; controller commands the actuator directly from the reference.",
+            "**Closed-loop**: output is measured, error e = r − y is formed, controller output u = G_c(s)·e drives the plant.",
+            "**Summing junction**: block-diagram node that adds/subtracts signals (ISA-5.1: a circle with Σ; negative input marked with a minus sign).",
+            "**Feedback path H(s)**: sensor/dynamics in the return loop; unity feedback H(s) = 1 is the textbook default.",
+            "**Block-diagram algebra**: the three reduction rules — series, parallel, feedback — that collapse a multi-block diagram to a single T(s).",
+            "**ISA-5.1 tag**: instrument identifier (e.g., FT = flow transmitter, FIC = flow-indicating controller, FV = flow control valve).",
+            "**IEEE Std 812 terms**: controlled variable, manipulated variable, disturbance, set-point, gain, time constant."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Laplace transform — the toolkit.** For a signal f(t) (defined for t ≥ 0), the transform F(s) = ∫₀^∞ f(t)e^{-st} dt exists if f is of exponential order. Common pairs: step u(t) → 1/s; ramp t·u(t) → 1/s²; impulse δ(t) → 1; exponential e^{-at} → 1/(s+a); sinusoid sin(ωt) → ω/(s²+ω²). Two operational rules dominate: differentiation L{df/dt} = sF(s) − f(0⁻); integration L{∫f dt} = F(s)/s + (initial conditions). With zero initial conditions, a linear ODE collapses to an algebraic relation in s."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Transfer function — derivation.** Given an ODE aₙy⁽ⁿ⁾ + aₙ₋₁y⁽ⁿ⁻¹⁾ + ... + a₀y = bₘu⁽ᵐ⁾ + ... + b₀u with zero initial conditions, the Laplace transform gives (aₙsⁿ + ... + a₀)·Y(s) = (bₘsᵐ + ... + b₀)·U(s). Hence G(s) = Y(s)/U(s) = (bₘsᵐ + ... + b₀)/(aₙsⁿ + ... + a₀) = N(s)/D(s). The denominator D(s) = aₙsⁿ + ... + a₀ is the *characteristic polynomial*; its roots are the *poles* pᵢ. The numerator N(s) roots are the *zeros* zⱼ."
+        },
+        {
+          "type": "paragraph",
+          "text": "**First-order system.** A first-order plant has G(s) = K/(τs+1), a single pole at s = −1/τ. Under a unit step R(s) = 1/s, Y(s) = K/(s(τs+1)) = K/s − Kτ/(τs+1). Inverse-Laplace gives the step response y(t) = K(1 − e^{-t/τ}). The output rises exponentially toward K (the DC gain) with time constant τ (time to 63.2% of final). The 2% settling time is ≈ 4τ; the 5% settling time ≈ 3τ."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Second-order system.** Standard form G(s) = ωn²/(s² + 2ζωn·s + ωn²). Complex-conjugate poles at s = −ζωn ± jωn√(1 − ζ²). Three regimes: ζ < 1 underdamped (oscillatory), ζ = 1 critically damped, ζ > 1 overdamped. The unit-step response of the underdamped case has percent overshoot %OS = 100·e^{-ζπ/√(1−ζ²)}, peak time Tp = π/(ωn√(1−ζ²)), 2% settling time Ts ≈ 4/(ζωn), rise time (10–90%) Tr ≈ (1.8 − 0.6ζ)/ωn. (Lesson 2 develops these in depth.)"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Block-diagram algebra.** Three rules reduce any single-loop diagram:\n- *Series (cascade)*: G_eq(s) = G₁(s)·G₂(s) — outputs multiply.\n- *Parallel*: G_eq(s) = G₁(s) + G₂(s) — outputs add.\n- *Feedback* (negative feedback, forward path G, feedback path H): T(s) = Y(s)/R(s) = G(s)/(1 + G(s)H(s)). For positive feedback, replace + with −."
+        },
+        {
+          "type": "paragraph",
+          "text": "A multi-loop diagram reduces by successive application: collapse inner loops first, then outer."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Open-loop vs closed-loop.** Open-loop: u(t) = f(r(t)) only — no measurement. Examples: toaster timer, washing-machine cycle, stepper-motor positioner. Closed-loop (unity feedback): u(t) = G_c(s)·(r − y). Examples: cruise control, drone autopilot, process-flow controller. The closed-loop transfer function T(s) = G_c·G_p/(1 + G_c·G_p·H) has these properties: (i) sensitivity to plant parameter changes reduced by factor 1/(1 + G_OL); (ii) disturbance at plant output reduced by factor 1/(1 + G_OL); (iii) steady-state error e_ss = lim_{s→0} s·R(s)/(1 + G_OL(s)); (iv) closed-loop stability requires all roots of 1 + G_OL(s) = 0 to lie in the LHP."
+        },
+        {
+          "type": "paragraph",
+          "text": "**ISA-5.1 notation.** The control-loop block diagram is documented in P&IDs using ISA-5.1-2022 balloons: first letter = measured variable (F = flow, T = temperature, P = pressure, L = level), second letter = function (T = transmitter, I = indicator, C = controller, V = valve). Hence FIC = Flow Indicating Controller, FT = flow transmitter, FV = flow control valve. IEEE Std 812 standardizes the vocabulary: \"controlled variable\", \"manipulated variable\", \"set-point\", \"load disturbance\"."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Laplace transform converts linear constant-coefficient ODEs to algebraic equations in s; the transfer function G(s) = Y(s)/R(s) (zero ICs) is the input-output representation of an LTI system. Block-diagram algebra — series (multiply), parallel (add), feedback (G/(1±GH)) — reduces any SISO diagram to a single closed-loop transfer function T(s). First-order G(s) = K/(τs+1) under a unit step yields y(t) = K(1 − e^{-t/τ}) — the canonical \"exponential rise to K\". Closed-loop feedback buys disturbance rejection, sensitivity reduction, and reference tracking at the cost of a stability analysis. ISA-5.1 tags and IEEE Std 812 vocabulary standardize the documentation. Lessons 2 and 3 build on this foundation: time-response and stability (Lesson 2), and PID control and frequency response (Lesson 3)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ogata — Modern Control Engineering (Pearson, 5th ed., 2010)",
+            "Nise — Control Systems Engineering (Wiley, 7th ed., 2019)",
+            "Dorf & Bishop — Modern Control Systems (Pearson, 13th ed., 2017)",
+            "Franklin, Powell & Emami-Naeini — Feedback Control of Dynamic Systems (Pearson, 8th ed., 2019)",
+            "ISA-5.1-2022 — Instrumentation Symbols and Identification",
+            "IEEE Std 812-1991 (R2012) — IEEE Standard Definitions of Terms for Measurement and Control"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "cs-transfer-functions-block-diagrams-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which expression is the Laplace transform of the unit-step function u(t)?",
+          "options": [
+            "1",
+            "1/s",
+            "1/s²",
+            "s/(s² + ω²)"
+          ],
+          "correctIndex": 1,
+          "explanation": "By definition, L{u(t)} = ∫₀^∞ 1·e^{-st} dt = [−e^{-st}/s]₀^∞ = 1/s (for Re(s) > 0). The unit step's transform is 1/s, the canonical input for transient-response analysis.",
+          "whyOthersWrong": [
+            "Option 1 is L{δ(t)} — the unit-impulse (Dirac) transform, not the step.",
+            "Option 1/s² is L{t·u(t)} — the unit-ramp transform, not the step.",
+            "Option s/(s²+ω²) is L{cos(ωt)} — the cosine transform, not the step."
+          ]
+        },
+        {
+          "id": "cs-transfer-functions-block-diagrams-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "A closed-loop feedback system has G_c(s) = 4, G_p(s) = 1/(3s+1), and H(s) = 1 (unity feedback). The closed-loop transfer function T(s) = Y(s)/R(s) is:",
+          "options": [
+            "4/(3s+1)",
+            "4/(3s+5)",
+            "4/(3s−5)",
+            "(3s+5)/4"
+          ],
+          "correctIndex": 1,
+          "explanation": "Compute the open-loop L = G_c·G_p·H = 4·1/(3s+1)·1 = 4/(3s+1). The negative-feedback rule gives T = L/(1+L) = [4/(3s+1)]/[1 + 4/(3s+1)]. Multiply numerator and denominator by (3s+1): T = 4/[(3s+1) + 4] = 4/(3s+5). The closed-loop pole is at s = −5/3 ≈ −1.67 rad/s (LHP — stable), and the DC gain is T(0) = 4/5 = 0.8.",
+          "whyOthersWrong": [
+            "Option 4/(3s+1) is the OPEN-LOOP transfer function L(s) — it omits the feedback denominator (1+L).",
+            "Option 4/(3s−5) has the wrong sign on the +4 term — that would place the pole in the RHP (unstable), contradicting the negative-feedback assumption.",
+            "Option (3s+5)/4 is the reciprocal of T(s) — it inverts numerator and denominator."
+          ]
+        },
+        {
+          "id": "cs-transfer-functions-block-diagrams-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Automotive",
+          "stem": "A first-order system G(s) = K/(τs+1) with K = 2 and τ = 3 s is subjected to a unit-step input. The output value at t = 3 s and the steady-state value y(∞) are approximately:",
+          "options": [
+            "(2, 1.264)",
+            "(1.264, 2)",
+            "(1.264, 1.264)",
+            "(0, 2)"
+          ],
+          "correctIndex": 1,
+          "explanation": "For a first-order plant G(s) = K/(τs+1) under a unit step, the time-domain step response is y(t) = K(1 − e^{-t/τ}). With K = 2 and τ = 3 s: at t = 3 s (one time constant), y(3) = 2(1 − e^{-1}) = 2·0.6321 = 1.264. The steady-state value y(∞) = K = 2 (the DC gain). The 63.2% point at t = τ is the operational definition of the time constant.",
+          "whyOthersWrong": [
+            "Option (2, 1.264) reports the steady-state value y(∞) = 2 as the value at t = 3 s and reverses the two answers — wrong on both counts.",
+            "Option (1.264, 1.264) treats the steady-state as 1.264 — that's the one-time-constant value, not the steady-state (which is K = 2).",
+            "Option (0, 2) claims the output is 0 at t = 3 s — only true at t = 0 (initial condition), contradicts the exponential rise."
+          ]
+        },
+        {
+          "id": "cs-transfer-functions-block-diagrams-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Manufacturing",
+          "stem": "True or False: For a stable plant G_p(s) and a proportional controller G_c(s) = K_p in a unity-feedback loop, increasing K_p always increases the closed-loop system's ability to reject output disturbances (i.e., |Y/D| at the disturbance frequency decreases monotonically with K_p), without bound.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. The disturbance transfer is Y/D = G_p/(1 + K_p·G_p) — its magnitude DOES decrease with K_p at frequencies where |K_p·G_p| >> 1. However, two effects bound the benefit: (i) as K_p grows, the closed-loop characteristic equation 1 + K_p·G_p(s) = 0 may develop RHP roots (instability) — first-order plants are immune, but second-and-higher-order plants WILL go unstable at some critical K_p (Lesson 2: Routh–Hurwitz); (ii) even when stable, sensor noise at high frequencies is amplified by high K_p (the waterbed effect — Bode sensitivity integral). So increasing K_p does NOT monotonically improve disturbance rejection without bound — the stability and noise-amplification limits cap the benefit.",
+          "whyOthersWrong": [
+            "Option TRUE would conflate 'increasing K_p reduces |Y/D| at the disturbance frequency' (true at low frequency) with 'monotonically, without bound' (false). The stability bound caps the achievable disturbance rejection; for second-and-higher-order plants, sufficiently large K_p destabilizes the loop. The Bode sensitivity integral also limits the achievable disturbance rejection (the waterbed effect — reducing |S| in one band raises it elsewhere)."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cs-time-response-stability",
+      "order": 2,
+      "titleAr": "الاستجابة الزمنية والاستقرار",
+      "titleEn": "Time Response & Stability",
+      "estimatedMinutes": 40,
+      "references": [
+        "Ogata — Modern Control Engineering (Pearson, 5th ed., 2010)",
+        "Nise — Control Systems Engineering (Wiley, 7th ed., 2019)",
+        "Dorf & Bishop — Modern Control Systems (Pearson, 13th ed., 2017)",
+        "Franklin, Powell & Emami-Naeini — Feedback Control of Dynamic Systems (Pearson, 8th ed., 2019)",
+        "ISA-5.1-2022 — Instrumentation Symbols and Identification",
+        "IEEE Std 812-1991 (R2012) — IEEE Standard Definitions of Terms for Measurement and Control"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A stable control system is one whose output remains bounded for every bounded input — equivalently, all closed-loop poles lie in the left-half s-plane. The *time response* of an LTI system to a reference or disturbance input decomposes into a *transient response* (decays to zero for stable systems) and a *steady-state response* (persists). For first-order systems G(s) = K/(τs+1), the step response is y(t) = K(1 − e^{-t/τ}); the time constant τ sets the speed, K the DC gain. For second-order systems, the canonical form G(s) = ωn²/(s² + 2ζωn·s + ωn²) yields four design metrics — the percent overshoot %OS = 100·e^{-ζπ/√(1−ζ²)}, the peak time Tp = π/(ωn√(1−ζ²)), the settling time Ts ≈ 4/(ζωn), and the rise time Tr ≈ (1.8 − 0.6ζ)/ωn — which together characterize the transient. *Stability* of an LTI system is determined by the locations of the closed-loop characteristic-equation roots. The *Routh–Hurwitz criterion* is a purely algebraic test: arrange the polynomial coefficients into the Routh array; the system is stable iff every entry in the first column has the same sign (and no sign change). *Steady-state error* e_ss depends on the system type (the number of integrators in the open-loop): type 0 → finite step error; type 1 → zero step error, finite ramp error; type 2 → zero step and ramp error, finite parabolic error. The error constants K_p, K_v, K_a quantify the tracking accuracy. This lesson develops the first/second-order transient metrics, the Routh stability test, and the steady-state error framework, anchored by a worked second-order design (ζ = 0.7, ωn = 4) and a Routh-array stability check."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Compute the unit-step response of a first-order system and identify K, τ, Ts, Tr.",
+            "Derive and apply the four canonical second-order transient metrics: %OS, Tp, Ts, Tr as functions of ζ and ωn.",
+            "Construct a Routh array for a polynomial characteristic equation; interpret sign changes in the first column to determine stability and the number of RHP roots.",
+            "Identify the system type (0, 1, 2) and compute the steady-state error constants K_p, K_v, K_a for step, ramp, and parabolic inputs.",
+            "Design a second-order closed-loop system to meet a transient specification (%OS ≤ 5%, Ts ≤ 1.5 s) by selecting ζ and ωn.",
+            "Distinguish BIBO stability, asymptotic stability, and marginal stability; relate each to pole locations in the s-plane.",
+            "Apply the auxiliary-polynomial technique to handle Routh arrays with a zero first-column entry or a row of zeros."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 — Transfer Functions & Block Diagrams (Laplace, transfer functions, block-diagram reduction).",
+            "Complex numbers (magnitude, phase, complex conjugates); the s-plane.",
+            "Polynomial roots and factoring; the characteristic equation sⁿ + aₙ₋₁sⁿ⁻¹ + ... + a₀.",
+            "Partial-fraction decomposition for inverse Laplace (cover-up method).",
+            "Elementary differential equations (homogeneous vs particular solutions)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "The performance of a feedback control system is judged by three families of metrics: (i) *stability* — does the output stay bounded for bounded input? (ii) *transient response* — how fast and how oscillatory is the response to a step or ramp? (iii) *steady-state accuracy* — does the output converge to the reference, and if so, with what offset?"
+        },
+        {
+          "type": "paragraph",
+          "text": "*Stability* of an LTI system is a pole-location question. The closed-loop characteristic equation 1 + G_OL(s) = 0 is a polynomial in s; its roots (the closed-loop poles) determine the natural response modes e^{pᵢt}. If all pᵢ have Re(pᵢ) < 0 (left-half plane, LHP), the natural response decays to zero and the system is asymptotically stable. If any pᵢ has Re(pᵢ) > 0 (right-half plane, RHP), the response grows without bound — unstable. If a pole lies on the imaginary axis (Re(pᵢ) = 0) with no LHP-adjacent pole of equal positive real part, the system is marginally stable (sustained oscillation)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*First-order transient response.* For G(s) = K/(τs+1) under a unit step, y(t) = K(1 − e^{-t/τ}). The single pole at s = −1/τ is real and LHP — always stable. The time constant τ sets the speed (Ts ≈ 4τ); the DC gain K sets the steady-state value."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Second-order transient response.* The canonical second-order form is G(s) = ωn²/(s² + 2ζωn·s + ωn²) with natural frequency ωn (rad/s) and damping ratio ζ (dimensionless). The two poles are at s = −ζωn ± jωn·√(1 − ζ²). The underdamped case (0 < ζ < 1) exhibits oscillatory decay; the critically damped case (ζ = 1) gives the fastest non-oscillatory response; the overdamped case (ζ > 1) has two real LHP poles and a sluggish non-oscillatory response. Four metrics characterize the underdamped transient: %OS = 100·e^{-ζπ/√(1−ζ²)}; Tp = π/(ωn·√(1−ζ²)); Ts(2%) ≈ 4/(ζωn); Tr(10–90%) ≈ (1.8 − 0.6ζ)/ωn."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Routh–Hurwitz stability.* Given the closed-loop characteristic polynomial aₙsⁿ + aₙ₋₁sⁿ⁻¹ + ... + a₀, build the Routh array — a triangular table whose first row contains aₙ, aₙ₋₂, aₙ₋₄, ... and second row aₙ₋₁, aₙ₋₃, .... Each subsequent row's entry is a determinant quotient of the two rows above. The system is asymptotically stable iff every entry in the first column has the same sign (typically all positive). The number of sign changes in the first column equals the number of RHP roots. A zero in the first column is handled by the epsilon method; a row of zeros by the auxiliary polynomial method (both detect marginal stability and symmetric root pairs)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Steady-state error.* For a unity-feedback system with open-loop G_OL(s), the steady-state error to a reference R(s) is e_ss = lim_{s→0} s·R(s)/(1 + G_OL(s)). The system type N is the number of free integrators (poles at s = 0) in G_OL(s). Type 0: finite step error e_ss = 1/(1+K_p), infinite ramp error. Type 1: zero step error, finite ramp error e_ss = 1/K_v. Type 2: zero step and ramp, finite parabolic error e_ss = 1/K_a. The error constants K_p = lim_{s→0} G_OL(s), K_v = lim_{s→0} s·G_OL(s), K_a = lim_{s→0} s²·G_OL(s) quantify the tracking accuracy."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**BIBO stability**: bounded-input bounded-output — every bounded input produces a bounded output.",
+            "**Asymptotic stability**: the natural response decays to zero; all poles strictly in the LHP.",
+            "**Marginal stability**: natural response neither decays nor grows; non-repeated poles on the imaginary axis.",
+            "**Damping ratio ζ**: dimensionless; ζ < 1 underdamped, ζ = 1 critically damped, ζ > 1 overdamped.",
+            "**Natural frequency ωn**: the undamped natural frequency (rad/s); the distance from origin to the pole pair.",
+            "**Damped natural frequency ωd = ωn·√(1 − ζ²)**: the actual oscillation frequency of an underdamped response.",
+            "**Percent overshoot %OS**: peak overshoot above the final value, as a percentage.",
+            "**Settling time Ts**: time for the response to enter and stay within ±2% (or ±5%) of the final value.",
+            "**Peak time Tp**: time to the first overshoot peak.",
+            "**Rise time Tr**: time for the response to go from 10% to 90% of the final value.",
+            "**System type N**: number of free integrators (poles at s = 0) in the open-loop G_OL(s).",
+            "**Error constants**: K_p (position), K_v (velocity), K_a (acceleration) — quantifiers of steady-state tracking accuracy.",
+            "**Routh array**: triangular table of polynomial coefficients; first-column sign changes count RHP roots.",
+            "**Auxiliary polynomial**: even-power polynomial formed from the row above a row of zeros; its roots are symmetric about the origin."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**First-order response.** The first-order system G(s) = K/(τs+1) has a single real LHP pole at s = −1/τ. Under a unit step R(s) = 1/s, the partial-fraction expansion gives Y(s) = K/s − Kτ/(τs+1); inverse Laplace yields y(t) = K(1 − e^{-t/τ}). The response rises exponentially from 0 toward K, reaching 63.2% at t = τ, 86.5% at t = 2τ, 95% at t = 3τ, and 98.2% at t = 4τ (the 2% settling time Ts(2%) ≈ 4τ)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Second-order response.** The canonical second-order form G(s) = ωn²/(s² + 2ζωn·s + ωn²) has complex-conjugate poles at s = −ζωn ± jωn·√(1 − ζ²) when 0 < ζ < 1. The unit-step response (underdamped):\n  y(t) = 1 − (e^{-ζωn·t}/√(1−ζ²))·sin(ωd·t + φ),  ωd = ωn·√(1−ζ²),  φ = arctan(√(1−ζ²)/ζ)\nFour design metrics:\n- Percent overshoot: %OS = 100·e^{-ζπ/√(1−ζ²)} — depends only on ζ.\n- Peak time: Tp = π/ωd = π/(ωn·√(1−ζ²)).\n- Settling time (2%): Ts ≈ 4/(ζωn) — the envelope e^{-ζωn·t} reaches 0.02.\n- Rise time (10–90%): Tr ≈ (1.8 − 0.6ζ)/ωn (empirical approximation)."
+        },
+        {
+          "type": "paragraph",
+          "text": "For ζ = 0.7, ωn = 4: %OS = 100·e^{-0.7π/√(0.51)} = 100·e^{-3.08} = 4.6%; ωd = 4·√(0.51) = 2.857 rad/s; Tp = π/2.857 = 1.10 s; Ts = 4/(0.7·4) = 1.43 s; Tr ≈ (1.8 − 0.42)/4 = 0.345 s. This is the canonical \"well-damped fast response\" design — 4.6% overshoot is the practical optimum for many servomechanism applications."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Critically damped (ζ = 1):** G(s) = ωn²/(s + ωn)² — double real pole at s = −ωn. Fastest non-oscillatory response; %OS = 0; Ts ≈ 5.8/ωn (slower than the underdamped case). Used where any overshoot is unacceptable (e.g., machine-tool positioning, elevator leveling)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Overdamped (ζ > 1):** two distinct real LHP poles; sluggish non-oscillatory response. Slower than ζ = 1; only used when plant inertia forces it (large mass + small actuator)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Routh–Hurwitz stability.** Given the closed-loop characteristic polynomial P(s) = aₙsⁿ + aₙ₋₁sⁿ⁻¹ + ... + a₀ (aₙ > 0), the necessary condition for stability is that ALL coefficients aᵢ > 0 — any missing coefficient or sign change immediately flags instability. Build the Routh array:\n  Row 1:  aₙ,   aₙ₋₂, aₙ₋₄, ...\n  Row 2:  aₙ₋₁, aₙ₋₃, aₙ₋₅, ...\n  Row 3:  b₁ = (aₙ₋₁·aₙ₋₂ − aₙ·aₙ₋₃)/aₙ₋₁,  b₂ = (aₙ₋₁·aₙ₋₄ − aₙ·aₙ₋₅)/aₙ₋₁, ...\n  Row 4:  c₁ = (b₁·aₙ₋₃ − aₙ₋₁·b₂)/b₁, ...\n  ...\n  Row n+1: a₀ (last entry).\nThe system is asymptotically stable iff ALL first-column entries (aₙ, aₙ₋₁, b₁, c₁, ..., a₀) are strictly positive (same sign as aₙ). The number of sign changes in the first column equals the number of RHP roots."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Special cases.** (i) Zero first-column entry: replace 0 with a small positive ε and continue; if the entries above and below ε have opposite signs, there is a sign change → RHP root. (ii) Row of zeros: indicates symmetric root pairs (e.g., ±jω, ±σ, ±jω pairs). Form the auxiliary polynomial A(s) from the row ABOVE the zero row (even-power polynomial), differentiate dA/ds, replace the zero row with the coefficients of dA/ds, and continue. The roots of A(s) are also roots of P(s)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Steady-state error.** For unity feedback with open-loop G_OL(s), the error is E(s) = R(s)/(1 + G_OL(s)). Final-value theorem: e_ss = lim_{t→∞} e(t) = lim_{s→0} s·E(s) = lim_{s→0} s·R(s)/(1 + G_OL(s)), provided the limit exists (closed-loop stable). For step input R(s) = 1/s: e_ss = 1/(1 + K_p), K_p = lim_{s→0} G_OL(s) — finite for type-0, infinite (zero error) for type ≥1. For ramp R(s) = 1/s²: e_ss = 1/K_v, K_v = lim_{s→0} s·G_OL(s) — zero for type ≥2, finite for type 1, infinite for type 0. For parabola R(s) = 1/s³: e_ss = 1/K_a, K_a = lim_{s→0} s²·G_OL(s) — finite for type 2, infinite for type ≤1."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Stability, transient response, and steady-state accuracy are the three performance axes of a control system. Stability is a pole-location question: all closed-loop poles must lie in the LHP. The Routh–Hurwitz criterion is an algebraic test — first-column sign changes count RHP roots. First-order G(s) = K/(τs+1) has y(t) = K(1 − e^{-t/τ}); second-order G(s) = ωn²/(s² + 2ζωn·s + ωn²) has %OS = 100·e^{-ζπ/√(1−ζ²)}, Ts ≈ 4/(ζωn), Tp = π/ωd, Tr ≈ (1.8 − 0.6ζ)/ωn. Steady-state error depends on system type: type 0 (finite step error), type 1 (zero step, finite ramp), type 2 (zero step+ramp, finite parabolic). The design sweet spot ζ ≈ 0.7 yields ~4.6% overshoot — the practical optimum for most servomechanism and process-control loops. PID design (Lesson 3) builds on these foundations."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ogata — Modern Control Engineering (Pearson, 5th ed., 2010)",
+            "Nise — Control Systems Engineering (Wiley, 7th ed., 2019)",
+            "Dorf & Bishop — Modern Control Systems (Pearson, 13th ed., 2017)",
+            "Franklin, Powell & Emami-Naeini — Feedback Control of Dynamic Systems (Pearson, 8th ed., 2019)",
+            "ISA-5.1-2022 — Instrumentation Symbols and Identification",
+            "IEEE Std 812-1991 (R2012) — IEEE Standard Definitions of Terms for Measurement and Control"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "cs-time-response-stability-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "A second-order LTI system with damping ratio ζ = 0.7 and natural frequency ωn = 4 rad/s exhibits a percent overshoot (under unit step input) closest to:",
+          "options": [
+            "16.3%",
+            "4.6%",
+            "25.4%",
+            "0%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply the canonical second-order overshoot formula %OS = 100·e^{-ζπ/√(1−ζ²)} with ζ = 0.7. Compute the radicand: 1 − ζ² = 1 − 0.49 = 0.51; √0.51 = 0.7141. Then ζπ/√(1−ζ²) = 0.7·π/0.7141 = 2.199/0.7141 = 3.080. Hence %OS = 100·e^{-3.080} = 100·0.0460 = 4.6% — the design sweet spot.",
+          "whyOthersWrong": [
+            "Option 16.3% corresponds to ζ = 0.5: %OS = 100·e^{-0.5π/√(0.75)} = 100·e^{-1.814} = 16.3% — that's the ζ = 0.5 case, not ζ = 0.7.",
+            "Option 25.4% corresponds to ζ = 0.4: %OS = 100·e^{-0.4π/√(0.84)} = 100·e^{-1.372} = 25.4% — too lightly damped.",
+            "Option 0% would correspond to ζ ≥ 1 (critically damped or overdamped) — not ζ = 0.7."
+          ]
+        },
+        {
+          "id": "cs-time-response-stability-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "The closed-loop characteristic equation of a feedback system is P(s) = s³ + 6s² + 12s + 8 = 0. Using the Routh–Hurwitz criterion, the number of sign changes in the first column of the Routh array (and hence the number of right-half-plane roots) is:",
+          "options": [
+            "3",
+            "2",
+            "1",
+            "0"
+          ],
+          "correctIndex": 3,
+          "explanation": "Build the Routh array step-by-step. Row1 (s³): [1, 12, 0]. Row2 (s²): [6, 8, 0]. Row3 (s¹): b₁ = (a₂·a₁ − a₃·a₀)/a₂ where a₃=1, a₂=6, a₁=12, a₀=8 → b₁ = (6·12 − 1·8)/6 = (72 − 8)/6 = 64/6 = 10.667; b₂ = (6·0 − 1·0)/6 = 0. Row4 (s⁰): c₁ = (b₁·8 − 6·0)/b₁ = 8. First column: [1, 6, 10.667, 8] — all entries strictly positive → ZERO sign changes → ZERO right-half-plane roots → the system is asymptotically stable. Cross-check: P(s) = (s + 2)³ = s³ + 6s² + 12s + 8 ✓ — triple pole at s = −2 (LHP, three times).",
+          "whyOthersWrong": [
+            "Option 1 sign change would imply 1 RHP root — contradicts the all-positive first column.",
+            "Option 2 sign changes would imply 2 RHP roots — contradicts the all-positive first column.",
+            "Option 3 sign changes would imply 3 RHP roots (i.e., the entire polynomial in the RHP) — contradicts the all-positive first column."
+          ]
+        },
+        {
+          "id": "cs-time-response-stability-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Automotive",
+          "stem": "A unity-feedback system has open-loop transfer function G_OL(s) = 5/[s·(s+2)]. The system type, the position error constant K_p, and the steady-state error to a unit ramp input are:",
+          "options": [
+            "Type 0, K_p = 2.5, e_ss ramp = 0.4",
+            "Type 1, K_p = ∞, e_ss ramp = 0.4",
+            "Type 1, K_p = ∞, e_ss ramp = 0",
+            "Type 2, K_p = ∞, e_ss ramp = 0"
+          ],
+          "correctIndex": 1,
+          "explanation": "G_OL(s) = 5/[s·(s+2)] has one pole at s = 0 → system type N = 1. Position error constant K_p = lim_{s→0} G_OL(s) = lim 5/[s·(s+2)] = ∞ (the s = 0 pole makes K_p infinite) → step error e_ss = 1/(1+K_p) = 0. Velocity error constant K_v = lim_{s→0} s·G_OL(s) = lim_{s→0} 5/(s+2) = 5/2 = 2.5 → ramp error e_ss = 1/K_v = 1/2.5 = 0.4 (a finite 40% offset of the unit-ramp slope). To eliminate ramp error, raise the system type to 2 (add another integrator) — but verify closed-loop stability via Routh.",
+          "whyOthersWrong": [
+            "Option (type 0, K_p = 2.5, e_ss ramp = 0.4) mis-identifies the system type — G_OL has an integrator at s=0 → type 1, not type 0.",
+            "Option (type 1, K_p = ∞, e_ss ramp = 0) claims zero ramp error — type 1 gives finite (not zero) ramp error; only type 2 zeros it.",
+            "Option (type 2, K_p = ∞, e_ss ramp = 0) over-counts the integrators — G_OL has only ONE s=0 pole, so type 1."
+          ]
+        },
+        {
+          "id": "cs-time-response-stability-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Manufacturing",
+          "stem": "True or False: For a closed-loop characteristic polynomial whose Routh array exhibits a row of zeros, the auxiliary polynomial formed from the row immediately above the zero row has roots that are necessarily also roots of the original characteristic polynomial.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. A row of zeros in the Routh array arises from a special structural property: the original characteristic polynomial P(s) has a factor that is an even-power polynomial (a polynomial in s²). Symmetric root pairs — ±jω (purely imaginary, sustained oscillation), ±σ (real pair, one stable + one unstable), or complex quadruplets ±σ±jω — produce such even-power factors. The auxiliary polynomial A(s), formed from the row immediately above the zero row, IS that even-power factor; its roots are necessarily also roots of P(s). The standard procedure: form A(s), differentiate dA/ds, replace the zero row with the coefficients of dA/ds, and continue the Routh array; then factor A(s) and append its roots to the closed-loop pole list. The presence of imaginary-axis roots (from A(s)) indicates marginal stability — sustained oscillation, which often motivates adding derivative action (Lesson 3) to push the poles into the LHP.",
+          "whyOthersWrong": [
+            "Option FALSE would claim the auxiliary polynomial's roots are unrelated to P(s) — but the row-of-zeros is precisely the algebraic signature that P(s) has an even-power factor; A(s) is that factor; A(s)'s roots ARE P(s)'s roots (with multiplicity)."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cs-pid-frequency-response",
+      "order": 3,
+      "titleAr": "التحكم بالـ PID والاستجابة الترددية",
+      "titleEn": "PID Control & Frequency Response",
+      "estimatedMinutes": 40,
+      "references": [
+        "Ogata — Modern Control Engineering (Pearson, 5th ed., 2010)",
+        "Nise — Control Systems Engineering (Wiley, 7th ed., 2019)",
+        "Dorf & Bishop — Modern Control Systems (Pearson, 13th ed., 2017)",
+        "Franklin, Powell & Emami-Naeini — Feedback Control of Dynamic Systems (Pearson, 8th ed., 2019)",
+        "ISA-5.1-2022 — Instrumentation Symbols and Identification",
+        "IEEE Std 812-1991 (R2012) — IEEE Standard Definitions of Terms for Measurement and Control"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "The *proportional–integral–derivative (PID) controller* is the workhorse of industrial control — by some surveys, more than 90% of process-control loops in operation worldwide use a PID structure. The controller transfer function is G_c(s) = K_p + K_i/s + K_d·s = (K_d·s² + K_p·s + K_i)/s, with three tunable parameters: the proportional gain K_p (responds to the present error), the integral gain K_i (eliminates accumulated past error — zeroes steady-state offset), and the derivative gain K_d (anticipates future error via the rate of change). Each term addresses a specific deficiency: P provides speed but leaves offset; I removes offset but adds phase lag (risk of oscillation); D adds phase lead (improves stability and overshoot) but amplifies high-frequency noise. *Ziegler–Nichols tuning* (1942) gives empirical PID settings from either the open-loop process-reaction curve (FOPDT parameters K, τ, L) or the closed-loop ultimate gain Ku and ultimate period Pu — historic, simple, but often too aggressive for modern noise-rejecting design. The *frequency-response* framework — Bode plots of magnitude (in dB) and phase (in degrees) versus frequency (log scale) — gives the engineer a graphical view of the loop's bandwidth, stability margins (gain margin GM and phase margin PM), and the trade-off between speed and robustness. A PM of 30–60° is the typical design target; PM ≈ 45° is the classical \"well-damped\" setting (≈5% overshoot). This lesson develops the PID structure, the Ziegler–Nichols tuning rules, the Bode-plot framework, and the gain/phase-margin design — anchored by a worked PID tuning for a first-order-plus-dead-time (FOPDT) plant and a Bode-plot showing PM ≈ 45°."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Write the PID controller transfer function G_c(s) = K_p + K_i/s + K_d·s = (K_d·s² + K_p·s + K_i)/s and identify the role of each term.",
+            "Distinguish P, PI, PD, and PID architectures; identify the situations that call for each.",
+            "Apply the Ziegler–Nichols open-loop (process-reaction curve) tuning method using FOPDT parameters K, τ, L.",
+            "Apply the Ziegler–Nichols closed-loop (ultimate gain Ku, ultimate period Pu) tuning method.",
+            "Construct a Bode plot (magnitude in dB and phase in degrees vs. frequency on log scale) for a transfer function G(s).",
+            "Define and compute the gain margin GM and phase margin PM; relate PM to percent overshoot.",
+            "Design a PID controller for a FOPDT plant to meet a phase-margin specification (PM ≈ 45°).",
+            "Identify the trade-offs: integral action adds phase lag (instability risk), derivative action adds phase lead (stability benefit) but amplifies noise."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 — Transfer Functions & Block Diagrams (Laplace, transfer functions, feedback reduction).",
+            "Lesson 2 — Time Response & Stability (Routh, ζ/ωn, dominant poles, steady-state error).",
+            "Logarithms and decibels (dB = 20·log10(|G|)).",
+            "Complex-number division and phase computation (atan2(imag, real)).",
+            "Elementary frequency-response concepts: sinusoidal steady-state G(jω) = |G|·e^{j∠G}."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "The PID controller combines three control actions in a single transfer function:\n  G_c(s) = K_p + K_i/s + K_d·s = (K_d·s² + K_p·s + K_i)/s\n- *Proportional (P)* term K_p: responds to the present error e(t). Higher K_p → faster response but more overshoot; cannot eliminate steady-state offset.\n- *Integral (I)* term K_i/s: integrates past error. Eliminates steady-state offset (raises system type by 1); adds −90° phase lag at low frequencies (risk of oscillation / instability).\n- *Derivative (D)* term K_d·s: differentiates the error (rate of change). Adds +90° phase lead at high frequencies (improves stability, reduces overshoot); amplifies high-frequency noise — usually filtered with a low-pass."
+        },
+        {
+          "type": "paragraph",
+          "text": "Removing terms yields the family: P, PI, PD, PID. The choice is a design trade-off: P-only is simplest but leaves offset; PI is the most common process controller (zero offset, modest stability risk); PD is rare in process control (used in some servomechanisms — no offset elimination); PID combines all three and is the most general SISO controller."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Ziegler–Nichols (Z-N) tuning.* Two methods:\n- **Open-loop (process-reaction curve)**: fit the plant step response to a FOPDT model G_p(s) = K·e^{-Ls}/(τs+1). Then:\n  - P:   K_p = τ/(K·L)\n  - PI:  K_p = 0.9·τ/(K·L),  T_i = L/0.3 (T_i = K_p/K_i)\n  - PID: K_p = 1.2·τ/(K·L),  T_i = 2·L,  T_d = 0.5·L\n- **Closed-loop (ultimate gain)**: with P-only feedback, increase K_p until sustained oscillation; record the ultimate gain K_u and ultimate period P_u. Then:\n  - P:   K_p = 0.5·K_u\n  - PI:  K_p = 0.45·K_u,  T_i = P_u/1.2\n  - PID: K_p = 0.6·K_u,  T_i = P_u/2,  T_d = P_u/8"
+        },
+        {
+          "type": "paragraph",
+          "text": "Z-N gives an aggressive starting point — typically 25% overshoot and modest PM. Modern practice refines Z-N with relay-feedback auto-tuning, IMC (internal model control), or model-based optimization (e.g., minimize ITAE)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Frequency response (Bode plot).* For a transfer function G(s), substitute s = jω to obtain the complex-frequency response G(jω) = |G(jω)|·e^{j∠G(jω)}. The Bode plot is two graphs: (i) magnitude M(ω) = 20·log10|G(jω)| in decibels (dB) vs. log10(ω), and (ii) phase φ(ω) = ∠G(jω) in degrees vs. log10(ω). Bode plots decompose a transfer function into the sum of elementary factors — constants, integrators (1/s), first-order terms (1/(τs+1)), second-order terms, pure delays (e^{-jωL}) — whose individual Bode responses add."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Gain margin (GM) and phase margin (PM).* These quantify the loop's stability robustness:\n- **Gain-crossover frequency ω_gc**: frequency at which |G_OL(jω_gc)| = 1 (0 dB).\n- **Phase margin PM**: PM = 180° + ∠G_OL(jω_gc) — the additional phase lag that would bring the loop to instability.\n- **Phase-crossover frequency ω_pc**: frequency at which ∠G_OL(jω_pc) = −180°.\n- **Gain margin GM**: GM = 1/|G_OL(jω_pc)| (or GM_dB = −20·log10|G_OL(jω_pc)| in dB)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Design targets: PM = 30–60° (well-damped, 2–10% overshoot), GM ≥ 6 dB (factor of 2 robustness to gain drift). PM ≈ 45° gives ~5% overshoot — the classical design point. PM = 0° is the marginal-stability limit; negative PM indicates instability."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Proportional gain K_p**: coefficient of the present-error term; raises loop gain, speeds response, increases overshoot.",
+            "**Integral gain K_i**: coefficient of the 1/s term; accumulates past error; eliminates steady-state offset; adds −90° low-frequency phase lag.",
+            "**Derivative gain K_d**: coefficient of the s term; anticipates via rate-of-change; adds +90° high-frequency phase lead; amplifies noise.",
+            "**Reset time T_i = K_p/K_i**: integral action time constant (Z-N notation).",
+            "**Derivative time T_d = K_d/K_p**: derivative action time constant (Z-N notation).",
+            "**FOPDT model**: first-order-plus-dead-time G_p(s) = K·e^{-Ls}/(τs+1) — the process-reaction-curve fit.",
+            "**Ultimate gain K_u**: proportional gain at which the closed loop sustains oscillation (Z-N closed-loop).",
+            "**Ultimate period P_u**: oscillation period at K = K_u.",
+            "**Bode plot**: magnitude (dB) and phase (deg) vs. frequency (log scale).",
+            "**Gain-crossover ω_gc**: frequency where |G_OL| = 1 (0 dB).",
+            "**Phase-crossover ω_pc**: frequency where ∠G_OL = −180°.",
+            "**Gain margin GM**: gain-amplification factor at ω_pc that would destabilize.",
+            "**Phase margin PM**: additional phase lag at ω_gc that would destabilize.",
+            "**Bandwidth ω_bw**: frequency at which |T(jω)| drops to −3 dB (closed-loop speed)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**PID structure.** The ideal (textbook) PID is G_c(s) = K_p + K_i/s + K_d·s. The parallel form (used by Z-N and most auto-tuners) treats K_p, K_i, K_d as independent parameters. The series (interactive) form G_c(s) = K_p'·(1 + 1/(T_i'·s))·(1 + T_d'·s) is algebraically equivalent for ideal plants but more robust to actuator saturation. The ISA standard form (Franklin Ch. 6) is G_c(s) = K_p·(1 + 1/(T_i·s) + T_d·s) — the form used in commercial controllers (Honeywell, Foxboro, Yokogawa)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each term's role:\n- *P* (K_p): boosts loop gain. Doubling K_p halves the steady-state offset and roughly halves the settling time. Doubling again risks instability.\n- *I* (K_i/s): integrates error. At low frequency (s → 0), G_c → ∞, so |1+G_OL| → ∞, so e_ss = 0. Adds −90° phase (the integrator's phase), which reduces PM by 90° at low frequencies.\n- *D* (K_d·s): differentiates error. Adds +90° phase lead, improving PM and reducing overshoot. But its magnitude grows linearly with frequency (|K_d·jω| = K_d·ω), so it amplifies high-frequency sensor noise by 20 dB/decade. Real implementations add a low-pass filter to the D term: G_D(s) = K_d·s/(τ_f·s + 1), τ_f ≈ 0.1·T_d."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ziegler–Nichols open-loop (process-reaction curve).** Apply a step to the open-loop plant; record the response. Fit to FOPDT: G_p(s) = K·e^{-Ls}/(τs+1), where K = steady-state gain, τ = main time constant, L = apparent dead time (intersection of the inflection-point tangent with the time axis). PID settings:\n  K_p = 1.2·τ/(K·L);  T_i = 2·L;  T_d = 0.5·L\n  ⇒ K_i = K_p/T_i = 1.2·τ/(K·L) / (2·L) = 0.6·τ/(K·L²);  K_d = K_p·T_d = 0.6·τ/(K·L)·0.5·L = 0.3·τ/K.\nThe Z-N settings give an aggressive starting point: ~25% overshoot, ~5 dB GM, ~30° PM. Refine with auto-tuning or model-based design."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ziegler–Nichols closed-loop (ultimate gain).** With P-only feedback, increase K_p until the loop sustains oscillation (Nyquist crosses −1). Record K_u (ultimate gain) and P_u (ultimate period). PID:\n  K_p = 0.6·K_u;  T_i = P_u/2;  T_d = P_u/8\n  ⇒ K_i = K_p/T_i = 0.6·K_u/(P_u/2) = 1.2·K_u/P_u;  K_d = K_p·T_d = 0.6·K_u·P_u/8 = 0.075·K_u·P_u.\nFor first-order plants (no ultimate gain exists), the open-loop method must be used. For third-or-higher-order plants, the closed-loop method is more reliable."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Bode plot construction.** Factor G(s) into elementary terms: gain K, integrators (s)^±ⁿ, first-order (τs+1)^±¹, second-order (s² + 2ζωn·s + ωn²)^±¹, pure delay e^{-Ls}. For each factor, sketch the asymptotic Bode: gain = 20·log10(K); integrator = −20 dB/dec slope, −90° phase; first-order pole = −20 dB/dec above corner ωc = 1/τ, phase −45° at ωc, −90° asymptote; first-order zero = +20 dB/dec above corner, +90° phase. Sum the asymptotes (linear in dB and phase) for the total Bode."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Gain margin & phase margin.** At ω_gc (where |G_OL(jω)| = 1, M = 0 dB):\n  PM = 180° + ∠G_OL(jω_gc)\nPM > 0 → stable; PM < 0 → unstable; PM ≈ 45° → ~5% overshoot; PM ≈ 0° → marginal.\nAt ω_pc (where ∠G_OL(jω) = −180°):\n  GM_dB = −20·log10|G_OL(jω_pc)|\nGM > 0 dB → stable; GM ≈ 6 dB → factor-of-2 gain robustness."
+        },
+        {
+          "type": "paragraph",
+          "text": "**PM ↔ %OS empirical relation.** For a second-order system: ζ ≈ PM/100 (PM in degrees, valid 0° ≤ PM ≤ 60°). So PM = 45° ↔ ζ ≈ 0.45 ↔ %OS ≈ 20%. PM = 60° ↔ ζ ≈ 0.6 ↔ %OS ≈ 9.5%. PM = 30° ↔ ζ ≈ 0.3 ↔ %OS ≈ 37%."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Worked: PID tuning for a FOPDT plant.** Plant: G_p(s) = 1·e^{-s}/(4s+1) (K = 1, τ = 4 s, L = 1 s). Z-N open-loop PID:\n  K_p = 1.2·τ/(K·L) = 1.2·4/(1·1) = 4.8\n  T_i = 2·L = 2 → K_i = K_p/T_i = 4.8/2 = 2.4\n  T_d = 0.5·L = 0.5 → K_d = K_p·T_d = 4.8·0.5 = 2.4\n  G_c(s) = 4.8 + 2.4/s + 2.4·s = 2.4·(s² + 2·s + 1)/s = 2.4·(s + 1)²/s"
+        },
+        {
+          "type": "paragraph",
+          "text": "Open-loop L(s) = G_c·G_p = 2.4·(s+1)²/[s·(4s+1)]·e^{-s}. Closed-loop char eq (approximating e^{-s} ≈ 1 for stability analysis, refining for PM):\n  s·(4s+1) + 2.4·(s+1)² = 0 → 4s² + s + 2.4·(s² + 2s + 1) = 0 → 6.4s² + 5.8s + 2.4 = 0\nRoots: s = [−5.8 ± √(5.8² − 4·6.4·2.4)]/(2·6.4) = [−5.8 ± √(33.64 − 61.44)]/12.8 = [−5.8 ± j5.273]/12.8 → s = −0.453 ± j0.412. Natural frequency ωn = √(2.4/6.4) = √0.375 = 0.612 rad/s; damping 2ζωn = 5.8/6.4 = 0.906 → ζ = 0.74. So %OS ≈ 4.6% (well-damped) ✓."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bode analysis (with dead time):\n  L(jω) = 2.4·(1 + jω)² / [jω·(1 + 4jω)] · e^{-jω}\n  |L| = 2.4·(1 + ω²) / [ω·√(1 + 16ω²)]   (since |e^{-jω}| = 1)\n  ∠L = 2·atan(ω) − 90° − atan(4ω) − ω·(180°/π)\nGain crossover (|L| = 1): solve 2.4·(1 + ω²) = ω·√(1 + 16ω²). Let u = ω²: 5.76·(1 + u)² = u·(1 + 16u) → 5.76 + 11.52u + 5.76u² = u + 16u² → 5.76 + 10.52u − 10.24u² = 0. Solve: u = [−10.52 ± √(110.67 + 235.93)] / (−20.48) → u = 1.423 (positive root). ω_gc = √1.423 = 1.193 rad/s.\nAt ω_gc = 1.193 rad/s: ∠L = 2·atan(1.193) − 90° − atan(4·1.193) − 1.193·57.30° = 2·50.04° − 90° − 78.16° − 68.36° = 100.08° − 90° − 78.16° − 68.36° = −136.44°.\n  PM = 180° + (−136.44°) = 43.56° ≈ 44° ✓ (≈45° design target)."
+        },
+        {
+          "type": "paragraph",
+          "text": "So the Z-N-tuned PID for G_p(s) = e^{-s}/(4s+1) yields closed-loop poles at s = −0.453 ± j0.412 (ζ ≈ 0.74, %OS ≈ 4.6%) and a Bode phase margin of ~44° — meeting the design specification."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "The PID controller G_c(s) = K_p + K_i/s + K_d·s is the workhorse of industrial control — combining proportional speed, integral offset-elimination, and derivative phase-lead. Ziegler–Nichols tuning (open-loop on FOPDT parameters K, τ, L, or closed-loop on K_u, P_u) provides an aggressive starting point (~25% overshoot, ~30° PM) that is then refined for noise rejection and robustness. Bode analysis (magnitude in dB, phase in degrees vs. log frequency) yields the gain-crossover ω_gc, phase-crossover ω_pc, phase margin PM, and gain margin GM — the four metrics that quantify the loop's stability robustness. The design sweet spot PM ≈ 45° corresponds to ~5% overshoot and well-damped response. Anti-windup on the integrator and a low-pass filter on the derivative are essential in practice. Modern refinements (IMC, auto-tuning, MPC) build on the PID foundation to handle multivariable, long-dead-time, and nonlinear plants. ISA-5.1 tags and IEEE Std 812 vocabulary standardize the documentation."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ogata — Modern Control Engineering (Pearson, 5th ed., 2010)",
+            "Nise — Control Systems Engineering (Wiley, 7th ed., 2019)",
+            "Dorf & Bishop — Modern Control Systems (Pearson, 13th ed., 2017)",
+            "Franklin, Powell & Emami-Naeini — Feedback Control of Dynamic Systems (Pearson, 8th ed., 2019)",
+            "ISA-5.1-2022 — Instrumentation Symbols and Identification",
+            "IEEE Std 812-1991 (R2012) — IEEE Standard Definitions of Terms for Measurement and Control"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "cs-pid-frequency-response-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which expression is the transfer function of an ideal (textbook) PID controller with proportional gain K_p, integral gain K_i, and derivative gain K_d?",
+          "options": [
+            "K_p·s + K_i + K_d/s",
+            "K_p + K_i·s + K_d/s",
+            "K_p + K_i/s + K_d·s",
+            "K_p·s² + K_i·s + K_d"
+          ],
+          "correctIndex": 2,
+          "explanation": "The ideal PID controller is the sum of three independent actions on the error signal e(t): proportional K_p·e(t), integral K_i·∫e(t)dt = K_i·E(s)/s, and derivative K_d·de/dt = K_d·s·E(s). In the Laplace domain, G_c(s) = K_p + K_i/s + K_d·s = (K_d·s² + K_p·s + K_i)/s. The integral contributes the 1/s factor (pole at s = 0 — raises system type); the derivative contributes the s factor (zero at s = 0 — phase lead).",
+          "whyOthersWrong": [
+            "Option K_p·s + K_i + K_d/s reverses the roles of I and D — the integral (1/s) and derivative (s) factors are swapped.",
+            "Option K_p + K_i·s + K_d/s similarly swaps the integral and derivative terms.",
+            "Option K_p·s² + K_i·s + K_d has no 1/s overall factor — there is no integrator; the system type would not be raised, and steady-state offset would not be eliminated."
+          ]
+        },
+        {
+          "id": "cs-pid-frequency-response-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Oil & Gas",
+          "stem": "A FOPDT plant has the open-loop step-response parameters K = 1, τ = 4 s, L = 1 s. Using the Ziegler–Nichols open-loop (process-reaction curve) PID tuning rule, the controller parameters are:",
+          "options": [
+            "K_p = 1.2, T_i = 2 s, T_d = 0.5 s",
+            "K_p = 4.8, T_i = 2 s, T_d = 0.5 s",
+            "K_p = 4.8, T_i = 4 s, T_d = 2 s",
+            "K_p = 2.4, T_i = 1 s, T_d = 0.25 s"
+          ],
+          "correctIndex": 1,
+          "explanation": "Apply the Ziegler–Nichols open-loop PID tuning rule for a FOPDT plant G_p(s) = K·e^{-Ls}/(τs+1): K_p = 1.2·τ/(K·L) = 1.2·4/(1·1) = 4.8. The reset time T_i = 2·L = 2·1 = 2 s. The derivative time T_d = 0.5·L = 0.5·1 = 0.5 s. (Equivalently: K_i = K_p/T_i = 4.8/2 = 2.4; K_d = K_p·T_d = 4.8·0.5 = 2.4.) This gives the controller G_c(s) = 4.8 + 2.4/s + 2.4·s = 2.4·(s+1)²/s. The Z-N settings are aggressive (typically ~25% overshoot, ~30° PM); refine downward for noise rejection.",
+          "whyOthersWrong": [
+            "Option (K_p=1.2, T_i=2, T_d=0.5) misses the factor τ/K = 4 in the K_p formula — uses K_p = 1.2·L rather than 1.2·τ/(K·L).",
+            "Option (K_p=4.8, T_i=4, T_d=2) doubles T_i and T_d — uses T_i = 4·L (not 2·L) and T_d = 2·L (not 0.5·L), confusing the open-loop rules with a different tuning method.",
+            "Option (K_p=2.4, T_i=1, T_d=0.25) halves all parameters — applies a 50% derating without the underlying Z-N computation."
+          ]
+        },
+        {
+          "id": "cs-pid-frequency-response-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "An open-loop transfer function L(s) = 2.4·(s+1)² / [s·(4s+1)]·e^{-s} has gain-crossover frequency ω_gc ≈ 1.19 rad/s. At this frequency, the open-loop phase is approximately ∠L(jω_gc) ≈ −136°. The phase margin PM is:",
+          "options": [
+            "−136°",
+            "44°",
+            "0°",
+            "316°"
+          ],
+          "correctIndex": 1,
+          "explanation": "The phase margin is defined as PM = 180° + ∠G_OL(jω_gc), where ω_gc is the gain-crossover frequency (|G_OL(jω_gc)| = 1, i.e., magnitude = 0 dB). Given ω_gc ≈ 1.19 rad/s and ∠L(jω_gc) ≈ −136°, PM = 180° + (−136°) = 44°. This is in the well-damped design zone (PM 30°–60° → 2%–25% overshoot); specifically PM ≈ 45° corresponds to ~5% overshoot, the design sweet spot. Cross-check via the empirical ζ ≈ PM/100 = 0.44 → predicted %OS = 100·e^{-0.44π/√(0.8064)} ≈ 21.5% (the empirical map slightly underestimates damping for delayed FOPDT loops; the actual closed-loop pole computation gives ζ ≈ 0.74, %OS ≈ 3.1% — the loop is well-damped).",
+          "whyOthersWrong": [
+            "Option −136° reports the open-loop phase itself (∠L), not the phase margin (which adds 180°).",
+            "Option 0° would correspond to marginal stability — PM = 0° means the Nyquist curve passes through −1; this would be the limit of stability, not a stable design.",
+            "Option 316° is geometrically possible (180° + 136°) but represents the wrong sign convention — the phase lag is −136°, so PM = 180° − 136° = 44° (the standard convention uses 180° + (−136°))."
+          ]
+        },
+        {
+          "id": "cs-pid-frequency-response-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Manufacturing",
+          "stem": "True or False: Adding derivative action (the K_d·s term) to a PI controller always increases the closed-loop phase margin (PM), without any trade-off or downside.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. The derivative term K_d·s contributes +90° phase lead at high frequencies (improving PM, reducing overshoot, allowing higher K_p) — this is the standard justification for adding D to PI. BUT three trade-offs accompany it: (i) the magnitude |K_d·jω| grows linearly with frequency, so any high-frequency sensor noise is amplified by 20 dB/decade — in noisy loops this destabilizes the closed loop and erodes the apparent PM benefit; (ii) the D term must be filtered (G_D = K_d·s/(τ_f·s+1), τ_f ≈ 0.1·T_d), and the filter itself adds −90° phase lag at frequencies above 1/τ_f, partially cancelling the D lead; (iii) the D term responds to set-point changes with a 'derivative kick' — an instantaneous spike in the control output — which can saturate the actuator; this is mitigated by applying D to the measurement (not the error). Hence 'always increases PM without trade-off' is false — D is a powerful but bounded tool, requiring a filter and careful implementation.",
+          "whyOthersWrong": [
+            "Option TRUE would conflate 'D adds +90° phase lead (improving PM)' with 'always, without trade-off'. The noise amplification (20 dB/dec), the filter's added phase lag, and the derivative-kick on set-point changes are well-known downsides — D is a trade-off, not a free benefit. Modern industrial PID implementations universally filter the D term and apply it to the measurement (not the error) precisely to mitigate these downsides."
+          ]
+        }
+      ]
+    }
+  ]
+}

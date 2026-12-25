@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { AcademyPackSchema } from "@/domains/engineering/academy/types";
+import { AcademyPackSchema, ACADEMY_DISCIPLINES } from "@/domains/engineering/academy/types";
 import {
   getAcademyCacheStats,
   getAcademyCourse,
   getAcademyLesson,
   listAcademyCourses,
+  listAcademyCoursesByDiscipline,
+  listAcademySummaries,
 } from "@/domains/engineering/academy/academy-service";
 import {
   ENGINEERING_PIPELINES,
@@ -153,18 +155,53 @@ describe("IEC/NEC standard reference tables", () => {
   });
 });
 
-describe("engineering academy packs (5 harvested courses)", () => {
+describe("engineering academy packs (22 harvested courses, P2-Academy-22)", () => {
   const courses = listAcademyCourses();
   const EXPECTED = [
+    // foundational batch (eng-pipelines-ref, preserved)
     "thermodynamics",
     "hydraulics-and-hydrology",
     "electrical-circuits",
     "digital-logic-design",
     "engineering-chemistry",
+    // batch P2-A (staging-sources/p2-academy-17)
+    "control-systems",
+    "electronics",
+    "engineering-economics-management",
+    "engineering-mechanics",
+    "engineering-physics",
+    "environmental-engineering",
+    "fluid-mechanics",
+    "geotechnical-engineering",
+    "heat-transfer",
+    "machine-design",
+    "materials-science",
+    "mechanical-engineering-design",
+    "mechanical-vibrations",
+    "mechanics-of-materials",
+    "structural-analysis",
+    "surveying",
+    "transportation-engineering",
   ] as const;
 
-  it("serves exactly the five harvested courses", () => {
+  it("serves exactly the 22 harvested courses", () => {
     expect(courses.map((course) => course.slug).sort()).toEqual([...EXPECTED].sort());
+  });
+
+  it("tags every course with one of the five engineering disciplines in the right proportions", () => {
+    const byDiscipline = new Map<string, number>();
+    for (const course of courses) {
+      expect(ACADEMY_DISCIPLINES).toContain(course.discipline);
+      byDiscipline.set(course.discipline, (byDiscipline.get(course.discipline) ?? 0) + 1);
+    }
+    expect(byDiscipline.get("electrical")).toBe(4); // circuits, digital logic, control, electronics
+    expect(byDiscipline.get("mechanical")).toBe(7); // thermo, fluid, heat, machine, MED, vibrations, MoM
+    expect(byDiscipline.get("civil")).toBe(5); // hydraulics, structural, geotech, transport, surveying
+    expect(byDiscipline.get("chemical")).toBe(3); // chem eng, environmental, materials
+    expect(byDiscipline.get("general")).toBe(3); // physics, mechanics, economics
+    expect(listAcademyCoursesByDiscipline("electrical").map((course) => course.slug)).toEqual(
+      expect.arrayContaining(["control-systems", "electronics", "electrical-circuits", "digital-logic-design"]),
+    );
   });
 
   it("each pack validates through the canonical zod schema with rich lessons", () => {
@@ -182,13 +219,23 @@ describe("engineering academy packs (5 harvested courses)", () => {
     }
   });
 
-  it("pack totals match the harvest report: 16 lessons / 64 questions / ≥100 university minutes", () => {
+  it("pack totals match the harvest report: 67 lessons / 268 questions / ≥1,600 university minutes", () => {
     const totalLessons = courses.reduce((sum, course) => sum + course.lessonCount, 0);
     const totalQuestions = courses.reduce((sum, course) => sum + course.questionCount, 0);
     const totalMinutes = courses.reduce((sum, course) => sum + course.estimatedMinutes, 0);
-    expect(totalLessons).toBe(16);
-    expect(totalQuestions).toBe(64);
-    expect(totalMinutes).toBeGreaterThanOrEqual(100);
+    expect(totalLessons).toBe(67);
+    expect(totalQuestions).toBe(268);
+    expect(totalMinutes).toBeGreaterThanOrEqual(1600);
+  });
+
+  it("lesson slugs are unique across the entire 22-course curriculum", () => {
+    const allSlugs = getAcademyCourse("control-systems")!.lessons.map((lesson) => lesson.slug);
+    for (const slug of EXPECTED) {
+      for (const lesson of getAcademyCourse(slug)!.lessons) allSlugs.push(`${slug}::${lesson.slug}`);
+    }
+    const rawSlugs = courses.flatMap((course) => getAcademyCourse(course.slug)!.lessons.map((lesson) => lesson.slug));
+    expect(new Set(rawSlugs).size).toBe(rawSlugs.length);
+    expect(new Set(allSlugs).size).toBe(allSlugs.length);
   });
 
   it("every question is gradable: valid correctIndex, explanation and distractor notes", () => {
@@ -215,15 +262,29 @@ describe("engineering academy packs (5 harvested courses)", () => {
     }
   });
 
-  it("lesson lookup + LRU ContentCache both work (second read is a cache hit)", () => {
+  it("explorer summaries feed search & discipline filters with lesson titles", () => {
+    const summaries = listAcademySummaries();
+    expect(summaries.length).toBe(22);
+    const control = summaries.find((summary) => summary.course.slug === "control-systems")!;
+    expect(control.lessonTitlesEn.length).toBe(3);
+    expect(control.lessonTitlesEn.join(" ")).toContain("PID");
+    expect(control.lessonTitlesAr.length).toBe(3);
+  });
+
+  it("lesson lookup + LRU ContentCache both work (all 22 fit within maxEntries=32)", () => {
     const lesson = getAcademyLesson("thermodynamics", "thermo-laws-properties");
     expect(lesson?.titleAr).toContain("الديناميكا");
     expect(getAcademyLesson("thermodynamics", "missing-lesson")).toBeNull();
-    getAcademyCourse("thermodynamics");
-    getAcademyCourse("thermodynamics");
+    for (const slug of EXPECTED) getAcademyCourse(slug);
+    const afterFirstPass = getAcademyCacheStats();
+    expect(afterFirstPass.misses).toBeGreaterThanOrEqual(22);
+    expect(afterFirstPass.size).toBe(22);
+    expect(afterFirstPass.evictions).toBe(0); // 22 ≤ 32: no LRU pressure
+    for (const slug of EXPECTED) getAcademyCourse(slug);
     const stats = getAcademyCacheStats();
-    expect(stats.hits).toBeGreaterThanOrEqual(1);
+    expect(stats.hits).toBeGreaterThanOrEqual(22); // second pass: all cache hits
     expect(stats.name).toBe("eng-academy-packs");
+    expect(stats.maxEntries).toBe(32);
   });
 
   it("rejects a malformed pack through the canonical schema", () => {

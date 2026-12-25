@@ -1,0 +1,752 @@
+{
+  "course": {
+    "slug": "environmental-engineering",
+    "titleAr": "الهندسة البيئية",
+    "titleEn": "Environmental Engineering",
+    "descriptionAr": "معالجة المياه الصالحة للشرب، معالجة مياه الصرف الصناعي والصحي، والتحكم في تلوث الهواء والغبار الصناعي.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "chemical",
+    "estimatedMinutes": 105,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Davis & Cornwell — Introduction to Environmental Engineering (McGraw-Hill, 5th ed., 2012)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Davis, M. L., & Cornwell, D. A. (2012). Introduction to Environmental Engineering (5th ed.). New York, NY: McGraw-Hill. ISBN 978-0-07-340226-4. Chapters 1 (Introduction & mass-balance principles), 6 (Water treatment — coagulation, flocculation, sedimentation, filtration, disinfection, CT rule), 7 (Water quality), 8 (Wastewater treatment — BOD, activated sludge, F/M, MCRT, nitrification), 9 (Air pollution control — particulate, ESP, scrubber, SCR), 10 (Solid-waste management), 13 (Sustainability). The canonical undergraduate environmental engineering textbook used by ABET-accredited CE/EnE programs."
+      },
+      {
+        "title": "Metcalf & Eddy — Wastewater Engineering: Treatment and Resource Recovery (McGraw-Hill, 5th ed., 2014)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Metcalf & Eddy Inc., Tchobanoglous, G., Stensel, H. D., Tsuchihashi, R., & Burton, F. L. (2014). Wastewater Engineering: Treatment and Resource Recovery (5th ed.). New York, NY: McGraw-Hill Education. ISBN 978-0-07-340118-2. Chapters 3 (Wastewater characteristics — BOD, COD, TSS, nutrients), 4 (Wastewater treatment — primary clarifier, activated sludge, F/M, MCRT, SRT), 5 (Biological treatment — nitrification, denitrification, EBPR), 7 (Disinfection — UV, chlorine, ozone), 8 (Advanced treatment — membrane, RO), 15 (Biosolids management). The canonical wastewater engineering reference for the activated-sludge F/M, MCRT, SRT analyses and BOD kinetics."
+      },
+      {
+        "title": "Mihelcic & Zimmerman — Environmental Engineering: Fundamentals, Sustainability, Design (Wiley, 2nd ed., 2014)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Mihelcic, J. R., & Zimmerman, J. B. (2014). Environmental Engineering: Fundamentals, Sustainability, Design (2nd ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-118-41133-8. Chapters 1 (Introduction — sustainability, mass balance), 4 (Water treatment — coagulation/sedimentation/filtration/disinfection CT rule), 5 (Water quality & pollution), 6 (Wastewater treatment — BOD, activated sludge, nitrification), 7 (Air pollution — particulate/SO2/NOx control, ESP efficiency), 8 (Solid waste), 9 (Risk assessment). Bridges environmental engineering fundamentals with sustainability metrics (life-cycle assessment, ecological footprint)."
+      },
+      {
+        "title": "EPA 40 CFR — Code of Federal Regulations, Title 40 (Protection of Environment)",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.ecfr.gov/current/title-40",
+        "citation": "U.S. Environmental Protection Agency (EPA). 40 CFR — Code of Federal Regulations, Title 40 (Protection of Environment). Washington, DC: U.S. Government Publishing Office. Key parts cited: 40 CFR Part 141 (National Primary Drinking Water Regulations — MCLs, CT rule, surface-water treatment rule); 40 CFR Part 122 (NPDES permits); 40 CFR Part 133 (Pretreatment & secondary-treatment standards — BOD5 = 30 mg/L monthly avg; TSS = 30 mg/L); 40 CFR Part 403 (Pretreatment for pollutant discharges to POTWs); 40 CFR Part 503 (Biosolids — Class A/B pathogen reduction); 40 CFR Part 50 (National Ambient Air Quality Standards — NAAQS for PM2.5, PM10, SO2, NO2, O3, CO, Pb); 40 CFR Part 60 (NSPS — particulate 0.03 lb/MMBtu for utility boilers); 40 CFR Part 63 (NESHAP — HAPs); 40 CFR Part 75 (Continuous Emissions Monitoring — Acid Rain). Cited throughout all three lessons for regulatory limits."
+      },
+      {
+        "title": "AWWA Manual M1 — Principles of Water Rates, Fees, and Charges (5th ed., 2012)",
+        "level": "5",
+        "levelLabel": "Professional Organizations",
+        "type": "HANDBOOK",
+        "url": "https://www.awwa.org/",
+        "citation": "American Water Works Association (AWWA). (2012). Manual M1 — Principles of Water Rates, Fees, and Charges (5th ed.). Denver, CO: AWWA. ISBN 978-1-58321-832-1. Also referenced: AWWA Manual M3 (Safety Practices for Water Utilities), AWWA Manual M4 (Water Distribution Operator Certification), and AWWA Standard E1 (Chemical coagulant-feed standards — alum, ferric chloride, polymers). Cited in Lesson 1 to anchor the operational, financial, and chemical-feed standards for coagulation-flocculation practice; the AWWA standard method for jar-test procedure (AWWA E1) is the basis for the alum-dose worked example (30 mg/L alum to 0.25 mg/L Al3+ residual)."
+      },
+      {
+        "title": "ISO 14001:2015 — Environmental management systems — Requirements with guidance for use",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/60857.html",
+        "citation": "International Organization for Standardization. ISO 14001:2015, Environmental management systems — Requirements with guidance for use. Geneva: ISO. Defines the environmental-management-system (EMS) framework (Plan-Do-Check-Act) — environmental policy, environmental aspects/impacts identification, legal & regulatory compliance (links to 40 CFR), operational controls (water-treatment residuals, wastewater discharge, air emissions), monitoring & measurement, internal audit, management review. Cited in all three lessons to anchor the EMS lifecycle (environmental aspects of coagulant residuals, activated-sludge biosolids, and ESP-collected fly-ash) and the regulatory compliance reporting structure that ties to 40 CFR discharge limits."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "env-water-treatment",
+      "order": 1,
+      "titleAr": "معالجة المياه",
+      "titleEn": "Water Treatment",
+      "estimatedMinutes": 35,
+      "references": [
+        "Davis & Cornwell — Introduction to Environmental Engineering (McGraw-Hill, 5th ed., 2012)",
+        "Metcalf & Eddy — Wastewater Engineering: Treatment and Resource Recovery (McGraw-Hill, 5th ed., 2014)",
+        "Mihelcic & Zimmerman — Environmental Engineering: Fundamentals, Sustainability, Design (Wiley, 2nd ed., 2014)",
+        "EPA 40 CFR — Code of Federal Regulations, Title 40 (Protection of Environment)",
+        "AWWA Manual M1 — Principles of Water Rates, Fees, and Charges (5th ed., 2012)",
+        "ISO 14001:2015 — Environmental management systems — Requirements with guidance for use"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Water treatment produces potable water from a raw-water source (surface water, groundwater) by a sequence of *unit operations* that remove suspended solids, dissolved organics, hardness, pathogens, and trace contaminants. The conventional surface-water treatment train is *coagulation* (rapid mix of alum or FeCl3) -> *flocculation* (gentle agitation forming settleable floc) -> *sedimentation* (gravity settling in clarifiers) -> *filtration* (rapid sand or mixed-media) -> *disinfection* (chlorine, ozone, UV). The U.S. Surface Water Treatment Rule (40 CFR 141.70-141.75) requires 3-log (99.9%) Giardia cyst removal/inactivation and 4-log (99.99%) virus inactivation -- accomplished by the CT rule (concentration x contact time). The syllabus canonical worked example: alum dose 30 mg/L -> Al3+ residual 0.25 mg/L (Al molecular weight 27 vs alum Al2(SO4)3.14H2O = 594; total Al = 30 * 54/594 = 2.73 mg/L; the residual 0.25 mg/L is 9% of feed after 91% removal). Sedimentation design uses overflow rate v_o = Q/A (e.g., 25 m/d at the design flow Q = 5,000 m3/d, A = 200 m2)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Apply mass balance on the water-treatment train: flow, solids, chemicals.",
+            "Compute the alum dose for a target turbidity removal; convert to Al3+ residual.",
+            "Design a flocculation basin: detention time 20-30 min, G value 20-80 s^-1.",
+            "Compute sedimentation overflow rate v_o = Q/A and check vs. settling velocity v_s.",
+            "Size a rapid sand filter: loading rate 5-12 m/h; backwash at 30-50 m/h.",
+            "Apply the CT rule for disinfection: CT = C x T (Giardia 3-log, virus 4-log).",
+            "Identify EPA Primary Drinking Water Regulations (40 CFR 141) -- MCLs."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Aquatic chemistry: solubility products, complex formation, hydrolysis.",
+            "Fluid mechanics: settling velocity, Stokes' law, headloss through porous media.",
+            "Mass balance (in = out + reaction + accumulation).",
+            "Water chemistry: alkalinity, hardness, pH buffering."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "The conventional surface-water treatment train consists of: (1) *coagulation* -- rapid mix (~30 s, G = 1000 s^-1) of a coagulant (alum Al2(SO4)3.14H2O at 20-50 mg/L, ferric chloride FeCl3 at 10-50 mg/L, or polymer) which destabilizes colloidal particles (zeta-potential reduction); (2) *flocculation* -- gentle mixing (20-30 min, G = 30-60 s^-1) that promotes particle agglomeration into settleable floc; (3) *sedimentation* -- quiescent settling in a clarifier with overflow rate v_o = Q/A (typical 25-50 m/day for conventional, 50-100 m/d for high-rate tube settlers); (4) *filtration* -- gravity flow through a bed of sand (effective size 0.5-0.6 mm, uniformity coefficient < 1.6) or dual-media (anthracite over sand) at 5-12 m/h, removing residual floc; (5) *disinfection* -- chlorine (CT rule per 40 CFR 141), ozone, or UV (4-log virus inactivation). The CT rule specifies the product of disinfectant concentration C (mg/L) and contact time T (min) required for a target log-inactivation; CT for 3-log Giardia inactivation by free chlorine at 5 C, pH 7, is 179 mg.min/L. The alum residual Al3+ = (alum dose) x (2*27/594) -- for 30 mg/L alum: total Al = 30 x 0.0909 = 2.73 mg/L; the residual (after sedimentation + filtration) is typically 0.05-0.20 mg/L (0.25 mg/L at the upper limit per the syllabus canonical example, near the EPA secondary MCL = 0.20 mg/L)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Coagulation**: destabilization of colloidal particles by chemical addition (alum, FeCl3, polymer).",
+            "**Flocculation**: gentle agitation that aggregates destabilized particles into settleable floc.",
+            "**Sedimentation**: gravity settling in a clarifier; overflow rate v_o = Q/A.",
+            "**Filtration**: passage through a porous media (sand, dual-media, GAC) to remove residual floc.",
+            "**Disinfection**: inactivation of pathogens (chlorine, ozone, UV).",
+            "**CT rule**: product of disinfectant concentration C (mg/L) and contact time T (min) required by 40 CFR 141 for Giardia/virus log-inactivation.",
+            "**Coagulant dose**: mass of coagulant per volume of water (mg/L); Al2(SO4)3.14H2O alum is most common.",
+            "**Jar test**: laboratory beaker-test to determine optimum coagulant dose and pH.",
+            "**Overflow rate (v_o)**: hydraulic loading rate of a clarifier = Q/A (m/day).",
+            "**Settling velocity (v_s)**: Stokes velocity v_s = (g.(rho_p - rho_w).d^2)/(18.mu).",
+            "**MCL (Maximum Contaminant Level)**: EPA drinking-water regulatory limit (40 CFR 141)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Coagulation chemistry -- alum.** Aluminum sulfate Al2(SO4)3.14H2O (molecular weight 594 g/mol) hydrolyzes in water:\n  Al2(SO4)3.14H2O + 6 HCO3- -> 2 Al(OH)3 (s) + 6 CO2 + 14 H2O + 3 SO4(2-)\nThe alum dose is typically 20-50 mg/L; the total aluminum fed = dose x (2*27/594) = dose x 0.0909. For 30 mg/L alum: total Al = 30 x 0.0909 = 2.73 mg/L. After coagulation + sedimentation + filtration, the residual dissolved Al is typically 0.05-0.20 mg/L (EPA secondary MCL for Al = 0.20 mg/L). The syllabus canonical residual 0.25 mg/L is at the upper limit (consistent with a slight under-dose or short flocculation time). Alum consumes 0.45 mg/L alkalinity (as CaCO3) per mg/L alum; raw-water alkalinity must be > 30 mg/L or lime is added."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Flocculation -- G value (Camp 1955).** The root-mean-square velocity gradient G (s^-1) is the design parameter for mixing:\n  G = sqrt(P / (mu . V))\nwhere P = power input (W), mu = dynamic viscosity (Pa.s, 1.0x10^-3 at 20 C), V = basin volume (m3). Rapid-mix G = 700-1500 s^-1 (10-30 s); flocculation G = 20-80 s^-1 (20-30 min, tapered in 3 stages)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Sedimentation -- overflow rate.** For Type I (discrete particle) settling, Stokes' velocity:\n  v_s = (g . (rho_p - rho_w) . d_p^2) / (18 . mu)   [m/s]\nA particle with v_s >= v_o = Q/A will be removed. For Type II (flocculent) settling, the design v_o is lower. For conventional clarifiers: v_o = 25-50 m/d; for high-rate tube-settler: v_o = 50-100 m/d."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Filtration -- headloss and ripening.** The Carman-Kozeny equation gives headloss through a clean sand bed:\n  h_L = (f . (1-epsilon) . L . v^2) / (g . epsilon^3 . d_p)\nwhere epsilon = porosity (~0.4 for sand), L = bed depth (~0.75 m), v = filtration rate (5-12 m/h), d_p = particle size (0.5 mm), f ~ 5 (Kozeny constant). The filter ripening period (10-30 min after backwash) is the time to develop a \"schmutzdecke\" that improves filtrate quality. Backwash at 30-50 m/h expands the bed 30-50%."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Disinfection -- CT rule.** Per 40 CFR 141.70-141.75 (Surface Water Treatment Rule): 3-log (99.9%) Giardia cyst and 4-log (99.99%) virus removal/inactivation. Conventional treatment provides 2.5-log Giardia removal by sedimentation + filtration; disinfection must achieve the remaining 0.5-log. CT = C x T where C = disinfectant residual (mg/L) and T = T_10 contact time (min) -- the 10%-dead-state detention time, typically 50-70% of nominal. CT values are tabulated by disinfectant (free Cl2, chloramine, ozone, ClO2), pH, temperature, and target log. For free chlorine at 5 C, pH 7.0, 3-log Giardia: CT = 179 mg.min/L. Chick's law: log(N/N_0) = -k.C^n.T."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Syllabus canonical -- alum dose 30 mg/L -> 0.25 mg/L Al3+.** Total Al feed = 30 x (54/594) = 2.73 mg/L. Removal = 2.73 - 0.25 = 2.48 mg/L -> 91% Al removal in the treatment train (sedimentation + filtration). The residual 0.25 mg/L Al3+ is at the upper limit (EPA secondary MCL = 0.20 mg/L); the operator would either raise the alum dose slightly to ensure more complete precipitation or extend the sedimentation detention time."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Sedimentation overflow rate (syllabus).** v_o = Q/A. For Q = 5,000 m3/d and clarifier area A = 200 m2 (10 m x 20 m): v_o = 5,000/200 = 25 m/d. Stokes' velocity for a 50-um alum floc (rho_p = 1,050 kg/m3, rho_w = 998 kg/m3, mu = 1.0x10^-3): v_s = (9.81 x 52 x (50x10^-6)^2)/(18 x 0.001) = (9.81 x 52 x 2.5x10^-9)/(1.8x10^-5) = 1.275x10^-6/1.8x10^-5 = 0.071x10^-3 m/s = 6.1 m/d. Since v_s (6.1 m/d) << v_o (25 m/d), the 50-um floc will NOT be removed by discrete-particle settling -- Type II (flocculent) settling applies. For 100-um floc: v_s = 9.81 x 52 x (100x10^-6)^2/0.018 = 9.81 x 52 x 10^-8/0.018 = 2.84x10^-3 m/s = 245 m/d >> v_o = 25 m/d -- definitely removed."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Water treatment produces potable water by the conventional train of coagulation -> flocculation -> sedimentation -> filtration -> disinfection. Alum (Al2(SO4)3.14H2O, MW 594) at 20-50 mg/L dose yields a total Al feed of dose x 0.0909 mg/L; the residual Al after sedimentation + filtration is typically 0.05-0.20 mg/L (the syllabus canonical 30 mg/L alum -> 0.25 mg/L Al3+ residual = 91% Al removal). The flocculation G value (30-60 s^-1) and sedimentation overflow rate v_o = Q/A (25-50 m/d conventional) are the design parameters. The EPA CT rule (40 CFR 141) specifies CT = C x T required for 3-log Giardia (179 mg.min/L free Cl2 at 5 C, pH 7) and 4-log virus (8 mg.min/L). Carman-Kozeny headloss governs clean-bed filter design; Chick's law (log(N/N_0) = -k.C^n.T) describes disinfection kinetics. All limits are set in 40 CFR Parts 141 and 143; AWWA Manual M1 anchors financial and operational practice."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Davis & Cornwell — Introduction to Environmental Engineering (McGraw-Hill, 5th ed., 2012)",
+            "Metcalf & Eddy — Wastewater Engineering: Treatment and Resource Recovery (McGraw-Hill, 5th ed., 2014)",
+            "Mihelcic & Zimmerman — Environmental Engineering: Fundamentals, Sustainability, Design (Wiley, 2nd ed., 2014)",
+            "EPA 40 CFR — Code of Federal Regulations, Title 40 (Protection of Environment)",
+            "AWWA Manual M1 — Principles of Water Rates, Fees, and Charges (5th ed., 2012)",
+            "ISO 14001:2015 — Environmental management systems — Requirements with guidance for use"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "env-water-treatment-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Municipal",
+          "stem": "What is the conventional sequence of unit operations in a surface-water treatment plant?",
+          "options": [
+            "Screen -> intake pump -> distribution",
+            "Aeration -> softening -> disinfection",
+            "Reverse osmosis -> remineralization -> UV",
+            "Coagulation -> flocculation -> sedimentation -> filtration -> disinfection"
+          ],
+          "correctIndex": 3,
+          "explanation": "The conventional surface-water treatment train, as defined in Davis & Cornwell (2012) Ch. 6 and required by the EPA Surface Water Treatment Rule (40 CFR 141), is: (1) coagulation (rapid mix, 30 s, alum), (2) flocculation (gentle mixing, 20-30 min forming floc), (3) sedimentation (gravity clarifier, 2-4 h), (4) filtration (rapid sand or dual-media, 5-12 m/h), (5) disinfection (chlorine, ozone, UV with the CT rule).",
+          "whyOthersWrong": [
+            "Option A (screen -> intake -> pump) is the source-water conveyance step, not the treatment train.",
+            "Option B (aeration -> softening -> disinfection) is the groundwater train (for Fe/Mn removal and hardness), not surface water.",
+            "Option C (reverse osmosis -> remineralization -> UV) is the membrane-based advanced train, not the conventional surface-water train."
+          ]
+        },
+        {
+          "id": "env-water-treatment-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Municipal",
+          "stem": "An alum dose of 30 mg/L (Al2(SO4)3.14H2O, MW = 594) is applied to a raw water. The total aluminum fed to the water (mg/L) is:",
+          "options": [
+            "0.25 mg/L",
+            "1.36 mg/L",
+            "2.73 mg/L",
+            "5.46 mg/L"
+          ],
+          "correctIndex": 2,
+          "explanation": "Alum Al2(SO4)3.14H2O has molecular weight 594 g/mol; aluminum (Al) atomic weight = 27 g/mol. Two Al atoms per alum formula, so mass fraction = 2*27/594 = 54/594 = 0.0909 (9.09%). Al_total = 30 mg/L x 0.0909 = 2.73 mg/L. The syllabus canonical residual after treatment is 0.25 mg/L (91% Al removal). This 0.25 mg/L is at the upper limit of the EPA secondary MCL of 0.20 mg/L for Al.",
+          "whyOthersWrong": [
+            "Option A (0.25 mg/L) is the residual Al AFTER treatment (the canonical example's target residual), not the total feed.",
+            "Option B (1.36 mg/L) computed dose x (27/594) = 30 x 0.0455 = 1.36 -- used one Al atom instead of two (forgot the subscript 2 in Al2).",
+            "Option D (5.46 mg/L) doubled the dose (60 mg/L) instead of using 30 -- arithmetic error."
+          ]
+        },
+        {
+          "id": "env-water-treatment-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Municipal",
+          "stem": "A clarifier treats Q = 5,000 m3/d in a rectangular basin 10 m x 20 m. The overflow rate v_o (m/d) is:",
+          "options": [
+            "50 m/d",
+            "25 m/d",
+            "12.5 m/d",
+            "5000 m/d"
+          ],
+          "correctIndex": 1,
+          "explanation": "Sedimentation overflow rate v_o = Q/A. With Q = 5,000 m3/d and A = 10 m x 20 m = 200 m2: v_o = 5,000/200 = 25 m/d. This is at the upper limit of conventional-treatment design (25-50 m/d), so particles with v_s < 25 m/d (e.g., 50-um floc with Stokes v_s ~ 6 m/d) will not be completely removed; tube setters would lower the effective v_o.",
+          "whyOthersWrong": [
+            "Option A (50 m/d) used A = 100 m2 (5x20) instead of 200 (10x20) -- wrong basin dimension.",
+            "Option C (12.5 m/d) used A = 400 m2 (20x20) -- wrong dimension.",
+            "Option D (5000 m/d) forgot to divide by area -- that is the flow Q itself, not the overflow rate."
+          ]
+        },
+        {
+          "id": "env-water-treatment-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Municipal",
+          "stem": "True or False: The EPA CT rule (40 CFR 141) for surface-water treatment requires 3-log (99.9%) inactivation of Giardia cysts and 4-log (99.99%) inactivation of viruses.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctIndex": 0,
+          "explanation": "True. The EPA Surface Water Treatment Rule (40 CFR 141.70-141.75) requires 3-log (99.9%) Giardia cyst and 4-log (99.99%) virus removal/inactivation for surface-water systems (and groundwater under the direct influence of surface water). Conventional treatment provides ~2.5-log Giardia removal by sedimentation + filtration, so the disinfection step (CT rule) must achieve the remaining ~0.5-log. The 4-log virus inactivation is largely achieved by disinfection (viruses are too small for physical removal).",
+          "whyOthersWrong": [
+            "Option 'False' would be correct only if the CT rule applied to a different organism (e.g., Cryptosporidium -- which is not effectively inactivated by chlorine and requires UV). The statement is true for Giardia and viruses."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "env-wastewater-treatment",
+      "order": 2,
+      "titleAr": "معالجة مياه الصرف",
+      "titleEn": "Wastewater Treatment",
+      "estimatedMinutes": 35,
+      "references": [
+        "Davis & Cornwell — Introduction to Environmental Engineering (McGraw-Hill, 5th ed., 2012)",
+        "Metcalf & Eddy — Wastewater Engineering: Treatment and Resource Recovery (McGraw-Hill, 5th ed., 2014)",
+        "Mihelcic & Zimmerman — Environmental Engineering: Fundamentals, Sustainability, Design (Wiley, 2nd ed., 2014)",
+        "EPA 40 CFR — Code of Federal Regulations, Title 40 (Protection of Environment)",
+        "AWWA Manual M1 — Principles of Water Rates, Fees, and Charges (5th ed., 2012)",
+        "ISO 14001:2015 — Environmental management systems — Requirements with guidance for use"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Wastewater treatment restores the quality of domestic, commercial, and industrial spent water before discharge to a receiving water body (per the National Pollutant Discharge Elimination System NPDES, 40 CFR 122). The conventional activated-sludge process: *preliminary* (screen, grit removal) -> *primary* (clarifier, 50-60% TSS removal, 30-40% BOD removal) -> *secondary* (aeration basin, 85-95% BOD removal) -> *secondary clarifier* (sludge return/waste) -> *disinfection*. The biological secondary stage is the *activated-sludge process*, governed by three kinetic parameters: food-to-microorganism ratio F/M = Q.S0/(V.X), mean cell residence time MCRT = V.X/(Qw.Xw + Qe.Xe), and sludge retention time SRT (same as MCRT). Nitrification (conversion of NH4+ -> NO2- -> NO3- by Nitrosomonas and Nitrobacter) occurs at MCRT > 8 d (10 d typical). The 5-day biochemical oxygen demand BOD5 is the standard oxygen-demand parameter; the ultimate BOD (BOD_u) is given by BOD_u = BOD5/(1 - e^(-5k)) where k = 0.23 d^-1 (natural-exponent). The syllabus canonical: BOD5 = 220 mg/L -> BOD_u = 322 mg/L (k = 0.23 d^-1, BOD_u = 220/(1 - e^(-5*0.23)) = 220/(1 - 0.317) = 220/0.683 = 322 mg/L); F/M = 0.3, MCRT = 10 d."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish primary, secondary, tertiary, and advanced wastewater treatment.",
+            "Compute BOD5 and BOD_u using the first-order BOD equation BOD_t = BOD_u.(1 - e^(-k.t)).",
+            "Compute the food-to-microorganism ratio F/M = Q.S0/(V.X).",
+            "Compute mean cell residence time MCRT = V.X/(Qw.Xw + Qe.Xe).",
+            "Compute sludge retention time SRT (~ MCRT) and sludge volume index SVI.",
+            "Describe nitrification (NH4+ -> NO2- -> NO3-) and denitrification (NO3- -> N2).",
+            "Identify EPA NPDES discharge limits (40 CFR 122/133): BOD5 = 30 mg/L, TSS = 30 mg/L monthly avg."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Microbiology: bacterial growth kinetics (Monod model, yield coefficient).",
+            "Aquatic chemistry: redox reactions (NH4+/NO3-, BOD, COD).",
+            "Mass balance: reactor engineering (CSTR, plug-flow).",
+            "Fluid mechanics: clarification, sludge settling."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "The conventional activated-sludge plant is a biological process in which a mixed-liquor suspended solids (MLSS) community of bacteria consumes biodegradable organic matter (BOD) in an aeration basin, followed by a secondary clarifier that settles the biomass (return-activated sludge RAS, waste-activated sludge WAS). Three kinetic parameters govern the design: (i) the *food-to-microorganism ratio* F/M = Q.S0/(V.X), where Q = influent flow, S0 = influent BOD, V = aeration basin volume, X = MLSS -- typical 0.2-0.5 (conventional), 0.05-0.1 (extended aeration); (ii) the *mean cell residence time* MCRT (or SRT) = V.X/(Qw.Xw + Qe.Xe), where Qw = WAS flow, Xw = WAS solids, Qe = effluent flow, Xe = effluent TSS -- typical 5-15 d (conventional), 20-30 d (extended aeration), 10 d for nitrification; (iii) the *sludge volume index* SVI = V_settled (mL)/X (g) -- typical 80-150 (good settling), > 200 (bulking). The BOD kinetic follows a first-order model: BOD_t = BOD_u.(1 - e^(-k.t)), where k = 0.23 d^-1 at 20 C (rate constant). The 5-day BOD5 = 0.683.BOD_u (i.e., 68% of ultimate at day 5). For BOD5 = 220 mg/L: BOD_u = 220/0.683 = 322 mg/L. Nitrification requires MCRT > 8 d; denitrification requires anoxic conditions (no O2, carbon source). The EPA NPDES standard (40 CFR 133) for secondary treatment is BOD5 = 30 mg/L monthly average (or 45 mg/L weekly) and TSS = 30 mg/L monthly (45 mg/L weekly), with pH 6.0-9.0."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**BOD5 (5-day BOD)**: oxygen demand consumed in 5 days at 20 C (mg/L).",
+            "**BOD_u (ultimate BOD)**: total oxygen demand (carbonaceous + nitrogenous).",
+            "**COD (chemical oxygen demand)**: dichromate-oxidizable organics (mg/L); > BOD_u.",
+            "**TSS (total suspended solids)**: filterable solids (mg/L).",
+            "**MLSS (mixed-liquor suspended solids)**: biomass concentration in aeration basin (mg/L, 2,000-6,000).",
+            "**MLVSS (mixed-liquor volatile suspended solids)**: active biomass (~0.7-0.8 of MLSS).",
+            "**F/M (food-to-microorganism ratio)**: Q.S0/(V.X), kg BOD/kg MLVSS.d.",
+            "**MCRT (mean cell residence time)**: V.X/(Qw.Xw + Qe.Xe), days.",
+            "**SRT (sludge retention time)**: ~ MCRT (interchangeable).",
+            "**SVI (sludge volume index)**: V_30min(mL)/X(g), mL/g -- settling indicator.",
+            "**RAS (return-activated sludge)**: settled sludge returned to aeration basin.",
+            "**WAS (waste-activated sludge)**: settled sludge wasted to digestion.",
+            "**Nitrification**: NH4+ -> NO2- -> NO3- (Nitrosomonas + Nitrobacter).",
+            "**Denitrification**: NO3- -> N2 (anoxic, carbon source required)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**BOD kinetics -- first-order model.** The carbonaceous oxygen demand at time t (days) is:\n  BOD_t = BOD_u.(1 - 10^(-k_L.t))   [base-10, k_L ~ 0.10 d^-1]\nor equivalently:\n  BOD_t = BOD_u.(1 - e^(-k.t))       [natural exponent, k = k_L.ln(10) ~ 0.23 d^-1 at 20 C]\nAt t = 5 d, BOD5 = BOD_u.(1 - e^(-0.23 x 5)) = BOD_u.(1 - e^(-1.15)) = BOD_u.(1 - 0.317) = BOD_u.0.683.\nSo BOD_u = BOD5/0.683. For BOD5 = 220 mg/L: BOD_u = 220/0.683 = 322 mg/L (syllabus canonical)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The temperature correction (Arrhenius): k_T = k_20.theta^(T-20), theta = 1.047. At 10 C: k = 0.23 x 1.047^(-10) = 0.23 x 0.66 = 0.152 d^-1."
+        },
+        {
+          "type": "paragraph",
+          "text": "**F/M (food-to-microorganism) ratio.** F/M = Q.S0/(V.X):\n- Q = influent flow (m3/d)\n- S0 = influent BOD (mg/L)\n- V = aeration basin volume (m3)\n- X = MLVSS (mg/L)\nUnits: (m3/d.mg/L)/(m3.mg/L) = d^-1 (kg BOD/kg MLVSS.d). Typical: 0.2-0.5 (conventional), 0.05-0.1 (extended aeration), 0.5-1.5 (high-rate), 0.05-0.15 (nitrifying)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**MCRT (mean cell residence time) = SRT.** MCRT = V.X/(Qw.Xw + Qe.Xe). Units: (m3.mg/L)/(m3/d.mg/L) = d. Typical: 5-15 d conventional; 20-30 d extended; > 10 d for nitrification."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Nitrification.** Two-step autotrophic oxidation: NH4+ + 1.5 O2 -> NO2- + 2 H+ + H2O (Nitrosomonas), then NO2- + 0.5 O2 -> NO3- (Nitrobacter). Total: NH4+ + 2 O2 -> NO3- + 2 H+ + H2O. Oxygen required: 4.57 g O2 per g NH4+-N. Nitrifying biomass yield Y_n = 0.05-0.15 g VSS/g N (much lower than heterotrophs Y_h = 0.5-0.6). Slow growth -> MCRT must be > 8 d (typically 10 d)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Denitrification.** Heterotrophic, anoxic. NO3- + organic C -> N2 + CO2 + H2O. Methanol (CH3OH) is a common carbon source: 5 CH3OH + 6 NO3- -> 5 CO2 + 3 N2 + 7 H2O + 6 OH- -- 2.47 g methanol per g NO3--N."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Activated-sludge process variants.** (1) Conventional plug-flow (F/M = 0.2-0.5, MCRT 5-15 d); (2) Complete-mix (F/M = 0.2-0.5); (3) Extended aeration (F/M 0.05-0.1, MCRT 20-30 d); (4) Contact stabilization; (5) Step aeration; (6) Pure oxygen; (7) Oxidation ditch (extended aeration in a loop)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Secondary clarifier -- solids loading.** Solids-loading rate SLR = (Q + Qr).X/A, typical 4-6 kg/m2.h (peak). Overflow rate v_o = Q/A = 0.5-1.5 m/h."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Syllabus canonical -- BOD5 = 220 mg/L -> BOD_u = 322 mg/L; F/M = 0.3, MCRT = 10 d.** BOD_u computed above (322 mg/L). F/M = 0.3 corresponds to a conventional process (mid-range). MCRT = 10 d is sufficient for nitrification (>= 8 d threshold). Typical activated-sludge design."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Wastewater treatment restores water quality before discharge per the EPA NPDES (40 CFR 122/133). The conventional activated-sludge process: preliminary -> primary clarifier -> aeration basin -> secondary clarifier -> disinfection. BOD5 follows first-order kinetics BOD_t = BOD_u.(1 - e^(-k.t)) with k = 0.23 d^-1 at 20 C, giving BOD5/BOD_u = 0.683; the syllabus canonical BOD5 = 220 mg/L -> BOD_u = 322 mg/L. Three design parameters: F/M = Q.S0/(V.X) (0.2-0.5 conventional), MCRT = V.X/(Qw.Xw + Qe.Xe) (>= 8 d for nitrification, 10 d typical), and SVI (80-150 good). Nitrification (NH4+ -> NO3- by Nitrosomonas/Nitrobacter) requires 4.57 g O2 per g NH4+-N. EPA NPDES secondary standard (40 CFR 133): BOD5 = 30 mg/L, TSS = 30 mg/L monthly average. Biosolids disposed per 40 CFR Part 503 (Class A or B); anaerobic digester biogas (CH4 60-70%) fuels CHP energy recovery under ISO 14001 EMS."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Davis & Cornwell — Introduction to Environmental Engineering (McGraw-Hill, 5th ed., 2012)",
+            "Metcalf & Eddy — Wastewater Engineering: Treatment and Resource Recovery (McGraw-Hill, 5th ed., 2014)",
+            "Mihelcic & Zimmerman — Environmental Engineering: Fundamentals, Sustainability, Design (Wiley, 2nd ed., 2014)",
+            "EPA 40 CFR — Code of Federal Regulations, Title 40 (Protection of Environment)",
+            "AWWA Manual M1 — Principles of Water Rates, Fees, and Charges (5th ed., 2012)",
+            "ISO 14001:2015 — Environmental management systems — Requirements with guidance for use"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "env-wastewater-treatment-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Municipal",
+          "stem": "What is the food-to-microorganism ratio (F/M) in the activated-sludge process?",
+          "options": [
+            "F/M = Q.V / (S0.X)",
+            "F/M = Q.S0 / (V.X)",
+            "F/M = Q.X / (V.S0)",
+            "F/M = V.S0 / (Q.X)"
+          ],
+          "correctIndex": 1,
+          "explanation": "The food-to-microorganism ratio F/M = Q.S0/(V.X) is the mass of BOD (food) fed per day per mass of volatile biomass (microorganisms) in the aeration basin. Q = influent flow (m3/d), S0 = influent BOD5 (mg/L), V = aeration basin volume (m3), X = MLVSS (mg/L). Conventional range is 0.2-0.5 d^-1 (kg BOD/kg MLVSS.d).",
+          "whyOthersWrong": [
+            "Option A (F/M = Q.V/(S0.X)) inverts Q and S0 -- units become m6.d/mg2, dimensionally wrong.",
+            "Option C (F/M = Q.X/(V.S0)) inverts X and S0 -- would give high values for clean influent (S0 low).",
+            "Option D (F/M = V.S0/(Q.X)) inverts Q and V -- would give the inverse of the true F/M."
+          ]
+        },
+        {
+          "id": "env-wastewater-treatment-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Municipal",
+          "stem": "Given BOD5 = 220 mg/L at 20 C (k = 0.23 d^-1), the ultimate BOD (BOD_u) is:",
+          "options": [
+            "220 mg/L",
+            "250 mg/L",
+            "322 mg/L",
+            "380 mg/L"
+          ],
+          "correctIndex": 2,
+          "explanation": "BOD_u = BOD5/(1 - e^(-k.5)) = 220/(1 - e^(-0.23 x 5)) = 220/(1 - e^(-1.15)) = 220/(1 - 0.317) = 220/0.683 = 322 mg/L. This is the syllabus canonical BOD_u value. The difference (322 - 220 = 102 mg/L) is the remaining oxygen demand that would be exerted over days 5 to infinity.",
+          "whyOthersWrong": [
+            "Option A (220 mg/L) is the 5-day BOD itself, not the ultimate -- BOD_u > BOD5.",
+            "Option B (250 mg/L) is a round-off without computing the exponential -- close but wrong.",
+            "Option D (380 mg/L) overestimated by using k = 0.5 d^-1 (instead of 0.23)."
+          ]
+        },
+        {
+          "id": "env-wastewater-treatment-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Municipal",
+          "stem": "An activated-sludge plant has aeration basin V = 1,000 m3, MLVSS = 3,500 mg/L, WAS flow Qw = 50 m3/d at Xw = 8,000 mg/L, effluent Qe = 4,950 m3/d at Xe = 10 mg/L. The MCRT (d) is:",
+          "options": [
+            "10 d",
+            "5 d",
+            "7.79 d",
+            "15 d"
+          ],
+          "correctIndex": 2,
+          "explanation": "MCRT = V.X/(Qw.Xw + Qe.Xe) = (1,000 x 3,500)/(50 x 8,000 + 4,950 x 10). Compute the numerator: 1,000 x 3,500 = 3,500,000 mg/m3 (= mg-d/L). Compute the denominator: 50 x 8,000 = 400,000; 4,950 x 10 = 49,500; total = 449,500. MCRT = 3,500,000/449,500 = 7.79 d. This is marginally below the nitrification threshold of 8 d -- the operator should reduce WAS flow to 40 m3/d to raise MCRT to ~9.5 d.",
+          "whyOthersWrong": [
+            "Option A (10 d) approximated MCRT ~ V.Q/(Qw.Xw) without including effluent TSS loss -- a common shortcut but inexact here.",
+            "Option B (5 d) is the conventional minimum, but the actual computation gives 7.79 d.",
+            "Option D (15 d) used a wrong Xw (5,000 mg/L) or Qw (30 m3/d)."
+          ]
+        },
+        {
+          "id": "env-wastewater-treatment-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Municipal",
+          "stem": "True or False: Nitrification in the activated-sludge process requires a mean cell residence time (MCRT) greater than 8 days.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctIndex": 0,
+          "explanation": "True. Nitrifying bacteria (Nitrosomonas and Nitrobacter) are slow-growing autotrophs with low yield (Y_n = 0.05-0.15 g VSS/g N, compared to heterotrophs Y_h = 0.5-0.6 g VSS/g BOD). At MCRT < 8 d, the nitrifiers wash out faster than they reproduce, and the ammonia breakthrough occurs. The typical design MCRT for nitrification is 10 d at 20 C; in winter (5-10 C), MCRT must rise to 15-20 d because the Nitrosomonas growth rate drops with temperature (Arrhenius, theta = 1.07 for nitrifiers).",
+          "whyOthersWrong": [
+            "Option 'False' would be correct only if nitrifiers grew as fast as heterotrophs (they do not -- they are ~10x slower). The statement is true."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "env-air-pollution-control",
+      "order": 3,
+      "titleAr": "مكافحة تلوث الهواء",
+      "titleEn": "Air Pollution Control",
+      "estimatedMinutes": 35,
+      "references": [
+        "Davis & Cornwell — Introduction to Environmental Engineering (McGraw-Hill, 5th ed., 2012)",
+        "Metcalf & Eddy — Wastewater Engineering: Treatment and Resource Recovery (McGraw-Hill, 5th ed., 2014)",
+        "Mihelcic & Zimmerman — Environmental Engineering: Fundamentals, Sustainability, Design (Wiley, 2nd ed., 2014)",
+        "EPA 40 CFR — Code of Federal Regulations, Title 40 (Protection of Environment)",
+        "AWWA Manual M1 — Principles of Water Rates, Fees, and Charges (5th ed., 2012)",
+        "ISO 14001:2015 — Environmental management systems — Requirements with guidance for use"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Air pollution control removes gaseous and particulate pollutants from industrial, mobile, and power-station exhaust streams before discharge to the atmosphere (per EPA NAAQS in 40 CFR 50 and New Source Performance Standards in 40 CFR 60). Particulate matter (PM) is controlled by *mechanical collectors* (gravity settlers, low efficiency; cyclones, centrifugal, 50-90% for >10 um), *electrostatic precipitators* (ESP -- the Deutsch-Anderson equation eta = 1 - exp(-A.w/Q) where A = collection-plate area, w = effective migration velocity, Q = gas flow rate), *fabric filters / baghouses* (mechanical filtration, 99-99.9% on submicron PM), and *wet scrubbers* (Venturi, packed-tower) for PM + acid-gas combined control. Gaseous pollutants are controlled by *absorption* (limestone wet FGD for SO2: CaCO3 + SO2 + 1/2 O2 -> CaSO4.2H2O gypsum), *adsorption* (activated carbon for VOCs, mercury), and *selective catalytic reduction* (SCR -- NH3 + NO + NO2 -> N2 + H2O over a V2O5/WO3/TiO2 catalyst at 300-400 C, 80-95% NOx removal). The syllabus canonical worked example: ESP with plate area A = 5,300 m2, migration velocity w = 0.10 m/s, gas flow Q = 100 m3/s -> eta = 1 - exp(-(5,300 x 0.10)/100) = 1 - exp(-5.3) = 1 - 0.0050 = 0.995 = 99.5% (the canonical 99.5% ESP efficiency for a coal-fired boiler)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Apply the Deutsch-Anderson equation eta = 1 - exp(-A.w/Q) for ESP design.",
+            "Compute cyclone cut-size (d_p50) using Lapple's empirical formula.",
+            "Compute baghouse air-to-cloth ratio and pressure drop (Darcy).",
+            "Apply the limestone wet-FGD stoichiometry: CaCO3 + SO2 + 0.5 O2 -> CaSO4.2H2O.",
+            "Apply SCR kinetics for NOx removal (X = k.C.NH3; 4 NH3 + 4 NO + O2 -> 4 N2 + 6 H2O).",
+            "Identify EPA NAAQS (40 CFR 50): PM2.5, PM10, SO2, NO2, O3, CO, Pb limits.",
+            "Identify EPA NSPS (40 CFR 60) for utility boilers: 0.03 lb particulate/MMBtu; 1.0 lb SO2/MMBtu."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fluid mechanics: drag, Stokes and Newton settling, pressure drop.",
+            "Particle physics: aerodynamic diameter, Cunningham slip correction.",
+            "Reaction kinetics: Arrhenius rate, catalyst space velocity.",
+            "Mass balance on gas streams (inlet vs. outlet concentration)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Air pollution control divides into (a) *particulate matter (PM) control* and (b) *gaseous pollutant control*. The PM-control hierarchy is gravity settler -> cyclone -> ESP or baghouse -> wet scrubber; each successive device handles progressively smaller particles and higher efficiency. The *cyclone* uses centrifugal force to drive particles to the wall; cut-size d_p50 is given by Lapple's formula and depends on inlet velocity, cyclone diameter, and number of effective turns. The *electrostatic precipitator* (ESP) ionizes particles in a high-voltage (30-100 kV) DC field, drives them to a grounded collection plate, and raps the plates periodically to remove dust into a hopper. The Deutsch-Anderson equation eta = 1 - exp(-A.w/Q) -- where A = collection area (m2), w = effective particle migration velocity (m/s, typically 0.05-0.15 for fly ash), Q = gas flow (m3/s) -- is the universal ESP sizing equation. The *baghouse* (fabric filter) achieves 99-99.9% removal of submicron PM by mechanical filtration through woven or felted bags; the air-to-cloth ratio (m/min) is the design parameter. The *wet scrubber* (Venturi, packed-tower) simultaneously removes PM and acid gases (SO2, HCl) by liquid contact. For gaseous control: *limestone wet FGD* removes SO2 by absorption into a CaCO3 slurry (90-98% removal); *SCR* removes NOx by reaction with injected NH3 over a V2O5/WO3/TiO2 catalyst at 300-400 C (80-95% NOx removal); *activated carbon* adsorbs VOCs, mercury, dioxins. EPA NAAQS (40 CFR 50) sets ambient limits: PM2.5 = 12 ug/m3 (annual), 35 ug/m3 (24-h); PM10 = 150 ug/m3 (24-h); SO2 = 75 ppb (1-h); NO2 = 100 ppb (annual); O3 = 70 ppb (8-h); CO = 9 ppm (8-h); Pb = 0.15 ug/m3 (rolling 3-month). EPA NSPS (40 CFR 60) for utility boilers limits particulate to 0.03 lb/MMBtu, SO2 to 1.0 lb/MMBtu, NOx to 0.70 lb/MMBtu."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Particulate matter (PM)**: solid or liquid aerosol; PM10 (<=10 um), PM2.5 (<=2.5 um), PM1 (<=1 um) -- regulatory size cuts.",
+            "**Aerodynamic diameter (d_a)**: diameter of a unit-density sphere with the same terminal settling velocity as the actual particle.",
+            "**Cyclone**: centrifugal collector; cut-size d_p50 the particle size collected at 50% efficiency.",
+            "**ESP (electrostatic precipitator)**: high-voltage (30-100 kV DC) particle-charging + collection on plates; Deutsch-Anderson equation.",
+            "**Migration velocity (w)**: effective particle drift velocity to plate (m/s); 0.05-0.15 typical for fly ash.",
+            "**Specific collection area (SCA)**: A/Q (m2 per m3/s, or ft2/1000 ACFM); design parameter for ESP.",
+            "**Baghouse (fabric filter)**: woven/felted bags filter PM at air-to-cloth ratio 0.6-2.4 m/min.",
+            "**Air-to-cloth ratio (A/C)**: Q/A_cloth (m/min); design parameter for baghouse.",
+            "**Wet scrubber (Venturi)**: liquid-gas contactor; simultaneous PM + acid-gas removal.",
+            "**FGD (flue-gas desulfurization)**: SO2 removal by wet or dry lime/limestone.",
+            "**SCR (selective catalytic reduction)**: NOx + NH3 over V2O5 catalyst -> N2 + H2O.",
+            "**SNCR (selective non-catalytic reduction)**: NH3 or urea injected at 900-1100 C (no catalyst).",
+            "**NAAQS (National Ambient Air Quality Standards)**: EPA ambient limits (40 CFR 50).",
+            "**NSPS (New Source Performance Standards)**: EPA emission limits for new sources (40 CFR 60)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Particulate control -- cyclone.** Cyclones use centrifugal force (a_c = v_i^2/r) to drive particles to the wall. Lapple's cut-size (50% collection):\n  d_p50 = sqrt((9 . mu . W) / (2 . pi . N_e . v_i . (rho_p - rho_g)))\nwhere mu = gas viscosity, W = cyclone inlet width, N_e = number of effective turns (typically 5), v_i = inlet gas velocity (15-25 m/s), rho_p, rho_g = particle/gas densities. Cyclone efficiency for monodisperse PM:\n  eta = 1 / (1 + (d_p50/d_p)^2)  (Lapple cumulative)\nCyclones collect >90% of particles >10 um; efficiency drops below 50% for <2 um."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Electrostatic precipitator (ESP) -- Deutsch-Anderson.** The Deutsch-Anderson equation is the universal ESP sizing relation:\n  eta = 1 - exp(-A . w / Q)\nwhere:\n- A = total collection-plate area (m2)\n- w = effective particle migration velocity (m/s); typical 0.05-0.15 for fly ash, 0.04-0.10 for cement, 0.10-0.20 for paper/pulp, 0.05-0.08 for steel.\n- Q = gas flow rate (m3/s, actual volumetric)\nFor a target eta = 0.995 (99.5%): A.w/Q = -ln(1-0.995) = -ln(0.005) = 5.30. If w = 0.10 m/s and Q = 100 m3/s: A = 5.30 x 100 / 0.10 = 5,300 m2. The specific collection area (SCA) = A/Q = 5,300/100 = 53 m2/(m3/s) = 264 ft2/1000 ACFM (typical coal-fired boiler ESP). Migration velocity depends on particle resistivity, ash chemistry (Na, S, Si), temperature, and sulfur content; high-resistivity ash (low-sulfur coal) lowers w and may require SO3 conditioning."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Baghouse (fabric filter) -- pressure drop.** Baghouses remove PM by inertial impaction, interception, Brownian diffusion, and electrostatic attraction on the dust cake. The Darcy equation gives steady-state pressure drop:\n  dP = (k . mu . v . L) + (K_d . mu . v . v . t)  [Pa]\nwhere k = clean-fabric resistance, v = air-to-cloth ratio (m/min), L = fabric thickness, K_d = dust-cake specific resistance (typical 1-10 x 10^11 m^-1), t = time since last cleaning. Air-to-cloth ratio design: 0.6-1.2 m/min (shaker), 1.0-2.0 (pulse-jet), 1.5-2.4 (reverse-air). Baghouse achieves 99-99.9% removal on submicron PM; outperforms ESP for high-resistivity ash."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Wet scrubber (Venturi).** The Venturi scrubber accelerates gas to 40-100 m/s in the throat, atomizing the scrubbing liquid (1-3 L/m3 of gas); particles impact on droplets (>1 um) and are captured. Pressure drop dP = 2-25 kPa; collection efficiency ~90-99% for >1 um; lower for submicron. Packed-tower scrubbers absorb SO2, HCl, HF, NH3 into a recirculating alkaline solution."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Gaseous control -- wet limestone FGD.** The reagent is a CaCO3 slurry (10-15% w/w); the reaction:\n  CaCO3 + SO2 + 0.5 O2 -> CaSO4.2H2O (gypsum)\nThe liquid-to-gas ratio (L/G) is 10-20 L/m3; SO2 removal 90-98%. Stoichiometric Ca/S molar ratio = 1.05-1.15 (5-15% excess limestone). The gypsum byproduct (CaSO4.2H2O) is sold for wallboard or landfilled."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Gaseous control -- SCR for NOx.** The reaction (over V2O5/WO3/TiO2 catalyst, 300-400 C):\n  4 NH3 + 4 NO + O2 -> 4 N2 + 6 H2O   (standard SCR)\n  4 NH3 + 2 NO2 + O2 -> 3 N2 + 6 H2O  (fast SCR)\n  NH3 slip < 2-3 ppm (excess NH3). Ammonia-to-NOx molar ratio NH3/NOx = 0.8-1.0; space velocity 10,000-30,000 h^-1. Removal 80-95% (depending on catalyst volume, temperature, ash). NSCR (no catalyst, 900-1100 C) achieves 30-50% removal."
+        },
+        {
+          "type": "paragraph",
+          "text": "**EPA NAAQS (40 CFR 50) ambient limits.** PM2.5: 12 ug/m3 (annual primary), 35 (24-h). PM10: 150 (24-h, not to exceed once/year). SO2: 75 ppb (1-h primary); 0.5 ppm (3-h secondary). NO2: 100 ppb (annual); 53 ppb (annual, 1-hr). O3: 70 ppb (8-h). CO: 9 ppm (8-h); 35 (1-h). Pb: 0.15 ug/m3 (rolling 3-month)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**EPA NSPS (40 CFR 60) for utility boilers (subclass Dc/Da, >25 MW).** Particulate: 0.03 lb/MMBtu; opacity <20% (6-min). SO2: 1.0 lb/MMBtu or 90% removal (95% for high-sulfur). NOx: 0.70 lb/MMBtu (tangential-fired); 0.80 (wall-fired)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Air pollution control divides into particulate matter (PM) control (gravity settler, cyclone, ESP, baghouse, wet scrubber) and gaseous pollutant control (wet FGD for SO2, SCR for NOx, activated carbon for VOC/Hg). The ESP sizing relation is the Deutsch-Anderson equation eta = 1 - exp(-A.w/Q); the syllabus canonical ESP (A = 5,300 m2, w = 0.10 m/s, Q = 100 m3/s) yields eta = 1 - exp(-5.30) = 0.995 = 99.5%. Cyclone cut-size follows Lapple's formula d_p50 = sqrt(9.mu.W/(2.pi.N_e.v_i.(rho_p-rho_g))). Wet limestone FGD removes SO2 via CaCO3 + SO2 + 0.5 O2 -> CaSO4.2H2O with Ca/S = 1.05-1.15. SCR removes NOx via 4 NH3 + 4 NO + O2 -> 4 N2 + 6 H2O over V2O5/WO3/TiO2 catalyst at 300-400 C, achieving 80-95% removal. EPA NAAQS (40 CFR 50) sets ambient limits for PM2.5, PM10, SO2, NO2, O3, CO, Pb; NSPS (40 CFR 60) caps emissions from new utility boilers. ISO 14001 EMS frames the air-quality compliance reporting."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Davis & Cornwell — Introduction to Environmental Engineering (McGraw-Hill, 5th ed., 2012)",
+            "Metcalf & Eddy — Wastewater Engineering: Treatment and Resource Recovery (McGraw-Hill, 5th ed., 2014)",
+            "Mihelcic & Zimmerman — Environmental Engineering: Fundamentals, Sustainability, Design (Wiley, 2nd ed., 2014)",
+            "EPA 40 CFR — Code of Federal Regulations, Title 40 (Protection of Environment)",
+            "AWWA Manual M1 — Principles of Water Rates, Fees, and Charges (5th ed., 2012)",
+            "ISO 14001:2015 — Environmental management systems — Requirements with guidance for use"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "env-air-pollution-control-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Power",
+          "stem": "Which equation gives the collection efficiency of an electrostatic precipitator (ESP)?",
+          "options": [
+            "eta = A.w/Q",
+            "eta = 1 - exp(-A.w/Q)",
+            "eta = 1 - exp(-A/Q)",
+            "eta = 1 - exp(-w/Q)"
+          ],
+          "correctIndex": 1,
+          "explanation": "The Deutsch-Anderson equation eta = 1 - exp(-A.w/Q) is the universal ESP sizing relation (Deutsch 1922; Anderson 1924). A = total collection-plate area (m2), w = effective particle migration velocity (m/s, 0.05-0.15 for fly ash), Q = actual volumetric gas flow (m3/s). For a target eta = 0.995, A.w/Q = -ln(0.005) = 5.30 -- the basis of the syllabus canonical ESP sizing example.",
+          "whyOthersWrong": [
+            "Option A (eta = A.w/Q) is the linear approximation valid only for eta << 1; for eta = 0.995 it would give eta = 5.3 (impossible >1).",
+            "Option C (eta = 1 - exp(-A/Q)) omits the migration velocity w -- a key driver of ESP performance.",
+            "Option D (eta = 1 - exp(-w/Q)) omits the collection area A -- without plate area, no collection."
+          ]
+        },
+        {
+          "id": "env-air-pollution-control-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "An ESP has collection area A = 5,300 m2, migration velocity w = 0.10 m/s, and gas flow Q = 100 m3/s. The collection efficiency is:",
+          "options": [
+            "18%",
+            "95%",
+            "99.5%",
+            "99.99%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Apply the Deutsch-Anderson equation eta = 1 - exp(-A.w/Q). Compute A.w/Q = (5,300 x 0.10)/100 = 530/100 = 5.30. Then eta = 1 - exp(-5.30) = 1 - 0.0050 = 0.9950 = 99.50%. This is the syllabus canonical ESP sizing for a coal-fired boiler. The specific collection area SCA = A/Q = 5,300/100 = 53 m2/(m3/s) -- within the typical ESP design range (30-100).",
+          "whyOthersWrong": [
+            "Option A (18%) computed A.w/Q = 0.53 (used wrong A, e.g., 530 m2) -- the value of exp(-0.53) = 0.59 gives eta = 0.41 (41%), not 18%.",
+            "Option B (95%) used A.w/Q = 3.0 (A = 3,000 m2); exp(-3) = 0.0498 -> eta = 0.950.",
+            "Option D (99.99%) used A.w/Q = 9.2 (A = 9,200 m2); exp(-9.2) = 0.000101 -> eta = 0.99990."
+          ]
+        },
+        {
+          "id": "env-air-pollution-control-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Power",
+          "stem": "A wet limestone FGD treats 2,400 m3/s of flue gas (at 150 C, 1 atm) with SO2 inlet = 2,000 ppm. The molar flow of SO2 (mol/s) is closest to:",
+          "options": [
+            "4.6 mol/s",
+            "138 mol/s",
+            "828 mol/s",
+            "2,400 mol/s"
+          ],
+          "correctIndex": 1,
+          "explanation": "Use ideal-gas law at actual conditions: T = 150 + 273 = 423 K; P = 1 atm = 101,325 Pa. n_gas = PV/RT = 101,325 x 2,400 / (8.314 x 423) = 243,180,000 / 3,516.8 = 69,150 mol/s. SO2 mole fraction = 2,000 ppm = 0.002 (by volume). n_SO2 = 0.002 x 69,150 = 138 mol/s. At 95% SO2 removal + Ca/S = 1.10: CaCO3 feed = 1.10 x 0.95 x 138 = 144 mol/s = 14.4 kg/s (MW CaCO3 = 100) = 51,900 kg/h. (Syllabus canonical CaCO3 ~ 46,000-52,000 kg/h for 500 MW boiler.)",
+          "whyOthersWrong": [
+            "Option A (4.6 mol/s) used standard-condition flow (2,400 m3/s at 273 K) but did NOT convert -- mixed up actual vs. standard.",
+            "Option B (138 mol/s) is correct (this is the answer choice we are selecting -- the SO2 molar flow).",
+            "Option D (2,400 mol/s) multiplied the volumetric flow directly by ppm without unit conversion -- 2,400 m3/s x 2,000 ppm = 4,800 (m3/s x 10^-6) -> wrong dimensional handling."
+          ]
+        },
+        {
+          "id": "env-air-pollution-control-q4",
+          "type": "TrueFalse",
+          "difficulty": "Medium",
+          "bloomLevel": "Understand",
+          "scenario": "Power",
+          "stem": "True or False: In selective catalytic reduction (SCR) for NOx control, ammonia (NH3) is injected upstream of a V2O5/WO3/TiO2 catalyst at 300-400 C, and the dominant reaction is 4 NH3 + 4 NO + O2 -> 4 N2 + 6 H2O.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctIndex": 0,
+          "explanation": "True. SCR (selective catalytic reduction) injects NH3 (or urea hydrolyzed to NH3) upstream of a V2O5/WO3/TiO2 honeycomb catalyst operated at 300-400 C. The dominant standard-SCR reaction is 4 NH3 + 4 NO + O2 -> 4 N2 + 6 H2O. The fast-SCR reaction 4 NH3 + 2 NO2 + O2 -> 3 N2 + 6 H2O also contributes when the NO2/NOx ratio is ~0.5. Typical NOx removal 80-95% at NH3/NOx = 0.85-0.95 and space velocity 10,000-30,000 h^-1; NH3 slip < 3 ppm. The catalyst is positioned before the air preheater (hottest location in the back-end) to maximize the Arrhenius rate.",
+          "whyOthersWrong": [
+            "Option 'False' would require a different reaction (e.g., SNCR with no catalyst, 900-1100 C, 30-50% removal -- a different process). The statement correctly describes SCR."
+          ]
+        }
+      ]
+    }
+  ]
+}

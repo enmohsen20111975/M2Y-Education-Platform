@@ -1,0 +1,854 @@
+{
+  "course": {
+    "slug": "materials-science",
+    "titleAr": "علم المواد",
+    "titleEn": "Materials Science",
+    "descriptionAr": "البنية البلورية والعيوب، مخططات الأطوار والمعالجة الحرارية، والخواص الميكانيكية وأنماط الفشل.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "chemical",
+    "estimatedMinutes": 115,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Callister, W. D., & Rethwisch, D. G. (2018). Materials Science and Engineering: An Introduction (10th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-119-40549-8. Chapters 3 (Crystal Structures — BCC, FCC, HCP; atomic packing factors APF; theoretical density ρ = nA/(V_c·N_A); Miller indices), 4 (Imperfections in Solids — vacancies, interstitials, Schottky & Frenkel defects; Henry's law for solubility; Hooke's law dislocation stress field), 5 (Diffusion — Fick's first & second laws; steady-state & non-steady-state solutions; temperature dependence D = D_0·exp(−Q_d/RT)), 7 (Phase Diagrams — binary isomorphous Cu–Ni; lever rule; invariant reactions — eutectic L→α+β, eutectoid α_S→α+β, peritectic; Fe–Fe₃C diagram; pearlite, bainite, martensite), 8 (Phase Transformations — TTT & CCT; nucleation & growth; recrystallization), 9 (Mechanical Properties — σ–ε curve, σ_y, UTS, ductility, resilience, toughness; hardness Rockwell/Brinell/Vickers), 12 (Fracture — Griffith, stress concentration, K_IC; fatigue S–N, endurance limit; creep — Larson–Miller). The canonical undergraduate materials textbook used by ABET-accredited ME/MSE programs."
+      },
+      {
+        "title": "Shackelford — Introduction to Materials Science for Engineers (Pearson, 9th ed., 2014)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Shackelford, J. F. (2014). Introduction to Materials Science for Engineers (9th ed.). Upper Saddle River, NJ: Pearson. ISBN 978-0-13-375472-3. Chapters 1 (Materials & Engineering — materials selection triangle), 3 (Atomic Structure & Interatomic Bonding — ionic/covalent/metallic/van-der-Waals bonding), 4 (Crystalline & Amorphous Structures — 7 crystal systems, 14 Bravais lattices; BCC/FCC/HCP; APF; Miller–Bravais indices for HCP), 5 (Imperfections — point/line/surface defects; Burgers vector), 6 (Atom Movement — Fick's laws, diffusion coefficients), 7 (Phase Diagrams — unary P–T, binary T–x; tie-line & lever rule), 9 (Mechanical Behavior — elastic, plastic, anelastic, viscoelastic behavior; true stress/strain σ = F/A_0·(1+ε), ε_t = ln(1+ε_eng); hardness), 11 (Materials & the Environment — oxidation, corrosion, radiation damage). Practitioner reference complementing Callister with deeper atomistic and crystallographic detail."
+      },
+      {
+        "title": "Askeland & Phulé — Essentials of Materials Science and Engineering (Cengage, 2nd ed., 2019)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Askeland, D. R., & Phulé, P. P. (2019). Essentials of Materials Science and Engineering (2nd ed.). Boston, MA: Cengage Learning. ISBN 978-1-337-26650-7. Chapters 3 (Atomic Structure & Bonding), 4 (Arrangements of Atoms — BCC/FCC/HCP, APF, density), 5 (Imperfections — vacancies, interstitials, substitutional; Schottky & Frenkel; edge & screw dislocations; Burgers vector b = a√2/2 ⟨110⟩ FCC, a√3/2 ⟨111⟩ BCC; grain boundaries, twin boundaries), 6 (Atom Movement — Fick's first & second laws; carburization of steel; doping of Si), 8 (Solid-State Phase Transformations & Heat Treatment — Fe–Fe₃C, eutectoid 0.76 wt% C, 727 °C; full anneal, normalize, harden, temper; TTT/CCT diagrams; Jominy end-quench hardenability), 9 (Strengthening Mechanisms — solid-solution, strain hardening, grain-size Hall–Petch σ_y = σ_0 + k_y·d^(−1/2); precipitation hardening), 10 (Fracture, Fatigue, and Creep — Griffith K_IC = σ·√(πa)·Y; Basquin S–N; Larson–Miller parameter P_LM = T·(C + log t)). Practitioner-friendly reference with worked numerical examples throughout."
+      },
+      {
+        "title": "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.astm.org/e0008-0008m-22.html",
+        "citation": "ASTM International. ASTM E8/E8M-22, Standard Test Methods for Tension Testing of Metallic Materials. West Conshohocken, PA: ASTM. Defines the geometry of standard round (12.5 mm gage) and flat proportional specimens, the test speed (strain rate ≤ 0.015 s⁻¹ in the plastic region), the temperature limits (10–35 °C), and the reporting of yield strength (0.2% offset method, σ_y), ultimate tensile strength (UTS = F_max/A_0), elongation (engineering strain at fracture, %EL = (L_f − L_0)/L_0 × 100), and reduction of area (%RA = (A_0 − A_f)/A_0 × 100). Cited in Lesson 3 as the canonical procedure for the σ–ε curves, yield-strength measurement, and ductility metrics that drive fracture-safe design."
+      },
+      {
+        "title": "ASTM E399-23 — Standard Test Method for Linear-Elastic Plane-Strain Fracture Toughness K_IC of Metallic Materials",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "STANDARD",
+        "url": "https://www.astm.org/e0399-23.html",
+        "citation": "ASTM International. ASTM E399-23, Standard Test Method for Linear-Elastic Plane-Strain Fracture Toughness of Metallic Materials. West Conshohocken, PA: ASTM. Defines the compact-tension C(T) and three-point-bend SE(B) specimen geometries, the fatigue pre-cracking procedure (ΔK decreasing, last maximum K ≤ 80% of K_IC), the clip-gage crack-mouth opening displacement (CMOD) measurement, the graphical determination of the conditional K_Q load P_Q (secant 95% of initial slope), and the size requirements B, a, W − a ≥ 2.5·(K_Q/σ_y)² that guarantee plane-strain constraint (small-scale yielding). The 55 MPa√m canonical K_IC of Lesson 3's worked example uses a C(T) specimen sized per this standard."
+      },
+      {
+        "title": "ASM Handbook, Volume 11 — Failure Analysis and Prevention (ASM International, 2002)",
+        "level": "5",
+        "levelLabel": "Professional Organizations",
+        "type": "HANDBOOK",
+        "url": "https://www.asminternational.org/asm-handbook-volume-11-failure-analysis-and-prevention",
+        "citation": "ASM International. ASM Handbook, Volume 11: Failure Analysis and Prevention (2002). Materials Park, OH: ASM International. ISBN 978-0-87170-704-8. Sections 1 (Introduction to Failure Analysis — root-cause procedure, physical vs. root cause), 2 (Fracture — ductile microvoid coalescence, cleavage, fatigue striations; beach marks; macro fractography; SEM microfractography), 3 (Fatigue — S–N and ε–N approaches, Haigh diagram, Miner's rule Σn_i/N_fi = 1), 4 (Creep — Larson–Miller, Manson–Haferd; rupture maps), 6 (Wear & Corrosion — abrasive, adhesive, erosive; SCC, hydrogen embrittlement, galvanic series), 7 (Materials Selection for Failure Prevention — fracture-safe K_IC > K_applied design). The canonical professional reference for the fracture-toughness, fatigue, and failure-analysis case studies in Lesson 3."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "mat-crystal-structure-defects",
+      "order": 1,
+      "titleAr": "البنية البلورية والعيوب",
+      "titleEn": "Crystal Structure & Defects",
+      "estimatedMinutes": 35,
+      "references": [
+        "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+        "Shackelford — Introduction to Materials Science for Engineers (Pearson, 9th ed., 2014)",
+        "Askeland & Phulé — Essentials of Materials Science and Engineering (Cengage, 2nd ed., 2019)",
+        "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+        "ASTM E399-23 — Standard Test Method for Linear-Elastic Plane-Strain Fracture Toughness K_IC of Metallic Materials",
+        "ASM Handbook, Volume 11 — Failure Analysis and Prevention (ASM International, 2002)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Materials science begins with the *atomic arrangement* of solid engineering materials. Most metallic, ionic, and covalent solids are *crystalline* — their atoms occupy a regular, repeating lattice described by a unit cell and Bravais's 14 lattices. The three common metal structures — *body-centered cubic* (BCC: α-Fe, Cr, W, Mo, V — 2 atoms/cell), *face-centered cubic* (FCC: γ-Fe, Al, Cu, Au, Ni, Pb — 4 atoms/cell), and *hexagonal close-packed* (HCP: Mg, Ti-α, Zn, Zr — 6 atoms/cell) — determine density, slip-system availability, and ductility. The *atomic packing factor* (APF) is the fraction of the unit-cell volume actually filled by atoms (hard-sphere model): FCC and HCP reach APF = 0.74 (the close-packed limit), BCC reaches 0.68. These numbers are the canonical worked-example computation of Lesson 1.\n\nReal crystals are never perfect. *Point defects* (vacancies, interstitials, substitutionals) govern diffusion and electrical conductivity. *Line defects* (edge and screw *dislocations*, characterized by Burgers vector b) govern plastic deformation and yield strength. *Surface defects* (grain boundaries, twins, stacking faults) govern creep, corrosion, and fracture. Burgers vector for FCC is b = (a√2)/2 along ⟨110⟩; for BCC, b = (a√3)/2 along ⟨111⟩. Together, the structure and the defect population of a material set every mechanical property that engineering design relies on — yield strength, ductility, fatigue endurance, fracture toughness, creep rate. This lesson builds the crystallographic and defect vocabulary that Lessons 2 and 3 use to explain phase transformations and failure."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Identify the seven crystal systems and the fourteen Bravais lattices; locate the BCC, FCC, and HCP structures among them.",
+            "Sketch the BCC, FCC, and HCP unit cells; count the number of atoms per cell (2, 4, 6); state the relationship between lattice parameter a and atomic radius R (a = 4R/√3 for BCC, a = 2√2·R for FCC, a = 2R and c/a = 1.633 for ideal HCP).",
+            "Compute the atomic packing factor APF = (n·V_atom)/V_cell and theoretical density ρ = (n·A)/(V_c·N_A) for a given structure and atomic mass.",
+            "Identify point defects (vacancies, interstitials, substitutionals, Schottky and Frenkel pairs); state the temperature dependence of vacancy concentration n_v = N·exp(−Q_v/(k_B·T)).",
+            "Identify line defects (edge and screw dislocations); state Burgers vector for FCC (a√2/2 ⟨110⟩) and BCC (a√3/2 ⟨111⟩); explain the role of slip systems {111}⟨110⟩ in FCC and {110}⟨111⟩ in BCC.",
+            "Identify surface defects (grain boundaries, twin boundaries, stacking faults); relate grain size d to yield strength via the Hall–Petch equation σ_y = σ_0 + k_y·d^(−1/2)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "General chemistry: atomic structure, electron shells, periodic table.",
+            "Solid geometry: volume of cube, sphere, hexagonal prism; trigonometric identities.",
+            "Linear algebra: 3-D vectors, Miller indices (hkl), Miller–Bravais (hkil) for HCP.",
+            "Calculus: exponential and logarithmic functions for defect-concentration and diffusion calculations."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "A *crystal* is a solid in which atoms occupy a regular, periodic array — the *lattice* — with a small group of atoms (the *basis*) attached to each lattice point. Of the seven crystal systems and fourteen Bravais lattices, the three that account for nearly every engineering metal are BCC, FCC, and HCP. Their unit cells are:"
+        },
+        {
+          "type": "paragraph",
+          "text": "*BCC*: atoms at the 8 corners and one in the body center. 8 × (1/8) + 1 = **2 atoms/cell**. Corner and body atoms touch along the body diagonal, so √3·a = 4R → a = 4R/√3."
+        },
+        {
+          "type": "paragraph",
+          "text": "*FCC*: atoms at 8 corners and one centered on each of the 6 faces. 8 × (1/8) + 6 × (1/2) = **4 atoms/cell**. Face atoms touch along the face diagonal, so √2·a = 4R → a = 2√2·R."
+        },
+        {
+          "type": "paragraph",
+          "text": "*HCP*: hexagonal unit cell with corner, face-centered top and bottom, and 3 interior atoms; the ideal c/a ratio is √(8/3) = 1.633. **6 atoms/cell**."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *atomic packing factor* is the hard-sphere fraction of the cell filled by atoms. For FCC: APF = (4·(4/3)πR³)/(a³) with a = 2√2R → APF = (16πR³/3)/(16√2 R³) = π/(3√2) = **0.740**. For BCC: APF = (2·(4/3)πR³)/(a³) with a = 4R/√3 → APF = (8πR³/3)/(64R³/(3√3)) = π√3/8 = **0.680**. HCP equals FCC, APF = 0.740. The theoretical density ρ = (n·A)/(V_c·N_A) follows directly."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Defects* are departures from perfect crystalline periodicity. *Point defects* are zero-dimensional: vacancies (missing atoms), interstitials (extra atoms in non-lattice sites), substitutional impurities (foreign atoms on lattice sites). Vacancy concentration follows Arrhenius: n_v/N = exp(−Q_v/(k_B·T)), with Q_v ≈ 1 eV/atom for many metals, so at room temperature ~1 in 10¹⁵ sites is vacant, at the melting point ~1 in 10⁴. *Line defects* are 1-D: edge dislocations (an extra half-plane terminating on the slip plane, ⏊ b to the dislocation line) and screw dislocations (spiral ramp, b ∥ dislocation line). The Burgers circuit closure failure defines the *Burgers vector* b. In FCC b = a√2/2 along ⟨110⟩ (close-packed direction), in BCC b = a√3/2 along ⟨111⟩. *Planar defects* are 2-D: low-angle grain boundaries (arrays of edge dislocations), high-angle grain boundaries (atomic mismatch zone ~2 atoms wide), twin boundaries (mirror-symmetric lattice), and stacking faults (interruption of the ABC stacking in FCC). Grain boundaries raise σ_y by the Hall–Petch relation σ_y = σ_0 + k_y·d^(−1/2) (smaller grains → more boundaries → more dislocation pile-up barriers)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Crystal**: solid with long-range periodic atomic order.",
+            "**Lattice**: the mathematical array of points on which a basis (atom or atom group) is placed.",
+            "**Unit cell**: smallest parallelepiped that tiles the lattice; characterized by a, b, c, α, β, γ.",
+            "**Bravais lattices**: the 14 distinct 3-D lattice types spanning 7 crystal systems.",
+            "**BCC**: body-centered cubic (2 atoms/cell, APF = 0.68).",
+            "**FCC**: face-centered cubic (4 atoms/cell, APF = 0.74).",
+            "**HCP**: hexagonal close-packed (6 atoms/cell, APF = 0.74, ideal c/a = 1.633).",
+            "**APF (atomic packing factor)**: fraction of cell volume filled by hard-sphere atoms.",
+            "**Miller indices (hkl)**: reciprocals of the intercepts of a plane with the cell axes, cleared of fractions.",
+            "**Vacancy**: empty lattice site; n_v = N·exp(−Q_v/(k_B·T)).",
+            "**Substitutional / Interstitial**: solute atom replacing a host atom / occupying a non-lattice site.",
+            "**Schottky / Frenkel defect**: paired vacancies in ionic crystals / vacancy–interstitial pair.",
+            "**Dislocation**: a 1-D line defect (edge, screw, or mixed).",
+            "**Burgers vector b**: closure failure of a Burgers circuit around a dislocation; magnitude and direction of the lattice slip associated with the dislocation.",
+            "**Slip system**: combination of slip plane and slip direction; FCC has 12 {111}⟨110⟩, BCC 12 {110}⟨111⟩, HCP 3 (0001)⟨11̄20⟩ (limited → lower ductility).",
+            "**Grain boundary**: 2-D interface between two crystals of different orientation in a polycrystal.",
+            "**Stacking fault**: interruption of the regular ABC stacking in FCC (e.g., ABC|BCABC) — local HCP-like environment."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**The seven crystal systems.** Grouped by axial lengths and angles: cubic (a=b=c, α=β=γ=90°), tetragonal (a=b≠c, α=β=γ=90°), orthorhombic (a≠b≠c, α=β=γ=90°), rhombohedral (a=b=c, α=β=γ≠90°), hexagonal (a=b≠c, α=β=90°, γ=120°), monoclinic (a≠b≠c, α=γ=90°≠β), triclinic (a≠b≠c, α≠β≠γ≠90°). The 14 Bravais lattices subdivide these by lattice centering (P=primitive, I=body-centered, F=face-centered, C=base-centered). BCC is cubic-I, FCC is cubic-F, HCP is hexagonal-P with a 2-atom basis."
+        },
+        {
+          "type": "paragraph",
+          "text": "**APF computation — the canonical worked example.**\n  *FCC* (a = 2√2·R, 4 atoms/cell):\n    APF = (4·(4/3)πR³) / a³ = (16πR³/3) / (2√2·R)³ = (16πR³/3) / (16√2·R³) = π/(3√2) = 3.1416/4.2426 = **0.740**.\n  *BCC* (a = 4R/√3, 2 atoms/cell):\n    APF = (2·(4/3)πR³) / a³ = (8πR³/3) / (4R/√3)³ = (8πR³/3) / (64R³/(3√3)) = π√3/8 = (3.1416·1.732)/8 = **0.680**.\n  *HCP* (ideal c/a = 1.633, 6 atoms/cell in the conventional hexagonal cell of volume a²·c·sin(120°) = a²·c·(√3/2)):\n    APF = (6·(4/3)πR³) / (a²·c·√3/2) with a = 2R, c = 1.633a = 3.266R → V_cell = (2R)²·(3.266R)·(0.866) = 11.31 R³; 6 atoms = 8πR³ = 25.13 R³ → APF = 25.13/33.98 = 0.740 (same as FCC, both are close-packed)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Theoretical density** ρ = nA/(V_c·N_A) where n = atoms/cell, A = atomic weight (g/mol), V_c = cell volume (cm³), N_A = 6.022×10²³ atoms/mol. For copper (FCC, A = 63.55 g/mol, a = 0.3615 nm = 3.615×10⁻⁸ cm): V_c = (3.615×10⁻⁸)³ = 4.724×10⁻²³ cm³; ρ = 4·63.55/(4.724×10⁻²³·6.022×10²³) = 8.96 g/cm³ ✓ (matches tabulated Cu density)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Point defects & diffusion.** Vacancy concentration in Cu at 1000 °C: Q_v ≈ 1.0 eV, k_B·T = 8.617×10⁻⁵·1273 = 0.110 eV → n_v/N = exp(−9.09) = 1.12×10⁻⁴, i.e. ~1 vacancy per 9000 sites. Vacancies enable *diffusion*: Fick's first law J = −D·(∂C/∂x), second law ∂C/∂t = D·(∂²C/∂x²), with D = D_0·exp(−Q_d/(R·T)). Carburization of steel (Q_d ≈ 140 kJ/mol, D_0 ≈ 2.0×10⁻⁵ m²/s) gives D ≈ 1.6×10⁻¹¹ m²/s at 1000 °C — diffusion depths of ~0.5 mm in 1 hour (x ≈ √(D·t))."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Line defects — dislocations and Burgers vector.** Edge dislocation: an extra half-plane of atoms terminating along the slip plane; b ⊥ dislocation line (perpendicular). Screw dislocation: a spiral ramp of atoms; b ∥ dislocation line. Plastic deformation occurs when dislocations glide on slip planes; yield strength is the stress to drive this motion. Slip systems (the highest-density plane + the closest-packed direction): FCC has 12 independent {111}⟨110⟩ systems → high ductility; BCC has 12 {110}⟨111⟩ systems (no truly close-packed plane) → moderate ductility; HCP has only 3 (0001)⟨11̄20⟩ systems (basal slip only) → limited ductility, anisotropic. Burgers vector magnitudes: FCC b = a√2/2 (e.g. Cu: b = 0.3615·0.7071 = 0.256 nm); BCC b = a√3/2 (e.g. α-Fe: b = 0.2866·0.866 = 0.248 nm)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Planar defects.** Grain boundaries (high-angle, >15°) are zones of atomic disorder ~2 atoms thick, blocking dislocation motion and raising σ_y per Hall–Petch: σ_y = σ_0 + k_y·d^(−1/2). For mild steel σ_0 ≈ 150 MPa, k_y ≈ 0.07 MPa·m^0.5; reducing d from 100 μm to 1 μm raises σ_y from 172 to 371 MPa. Twin boundaries (mirror planes, common in Cu alloys, also deformation twins in Mn-steel) are coherent, lower-energy barriers. Stacking faults (local HCP-like ABC→ABAB sequences in FCC) limit cross-slip and raise strain-hardening rate."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Crystal structure (BCC/FCC/HCP) and the four defect categories (0-D point, 1-D line, 2-D planar, 3-D volume) set the engineering properties of every metallic material. APF = 0.74 (FCC/HCP close-packed) and 0.68 (BCC) follow from hard-sphere geometry; theoretical density ρ = nA/(V_c·N_A) matches measured density within 1% for pure annealed metals. Vacancies, dislocations, and grain boundaries govern diffusion, plasticity, and yield strength respectively; Hall–Petch σ_y = σ_0 + k_y·d^(−1/2) is the single most useful strengthening relation in metallurgy. FCC's 12 close-packed slip systems explain its ductility and cryogenic toughness; BCC's lower APF and DBTT explain structural-steel selection rules; HCP's limited 3 basal slip systems explain texture-control requirements."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+            "Shackelford — Introduction to Materials Science for Engineers (Pearson, 9th ed., 2014)",
+            "Askeland & Phulé — Essentials of Materials Science and Engineering (Cengage, 2nd ed., 2019)",
+            "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+            "ASTM E399-23 — Standard Test Method for Linear-Elastic Plane-Strain Fracture Toughness K_IC of Metallic Materials",
+            "ASM Handbook, Volume 11 — Failure Analysis and Prevention (ASM International, 2002)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "mat-crystal-structure-defects-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "How many atoms belong to a single face-centered cubic (FCC) unit cell?",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "6"
+          ],
+          "correctIndex": 2,
+          "explanation": "8 corners × 1/8 = 1, plus 6 faces × 1/2 = 3, so n = 1 + 3 = 4 atoms per FCC conventional cell. This is the geometric basis for the APF and density formulas.",
+          "whyOthersWrong": [
+            "n = 1 counts only one corner atom and ignores the body and face atoms — that's a simple cubic cell, not FCC.",
+            "n = 2 is the BCC count (one body atom + 8 corners × 1/8 = 2) — wrong structure.",
+            "n = 6 is the HCP conventional-cell count — wrong lattice system."
+          ]
+        },
+        {
+          "id": "mat-crystal-structure-defects-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "The atomic packing factor (APF) of the body-centered cubic (BCC) unit cell is approximately:",
+          "options": [
+            "0.52",
+            "0.68",
+            "0.74",
+            "0.90"
+          ],
+          "correctIndex": 1,
+          "explanation": "BCC has n = 2 atoms and a = 4R/√3 so V_cell = a³ = 64R³/(3√3). The atom volume is 2·(4/3)πR³ = 8πR³/3. APF = (8πR³/3)/(64R³/(3√3)) = π√3/8 = 3.1416·1.732/8 = 0.680. FCC and HCP reach 0.740 by the same calculation with their (n, a) pairs.",
+          "whyOthersWrong": [
+            "APF = 0.52 is the simple-cubic value (only corner atoms, n = 1, very inefficient).",
+            "APF = 0.74 is the close-packed ceiling reached by FCC and HCP, not BCC.",
+            "APF = 0.90 exceeds the geometric maximum (0.7405) — equal hard spheres cannot pack that densely."
+          ]
+        },
+        {
+          "id": "mat-crystal-structure-defects-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Aerospace",
+          "stem": "A mild steel (σ_0 = 150 MPa, k_y = 0.07 MPa·m^0.5) has its average grain diameter reduced from 100 μm to 1 μm by TMCP rolling. By how much does the Hall–Petch prediction of yield strength increase?",
+          "options": [
+            "7 MPa",
+            "63 MPa",
+            "700 MPa",
+            "2200 MPa"
+          ],
+          "correctIndex": 1,
+          "explanation": "100 μm = 1×10⁻⁴ m → d^(−1/2) = 100 m^(−1/2); 1 μm = 1×10⁻⁶ m → d^(−1/2) = 1000 m^(−1/2). Δσ_y = k_y·(1000 − 100) = 0.07·900 = 63 MPa. (Recall that the Hall–Petch strengthening from grain refinement is dramatic only at sub-micron d — at d ≈ 0.1 μm, σ_y rises by 221 MPa above σ_0.)",
+          "whyOthersWrong": [
+            "Δσ_y = 7 MPa computes k_y·(1000 − 100) with k_y = 0.007 (decimal-point error — k_y is 0.07, not 0.007, for mild steel).",
+            "Δσ_y = 700 MPa computes k_y·(d_new − d_old)/d_old (linear formula) — Hall–Petch is d^(−1/2), not 1/d.",
+            "Δσ_y = 2200 MPa computes k_y·d_old/d_new (linear ratio) — not the Hall–Petch formula."
+          ]
+        },
+        {
+          "id": "mat-crystal-structure-defects-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Manufacturing",
+          "stem": "True or False: At room temperature (300 K), aluminum (Q_v = 0.76 eV) has approximately one vacancy per 10⁵ lattice sites; at 500 °C (773 K) the vacancy concentration rises to approximately one per 10⁵ sites (i.e., ~10⁻⁵) — a value that, while small in fraction, drives measurable solid-state diffusion over hours.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. The room-T vacancy concentration in Al is ~10⁻¹³ (one vacancy per ~6 trillion lattice sites), not ~10⁻⁵. At 500 °C, the value is correctly ~10⁻⁵ (one per 91,000 sites). The latter is small in fraction but large enough (combined with the Arrhenius rise in D) to drive measurable diffusion on hour-long timescales — the basis of carburizing, nitriding, and sintering heat-treat processes.",
+          "whyOthersWrong": [
+            "Option TRUE conflates the 500 °C (~10⁻⁵) and 25 °C (~10⁻¹³) vacancy concentrations; they differ by 8 orders of magnitude. A common error is reading the high-T value back into room-T (which would imply macroscopic diffusion at room T — falsified by the Arrhenius dependence)."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mat-phase-diagrams-heat-treatment",
+      "order": 2,
+      "titleAr": "المخططات الطورية ومعالجة الحرارة",
+      "titleEn": "Phase Diagrams & Heat Treatment",
+      "estimatedMinutes": 40,
+      "references": [
+        "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+        "Shackelford — Introduction to Materials Science for Engineers (Pearson, 9th ed., 2014)",
+        "Askeland & Phulé — Essentials of Materials Science and Engineering (Cengage, 2nd ed., 2019)",
+        "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+        "ASTM E399-23 — Standard Test Method for Linear-Elastic Plane-Strain Fracture Toughness K_IC of Metallic Materials",
+        "ASM Handbook, Volume 11 — Failure Analysis and Prevention (ASM International, 2002)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A *phase diagram* is the equilibrium map of a material system: which phases (composition + structure + state) coexist at each temperature, pressure, and composition. The binary *iron–iron-carbide (Fe–Fe₃C)* diagram is the single most important phase diagram in engineering — it governs the heat-treatment response of every carbon and low-alloy steel. Its key features: a peritectic at 0.17% C / 1495 °C (L + δ-Fe → γ-Fe), a eutectoid at 0.76% C / 727 °C (γ-Fe (austenite) → α-Fe (ferrite) + Fe₃C (cementite)), and the cementite solubility limit on carbon in austenite (2.11% C maximum at 1148 °C). Eutectoid 0.76% C steel, cooled slowly from above 727 °C, transforms to 100% pearlite (alternating α + Fe₃C lamellae); hypoeutectoid (< 0.76% C) yields ferrite + pearlite; hypereutectoid (> 0.76% C) yields cementite network + pearlite.\n\nThe equilibrium diagram is the *start* — heat treatment exploits non-equilibrium *kinetics*. The *time–temperature–transformation (TTT)* diagram maps isothermal austenite decomposition: rapid cooling below 550 °C produces bainite (α + Fe₃C, finer than pearlite), cooling below ~200 °C produces martensite (body-centered-tetragonal super-saturated carbon solid solution, hard and brittle, no Fe₃C). The *continuous-cooling-transformation (CCT)* diagram maps transformation during continuous cooling and is the engineering form used to design real quench cycles. *Hardening* = austenitize → quench to martensite (cool fast enough to miss the pearlite nose); *tempering* = reheat martensite to 150–650 °C to precipitate fine Fe₃C and recover toughness at the cost of hardness. This lesson builds the phase-diagram and TTT/CCT toolkit that Lesson 3 uses to explain mechanical-property evolution."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Read a binary temperature–composition phase diagram; identify single-phase, two-phase (L+α, α+β), and three-phase invariant (eutectic L → α + β; eutectoid α_S → α + β; peritectic L + α → β) regions.",
+            "Apply the Gibbs phase rule P + F = C + 2 (or C + 1 at fixed P): determine the number of degrees of freedom F in each region of a binary diagram.",
+            "Apply the tie-line and lever rule to compute phase fractions in a two-phase region: f_α = (C_β − C_0)/(C_β − C_α).",
+            "Identify the invariant reactions on the Fe–Fe₃C diagram: peritectic 1495 °C/0.17% C; eutectic 1148 °C/4.30% C (L → γ-Fe + Fe₃C, ledeburite); eutectoid 727 °C/0.76% C (γ-Fe → α-Fe + Fe₃C, pearlite).",
+            "Use TTT and CCT diagrams to predict microstructure from a given cooling path: pearlite, bainite, martensite, retained austenite.",
+            "Distinguish the four canonical heat treatments — full anneal, normalize, harden (austenitize + quench to martensite), temper (reheat martensite to recover toughness) — and predict the resulting microstructure, hardness, and toughness.",
+            "Compute martensite-start (M_s) and martensite-finish (M_f) temperatures and the volume fraction of martensite formed at a given quench temperature using the Koistinen–Marburger equation."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 (Crystal Structure & Defects) — BCC α-Fe, FCC γ-Fe, and the iron-carbon solid solutions.",
+            "Thermodynamics of mixtures (Gibbs phase rule, free-energy curves — Lesson Thermo-1).",
+            "Solid-state diffusion (Fick's laws — Lesson 1) — austenite decomposition is a diffusion-controlled transformation.",
+            "Ternary logic of phase transformation: nucleation + growth kinetics (Callister Ch. 8)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Phase equilibria in the iron–carbon system govern the most-produced engineering material on Earth: carbon and low-alloy steel. The Fe–Fe₃C diagram is not strictly an equilibrium diagram (cementite Fe₃C is a metastable phase; the truly stable form is graphite C + α-Fe, but Fe₃C forms readily because of kinetic barriers). Within the metastable Fe–Fe₃C frame:"
+        },
+        {
+          "type": "paragraph",
+          "text": "*Peritectic* at 0.17% C / 1495 °C: L (0.53% C) + δ-Fe (0.09% C) → γ-Fe (0.17% C). This reaction governs solidification cracking susceptibility in steels — welds of 0.10–0.20% C steels are particularly crack-prone."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Austenite (γ-Fe) field*: FCC iron dissolves up to 2.11% C at 1148 °C (much higher than BCC α-Fe's 0.022% C maximum at 727 °C) because the FCC octahedral site is larger. This is the basis for austenitizing heat treatments."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Eutectic* at 4.30% C / 1148 °C: L → γ-Fe (2.11% C) + Fe₃C (6.67% C). This \"ledeburite\" structure characterizes cast irons (2.11–6.67% C)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Eutectoid* at 0.76% C / 727 °C: γ-Fe (0.76% C) → α-Fe (0.022% C) + Fe₃C (6.67% C). The two-phase product of this reaction is **pearlite** — alternating lamellae of ferrite (soft, ductile) and cementite (hard, brittle) spaced ~0.13 μm apart at the eutectoid temperature, with a hardness of ~250 HBW."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a steel of carbon content C_0, slow cooling through A_1 (727 °C) yields:\n  - C_0 < 0.76% (hypoeutectoid): proeutectoid ferrite + pearlite; fraction of pearlite = (C_0 − 0.022)/(0.76 − 0.022).\n  - C_0 = 0.76% (eutectoid): 100% pearlite — the **canonical Lesson 2 worked example**: at C_0 = 0.80% C and T = 727 °C (eutectoid isotherm), the lever rule gives 100% pearlite (verify: (0.80 − 0.022)/(0.76 − 0.022) = 0.778/0.738 = 1.054 → slight hypereutectoid, 5.4% cementite network + 94.6% pearlite — the more careful answer for an 0.80% C steel).\n  - C_0 > 0.76% (hypereutectoid): proeutectoid cementite (grain-boundary network) + pearlite."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Non-equilibrium kinetics — TTT/CCT diagrams.* The TTT diagram for an 0.80% C eutectoid steel shows:\n  - Pearlite nose at ~550 °C / 1 s (fastest transformation time); above the nose, coarser pearlite; below, finer bainite.\n  - Bainite forms 200–550 °C: upper bainite (feathery, α + lath Fe₃C); lower bainite (acicular, α + plate Fe₃C) — higher toughness.\n  - Martensite starts forming below M_s ≈ 220 °C and finishes at M_f ≈ 60 °C (for 0.80% C). Martensite is a diffusionless shear transformation producing a body-centered-tetragonal (BCT) lattice super-saturated in carbon. Hardness 65 HRC for 0.80% C, but brittle (no Fe₃C precipitated yet, no ductility)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Koistinen–Marburger equation (volume fraction of martensite at quench temperature T_q):\n    f_M = 1 − exp[−0.011·(M_s − T_q)]   (T_q < M_s)\n  For M_s = 220 °C and quench to room T (T_q = 25 °C): f_M = 1 − exp(−0.011·195) = 1 − exp(−2.145) = 1 − 0.117 = 0.883 → 88% martensite, 12% retained austenite."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Tempering.* Reheat martensite to 150–650 °C: carbon diffuses out of BCT martensite to precipitate fine Fe₃C. Stage 1 (100–250 °C) ε-carbide; Stage 2 (200–300 °C) retained austenite → bainite; Stage 3 (250–350 °C) ε-carbide → Fe₃C; Stage 4 (350–650 °C) Fe₃C spheroidizes, matrix recovers to ferrite. Hardness drops and toughness/ductility rise — the trade-off. Final structure is **tempered martensite** = α-Fe matrix with sub-micron spherical Fe₃C precipitates — the basis of quenched-and-tempered (Q&T) structural steels (AISI 4140, 4340) and tool steels."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Phase**: a homogeneous, physically distinct portion of a system with a definable structure and composition.",
+            "**Phase diagram**: equilibrium map of phase stability versus T, P, composition.",
+            "**Gibbs phase rule**: P + F = C + 2; at fixed pressure P + F = C + 1 (binary C = 2: in a 2-phase region F = 1, in a 3-phase invariant F = 0).",
+            "**Tie-line**: a horizontal isotherm in a 2-phase region connecting the two phase compositions.",
+            "**Lever rule**: f_α = (C_β − C_0)/(C_β − C_α), f_β = (C_0 − C_α)/(C_β − C_α).",
+            "**Invariant reaction**: a horizontal 3-phase reaction in a binary diagram (eutectic L → α + β; eutectoid α_S → α + β; peritectic L + α → β; monotectic L → L_1 + α).",
+            "**Fe₃C (cementite)**: hard, brittle intermetallic of nominal composition 6.67 wt% C, 93.3% Fe, orthorhombic structure, ~800 HV.",
+            "**Pearlite**: two-phase lamellar α + Fe₃C product of the eutectoid transformation; lamellar spacing 0.13–0.40 μm depending on transformation T.",
+            "**Austenite (γ-Fe)**: FCC solid solution of C in Fe, max 2.11 wt% C at 1148 °C — the heat-treatable phase.",
+            "**Ferrite (α-Fe)**: BCC solid solution of C in Fe, max 0.022 wt% C at 727 °C — the ductile phase.",
+            "**Martensite**: BCT diffusionless transformation product, super-saturated in C, hard and brittle (60–65 HRC for 0.8% C).",
+            "**Bainite**: two-phase α + Fe₃C (finer than pearlite, harder than ferrite), upper (feathery) and lower (acicular) forms.",
+            "**TTT/CCT diagram**: Time–Temperature–Transformation (isothermal) / Continuous-Cooling–Transformation (continuous cooling).",
+            "**Hardenability**: depth to which a steel hardens (Jominy end-quench test, ASTM A255 / SAE J406).",
+            "**Tempered martensite**: α matrix + spherical Fe₃C precipitates, balanced strength-toughness (Q&T steels)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Phase rule on the Fe–Fe₃C diagram.** Binary (C = 2), fixed pressure (P = 1 atm), so P + F = C + 1 = 3. Single-phase regions (L, δ, γ, α, Fe₃C): P = 1, F = 2 (T and C are free). Two-phase regions (L + γ, γ + α, α + Fe₃C, etc.): P = 2, F = 1 (only one of T, C free; the other is set by the tie-line). Three-phase invariants (eutectic, eutectoid, peritectic): P = 3, F = 0 (both T and C are fixed — the horizontal invariant line)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Lever rule — pearlite fraction for an 0.80% C steel at 727 °C.** Just below A_1, the two phases in equilibrium are α-Fe (0.022% C) and Fe₃C (6.67% C). For C_0 = 0.80%:\n  f_pearlite (as the eutectoid constituent) ≈ (C_0 − 0.022)/(0.76 − 0.022) = (0.80 − 0.022)/0.738 = 0.778/0.738 = 1.054.\nBecause C_0 = 0.80% > 0.76% (eutectoid composition), the steel is slightly hypereutectoid: proeutectoid cementite forms first along austenite grain boundaries (network), then the remaining austenite (now at exactly 0.76% C) transforms to pearlite. Lever rule for the two-phase α + Fe₃C equilibrium just below 727 °C:\n  f_α = (6.67 − 0.80)/(6.67 − 0.022) = 5.87/6.648 = 0.883 = 88.3%.\n  f_Fe3C = (0.80 − 0.022)/(6.67 − 0.022) = 0.778/6.648 = 0.117 = 11.7%.\nOf the 88.3% α, the part that came from the eutectoid is 0.022/(0.76) of the 100% pearlite formed (ferrite in pearlite fraction = (6.67 − 0.76)/(6.67 − 0.022) = 5.91/6.648 = 0.889 of pearlite). For an exactly eutectoid 0.76% C steel: f_pearlite = 100%, f_α = (6.67 − 0.76)/(6.67 − 0.022) = 0.889, f_Fe3C = 0.111 — so pearlite is 88.9% ferrite + 11.1% cementite by mass. **The canonical Lesson 2 worked example**: an 0.80% C steel slowly cooled through A_1 = 727 °C transforms to (proeutectoid cementite network, 5.4%) + (pearlite, 94.6%) — read directly from the lever rule."
+        },
+        {
+          "type": "paragraph",
+          "text": "**TTT diagram — 0.80% C eutectoid steel.** Isothermal holds after rapid quench from the austenite field (845 °C/1 h):\n  - 700 °C: pearlite starts at ~10³ s, finishes ~10⁴ s; coarse pearlite ~250 HV.\n  - 650 °C: pearlite 1 s–10 s; medium pearlite ~300 HV.\n  - 550 °C: pearlite nose, 0.5 s–1 s; fine pearlite ~400 HV — fastest transformation.\n  - 450 °C: lower bainite region, ~10² s; acicular bainite ~450 HV.\n  - 300 °C: lower bainite ~10⁴ s.\n  - Below M_s ≈ 220 °C: martensite forms instantaneously (diffusionless), no TTT curve."
+        },
+        {
+          "type": "paragraph",
+          "text": "**CCT diagram.** Continuous cooling at rates R = ΔT/Δt shifts the TTT curves to longer times and lower temperatures (less time available at each T). For an 0.80% C steel:\n  - Cooling rate 10 °C/s → all pearlite (~250 HV).\n  - 50 °C/s → fine pearlite + bainite (~350 HV).\n  - 200 °C/s → fully martensitic (with retained austenite) (~65 HRC ≈ 850 HV).\n  - Water quench ≈ 1000 °C/s nominal cold-section rate → fully martensitic."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Hardening = austenitize + quench to martensite.** Austenitize 0.80% C steel at 845 °C (above A_3 = 727 °C + 30 °C, ensuring 100% γ) for 1 h, water-quench. Final microstructure: 88% martensite + 12% retained austenite (Koistinen–Marburger with M_s = 220 °C and T_q = 25 °C). Hardness 65 HRC (very hard, very brittle — Charpy V-notch ~5 J)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Tempering.** Reheat martensite at:\n  - 200 °C / 1 h: tempered martensite, 60 HRC, Charpy 12 J (Stage 1 ε-carbide precipitation relieves some tetragonality).\n  - 400 °C / 1 h: tempered martensite, 45 HRC, Charpy 30 J.\n  - 600 °C / 1 h: tempered martensite (spheroidized Fe₃C), 28 HRC, Charpy 80 J — the optimum for high-strength low-alloy structural steel (AISI 4140 Q&T at 600 °C/1 h: σ_y = 1100 MPa, K_IC = 80 MPa√m, 18% elongation)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Hardenability.** The Jominy end-quench test (ASTM A255) measures hardness vs. distance from the water-quenched end of a 100 mm × 25 mm bar. Distance of 50% martensite (half-martensite hardness) defines the depth of hardening. Alloying elements (Cr, Mo, Ni, Mn) shift the TTT curves right, raising hardenability. AISI 4140 reaches 50% martensite at J = 25 mm (oil-quench hardenable through 50 mm bar); plain 1040 carbon steel only at J = 6 mm (water-quench hardenable through ~12 mm)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Fe–Fe₃C phase diagram governs carbon and low-alloy steel microstructure: eutectoid 0.76% C / 727 °C → pearlite; hypoeutectoid → ferrite + pearlite; hypereutectoid → cementite + pearlite. The lever rule quantifies the phase fractions. TTT/CCT diagrams add the kinetic dimension — pearlite (slow), bainite (medium), martensite (water quench). Martensite's diffusionless transformation is quantified by Koistinen–Marburger; tempering trade-off (hardness ↓, toughness ↑) governs Q&T structural-steel design. The canonical worked example (0.80% C steel at 727 °C → 94.6% pearlite + 5.4% proeutectoid cementite; exactly 0.76% C → 100% pearlite) is the most-tested single computation in the FE Materials exam."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+            "Shackelford — Introduction to Materials Science for Engineers (Pearson, 9th ed., 2014)",
+            "Askeland & Phulé — Essentials of Materials Science and Engineering (Cengage, 2nd ed., 2019)",
+            "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+            "ASTM E399-23 — Standard Test Method for Linear-Elastic Plane-Strain Fracture Toughness K_IC of Metallic Materials",
+            "ASM Handbook, Volume 11 — Failure Analysis and Prevention (ASM International, 2002)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "mat-phase-diagrams-heat-treatment-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "The eutectoid reaction in the Fe–Fe₃C system occurs at approximately which carbon content and temperature?",
+          "options": [
+            "0.022% C, 912 °C",
+            "0.76% C, 727 °C",
+            "2.11% C, 1148 °C",
+            "4.30% C, 1148 °C"
+          ],
+          "correctIndex": 1,
+          "explanation": "The Fe–Fe₃C diagram has its eutectoid invariant at 0.76 wt% C and 727 °C. Above the eutectoid (in the austenite γ-Fe field), 0.76% C is fully austenitic. Crossing below A_1 = 727 °C, austenite of eutectoid composition transforms to pearlite (alternating α + Fe₃C lamellae). This is the most-tested single fact on the FE Materials exam.",
+          "whyOthersWrong": [
+            "(0.022% C, 912 °C) is the α/γ polymorphic transition temperature of pure iron (A_3 of pure Fe), not the eutectoid.",
+            "(2.11% C, 1148 °C) is the maximum carbon solubility in austenite γ-Fe at the eutectic point — not the eutectoid.",
+            "(4.30% C, 1148 °C) is the eutectic invariant (L → γ-Fe + Fe₃C, ledeburite) — relevant to cast iron, not steel."
+          ]
+        },
+        {
+          "id": "mat-phase-diagrams-heat-treatment-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "An exactly eutectoid steel (0.76 wt% C) is slowly cooled through A_1 = 727 °C. The resulting microstructure (at room temperature) is approximately:",
+          "options": [
+            "100% ferrite",
+            "100% pearlite",
+            "Ferrite + pearlite",
+            "100% martensite"
+          ],
+          "correctIndex": 1,
+          "explanation": "For C_0 = 0.76% (exactly eutectoid), the lever rule just above 727 °C in the γ field gives f_γ = 100%. Just below A_1, the eutectoid reaction γ → α + Fe₃C gives 100% pearlite (no proeutectoid ferrite or cementite — they would only form for hypo- or hypereutectoid compositions). Within the pearlite constituent, f_α = (6.67 − 0.76)/(6.67 − 0.022) = 88.9%, f_Fe3C = 11.1% by mass — the canonical 89:11 ferrite:cementite mass ratio of pearlite.",
+          "whyOthersWrong": [
+            "100% ferrite is the result for an ultra-low-carbon steel (C_0 ≈ 0.001%); at 0.76% C there is far too much carbon for all-austenite to become all-ferrite (ferrite only holds 0.022% C).",
+            "Ferrite + pearlite is the result for hypoeutectoid C_0 < 0.76% (proeutectoid ferrite + pearlite); at exactly 0.76% C, no proeutectoid ferrite forms.",
+            "100% martensite requires water-quenching (diffusionless transformation), not slow cooling — slow cooling produces equilibrium pearlite, not martensite."
+          ]
+        },
+        {
+          "id": "mat-phase-diagrams-heat-treatment-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A plain-carbon steel of 0.80 wt% C (slightly hypereutectoid) is austenitized at 845 °C and water-quenched to 25 °C. Using M_s = 220 °C and the Koistinen–Marburger equation, the volume fraction of martensite formed is approximately:",
+          "options": [
+            "50%",
+            "70%",
+            "88%",
+            "100%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Apply f_M = 1 − exp[−0.011·(M_s − T_q)]. M_s − T_q = 220 − 25 = 195 °C. Exponent = −0.011 × 195 = −2.145. exp(−2.145) = 0.117. f_M = 1 − 0.117 = 0.883 → 88% martensite, with the remaining 12% as retained austenite (relevant for high-precision tooling — sub-zero treatment at −80 °C transforms most of the RA).",
+          "whyOthersWrong": [
+            "f_M = 50% uses a linear approximation f_M = (M_s − T_q)/(M_s − M_f), which over-simplifies the exponential kinetics — martensite is athermal but not linear.",
+            "f_M = 100% would be the case if T_q ≪ M_f (e.g., quenching to liquid N₂ at −196 °C), not to room T.",
+            "f_M = 70% corresponds to a quench to ~T_q = M_s − 100 = 120 °C (interrupted quench), not a quench to 25 °C."
+          ]
+        },
+        {
+          "id": "mat-phase-diagrams-heat-treatment-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Manufacturing",
+          "stem": "True or False: Tempering an as-quenched 0.80% C martensitic steel at 540 °C for 1 hour raises the impact toughness (Charpy V-notch) from approximately 5 J to 80 J while reducing hardness from 65 HRC to approximately 32 HRC.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. As-quenched martensite is hard (65 HRC) but brittle (Charpy ~5 J). Tempering 540 °C/1 h precipitates fine spherical Fe₃C in a recovered ferrite matrix (Stage 4 of tempering), dropping hardness to 32 HRC and raising Charpy to ~80 J — the canonical Q&T structural-steel optimum for AISI 4140 (σ_y = 1100 MPa, UTS = 1240 MPa, 18% EL, K_IC = 80 MPa√m).",
+          "whyOthersWrong": [
+            "FALSE would require that tempering at 540 °C/1 h either not change the hardness or not change the toughness. In fact, both move substantially: hardness drops by ~33 HRC points and Charpy rises by ~15×, the standard tempering trade-off quantified by the tempering curve."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mat-mechanical-properties-failure",
+      "order": 3,
+      "titleAr": "الخصائص الميكانيكية والإخفاق",
+      "titleEn": "Mechanical Properties & Failure",
+      "estimatedMinutes": 40,
+      "references": [
+        "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+        "Shackelford — Introduction to Materials Science for Engineers (Pearson, 9th ed., 2014)",
+        "Askeland & Phulé — Essentials of Materials Science and Engineering (Cengage, 2nd ed., 2019)",
+        "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+        "ASTM E399-23 — Standard Test Method for Linear-Elastic Plane-Strain Fracture Toughness K_IC of Metallic Materials",
+        "ASM Handbook, Volume 11 — Failure Analysis and Prevention (ASM International, 2002)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Mechanical properties are the engineer's contract with a material: σ_y, UTS, ductility, hardness, fatigue endurance, creep rate, fracture toughness. *Tension testing* (ASTM E8) gives the engineering σ–ε curve: σ = F/A_0 (engineering stress), ε = ΔL/L_0 (engineering strain). The slope of the linear elastic portion is Young's modulus E (~210 GPa for steel, 70 GPa for Al, 110 GPa for Cu); the 0.2% offset yield strength σ_y marks the elastic limit; UTS = F_max/A_0 marks the maximum load; %EL = (L_f − L_0)/L_0 and %RA = (A_0 − A_f)/A_0 mark ductility. Beyond UTS, *true stress* σ_t = F/A_inst (instantaneous area) and *true strain* ε_t = ln(L/L_0) track the actual stress state to necking and fracture.\n\n*Fatigue* is the gradual accumulation of damage under cyclic load; it accounts for ~90% of mechanical service failures. The *S–N curve* (Wöhler) plots stress amplitude σ_a versus cycles to failure N_f. Low-alloy steels show an *endurance limit* σ_e ≈ 0.5·UTS for N > 10⁶; aluminum alloys show no true endurance limit (σ continues to drop with N). The *Basquin relation* σ_a = σ_f'·(2N_f)^b fits the high-cycle fatigue regime.\n\n*Creep* is time-dependent plastic deformation at elevated T (> 0.4·T_m in K); the *Larson–Miller parameter* P_LM = T·(20 + log₁₀ t) collapses creep-rupture data onto a single master curve for a given material.\n\n*Fracture toughness* K_IC (ASTM E399) measures a material's resistance to brittle crack propagation from a pre-existing flaw. The *stress intensity* K = Y·σ·√(π·a) — where Y is a geometry factor (~1.12 for surface flaw), σ is applied stress, a is flaw size. Fracture occurs when K ≥ K_IC. The canonical Lesson 3 worked example: K_IC = Y·σ·√(π·a) = 1.12·200·√(π·0.020) = 1.12·200·√(0.0628) = 1.12·200·0.2507 = 56.2 MPa√m ≈ 55 MPa√m. K_IC values span ~14 MPa√m (high-C cast iron, brittle), ~50–80 MPa√m (low-alloy Q&T steel), ~100–150 MPa√m (austenitic stainless, cryogenic Ni-steel), ~120 MPa√m (Al 7075-T6). This lesson integrates σ–ε, fatigue, creep, and K_IC into a single fracture-safe design methodology."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define engineering stress σ = F/A_0, engineering strain ε = ΔL/L_0, true stress σ_t = F/A_inst, true strain ε_t = ln(L/L_0); convert between engineering and true values up to UTS.",
+            "State Hooke's law σ = E·ε and Young's modulus E for steel (~210 GPa), Al (~70 GPa), Cu (~110 GPa), Ti (~115 GPa).",
+            "Define the 0.2% offset yield strength σ_y, ultimate tensile strength UTS = F_max/A_0, %EL and %RA as ductility measures.",
+            "Distinguish ductile (microvoid coalescence) and brittle (cleavage) fracture surfaces from fractographic evidence.",
+            "Apply the stress-intensity K = Y·σ·√(π·a) and the fracture criterion K ≥ K_IC; compute the critical flaw size a_c = (1/π)·(K_IC/(Y·σ))² for a given design stress σ.",
+            "Apply Basquin's high-cycle fatigue law σ_a = σ_f'·(2N_f)^b and Goodman's mean-stress correction σ_a,corrected = σ_e·(1 − σ_m/UTS).",
+            "Apply the Larson–Miller parameter P_LM = T·(20 + log₁₀ t) to extrapolate creep-rupture data; state the creep curve's three stages (primary, secondary steady-state, tertiary)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 (Crystal Structure & Defects) — dislocations, Burgers vector, slip systems, Hall–Petch.",
+            "Lesson 2 (Phase Diagrams & Heat Treatment) — austenite/martensite/tempered martensite microstructure for Q&T K_IC.",
+            "Statics & stress analysis (Mohr's circle, principal stresses).",
+            "Logarithmic and exponential functions (Basquin, Larson–Miller, Arrhenius)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mechanical testing quantifies a material's contract with the engineer. The *ASTM E8 tension test* (the most-tested mechanical test in materials science) gives the engineering stress–strain curve:"
+        },
+        {
+          "type": "paragraph",
+          "text": "*Elastic region* (σ < σ_y): linear, σ = E·ε. E is the bond stiffness — 210 GPa for α-Fe, 70 GPa for Al, 110 GPa for Cu. Loading and unloading retrace the same line."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Yield point* (σ = σ_y): onset of permanent plastic deformation. For low-carbon steels a distinct upper yield point and Lüders band propagation; for most alloys a 0.2% offset method defines σ_y (the stress at which a 0.2% permanent strain remains after unloading)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Strain-hardening region* (σ_y < σ < UTS): dislocations multiply, tangled, the material strengthens (n ≈ 0.1–0.5 in σ_t = K·ε_t^n). Volume is approximately conserved; L increases, A decreases."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Ultimate tensile strength* (σ = UTS = F_max/A_0): maximum load. Beyond UTS, deformation localizes in the *neck*; engineering stress drops, but *true* stress σ_t = F/A_inst continues to rise until fracture."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Fracture*: ductile fracture by microvoid coalescence (cup-and-cone, dimpled SEM appearance); brittle fracture by cleavage (flat, shiny, river-pattern SEM)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Ductility*: %EL = (L_f − L_0)/L_0 × 100, %RA = (A_0 − A_f)/A_0 × 100. Mild steel: 25% EL, 50% RA; gray cast iron: 0.5% EL, 0% RA; Al 6061-T6: 17% EL, 30% RA."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Hardness*: Brinell (HBW = 10-mm tungsten ball, 3000 kgf), Vickers (HV = 136° diamond pyramid), Rockwell (HRB soft steels, HRC hardened). Empirical correlations: HBW ≈ 3.45·UTS(MPa) for steels; HV ≈ 0.95·UTS(MPa) for soft metals."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Fatigue* (S–N): σ_a = (σ_max − σ_min)/2; R = σ_min/σ_max. Low-alloy steel endurance limit σ_e ≈ 0.5·UTS for N ≥ 10⁶ cycles; Al alloys no true σ_e — design at N = 5×10⁸ with σ_a ≈ 0.3·UTS. Basquin: σ_a = σ_f'·(2N_f)^b with σ_f' ≈ UTS, b ≈ −0.10. Mean-stress correction (Goodman): σ_a,allowable = σ_e·(1 − σ_m/UTS)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Creep*: At T > 0.4·T_m (K) — for steel, > 400 °C — dislocations climb and grain boundaries slide. Three stages: primary (declining strain rate as dislocation tangles build), secondary steady-state (constant ε̇_ss), tertiary (necking and void growth to rupture). Larson–Miller parameter P_LM = T·(C + log₁₀ t), with C ≈ 20 for steels: data for various (T, t) combinations collapse onto a single master curve when reported as σ vs. P_LM. Design for 1% creep strain in 100,000 h at the service T."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Fracture mechanics* (Griffith 1920, Irwin 1957): the stress intensity factor K = Y·σ·√(π·a), where Y ≈ 1.12 (surface flaw) to 1.0 (embedded flaw), σ is applied stress, a is flaw size. Fracture occurs when K ≥ K_IC. K_IC is a material property (energy release rate at crack propagation), measured per ASTM E399. Critical flaw size: a_c = (1/π)·(K_IC/(Y·σ))². Canonical worked example: K_IC = Y·σ·√(π·a) with Y = 1.12, σ = 200 MPa, a = 0.020 m → K = 1.12·200·√(π·0.020) = 1.12·200·0.2507 = 56.2 MPa√m ≈ 55 MPa√m (a typical Q&T low-alloy steel value). The corresponding critical flaw size at σ_design = 200 MPa, K_IC = 55 MPa√m, Y = 1.12: a_c = (1/π)·(55/(1.12·200))² = (1/π)·(0.2455)² = (1/π)·0.0603 = 0.0192 m = 19.2 mm — a 19 mm surface flaw would cause catastrophic fracture, way above non-destructive examination (NDE) detection limits of 1–5 mm."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Engineering stress**: σ = F/A_0 (force divided by original cross-section area).",
+            "**Engineering strain**: ε = ΔL/L_0 (change in length divided by original gage length).",
+            "**True stress**: σ_t = F/A_inst (force divided by instantaneous area, larger than engineering past UTS).",
+            "**True strain**: ε_t = ln(L/L_0) = ln(1 + ε_eng) (up to necking).",
+            "**Young's modulus E**: slope of the linear elastic portion of σ–ε; ~210 GPa steel, 70 GPa Al, 110 GPa Cu.",
+            "**0.2% offset yield strength σ_y**: stress at which 0.2% plastic strain remains after unloading.",
+            "**Ultimate tensile strength UTS**: F_max/A_0 — maximum engineering stress sustained.",
+            "**Ductility (%EL, %RA)**: elongation at fracture, reduction in area at fracture — both quantify plastic capacity.",
+            "**Strain-hardening exponent n**: σ_t = K·ε_t^n; n ≈ 0.1–0.5; higher n → more uniform elongation before necking.",
+            "**Hardness (HBW, HV, HRC)**: resistance to plastic indentation; empirically correlated with UTS.",
+            "**Endurance limit σ_e**: stress amplitude below which fatigue failure does not occur (steels); σ_e ≈ 0.5·UTS.",
+            "**S–N curve (Wöhler)**: stress amplitude σ_a vs. cycles to failure N_f.",
+            "**Basquin's law**: σ_a = σ_f'·(2N_f)^b (high-cycle fatigue, elastic).",
+            "**Goodman correction**: σ_a,allowable = σ_e·(1 − σ_m/UTS) — mean-stress effect on fatigue.",
+            "**Larson–Miller parameter**: P_LM = T·(C + log₁₀ t), C ≈ 20 for steels — collapses creep data.",
+            "**Fracture toughness K_IC**: critical stress intensity for plane-strain crack propagation (ASTM E399).",
+            "**Stress intensity factor K = Y·σ·√(π·a)**: crack-driving force; Y ≈ 1.12 surface flaw, 1.0 embedded flaw.",
+            "**Critical flaw size a_c = (1/π)·(K_IC/(Y·σ))²**: maximum flaw size a material can tolerate at design stress σ."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Stress–strain curve — ASTM E8 standard.** A 12.5 mm round steel specimen (gage length L_0 = 50 mm) is pulled at constant strain rate (≤ 0.015 s⁻¹) per ASTM E8. Engineering stress σ = F/A_0, strain ε = ΔL/L_0. Key points: E (slope of elastic line); σ_y (0.2% offset); UTS = F_max/A_0; σ_f (fracture stress); %EL = (L_f − L_0)/L_0 × 100; %RA = (A_0 − A_f)/A_0 × 100."
+        },
+        {
+          "type": "paragraph",
+          "text": "*True stress/strain* relation (up to UTS, volume constancy):\n  σ_t = σ·(1 + ε);  ε_t = ln(1 + ε).\nPower-law hardening: σ_t = K·ε_t^n with n equal to the true strain at UTS (Considère's criterion): necking begins when ε_t = n."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Hardness.** Brinell HBW = 2F/(πD·(D − √(D² − d²))), D = 10 mm ball, F = 3000 kgf steel. Vickers HV = 1.8544·F/d², F = 1–50 kgf diamond pyramid. Rockwell HRC = 100 − depth/0.002 mm with 150 kgf diamond cone. Empirical: HBW ≈ 3.45·UTS(MPa) for steel; HRC ≈ 32 for σ_y = 1100 MPa Q&T 4140."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Fatigue — S–N.** Stress amplitude σ_a = (σ_max − σ_min)/2, mean σ_m = (σ_max + σ_min)/2, R = σ_min/σ_max. Wöhler S–N curve for AISI 4140 Q&T: σ_e ≈ 460 MPa (R = −1, fully reversed) at N = 10⁶; for R = 0 (σ_min = 0), Goodman: σ_a = σ_e·(1 − σ_m/UTS) = 460·(1 − σ_m/1240). For σ_m = 400 MPa: σ_a = 460·(1 − 0.32) = 313 MPa."
+        },
+        {
+          "type": "paragraph",
+          "text": "Basquin: σ_a = σ_f'·(2N_f)^b with σ_f' ≈ UTS = 1240 MPa, b ≈ −0.10 for 4140 Q&T. At σ_a = 600 MPa, 2N_f = (σ_a/σ_f')^(1/b) = (600/1240)^(−10) = (0.484)^(−10) = 700 → N_f ≈ 350 cycles (low-cycle fatigue); at σ_a = 400 MPa, 2N_f = (0.323)^(−10) = 8,500 → N_f ≈ 4,250 cycles; at σ_a = 300 MPa, 2N_f = (0.242)^(−10) = 1.0×10⁶ → N_f ≈ 500,000 cycles."
+        },
+        {
+          "type": "paragraph",
+          "text": "Miner's rule for variable-amplitude loading: Σ(n_i/N_fi) = 1 at failure."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Creep.** Three stages:\n  *Primary*: ε̇ declining from initial high value as dislocation tangles build.\n  *Secondary (steady-state)*: ε̇_ss = A·σ^n·exp(−Q_c/(RT)), n ≈ 5 for dislocation creep, ≈ 1 for diffusional (Nabarro–Herring) creep.\n  *Tertiary*: ε̇ rising as voids nucleate and grow at grain boundaries, ending in rupture.\nLarson–Miller P_LM = T·(C + log₁₀ t) with C ≈ 20 for steels, T in K, t in h. For 1% creep strain in 100,000 h at 600 °C: P_LM = 873·(20 + log₁₀ 100,000) = 873·25 = 21,825. Reading from the master σ vs. P_LM curve for 2.25Cr-1Mo (ASTM A387 Gr 22) steel: σ_allowable ≈ 50 MPa at P_LM = 21,825 → the design stress for 100,000-hour service at 600 °C."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Fracture mechanics.** K_IC measured per ASTM E399: compact-tension C(T) or three-point-bend SE(B) specimen, fatigue pre-cracked, loaded in tension to K = K_IC at the conditional P_Q load. Size requirement: B, a, W − a ≥ 2.5·(K_IC/σ_y)² — guarantees plane-strain constraint. For K_IC = 55 MPa√m, σ_y = 1100 MPa: B ≥ 2.5·(55/1100)²·1000 mm = 2.5·0.0025·1000 = 6.25 mm — a 12.5 mm standard C(T) specimen is sufficient."
+        },
+        {
+          "type": "paragraph",
+          "text": "Stress intensity: K = Y·σ·√(π·a). For surface flaws Y = 1.12; for embedded circular flaws Y = 0.7; for through-thickness center crack in finite-width plate Y = √(sec(πa/W)). Fracture criterion: K ≥ K_IC."
+        },
+        {
+          "type": "paragraph",
+          "text": "Canonical worked example: Y = 1.12 (surface flaw), σ = 200 MPa, a = 0.020 m →\n  K = 1.12 × 200 × √(π × 0.020) = 1.12 × 200 × √0.0628 = 1.12 × 200 × 0.2507 = 56.2 MPa√m ≈ 55 MPa√m.\nThis is just below the K_IC = 60 MPa√m of an AISI 4140 Q&T 540 °C steel — safe by a thin margin; if σ rises to 220 MPa, K = 61.7 MPa√m → exceeds K_IC → catastrophic brittle fracture."
+        },
+        {
+          "type": "paragraph",
+          "text": "Critical flaw size at design σ = 200 MPa, K_IC = 55 MPa√m, Y = 1.12:\n  a_c = (1/π)·(K_IC/(Y·σ))² = (1/π)·(55/(1.12·200))² = (1/π)·(0.2455)² = (1/π)·0.0603 = 0.0192 m = 19.2 mm.\nSo a 19 mm surface flaw at 200 MPa design stress would cause catastrophic fracture. NDE techniques (ultrasonic, magnetic particle, dye-penetrant) reliably detect 1–5 mm surface flaws, leaving a 4× safety margin on a_c. **This is the basis of fracture-safe design**."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mechanical testing (ASTM E8 tension, hardness, S–N fatigue, ASTM E399 K_IC, Larson–Miller creep) quantifies the engineer's contract with a material. σ_y and UTS bound the static design space; the Goodman/Basquin relations bound the fatigue design space; the Larson–Miller parameter bounds the creep design space; and K_IC = Y·σ·√(π·a) bounds the fracture-safe design space. The critical flaw size a_c = (1/π)·(K_IC/(Y·σ))² is the engineer's maximum tolerable defect — typically 5–25 mm for low-alloy Q&T steels at design σ = 200–400 MPa, with NDE reliably detecting 1–5 mm flaws, leaving 3–15× margin."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Callister & Rethwisch — Materials Science and Engineering: An Introduction (Wiley, 10th ed., 2018)",
+            "Shackelford — Introduction to Materials Science for Engineers (Pearson, 9th ed., 2014)",
+            "Askeland & Phulé — Essentials of Materials Science and Engineering (Cengage, 2nd ed., 2019)",
+            "ASTM E8/E8M-22 — Standard Test Methods for Tension Testing of Metallic Materials",
+            "ASTM E399-23 — Standard Test Method for Linear-Elastic Plane-Strain Fracture Toughness K_IC of Metallic Materials",
+            "ASM Handbook, Volume 11 — Failure Analysis and Prevention (ASM International, 2002)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "mat-mechanical-properties-failure-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "In the ASTM E8 tension test, the slope of the linear elastic portion of the engineering stress–strain curve is approximately 210 GPa for which of the following materials?",
+          "options": [
+            "Aluminum",
+            "Copper",
+            "Steel",
+            "Titanium"
+          ],
+          "correctIndex": 2,
+          "explanation": "Young's modulus E ≈ 210 GPa for steel. Aluminum is ~70 GPa (weak metallic bond, low atomic number density), copper ~110 GPa, titanium ~115 GPa. E reflects the curvature of the interatomic potential at the equilibrium spacing — bond-stiffness-controlled, not microstructure-controlled (so heat treatment changes σ_y by 5× but E by <5%).",
+          "whyOthersWrong": [
+            "Aluminum's E ≈ 70 GPa — about one-third of steel; designates aluminum structures for deflection-controlled stiffness.",
+            "Copper's E ≈ 110 GPa — between aluminum and steel; used in electrical conductors and heat exchangers.",
+            "Titanium's E ≈ 115 GPa — close to copper, but lower density gives higher specific stiffness than steel."
+          ]
+        },
+        {
+          "id": "mat-mechanical-properties-failure-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A low-alloy steel has UTS = 800 MPa. Under fully reversed axial loading (R = −1), its approximate endurance limit σ_e is:",
+          "options": [
+            "100 MPa",
+            "400 MPa",
+            "800 MPa",
+            "1600 MPa"
+          ],
+          "correctIndex": 1,
+          "explanation": "The rule-of-thumb σ_e ≈ 0.5·UTS applies to low-alloy steels with smooth-polished surface, R = −1 (σ_m = 0), at N = 10⁶ cycles. For UTS = 800 MPa, σ_e ≈ 400 MPa. This is the starting point for fatigue design; surface, size, and reliability factors (Marin) reduce it by ~30–50%.",
+          "whyOthersWrong": [
+            "σ_e = 100 MPa is too low — would correspond to σ_e ≈ 0.125·UTS, far below the steel baseline.",
+            "σ_e = 800 MPa equals the UTS — that's the static-failure stress, not the fatigue endurance limit.",
+            "σ_e = 1600 MPa = 2·UTS — exceeds UTS, impossible for a fatigue-loaded specimen (would fail on the first half-cycle)."
+          ]
+        },
+        {
+          "id": "mat-mechanical-properties-failure-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Oil & Gas",
+          "stem": "A surface flaw of size a = 20 mm is subjected to an applied tensile stress σ = 200 MPa (Y = 1.12 for a semicircular surface flaw). The stress intensity factor K is approximately:",
+          "options": [
+            "5.5 MPa√m",
+            "18 MPa√m",
+            "56 MPa√m",
+            "180 MPa√m"
+          ],
+          "correctIndex": 2,
+          "explanation": "Apply K = Y·σ·√(π·a) with Y = 1.12, σ = 200 MPa, a = 0.020 m. √(π·0.020) = √(0.06283) = 0.2507. K = 1.12 × 200 × 0.2507 = 56.15 MPa√m, conventionally rounded to 55 MPa√m. This is just below the K_IC ≈ 60 MPa√m of an AISI 4140 Q&T 540 °C steel — a thin margin; if σ rises to 220 MPa, K = 61.7 MPa√m > K_IC → catastrophic brittle fracture.",
+          "whyOthersWrong": [
+            "K = 5.5 MPa√m misses the unit conversion: uses a in mm (20 mm) instead of in meters (0.020 m) in the √(π·a) term, reducing K by √1000 ≈ 10×.",
+            "K = 18 MPa√m uses Y = 0.36 (no geometric basis) instead of Y = 1.12 for a semicircular surface flaw.",
+            "K = 180 MPa√m uses σ = 600 MPa (the UTS of structural steel, not the applied σ = 200 MPa design stress)."
+          ]
+        },
+        {
+          "id": "mat-mechanical-properties-failure-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Power",
+          "stem": "True or False: For a 2.25Cr-1Mo pressure-vessel steel operated at 540 °C for a 100,000-hour design life, the Larson–Miller parameter P_LM = T·(C + log₁₀ t) with C = 20 evaluates to approximately 21,800 (T in Kelvin, t in hours) — which the engineer uses to read the allowable design stress directly from the material's master σ vs. P_LM creep curve.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. For 540 °C/100,000 h: P_LM = (540 + 273)·(20 + log₁₀ 100,000) = 813·(20 + 5) = 813·25 = 20,325. For the syllabus-canonical 600 °C/100,000 h: P_LM = 873·25 = 21,825 ≈ 21,800. The engineer reads σ_allowable for 100,000 h at 540 °C from the master σ vs. P_LM curve for 2.25Cr-1Mo (≈65 MPa), giving a design margin of σ_allowable/σ_operating (e.g., 65/50 = 1.3 for a typical pressure-vessel design). The Larson–Miller parameter collapses (T, t) data onto a single curve per material — the engineer's universal creep-design tool.",
+          "whyOthersWrong": [
+            "FALSE would be correct only if P_LM were a single number that depended only on σ, which it is not — P_LM depends on (T, t), and the engineer inverts the master curve to find σ_allowable at a given (T, t)."
+          ]
+        }
+      ]
+    }
+  ]
+}

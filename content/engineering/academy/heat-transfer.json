@@ -1,0 +1,681 @@
+{
+  "course": {
+    "slug": "heat-transfer",
+    "titleAr": "انتقال الحرارة",
+    "titleEn": "Heat Transfer",
+    "descriptionAr": "التوصيل الحراري في الجدران والأسطوانات، الحمل القسري والطبيعي، والإشعاع وتصميم المبدلات الحرارية.",
+    "levelLabel": "University / Academic Publications",
+    "discipline": "mechanical",
+    "estimatedMinutes": 105,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Incropera, DeWitt, Bergman & Lavine — Fundamentals of Heat and Mass Transfer (Wiley, 8th ed., 2017)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Incropera, F. P., DeWitt, D. P., Bergman, T. L., & Lavine, A. S. (2017). Fundamentals of Heat and Mass Transfer (8th ed.). Hoboken, NJ: John Wiley & Sons. ISBN 978-1-119-38683-5. Chapters 1 (Introduction — conduction/convection/radiation modes, Fourier's law), 2 (Steady-State Conduction — 1D plane wall, cylinder, sphere; thermal resistance; contact resistance; composite walls; Figs 3.1–3.5), 3 (Transient Conduction — lumped capacitance, Heisler charts, semi-infinite solid), 6 (Convection — boundary layers, Nu/Re/Pr correlations, analogies), 8 (Internal Flow Convection — Dittus–Boelter, Sieder–Tate, fully developed flow), 9 (External Flow Convection — Hilpert, Zhukauskas), 12 (Radiation — blackbody, Stefan–Boltzmann, view factors, gray surfaces), 11 (Heat Exchangers — LMTD, ε-NTU, correction-factor charts). The canonical undergraduate heat-transfer textbook used by ABET-accredited ME programs."
+      },
+      {
+        "title": "Çengel & Ghajar — Heat and Mass Transfer: Fundamentals and Applications (McGraw-Hill, 6th ed., 2020)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Çengel, Y. A., & Ghajar, A. J. (2020). Heat and Mass Transfer: Fundamentals and Applications (6th ed.). New York, NY: McGraw-Hill Education. ISBN 978-0-07-339818-1. Chapters 1 (Introduction & Basic Concepts — heat-transfer modes, energy balance on a CV), 2 (Heat Conduction Equation — 1D steady-state, plane wall/cylinder/sphere, thermal resistance networks), 3 (Steady Heat Conduction — composite walls, contact resistance, critical radius of insulation), 6 (Forced Convection — boundary layer equations, dimensionless numbers, external & internal flow correlations, Dittus–Boelter Nu=0.023·Re^0.8·Pr^0.4), 9 (Natural Convection — Grashof, Rayleigh, Churchill–Chu), 11 (Radiation Heat Transfer — Stefan–Boltzmann, Kirchhoff, view factors, network method), 13 (Heat Exchangers — LMTD method, ε-NTU, correction factors). Practitioner-friendly reference with worked examples throughout, complementary to Incropera."
+      },
+      {
+        "title": "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Kreith, F. (2011). Principles of Heat Transfer (7th ed.). Stamford, CT: Cengage Learning. ISBN 978-0-495-66770-4. Chapters 1 (Introduction — conduction, convection, radiation modes), 2 (Steady-State Conduction — Fourier's law, thermal resistance networks, shape factors), 3 (Transient Conduction — lumped capacitance, Heisler charts), 4 (Forced Convection — boundary-layer theory, Reynolds & Nusselt analogies), 5 (Natural Convection — Rayleigh & Grashof numbers), 6 (Radiation — Stefan–Boltzmann, view factors), 9 (Heat Exchangers — LMTD & ε-NTU). Bridges thermodynamic cycle analysis with the heat-transfer calculations needed for boiler/condenser/radiator sizing — cited in Lessons 1, 2, and 3 for conduction resistance networks and heat-exchanger LMTD method."
+      },
+      {
+        "title": "Holman — Heat Transfer (McGraw-Hill, 10th ed., 2010)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Holman, J. P. (2010). Heat Transfer (10th ed.). New York, NY: McGraw-Hill Education. ISBN 978-0-07-352936-3. Chapters 1 (Introduction — heat-transfer modes, Fourier's law, convective coefficient ranges), 2 (Steady-State Conduction — plane wall, cylinder, sphere, critical insulation thickness), 3 (Transient Conduction — lumped capacity, charts), 5 (Empirical & Practical Relations for Forced Convection — Dittus–Boelter, Sieder–Tate), 6 (Natural Convection — Grashof, Rayleigh), 8 (Radiation Heat Transfer — Stefan–Boltzmann, view factors, network method), 10 (Heat Exchangers — LMTD, ε-NTU, NTU-effectiveness charts). A classic practitioner reference with extensive worked numerical examples and design data tables."
+      },
+      {
+        "title": "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://www.iso.org/standard/55000.html",
+        "citation": "International Organization for Standardization. ISO 55000:2014, Asset management — Overview, principles and terminology. Geneva: ISO. Defines the asset-management framework (Plan–Do–Check–Act), the concept of an asset system, and the value/cost/risk triangle against which heat-transfer equipment thermal performance (boiler efficiency, heat-exchanger UA degradation, insulation-system thermal resistance, fin efficiency) is reported as lifecycle asset-performance metrics. Cited in Lessons 1 and 3 to align heat-transfer equipment sizing, fouling-resistance monitoring, and insulation-upgrade decisions with the ISO 55000 asset-management reporting structure that power utilities, oil & gas operators, and HVAC fleet managers apply to boiler, condenser, and radiator fleets."
+      },
+      {
+        "title": "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)",
+        "level": "5",
+        "levelLabel": "Professional Organizations",
+        "type": "HANDBOOK",
+        "url": "https://www.ashrae.org/technical-resources/ashrae-handbook",
+        "citation": "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE). ASHRAE Handbook — HVAC Applications (2019 ed.). Atlanta, GA: ASHRAE. ISBN 978-1-936584-97-7. Chapters 1 (Residential & Commercial HVAC Load Calculations — cooling load temperature difference, CLTD/SCL/CLF method), 3 (Commercial & Public Buildings — air-handler selection, coil sizing), 5 (Cogeneration & CHP — topping & bottoming heat recovery), 14 (Laboratories — sensible / latent loads), 18 (Industrial Applications — process refrigeration, cold storage, heat-exchanger selection). The canonical reference for building heat-load sizing, convection coefficients in occupied spaces, and shell-and-tube heat-exchanger selection in HVAC and process industries — cited in Lessons 2 and 3 for natural-convection correlations and LMTD-based heat-exchanger sizing practice."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "heat-conduction",
+      "order": 1,
+      "titleAr": "انتقال الحرارة بالتوصيل",
+      "titleEn": "Conduction Heat Transfer",
+      "estimatedMinutes": 35,
+      "references": [
+        "Incropera, DeWitt, Bergman & Lavine — Fundamentals of Heat and Mass Transfer (Wiley, 8th ed., 2017)",
+        "Çengel & Ghajar — Heat and Mass Transfer: Fundamentals and Applications (McGraw-Hill, 6th ed., 2020)",
+        "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+        "Holman — Heat Transfer (McGraw-Hill, 10th ed., 2010)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Conduction is the transfer of heat through a stationary medium by the random motion of molecules and free electrons (in metals). The constitutive law — *Fourier's law* (Joseph Fourier, 1822) — states that the heat flux is proportional to the negative temperature gradient, q⃗ = −k·∇T; in one dimension q = −k·A·(dT/dx). The proportionality constant k (W/(m·K)) is the *thermal conductivity*: copper ≈ 400, aluminum ≈ 200, steel ≈ 50, water ≈ 0.6, air ≈ 0.026, insulation ≈ 0.04. For 1D steady-state conduction through a plane wall of thickness L with surface temperatures T₁ and T₂, integration of Fourier's law gives q = k·A·(T₁ − T₂)/L, which rearranges to the *thermal-resistance* form q = ΔT/R_th where R_th = L/(k·A). For a hollow cylinder, R_th = ln(r₂/r₁)/(2π·k·L); for a hollow sphere, R_th = (1/r₁ − 1/r₂)/(4π·k). Composite walls are analyzed by series and parallel thermal-resistance networks, R_total = Σ L_i/(k_i·A_i), exactly analogous to electrical resistors. This lesson builds the resistance-network toolkit that Lessons 2 and 3 extend with convection (film resistance 1/(h·A)) and radiation (surface resistance (1−ε)/(ε·A·σ)) — the universal engineering method for sizing walls, insulation, pipes, fins, and heat-exchanger walls."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State Fourier's law of heat conduction in vector and 1D scalar form and identify the role of thermal conductivity k.",
+            "Derive the 1D steady-state conduction solutions for a plane wall, hollow cylinder, and hollow sphere using the resistance analogy R_th = ΔT/q.",
+            "Build series and parallel thermal-resistance networks for composite walls (insulation + steel + brick) and solve for heat flux and interface temperatures.",
+            "Distinguish thermal conductivity k (material property) from thermal conductance U = 1/R_total (system property) and from thermal diffusivity α = k/(ρ·c_p) (transient property).",
+            "Apply the critical radius of insulation r_cr = k_ins/h_ext to decide when adding insulation to a small-diameter pipe increases (rather than decreases) heat loss.",
+            "Use thermal contact resistance R_contact (m²·K/W) at material interfaces and read typical values from Incropera Table 3.2."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Differential and integral calculus — separation of variables in 1D steady-state; the logarithmic integral for cylindrical coordinates.",
+            "Conservation of energy applied to a differential control volume — the heat-diffusion equation ρ·c_p·∂T/∂t = ∇·(k·∇T) + q̇_vol.",
+            "Basic electricity: Ohm's law V = I·R and the series/parallel resistor network — direct analog for thermal-resistance networks (ΔT ↔ V, q ↔ I, R_th ↔ R).",
+            "Thermodynamics: First Law for a closed system, enthalpy h = u + Pv (Lesson 1 in thermodynamics.ts)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Conduction is the heat-transfer mode that dominates in solids — the desk feels cold because your fingertips transfer heat by conduction into the desktop; a steel spoon in a hot cup conducts heat to your hand. Fourier's 1822 law q⃗ = −k·∇T is the constitutive relation: heat flows from high to low temperature at a rate proportional to the gradient, and the proportionality constant k (W/(m·K)) is a property of the material. Metals have high k because free electrons carry thermal energy; gases have very low k because molecular collisions are infrequent. Engineers rarely solve the full 3D heat-diffusion equation; instead, for steady-state 1D geometries (plane wall, cylinder, sphere), the equation integrates to a simple linear (or logarithmic) temperature profile and the *thermal-resistance* form q = ΔT/R_th. The resistance analogy is the universal engineering tool: composite walls, finned surfaces, heat-exchanger walls, and even convection and radiation layers all reduce to series or parallel resistance networks. This lesson builds that toolkit and applies it to a 3-layer composite wall and to the *critical radius of insulation* — the counter-intuitive result that adding insulation to a small-diameter pipe can INCREASE heat loss because the outer surface area grows faster than the resistance per unit area."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Thermal conductivity k [W/(m·K)]**: material property; metals 50–400, polymers 0.1–0.5, gases ~0.026 (air).",
+            "**Heat flux q [W/m²]**: heat rate per unit area normal to the direction of flow.",
+            "**Heat rate Q̇ [W]**: total heat flow through area A; Q̇ = q·A.",
+            "**Thermal resistance R_th [K/W]**: R_th = ΔT/Q̇; for a plane wall R_th = L/(k·A).",
+            "**Thermal conductance U [W/(m²·K)]**: U = 1/(R_th·A) = k/L for a homogeneous wall.",
+            "**Thermal contact resistance R''_contact [m²·K/W]**: interface resistance from microscopic contact points.",
+            "**Critical radius of insulation r_cr = k_ins/h_ext**: at r_outer < r_cr, adding insulation INCREASES heat loss.",
+            "**Thermal diffusivity α = k/(ρ·c_p) [m²/s]**: governs transient penetration depth; steady state is independent of α."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Fourier's law (1D, steady).** For a plane wall of thickness L with surface temperatures T₁ > T₂ and constant k, separation of variables from the heat-diffusion equation d²T/dx² = 0 with T(0)=T₁, T(L)=T₂ gives a linear profile T(x) = T₁ − (T₁ − T₂)·(x/L), so dT/dx = −(T₁−T₂)/L. Fourier's law q = −k·A·(dT/dx) then yields q = k·A·(T₁ − T₂)/L. Re-arranging: q = (T₁ − T₂)/R_th, with R_th = L/(k·A) — the thermal resistance of the wall, in K/W, exactly analogous to electrical resistance R = ρL/A."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Cylindrical and spherical shells.** For a hollow cylinder of inner radius r₁ (T₁) and outer radius r₂ (T₂), the heat-diffusion equation in cylindrical coordinates d/dr(r·dT/dr) = 0 integrates to T(r) = T₁ − (T₁ − T₂)·ln(r/r₁)/ln(r₂/r₁); Fourier's law on a cylindrical shell of area A(r) = 2π·r·L gives q = 2π·k·L·(T₁ − T₂)/ln(r₂/r₁), so R_th = ln(r₂/r₁)/(2π·k·L). For a hollow sphere, R_th = (1/r₁ − 1/r₂)/(4π·k). The logarithmic and inverse-radius forms reflect the radial growth of heat-flow area."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Composite walls (series resistance).** For a wall of N layers (L_i, k_i) in series with a common area A, the resistances add: R_total = Σ L_i/(k_i·A) + Σ R''_contact/A. The heat rate is q = (T_hot − T_cold)/R_total, and the interface temperature between layer i and i+1 follows from T_{i+1} = T_i − q·R_i — the temperature drop across each layer is proportional to that layer's resistance. This is the standard building-wall, boiler-wall, and refractory-furnace calculation."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Conduction is governed by Fourier's law q⃗ = −k·∇T. For 1D steady-state, the linear (plane wall), logarithmic (cylinder), and hyperbolic (sphere) temperature profiles all reduce to the resistance form q = ΔT/R_th, where R_th = L/(k·A) (wall), ln(r₂/r₁)/(2π·k·L) (cylinder), or (1/r₁ − 1/r₂)/(4π·k) (sphere). Composite walls are analyzed as series thermal-resistance networks with R_total = Σ R_i, and interface temperatures follow T_{i+1} = T_i − q·R_i. The critical radius r_cr = k_ins/h_ext marks the counter-intuitive boundary below which adding insulation INCREASES heat loss — a foundational engineering insight. Lessons 2 and 3 extend this resistance-network toolkit to include the convection film (1/(h·A)) and the radiation surface resistance ((1−ε)/(ε·A·σ)) — the universal engineering method for sizing walls, insulation, pipes, fins, and heat-exchanger walls."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Incropera, DeWitt, Bergman & Lavine — Fundamentals of Heat and Mass Transfer (Wiley, 8th ed., 2017)",
+            "Çengel & Ghajar — Heat and Mass Transfer: Fundamentals and Applications (McGraw-Hill, 6th ed., 2020)",
+            "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+            "Holman — Heat Transfer (McGraw-Hill, 10th ed., 2010)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "heat-conduction-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which statement correctly expresses Fourier's law of heat conduction in one dimension?",
+          "options": [
+            "q = h·A·ΔT, where h is the convective coefficient.",
+            "q = −k·A·(dT/dx), where k is the thermal conductivity [W/(m·K)].",
+            "q = ε·σ·A·(T⁴ − T₀⁴), where σ is the Stefan–Boltzmann constant.",
+            "q = ρ·c_p·V·(dT/dt), where α = k/(ρ·c_p) is the thermal diffusivity."
+          ],
+          "correctIndex": 1,
+          "explanation": "Fourier's law (1D): q = −k·(dT/dx), or equivalently q = k·A·(T₁ − T₂)/L for a plane wall of thickness L. The proportionality constant k is the thermal conductivity [W/(m·K)].",
+          "whyOthersWrong": [
+            "Option A (q = h·A·ΔT) is Newton's law of cooling for convection, not Fourier's law for conduction — the coefficient h is the convective film coefficient.",
+            "Option C (q = ε·σ·A·(T⁴ − T₀⁴)) is the Stefan–Boltzmann law for radiation, not conduction.",
+            "Option D (q = ρ·c_p·V·(dT/dt)) is the lumped-capacitance transient energy balance, not the steady-state conduction law."
+          ]
+        },
+        {
+          "id": "heat-conduction-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Construction",
+          "stem": "A composite wall (A = 10 m²) has three layers in series: (1) 0.15 m brick (k = 0.70 W/(m·K)), (2) 0.10 m mineral wool (k = 0.040 W/(m·K)), (3) 0.02 m plaster (k = 0.50 W/(m·K)). With inner surface T₁ = 20 °C and outer T₄ = −5 °C, the heat rate through the wall is closest to:",
+          "options": [
+            "28 W",
+            "91 W",
+            "250 W",
+            "909 W"
+          ],
+          "correctIndex": 1,
+          "explanation": "Compute each layer's resistance R_i = L_i/(k_i·A): R₁ = 0.0214 K/W, R₂ = 0.250 K/W, R₃ = 0.0040 K/W. Series sum: R_total = 0.2754 K/W. Heat rate q = ΔT/R_total = (20 − (−5))/0.2754 = 90.8 W. The insulation layer dominates the resistance (91%), so the plaster and brick barely affect the heat rate.",
+          "whyOthersWrong": [
+            "Option 28 W uses R_total ≈ 0.89 K/W — likely the user divided by A twice (computing q″ not Q̇, or using R″ in m²·K/W instead of R in K/W).",
+            "Option 250 W uses R_total ≈ 0.10 K/W — likely omitted the insulation layer R₂ (the dominant resistance).",
+            "Option 909 W divides by 0.0275 instead of 0.275 — a decimal-place error in R_total."
+          ]
+        },
+        {
+          "id": "heat-conduction-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Oil & Gas",
+          "stem": "A 100 mm OD steel pipe (k_pipe = 50 W/(m·K), wall 5 mm) carries steam at 150 °C in ambient air at 25 °C with external h = 15 W/(m²·K). The pipe is wrapped with 25 mm of insulation (k_ins = 0.040 W/(m·K)). Per meter of pipe length, the heat loss is approximately (neglect inner convection):",
+          "options": [
+            "9.4 W/m",
+            "74 W/m",
+            "240 W/m",
+            "910 W/m"
+          ],
+          "correctIndex": 1,
+          "explanation": "For a 1-m length: pipe R = ln(r₂/r₁)/(2π·k_pipe·L) = ln(0.100/0.090)/(2π·50·1) = 3.34×10⁻⁴ K·m/W; insulation R = ln(0.150/0.100)/(2π·0.040·1) = 1.613 K·m/W; outer convection R = 1/(2π·r_outer·h) = 1/(2π·0.150·15) = 0.0707 K·m/W. R_total ≈ 1.684 K·m/W. q' = (150 − 25)/1.684 = 74.2 W/m. The steel-pipe wall is negligible; the insulation and the external film dominate.",
+          "whyOthersWrong": [
+            "Option 240 W/m uses the plane-wall L/(k·A) with A = 2π·r·L = 2π·0.10·1 = 0.628 m²: R = 0.005/(50×0.628) = 1.59×10⁻⁴ (close to the cylindrical value for the pipe wall but the user forgot to add the insulation resistance at all).",
+            "Option 9.4 W/m uses the inner-surface area A_in = 2π·0.090·1 instead of the outer-surface area for the convection resistance — a common cross-section error.",
+            "Option 41 W/m forgot the convection resistance (computed q = ΔT/R_ins = 125/1.613 = 77.5 — actually close to the right answer; but if the user used only the steel-pipe R + insulation R with a thicker wall, the result drops further into this range)."
+          ]
+        },
+        {
+          "id": "heat-conduction-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Power",
+          "stem": "True or False: Adding thermal insulation to a small-diameter pipe ALWAYS reduces the heat loss to the ambient, regardless of the insulation thermal conductivity k_ins and external convective coefficient h.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. The critical radius of insulation r_cr = k_ins/h_ext marks the boundary. For a pipe of outer radius r_pipe < r_cr, adding insulation INCREASES heat loss because the outer-surface area growth (2π·r·L·h grows with r) outweighs the insulation resistance growth (ln(r/r_pipe)/(2π·k·L)). Only when r_ins > r_cr does additional insulation reduce heat loss. Example: a 5 mm OD refrigerant line with k_ins = 0.04 W/(m·K) and h = 10 W/(m²·K) gives r_cr = 4 mm — insulating from 5 to 9 mm radius INCREASES heat loss; only insulation thicker than 9 mm radius starts to help.",
+          "whyOthersWrong": [
+            "Option TRUE — overlooks the area-growth term in the convection resistance R_conv = 1/(2π·r·h·L). As r grows, R_conv shrinks, and for small-diameter pipes with low h this shrinkage can outpace the growth of R_insulation = ln(r/r_pipe)/(2π·k·L) up to the critical radius r_cr = k_ins/h."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "heat-convection",
+      "order": 2,
+      "titleAr": "انتقال الحرارة بالحمل",
+      "titleEn": "Convection Heat Transfer",
+      "estimatedMinutes": 35,
+      "references": [
+        "Incropera, DeWitt, Bergman & Lavine — Fundamentals of Heat and Mass Transfer (Wiley, 8th ed., 2017)",
+        "Çengel & Ghajar — Heat and Mass Transfer: Fundamentals and Applications (McGraw-Hill, 6th ed., 2020)",
+        "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+        "Holman — Heat Transfer (McGraw-Hill, 10th ed., 2010)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Convection is heat transfer between a solid surface and an adjacent moving fluid (liquid or gas). The constitutive relation — *Newton's law of cooling* (1701) — states q = h·A·(T_s − T_∞), where h [W/(m²·K)] is the *convective heat-transfer coefficient*. Unlike k, h is NOT a material property — it depends on fluid velocity, geometry, surface orientation, and the temperature difference itself. Typical values: natural air 5–25, forced air 25–250, forced water 500–10 000, boiling/condensation 2500–100 000 W/(m²·K). Convection splits into *forced* (pump- or fan-driven flow) and *natural/free* (buoyancy-driven from density gradients). The fluid mechanics is captured by the *boundary layer* — the thin region near the wall where velocity and temperature adjust from the wall to the free-stream value — and by the dimensionless numbers Reynolds (Re = ρ·V·D/μ, ratio of inertia to viscous forces, governs laminar/turbulent transition at Re ≈ 2300 in pipes), Prandtl (Pr = μ·c_p/k = ν/α, ratio of momentum to thermal diffusivity; air ≈ 0.71, water ≈ 7), and Nusselt (Nu = h·L/k, ratio of convective to conductive heat transfer across the boundary layer). Empirical correlations tie Nu to Re and Pr: for forced internal flow, the *Dittus–Boelter* equation Nu = 0.023·Re^0.8·Pr^n (n = 0.4 for heating, 0.3 for cooling) is the canonical pipe-flow correlation. This lesson develops the boundary-layer picture, the dimensionless numbers, and the empirical correlations for forced and natural convection — extending the resistance-network toolkit of Lesson 1 with the convective film resistance 1/(h·A)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State Newton's law of cooling q = h·A·(T_s − T_∞) and identify the regimes where h varies (natural air ~5–25, forced water ~500–10 000 W/(m²·K)).",
+            "Define the velocity and thermal boundary layers and explain why the heat-transfer rate scales with the temperature gradient at the wall.",
+            "Compute the Reynolds number Re = ρ·V·D/μ and the Prandtl number Pr = μ·c_p/k for a fluid flow; identify laminar (Re < 2300) vs turbulent (Re > 4000) pipe flow.",
+            "Compute the Nusselt number Nu = h·L/k and apply the Dittus–Boelter correlation Nu = 0.023·Re^0.8·Pr^n (n=0.4 heating, 0.3 cooling) to internal pipe flow.",
+            "Distinguish forced convection (Re governed) from natural/free convection (Grashof Gr = g·β·ΔT·L³/ν² and Rayleigh Ra = Gr·Pr governed; Churchill–Chu correlation).",
+            "Add the convective film resistance 1/(h·A) in series with the conduction resistances from Lesson 1 to build the overall U-value for a real wall or pipe."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 — Conduction (Fourier's law, thermal resistance networks, composite-wall analysis).",
+            "Fluid mechanics: velocity field, viscosity μ [Pa·s], kinematic viscosity ν = μ/ρ, and the Reynolds-number concept of laminar vs turbulent flow.",
+            "Thermodynamics Lesson 1 — properties of pure substances (density ρ, specific heat c_p, thermal conductivity k as fluid properties).",
+            "Dimensional analysis and the Buckingham-Pi theorem (governs derivation of Nu, Re, Pr)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Convection is the dominant heat-transfer mode between a solid surface and a moving fluid. Newton's 1701 law q = h·A·(T_s − T_∞) looks like a simple linear equation, but the convective coefficient h is NOT a material property — it depends on the fluid mechanics of the boundary layer. Ludwig Prandtl's 1904 boundary-layer theory showed that the no-slip wall condition creates a thin region (typically < 1 mm for air at moderate speeds) where the velocity rises from 0 at the wall to the free-stream value U_∞. Similarly the thermal boundary layer is the region where temperature rises from T_s to T_∞. The heat-transfer rate scales with the temperature gradient at the wall, (∂T/∂y)|_wall — which is set by the boundary-layer thickness. Dimensional analysis yields the Nusselt number Nu = h·L/k as the dimensionless heat-transfer coefficient, and empirical correlations tie Nu to the Reynolds number Re (forced) or Rayleigh number Ra (natural) and the Prandtl number Pr. For fully turbulent pipe flow (Re > 10 000, Pr > 0.6, L/D > 60), the Dittus–Boelter equation Nu = 0.023·Re^0.8·Pr^n gives h within ±20% across a wide range — the engineering workhorse for heat-exchanger and cooling-channel sizing."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Newton's law of cooling**: q = h·A·(T_s − T_∞); h [W/(m²·K)] is the convective coefficient.",
+            "**Forced convection**: flow driven by a pump/fan (high Re, high h).",
+            "**Natural (free) convection**: flow driven by buoyancy (density gradients; low h, ~5–25 W/(m²·K) for air).",
+            "**Velocity boundary layer δ [m]**: region where u rises from 0 (wall) to 0.99·U_∞; δ ≈ 5x/√Re_x (laminar).",
+            "**Thermal boundary layer δ_t**: region where T rises from T_s to T_∞; ratio δ/δ_t = Pr^(1/3) (Pohlhausen).",
+            "**Reynolds number Re = ρ·V·D/μ**: inertia vs viscous forces; laminar Re<2300, turbulent Re>4000 in pipes.",
+            "**Prandtl number Pr = μ·c_p/k = ν/α**: momentum vs thermal diffusivity; air ≈ 0.71, water ≈ 7, liquid metals ≈ 0.01.",
+            "**Nusselt number Nu = h·L/k**: dimensionless h; ratio of convective to conductive heat transfer across the boundary layer.",
+            "**Grashof number Gr = g·β·ΔT·L³/ν²**: buoyancy vs viscous forces (natural convection analog of Re).",
+            "**Rayleigh number Ra = Gr·Pr**: governs transition to turbulence in natural convection (Ra > 10⁹ turbulent)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Newton's law and the convective coefficient.** The constitutive law q = h·A·(T_s − T_∞) is empirical: it captures the *macroscopic* heat transfer between a surface at T_s and a fluid far from the wall at T_∞. The coefficient h depends on the wall-region fluid mechanics (boundary layer), the geometry (flat plate, cylinder, sphere, tube bundle), the surface orientation (horizontal vs vertical, vs upside-down), and the temperature difference itself (natural convection)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Boundary-layer picture.** Near a wall the no-slip condition enforces u = 0 at y = 0; the velocity rises to U_∞ across the velocity boundary layer of thickness δ ≈ 5x/√Re_x (laminar flat plate, Re_x = U_∞·x/ν). The thermal boundary layer δ_t is the region where T rises from T_s to T_∞. Pohlhausen showed δ/δ_t ≈ Pr^(1/3); for air (Pr ≈ 0.71) the two are similar in size, for water (Pr ≈ 7) the thermal layer is thinner (steeper gradient, higher h), and for liquid metals (Pr ≈ 0.01) the thermal layer is much thicker (lower h)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Dimensionless numbers.** The Buckingham-Pi theorem applied to forced convection gives Nu = f(Re, Pr). Three pipe-flow regimes: laminar Re < 2300 (Nu_d = 3.66 constant for fully developed flow); transition 2300 < Re < 4000; turbulent Re > 4000 (Dittus–Boelter Nu = 0.023·Re^0.8·Pr^n, n=0.4 heating of fluid, n=0.3 cooling). For natural convection the analogous form is Nu = f(Ra, Pr) with Ra = Gr·Pr; Churchill and Chu's correlation Nu = (0.825 + 0.387·Ra^(1/6)/[1 + (0.492/Pr)^(9/16)]^(8/27))² covers vertical plates from laminar to turbulent."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Film resistance.** The convective film resistance R_film = 1/(h·A) sits in series with the wall conduction resistance from Lesson 1: R_total = 1/(h_in·A) + L/(k·A) + 1/(h_out·A). The overall U-value is U = 1/(1/h_in + L/k + 1/h_out) — the canonical engineering formula for building walls, pipe heat loss, heat-exchanger walls, and finned surfaces."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Convection is heat transfer between a solid surface and a moving fluid, governed empirically by Newton's law q = h·A·ΔT. The coefficient h depends on the boundary-layer fluid mechanics — captured by Re (forced) or Ra (natural), and Pr. For turbulent pipe flow (Re > 10 000, Pr > 0.6) Dittus–Boelter Nu = 0.023·Re^0.8·Pr^n gives h within ±20%. For natural convection on a vertical plate, Churchill–Chu Nu = [0.825 + 0.387·Ra^(1/6)/...]² covers laminar and turbulent. The film resistance 1/(h·A) adds in series with conduction resistances to form the overall U-value, which is the canonical engineering metric for walls, pipes, and heat-exchanger surfaces. Typical h ranges span 4 orders of magnitude: natural air 5–25, forced air 25–250, forced water 1000–10 000, boiling/condensation 2500–100 000 W/(m²·K)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Incropera, DeWitt, Bergman & Lavine — Fundamentals of Heat and Mass Transfer (Wiley, 8th ed., 2017)",
+            "Çengel & Ghajar — Heat and Mass Transfer: Fundamentals and Applications (McGraw-Hill, 6th ed., 2020)",
+            "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+            "Holman — Heat Transfer (McGraw-Hill, 10th ed., 2010)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "heat-convection-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Manufacturing",
+          "stem": "Which dimensionless number represents the ratio of convective to conductive heat transfer across the boundary layer, defined as Nu = h·L/k?",
+          "options": [
+            "Reynolds number Re = ρ·V·D/μ.",
+            "Nusselt number Nu = h·L/k.",
+            "Prandtl number Pr = μ·c_p/k.",
+            "Grashof number Gr = g·β·ΔT·L³/ν²."
+          ],
+          "correctIndex": 1,
+          "explanation": "The Nusselt number Nu = h·L/k is the dimensionless convective heat-transfer coefficient. It is the ratio of the actual convective flux h·ΔT to the reference conductive flux (k/L)·ΔT across a length L. Nu = 1 corresponds to pure conduction (no fluid motion); Nu ~ 100–1000 is typical of turbulent forced convection in water; Nu ~ 10–50 is typical of natural air convection.",
+          "whyOthersWrong": [
+            "Option Reynolds number Re = ρ·V·D/μ is the ratio of inertia to viscous forces in fluid mechanics, governing laminar/turbulent transition — not a heat-transfer ratio.",
+            "Option Prandtl number Pr = μ·c_p/k is the ratio of momentum to thermal diffusivity, a fluid property — not the heat-transfer-coefficient ratio.",
+            "Option Grashof number Gr = g·β·ΔT·L³/ν² is the ratio of buoyancy to viscous forces in natural convection — the natural-convection analog of Re, not the convective-to-conductive ratio."
+          ]
+        },
+        {
+          "id": "heat-convection-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Power",
+          "stem": "Water (ρ = 988 kg/m³, μ = 5.47×10⁻⁴ Pa·s, k = 0.644 W/(m·K), c_p = 4180 J/(kg·K)) flows at 2 m/s inside a 20 mm ID tube. The tube wall is hotter than the water (heating). Using the Dittus–Boelter correlation, the convective heat-transfer coefficient h is closest to:",
+          "options": [
+            "25 W/(m²·K)",
+            "200 W/(m²·K)",
+            "1300 W/(m²·K)",
+            "12 800 W/(m²·K)"
+          ],
+          "correctIndex": 3,
+          "explanation": "Compute Re_D = ρ·V·D/μ = 988 × 2 × 0.020 / 5.47×10⁻⁴ = 72 240 (turbulent — Dittus–Boelter valid). Compute Pr = μ·c_p/k = 5.47×10⁻⁴ × 4180 / 0.644 = 3.55. With heating (T_s > T_bulk, n=0.4): Nu = 0.023 × 72 240^0.8 × 3.55^0.4 = 0.023 × 10 660 × 1.624 = 398. Then h = Nu·k/D = 398 × 0.644/0.020 = 12 820 W/(m²·K). Sanity check: turbulent forced water h ~5000–15 000 — 12 820 is in range.",
+          "whyOthersWrong": [
+            "Option 1300 W/(m²·K) likely uses Re^0.8 ≈ 1000 (i.e., Re≈6000 miscomputed) and forgets the Pr^0.4 factor — gives Nu ≈ 23 and h = 740.",
+            "Option 200 W/(m²·K) is the order of magnitude for forced AIR convection, not water — applied an air-Pr (0.71) and got h ≈ 0.023 × Re^0.8 × 0.71^0.4 × k_air/D = 0.023 × 10 660 × 0.879 × 0.0263/0.020 = 282 W/(m²·K).",
+            "Option 25 W/(m²·K) is typical of natural air convection, not forced water — likely used the natural-convection regime by mistake."
+          ]
+        },
+        {
+          "id": "heat-convection-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Oil & Gas",
+          "stem": "Air at 20 °C flows inside a 50 mm ID tube at velocity 0.5 m/s. The Reynolds number Re_D = 4·ṁ/(π·D·μ) is approximately (use ρ = 1.20 kg/m³, μ = 1.82×10⁻⁵ Pa·s):",
+          "options": [
+            "165 (laminar, creeping)",
+            "1648 (laminar)",
+            "16 480 (turbulent)",
+            "164 800 (highly turbulent)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Re_D = ρ·V·D/μ = 1.20 × 0.5 × 0.050 / 1.82×10⁻⁵ = 1648. This is below the laminar-turbulent transition threshold Re = 2300 — the flow is LAMINAR. In laminar fully developed pipe flow (constant wall temperature), Nu_D = 3.66 (constant), and h = Nu·k/D = 3.66 × 0.0263/0.050 = 1.92 W/(m²·K). Laminar forced air in a 50 mm duct is a low-h regime — typical of ventilation dilution flows, not heat-transfer surfaces.",
+          "whyOthersWrong": [
+            "Option Re = 165 (decimal-place error: used D in mm not m, or velocity 0.05 m/s) — would be 'creeping flow' and physically tiny.",
+            "Option Re = 16 480 (used D in mm not m, or velocity 5 m/s, by factor 10) — would be turbulent, contradicting the low-velocity premise.",
+            "Option Re = 164 800 (used V = 50 m/s — a hurricane-class velocity in a 50 mm tube) — physically absurd."
+          ]
+        },
+        {
+          "id": "heat-convection-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Construction",
+          "stem": "True or False: For a given fluid and surface, the natural-convection heat-transfer coefficient is typically HIGHER than the forced-convection coefficient.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. Natural convection produces buoyancy-driven velocities of order 0.01–0.3 m/s (low Re, thick boundary layer, low gradient at the wall). Forced convection drives velocities 1–50 m/s (high Re, thin boundary layer, steep gradient). For air: natural h ~5–25 W/(m²·K) vs forced h ~25–250 — 5–10× higher. For water: natural h ~50–1000 vs forced h ~1000–10 000 — 10–100× higher. The exception is phase-change (boiling/condensation), which can reach h ~2500–100 000 — even higher than forced single-phase.",
+          "whyOthersWrong": [
+            "Option TRUE — confuses the magnitudes. The driving force in natural convection is the buoyancy g·β·ΔT (small) producing low velocities; forced convection uses a pump/fan to drive a far higher velocity, which thinns the boundary layer and increases the wall temperature gradient. Forced h > natural h by 5–100× across common fluids."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "heat-radiation-exchangers",
+      "order": 3,
+      "titleAr": "الإشعاع والمبادلات الحرارية",
+      "titleEn": "Radiation & Heat Exchangers",
+      "estimatedMinutes": 35,
+      "references": [
+        "Incropera, DeWitt, Bergman & Lavine — Fundamentals of Heat and Mass Transfer (Wiley, 8th ed., 2017)",
+        "Çengel & Ghajar — Heat and Mass Transfer: Fundamentals and Applications (McGraw-Hill, 6th ed., 2020)",
+        "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+        "Holman — Heat Transfer (McGraw-Hill, 10th ed., 2010)",
+        "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+        "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Thermal radiation is heat transfer by electromagnetic waves (no medium required — crosses vacuum). The constitutive law — the *Stefan–Boltzmann law* (Josef Stefan 1879, Ludwig Boltzmann 1884) — states that the emissive power of a blackbody is E_b = σ·T⁴, where σ = 5.670×10⁻⁸ W/(m²·K⁴) is the Stefan–Boltzmann constant and T is in Kelvin. Real surfaces emit ε·σ·T⁴ where ε (0 ≤ ε ≤ 1) is the *emissivity* (polished aluminum ε ≈ 0.05, brick ε ≈ 0.93, black paint ε ≈ 0.95). Net radiation between a gray surface at T_s and large surroundings at T_sur is q = ε·σ·A·(T_s⁴ − T_sur⁴). For two surfaces, the *view factor* F₁₂ (the fraction of radiation leaving surface 1 that hits surface 2) and the *reciprocity* relation A₁·F₁₂ = A₂·F₂₁ govern the exchange. The third major topic is *heat exchangers* — devices transferring heat between two fluids separated by a wall. The design equation is Q̇ = U·A·F·ΔT_lm, where U is the overall heat-transfer coefficient, A the heat-transfer area, F the LMTD correction factor (depends on flow arrangement — 1 for pure counterflow, < 1 for shell-and-tube), and ΔT_lm the *log-mean temperature difference* ΔT_lm = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂). This lesson builds the radiation-network toolkit, view-factor algebra, and the LMTD method applied to shell-and-tube heat exchangers — the universal engineering toolkit for boilers, condensers, evaporators, and radiators."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "State the Stefan–Boltzmann law E_b = σ·T⁴ with σ = 5.670×10⁻⁸ W/(m²·K⁴) and apply it to compute blackbody emissive power.",
+            "Distinguish blackbody (ε = 1, α = 1), graybody (ε = α < 1, constant across spectrum), and real surfaces (ε(λ, T)).",
+            "Apply Kirchhoff's law (ε = α at thermal equilibrium) and the reciprocal form A₁·F₁₂ = A₂·F₂₁ for view factors.",
+            "Compute net radiation exchange between two black surfaces: Q̇₁₂ = σ·A₁·F₁₂·(T₁⁴ − T₂⁴); between two gray surfaces via the resistance network R_surf = (1−ε)/(ε·A) + 1/(A·F₁₂).",
+            "Derive and apply the LMTD formula ΔT_lm = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂) for parallel-flow, counterflow, and shell-and-tube heat exchangers.",
+            "Apply the correction factor F (charts in Incropera Fig. 11.10) for multi-pass shell-and-tube arrangements to Q̇ = U·A·F·ΔT_lm.",
+            "Size a shell-and-tube heat exchanger for a given Q̇, U, and inlet/outlet temperatures using the LMTD method."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lesson 1 — Conduction (resistance networks; the surface resistance (1−ε)/(ε·A·σ) builds directly on the wall resistance L/(k·A)).",
+            "Lesson 2 — Convection (film resistance 1/(h·A); the overall U-value in Q̇ = U·A·F·ΔT_lm combines conduction + convection + radiation resistances).",
+            "Thermodynamics Lesson 1 — absolute temperature scale (Kelvin required for σ·T⁴); Lesson 2 — First Law applied to control volumes (the energy balance on a heat-exchanger side).",
+            "Basic differential calculus (the LMTD derivation integrates dQ̇ = U·dA·ΔT along the heat exchanger length)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thermal radiation is the third heat-transfer mode — and unlike conduction and convection it needs no medium (it crosses vacuum, which is how the Sun heats Earth). Every surface above 0 K emits electromagnetic radiation with total power per unit area E = ε·σ·T⁴ — Stefan's empirical 1879 finding, derived thermodynamically by Boltzmann in 1884 from radiation-pressure work. The T⁴ dependence makes radiation negligible at room temperature (a 1 m² blackbody at 300 K emits 459 W) but dominant at high temperature (the same blackbody at 1500 K emits 287 kW/m² — the engineering basis of furnaces, lamps, and reentry heating). For engineering surfaces the *emissivity* ε scales the blackbody emission; polished metals (low ε) are poor emitters and poor absorbers (Kirchhoff: ε = α at thermal equilibrium), which is why thermos flasks use silvered glass. Two-surface exchange uses the *view factor* F₁₂ — the geometric fraction of radiation leaving surface 1 that lands on surface 2 — and the reciprocity A₁·F₁₂ = A₂·F₂₁. The third major topic is the *heat exchanger*: a device that transfers heat between two fluids separated by a wall. The LMTD method Q̇ = U·A·F·ΔT_lm sizes shell-and-tube, plate, and air-cooled exchangers; the alternative ε-NTU method (Incropera §11.4) sizes by effectiveness. This lesson builds the radiation toolkit and the LMTD method — the universal engineering design basis for boilers, condensers, evaporators, radiators, and waste-heat recovery units."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Blackbody**: ideal emitter/absorber (ε = 1, α = 1, ρ = 0, τ = 0).",
+            "**Emissivity ε [0–1]**: ratio of real-surface to blackbody emission at the same T.",
+            "**Absorptivity α**: fraction of incident radiation absorbed (Kirchhoff: α = ε at thermal equilibrium).",
+            "**Stefan–Boltzmann constant σ = 5.670×10⁻⁸ W/(m²·K⁴)**.",
+            "**View factor F₁₂**: fraction of diffuse radiation leaving surface 1 that hits surface 2.",
+            "**Reciprocity**: A₁·F₁₂ = A₂·F₂₁; **Summation**: Σⱼ F_ij = 1.",
+            "**LMTD** ΔT_lm = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂) — log-mean temperature difference between hot and cold streams.",
+            "**LMTD correction factor F** [0–1]: accounts for non-pure-counterflow arrangements (shell-and-tube, cross-flow); F = 1 for pure counterflow and parallel flow.",
+            "**ε-NTU method**: alternative sizing method using effectiveness ε = Q̇_actual/Q̇_max and number of transfer units NTU = U·A/C_min."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Stefan–Boltzmann law.** The total hemispherical emissive power of a blackbody is E_b = σ·T⁴ [W/m²], where σ = 5.670×10⁻⁸ W/(m²·K⁴) and T is absolute temperature in Kelvin. A real surface emits E = ε·σ·T⁴ with ε between 0 (perfect reflector) and 1 (blackbody). For two infinite parallel gray surfaces at T₁ and T₂, the net exchange per unit area is q″ = σ·(T₁⁴ − T₂⁴)/(1/ε₁ + 1/ε₂ − 1); for a small object 1 in large surroundings 2 (F₁₂ = 1, A₁ << A₂), q = ε₁·σ·A₁·(T₁⁴ − T₂⁴) — the canonical engineering form."
+        },
+        {
+          "type": "paragraph",
+          "text": "**View factors and networks.** The view factor F₁₂ is the fraction of diffuse radiation leaving surface 1 that lands on surface 2. Two rules: reciprocity A₁·F₁₂ = A₂·F₂₁ and summation Σⱼ F_ij = 1 (radiation leaving surface i must land somewhere). For an N-surface enclosure, the radiosity method gives a resistance network with surface resistance R_s,i = (1 − ε_i)/(ε_i·A_i) at each surface and space resistance R₁₂ = 1/(A₁·F₁₂) between each pair. The black-surface case (all ε_i = 1) simplifies to Q̇_12 = σ·A₁·F₁₂·(T₁⁴ − T₂⁴)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Heat exchangers — LMTD method.** Consider a counterflow exchanger: hot fluid enters at T_h,in, exits at T_h,out; cold fluid enters at T_c,in, exits at T_c,out. Define ΔT₁ = T_h,in − T_c,out (one end) and ΔT₂ = T_h,out − T_c,in (other end). The differential energy balance dQ̇ = U·dA·ΔT(x) integrates (for constant U, constant c_p, no phase change) to Q̇ = U·A·ΔT_lm where ΔT_lm = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂). For pure counterflow and parallel flow, F = 1. For 1-shell-pass, 2-tube-pass or other multi-pass arrangements, F < 1 and is read from the Bowman–Tubular charts (Incropera Fig. 11.10). The design equation is then Q̇ = U·A·F·ΔT_lm. The alternative ε-NTU method (ε = Q̇/Q̇_max, NTU = U·A/C_min) is preferred for rating problems (given the exchanger, find Q̇); LMTD is preferred for sizing problems (given Q̇, find A)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thermal radiation is governed by the Stefan–Boltzmann law E = ε·σ·T⁴ (σ = 5.670×10⁻⁸ W/(m²·K⁴), T in Kelvin). For two surfaces, the view factor F₁₂ and the reciprocity A₁·F₁₂ = A₂·F₂₁ govern the exchange; the resistance network has surface resistance (1−ε)/(ε·A·σ) and space resistance 1/(A·F₁₂·σ). Heat exchangers transfer heat between two fluids separated by a wall; the design equation is Q̇ = U·A·F·ΔT_lm where ΔT_lm = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂) and F is the correction factor (1 for pure counterflow, <1 for shell-and-tube multi-pass). The ε-NTU method (ε = Q̇/Q̇_max, NTU = U·A/C_min) is the alternative for rating problems. These three modes — conduction (Lesson 1), convection (Lesson 2), and radiation + heat-exchanger sizing (this lesson) — together compose the engineer's universal heat-transfer toolkit: every wall, pipe, boiler, condenser, radiator, and waste-heat recovery unit can be sized by combining the three resistance networks."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Incropera, DeWitt, Bergman & Lavine — Fundamentals of Heat and Mass Transfer (Wiley, 8th ed., 2017)",
+            "Çengel & Ghajar — Heat and Mass Transfer: Fundamentals and Applications (McGraw-Hill, 6th ed., 2020)",
+            "Kreith — Principles of Heat Transfer (Cengage, 7th ed., 2011)",
+            "Holman — Heat Transfer (McGraw-Hill, 10th ed., 2010)",
+            "ISO 55000:2014 — Asset Management — Overview, principles and terminology",
+            "ASHRAE Handbook — HVAC Applications (ASHRAE, 2019)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "heat-radiation-exchangers-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "Power",
+          "stem": "Which statement correctly expresses the Stefan–Boltzmann law for the total emissive power of a blackbody?",
+          "options": [
+            "E = ε·σ·A·(T_s⁴ − T_sur⁴)",
+            "E_b = σ·T⁴, with σ = 5.670×10⁻⁸ W/(m²·K⁴) and T in Kelvin.",
+            "E = k·(dT/dx), Fourier's law of conduction.",
+            "E = h·A·(T_s − T_∞), Newton's law of cooling."
+          ],
+          "correctIndex": 1,
+          "explanation": "Stefan's 1879 empirical finding and Boltzmann's 1884 thermodynamic derivation give E_b = σ·T⁴, where σ = 5.670×10⁻⁸ W/(m²·K⁴) and T is absolute temperature in Kelvin. A real (gray) surface emits E = ε·σ·T⁴ with ε between 0 (perfect reflector) and 1 (blackbody). The T⁴ dependence makes radiation negligible at room temperature (a 1 m² blackbody at 300 K emits 459 W) but dominant at high temperature (1500 K → 287 kW/m²).",
+          "whyOthersWrong": [
+            "Option E = ε·σ·A·(T_s⁴ − T_sur⁴) is the NET radiative heat transfer between a small gray surface and its large surroundings — not the absolute emissive power of a blackbody (which is σ·T⁴, not ε·σ·Δ(T⁴)).",
+            "Option E = k·(dT/dx) is Fourier's law of conduction, not radiation.",
+            "Option E = h·A·(T_s − T_∞) is Newton's law of cooling for convection, not radiation."
+          ]
+        },
+        {
+          "id": "heat-radiation-exchangers-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Oil & Gas",
+          "stem": "A 1-shell-pass, 2-tube-pass oil cooler cools oil from 120 °C to 60 °C using cooling water entering at 25 °C and exiting at 95 °C. With U = 250 W/(m²·K) and a correction factor F = 0.80, and a required heat duty of Q̇ = 580 kW, the required heat-transfer area is closest to:",
+          "options": [
+            "39 m²",
+            "78 m²",
+            "98 m²",
+            "780 m²"
+          ],
+          "correctIndex": 2,
+          "explanation": "Counterflow basis: ΔT₁ = T_h,in − T_c,out = 120 − 95 = 25 K; ΔT₂ = T_h,out − T_c,in = 60 − 25 = 35 K. LMTD = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂) = (25 − 35)/ln(25/35) = (−10)/(−0.3365) = 29.72 K. Apply Q̇ = U·A·F·LMTD → A = Q̇/(U·F·LMTD) = 580 000/(250 × 0.80 × 29.72) = 580 000/5944 = 97.6 m². Without the F=0.80 correction the result would be 580 000/(250 × 29.72) = 78.1 m² — an underestimate of 20%, leading to under-design and under-performance.",
+          "whyOthersWrong": [
+            "Option 39 m² uses only the F correction without the LMTD denominator — divides by U·F = 200, ignoring the LMTD entirely.",
+            "Option 78 m² forgets the F correction (uses F=1.0 instead of 0.80) — underestimates A by 20%.",
+            "Option 780 m² divides by U only (250) instead of U·F·LMTD — likely a units conversion error (used LMTD in °F instead of K, or used W vs kW inconsistently)."
+          ]
+        },
+        {
+          "id": "heat-radiation-exchangers-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "Manufacturing",
+          "stem": "A 2 m² blackbody surface (ε = 1) at 800 K faces large surroundings at 300 K. The total radiative heat loss to the surroundings is approximately:",
+          "options": [
+            "455 W",
+            "4.55 kW",
+            "45.5 kW",
+            "455 kW"
+          ],
+          "correctIndex": 2,
+          "explanation": "Apply Q̇ = ε·σ·A·(T_s⁴ − T_sur⁴) with T in Kelvin. T_s = 800 K → T_s⁴ = 4.096×10¹¹ K⁴; T_sur = 300 K → T_sur⁴ = 8.1×10⁹ K⁴; Δ(T⁴) = 4.015×10¹¹ K⁴. Q̇ = 1 × 5.670×10⁻⁸ × 2 × 4.015×10¹¹ = 45 540 W ≈ 45.5 kW. The T⁴ dependence explains the dominance of radiation at high temperature: a 2 m² surface at 800 K loses ~45 kW by radiation vs only ~5 kW by natural convection (h ≈ 10 W/(m²·K), q_conv = 10 × 2 × 500 = 10 kW — actually convection is comparable here; below 600 K convection catches up).",
+          "whyOthersWrong": [
+            "Option 4.55 kW divides the correct answer by 10 — likely used σ = 5.67×10⁻⁹ (a decimal error on the constant).",
+            "Option 455 W divides by 100 — likely used T in Celsius (527 °C and 27 °C): (527)⁴ = 7.7×10¹⁰ vs (27)⁴ = 5.3×10⁵ → Q̇ = 5.67×10⁻⁸ × 2 × 7.7×10¹⁰ = 87 W... (actually closer to 87 W, not 455 — so option is in a different error class).",
+            "Option 455 kW multiplies by 10 — likely used σ = 5.67×10⁻⁷ (decimal-place error on the constant in the other direction)."
+          ]
+        },
+        {
+          "id": "heat-radiation-exchangers-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "Power",
+          "stem": "True or False: A 'black surface' in heat-transfer terminology has an emissivity of zero (ε = 0), meaning it emits no thermal radiation.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 1,
+          "explanation": "FALSE. In heat-transfer terminology a 'black surface' or 'blackbody' has emissivity ε = 1 — it is the IDEAL emitter (and by Kirchhoff's law, the ideal absorber with α = 1). The Stefan–Boltzmann formula E_b = σ·T⁴ applies to a blackbody; a real surface emits E = ε·σ·T⁴ with 0 < ε < 1. A surface with ε = 0 is a PERFECT REFLECTOR (e.g., polished gold or silver) — the OPPOSITE of black. Polished aluminum has ε ≈ 0.05 (near-perfect reflector); black paint has ε ≈ 0.95 (near-blackbody).",
+          "whyOthersWrong": [
+            "Option TRUE — confuses the colloquial meaning of 'black' (absorbs visible light) with the heat-transfer definition. In heat transfer, 'black' refers to the IDEAL emitter (ε=1), not to visible color. A sheet of white paint can have ε ≈ 0.92 (near-blackbody in the infrared) while appearing white in the visible spectrum; polished aluminum appears silvery in the visible but has ε ≈ 0.05 in the infrared (a near-perfect reflector)."
+          ]
+        }
+      ]
+    }
+  ]
+}

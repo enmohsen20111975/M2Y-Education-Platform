@@ -54,7 +54,8 @@
         "url": "https://www.acs.org/content/acs/en/education/policies/two-year-college.html",
         "citation": "American Chemical Society, Committee on Professional Training (CPT). (2015, with 2019 supplement). ACS Guidelines for Chemistry in Two-Year College Programs. Washington, DC: ACS. Defines the recommended curriculum, laboratory practice, and faculty credential standards for the first two years of post-secondary chemistry education. The 2019 supplement adds the recommended sequencing for engineering-chemistry topics: (1) atomic structure & bonding (incl. electronegativity, lattice energy) in semester 1; (2) electrochemistry (incl. Nernst, Pourbaix, corrosion) in semester 2 with a 6-hour lab on Daniell-cell EMF measurement; (3) polymer & water-treatment chemistry (BOD, EDTA hardness) as a capstone applied unit. Cited as the curriculum framework that aligns Lesson topics with ABET-accredited engineering programs nationwide."
       }
-    ]
+    ],
+    "discipline": "chemical"
   },
   "lessons": [
     {
