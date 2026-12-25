@@ -73,7 +73,12 @@ export function schoolLessonToBlocks(lesson: Lesson): LessonBlock[] {
     { type: "heading", level: 2, text: "أهداف الدرس" },
     { type: "list", items: [...lesson.objectivesAr] },
     { type: "heading", level: 2, text: "القوانين الأساسية" },
-    { type: "list", items: [...lesson.formulasLatex] },
+    ...lesson.formulasLatex.map(
+      (latex): LessonBlock => ({
+        type: "formula",
+        latex,
+      }),
+    ),
   ];
   lesson.workedExamples.forEach((example, index) => {
     blocks.push({ type: "heading", level: 3, text: `مثال ${index + 1}: ${example.problemAr}` });

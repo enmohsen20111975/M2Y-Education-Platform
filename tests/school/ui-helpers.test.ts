@@ -79,11 +79,13 @@ describe("schoolLessonToBlocks — school lesson → shared LessonViewer blocks"
     expect(blocks[1]).toEqual({ type: "list", items: SAMPLE_LESSON.objectivesAr });
   });
 
-  it("presents the canonical formulas under a dedicated heading", () => {
+  it("presents the canonical formulas as KaTeX formula blocks under a dedicated heading", () => {
     const headingIndex = blocks.findIndex((block) => block.type === "heading" && block.text === "القوانين الأساسية");
     expect(headingIndex).toBeGreaterThan(0);
-    const listBlock = blocks[headingIndex + 1];
-    expect(listBlock).toEqual({ type: "list", items: SAMPLE_LESSON.formulasLatex });
+    const formulaBlocks = blocks.slice(headingIndex + 1, headingIndex + 1 + SAMPLE_LESSON.formulasLatex.length);
+    expect(formulaBlocks).toEqual(
+      SAMPLE_LESSON.formulasLatex.map((latex) => ({ type: "formula", latex })),
+    );
   });
 
   it("renders each worked example as heading + ordered steps + final-answer callout", () => {
@@ -112,8 +114,11 @@ describe("schoolLessonToBlocks — school lesson → shared LessonViewer blocks"
     const listTexts = blocks
       .filter((block) => block.type === "list")
       .flatMap((block) => (block.type === "list" ? block.items : []));
+    const formulaTexts = blocks
+      .filter((block) => block.type === "formula")
+      .map((block) => (block.type === "formula" ? block.latex : ""));
     expect(listTexts).toContain("استخراج جذور المعادلة التربيعية بالقانون العام.");
-    expect(listTexts).toContain("x = \\frac{-b \\pm \\sqrt{b^{2}-4ac}}{2a}");
+    expect(formulaTexts).toContain("x = \\frac{-b \\pm \\sqrt{b^{2}-4ac}}{2a}");
     expect(listTexts).toContain("الجذران: 3 و 2.");
     expect(listTexts).toContain("تحقق من الحل بالتعويض دائماً.");
   });
