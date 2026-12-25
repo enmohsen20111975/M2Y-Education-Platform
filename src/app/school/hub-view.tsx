@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, GraduationCap, Sigma } from "lucide-react";
+import { ArrowLeft, BookOpen, FlaskConical, GraduationCap, Sigma } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -84,6 +84,25 @@ export function SchoolHubView() {
       </header>
 
       {state === "loading" ? <StatusLoadingBlock rows={2} /> : null}
+
+      <Link
+        href="/school/labs"
+        className="group flex items-center justify-between gap-4 rounded-2xl border border-primary/40 bg-primary/5 p-5 transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        aria-label="المعامل التفاعلية للتعلم النشط"
+      >
+        <div className="flex items-center gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+            <FlaskConical className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div className="space-y-1">
+            <p className="text-lg font-bold">المعامل التفاعلية للتعلم النشط</p>
+            <p className="text-sm text-muted-foreground">
+              راسم دوال بالمماس والجذور والمساحة، ومختبر مقذوفات بمحاكاة حية وشريط طاقة لحظي.
+            </p>
+          </div>
+        </div>
+        <ArrowLeft className="h-5 w-5 shrink-0 text-primary transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+      </Link>
 
       {state === "error" ? (
         <StatusBanner
