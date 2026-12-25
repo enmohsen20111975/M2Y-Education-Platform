@@ -17,6 +17,7 @@ import {
 } from "@/lib/calculator-helpers";
 import { HttpApiError, apiErrorMessage, postJson } from "@/lib/http-client";
 import { RunHistory } from "./run-history";
+import { ReportExportButton } from "./report-export-button";
 import {
   adaptRunOutputs,
   adaptToolFields,
@@ -205,7 +206,10 @@ export function CalculatorToolView({ tool }: { tool: ToolMeta }) {
             <StatusBanner state="error" message="تعذر حفظ النتيجة، حاول مرة أخرى." />
           ) : null}
           {hasResult && result ? (
-            <CalculatorResults result={result} />
+            <>
+              <CalculatorResults result={result} />
+              <ReportExportButton tool={tool} inputs={lastInputs} result={result} />
+            </>
           ) : (
             <StatusBanner
               state="empty"

@@ -11,6 +11,7 @@ import { DataTable, type DataTableColumn } from "@/components/shared/data-table"
 import { StatusBanner, StatusLoadingBlock } from "@/components/shared/status-banner";
 import { useLocale } from "@/components/shared/shell/locale-provider";
 import { apiErrorMessage, fetchJson } from "@/lib/http-client";
+import { CertificatesCard } from "./certificates-card";
 
 /**
  * Unified learner dashboard (server-enforced data via /api/v1/dashboard).
@@ -170,6 +171,8 @@ export function DashboardView() {
           </Card>
         ))}
       </section>
+
+      <CertificatesCard attempts={data.attempts} products={data.products} />
 
       <section aria-label={copy.dashboard.courses} className="space-y-3">
         <h2 className="flex items-center gap-2 text-lg font-semibold">
