@@ -1,0 +1,24 @@
+{
+  "slug": "cre",
+  "code": "CRE",
+  "track": "reliability",
+  "titleAr": "شهادة CRE — مهندس الاعتمادية المعتمد (ASQ)",
+  "titleEn": "CRE — Certified Reliability Engineer (ASQ)",
+  "issuingBody": "ASQ — American Society for Quality",
+  "badgeColor": "#8B5CF6",
+  "summaryAr": "مسار هندسي كامل لاعتمادية ASQ CRE: من المؤشرات الكمية وتوزيع Weibull إلى مخططات الكتل والتكرار والاختبارات المسرّعة وأرهينيوس ونمو الاعتمادية وقطع الغيار ببواسون وتحليل البيانات الرقابية — بصيغ KaTeX كاملة وأمثلة محلولة خطوة بخطوة.",
+  "summaryEn": "A complete ASQ CRE engineering track: quantitative metrics, Weibull analysis, reliability block diagrams, redundancy, accelerated testing with Arrhenius, reliability growth, Poisson spares and censored-data analysis — all with full KaTeX-ready math and solved examples.",
+  "targetAudienceAr": "مهندسو الاعتمادية والتصميم والجودة، وقادة الصيانة الراغبون في الاعتماد على ASQ CRE، وفرق هندسة الاعتمادية في الصناعات كثيفة الأصول.",
+  "examInfo": {
+    "questionsCount": 165,
+    "durationMin": 270,
+    "passScore": 70,
+    "formatAr": "امتحان محوسب أسئلة متعددة الخيارات وفق جسم معرفة ASQ CRE"
+  },
+  "pricing": {
+    "displayPriceAr": "٤,٩٩٩ ج.م / 180 يوم",
+    "displayPriceEn": "EGP 4,999 / 180 days",
+    "productSlug": "CERTIFICATIONS"
+  },
+  "freePreviewLessons": 2
+}

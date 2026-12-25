@@ -1,0 +1,24 @@
+{
+  "slug": "cama",
+  "code": "CAMA",
+  "track": "management",
+  "titleAr": "شهادة CAMA — مساعد مدير الأصول المعتمد",
+  "titleEn": "CAMA — Certified Asset Management Assessor",
+  "issuingBody": "WPiAM — World Partners in Asset Management",
+  "badgeColor": "#0EA5E9",
+  "summaryAr": "مسار متكامل لإدارة الأصول وفق سلسلة ISO 55000: من المفاهيم والقيمة وSAMP إلى دورة الحياة والحرجية والمؤشرات المالية والتدقيق، بأسلوب مدرس محترف وبصيغ رياضية مُعرَّضة بالكامل ودرجات أعمال محلولة.",
+  "summaryEn": "A complete ISO 55000-based asset management track: concepts and value, SAMP and line of sight, life-cycle costing, criticality, RAV-based KPIs and ISO 55001 auditing, delivered in professor-grade depth with full KaTeX-ready math.",
+  "targetAudienceAr": "مديرو ومخططو الأصول، قادة الصيانة والاعتمادية، ومهندسو المرافق والمصانع الراغبون في بناء أو تدقيق نظام إدارة أصول وفق ISO 55001.",
+  "examInfo": {
+    "questionsCount": 100,
+    "durationMin": 120,
+    "passScore": 70,
+    "formatAr": "امتحان محوسب أسئلة متعددة الخيارات وفق إطار ISO 55000 وإرشادات WPiAM"
+  },
+  "pricing": {
+    "displayPriceAr": "٤,٩٩٩ ج.م / 180 يوم",
+    "displayPriceEn": "EGP 4,999 / 180 days",
+    "productSlug": "CERTIFICATIONS"
+  },
+  "freePreviewLessons": 2
+}

@@ -1,0 +1,454 @@
+{
+  "questions": [
+    {
+      "id": "mlt-q01",
+      "moduleSlug": "tribology-friction-lubrication-regimes",
+      "difficulty": "foundation",
+      "textAr": "ما المصطلح الذي يصف علم الأسطح المتحركة والاحتكاك والبلي والتزيت؟",
+      "options": [
+        "الهيدروديناميكا",
+        "التزيت Tribology",
+        "الجرافيت",
+        "الطرد المركزي"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "التزيت Tribology هو علم الأسطح المتحركة: الاحتكاك والبلي والتزيت — وهو أساس فهم أي نظام تشحيم صناعي.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q02",
+      "moduleSlug": "tribology-friction-lubrication-regimes",
+      "difficulty": "exam",
+      "textAr": "في منحنى ستريبك، أي نمط تزييت يتحقق عند فصل طبقة الزيت الكاملة بين الأسطح؟",
+      "options": [
+        "التزييت الحدودي Boundary",
+        "التزييت المختلط Mixed",
+        "التزييت الهيدروديناميكي Hydrodynamic",
+        "التزييت الجاف"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "الهيدروديناميكي هو الفصل الكامل بطبقة زيت — أدنى احتكاك وبلي عمليًا صفر. المختلط تلامس بيني، والحدودي طبقة جزيئية تعتمد على الإضافات الحاملة للحمل.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q03",
+      "moduleSlug": "tribology-friction-lubrication-regimes",
+      "difficulty": "exam",
+      "textAr": "معامل التزييت λ < 1 يعني أي حالة؟",
+      "options": [
+        "هيدروديناميكي آمن",
+        "مختلط",
+        "حدودي — تلامس معدني واسع وأعلى خطر بلي",
+        "لا تأثير"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "λ أقل من 1 يعني سماكة الطبقة أقل من الخشونة المركبة — تلامس واسع يعتمد على طبقة حدودية من الإضافات — وهو أعلى خطر للبلي اللاصق والكاشط.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q04",
+      "moduleSlug": "tribology-friction-lubrication-regimes",
+      "difficulty": "hard",
+      "textAr": "مضخة تعمل مستقرًا، لكن الأعطال تتركز في لحظات البدء والإيقاف. ما التفسير التزييتي الأدق؟",
+      "options": [
+        "التشغيل المستقر يفرض بليًا لاصقًا",
+        "البداية والإيقاف نوافذ التزييت الحدودي حيث λ ينخفض — وعندها تحمل إضافات EP الحمل",
+        "المضخة بلا حاجة لتزييت عند البدء",
+        "الحرارة المنخفضة تسبب البلي"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "أثناء البدء والإيقاف تنهار الطبقة الهيدروديناميكية إلى الحدودي — وهذه النوافذ تحميها إضافات EP ومضادات البلي، وأي زيت بلا حزمة كافية يفتح البلي الحدودي فورًا.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q05",
+      "moduleSlug": "tribology-friction-lubrication-regimes",
+      "difficulty": "exam",
+      "textAr": "أي آلية بلي يسببها مرور جسيم صلب أعلى من سماكة طبقة الزيت بين الأسطح؟",
+      "options": [
+        "البلي اللاصق Adhesive",
+        "البلي الكاشط Abrasive",
+        "البلي التآكلي Corrosive",
+        "بلي الإجهاد الفيوز"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الجسيم الصلب الذي يتجاوز سماكة الطبقة يكشط السطح — بلي كاشط، وهو الأكثر ارتباطًا بالتحكم بالتلوث الجسيمي وISO 4406.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q06",
+      "moduleSlug": "viscosity-grades-index",
+      "difficulty": "foundation",
+      "textAr": "معيار ISO VG يصنّف لزوجة الزيوت الصناعية عند أي درجة حرارة؟",
+      "options": [
+        "100°C",
+        "40°C",
+        "25°C",
+        "70°C"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "ISO VG يُعرَّف عند 40°C بدرجات وسطية وفجوة نحو 50% بين الدرجات. القياس عند 100°C يخص أنظمة زيوت محركات SAE — والخلط بينهما مصيدة شائعة.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q07",
+      "moduleSlug": "viscosity-grades-index",
+      "difficulty": "exam",
+      "textAr": "ما الذي يقيسه مؤشر اللزوجة Viscosity Index؟",
+      "options": [
+        "ثخانة الزيت في الشحم",
+        "استقرار اللزوجة مع تغير درجة الحرارة",
+        "قدرة الزيت على حمل الحمل الصدمي",
+        "عدد الإضافات في الزيت"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "VI يقيس شدة تغير اللزوجة مع الحرارة: VI عالٍ يعني زيتًا يحفظ لزوجته عند الحرارة ولا يتصلب عند الباردة — مهم في التشغيل المبرد أو الخارجي.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q08",
+      "moduleSlug": "viscosity-grades-index",
+      "difficulty": "exam",
+      "textAr": "مضخة تشغيلها 70°C وتوصية الصانع VG 46 عند تشغيل 40–60°C. ما القرار الهندسي الصحيح؟",
+      "options": [
+        "الإبقاء على VG 46 كما هي",
+        "التحول إلى VG 68 أو زيت بـ VI أعلى لرفع اللزوجة الفعلية عند التشغيل الأسرع حرارة",
+        "خفض الدرجة إلى VG 32",
+        "تغيير المضخة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الحرارة أعلى من نطاق التوصية تعني لزوجة فعلية أقل من المطلوب — القرار رفع الدرجة أو اختيار VI أعلى. خفض الدرجة يفاقم، وتغيير المعدة قرار غير مبرر.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q09",
+      "moduleSlug": "viscosity-grades-index",
+      "difficulty": "hard",
+      "textAr": "لماذا يُعد الاعتماد على الدرجة الاسمية ISO VG وحدها قرارًا ناقصًا؟",
+      "options": [
+        "لأن الدرجة تتغير مع التخزين",
+        "لأن اللزوجة الفعلية عند حرارة التشغيل الفعلية هي ما يحدد الطبقة الزيتية، وVI هو الضابط",
+        "لأن ISO VG يقيس الشحوم فقط",
+        "لأن الدرجة تشير إلى الجودة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الدرجة الاسمية قياس عند 40°C؛ أما الطبقة الزيتية أثناء التشغيل فتحددها اللزوجة الفعلية عند حرارة التشغيل الفعلية — وVI هو الضابط الذي يترجم بين الاسمي والفعلي.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q10",
+      "moduleSlug": "viscosity-grades-index",
+      "difficulty": "exam",
+      "textAr": "ما وظيفة الإضافات الحاملة للحمل EP في الزيوت؟",
+      "options": [
+        "رفع لزوجة الزيت",
+        "تشكيل طبقة تفاعلية تحمي الأسطح عند الأحمال الصدمية والتزييت الحدودي",
+        "تخفيض نقطة الوميض",
+        "منع تكوّن الرغوة فقط"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "EP تشكل طبقة تفاعلية على السطح عند الأحمال الصدمية وحالات الحدودي — هي حماية نوافذ البدء والإيقاف والأحمال الصدمية التي تنهار فيها الطبقة الهيدروديناميكية.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q11",
+      "moduleSlug": "viscosity-grades-index",
+      "difficulty": "exam",
+      "textAr": "ما الذي يقيسه تصنيف NLGI في الشحوم؟",
+      "options": [
+        "لزوجة الزيت الأساسي",
+        "ثخانة الشحم الناتجة عن المادة الخاثرة Thickener",
+        "درجة الحرارة القصوى",
+        "نسبة الإضافات"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "NLGI يقيس ثخانة الشحم بالمادة الخاثرة — لا لزوجة الزيت المحمّل داخله. اختيار الشحم يحتاج العنصرين معًا: NLGI ودرجة زوجة القاعدة.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q12",
+      "moduleSlug": "viscosity-grades-index",
+      "difficulty": "exam",
+      "textAr": "أي درجة NLGI هي المعيار العام لمحامل الدوران الصناعية؟",
+      "options": [
+        "NLGI 6",
+        "NLGI 3",
+        "NLGI 2",
+        "NLGI 000"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "NLGI 2 هو المعيار العام لمحامل الدوران الصناعية؛ NLGI 3 للسرعات العالية والعمودية مع منع التسريب، و1–0 لأنظمة التشحيم المركزي، و000 لصناديق التروس المركزية.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q13",
+      "moduleSlug": "viscosity-grades-index",
+      "difficulty": "hard",
+      "textAr": "شحمين بـ NLGI 2 كليهما، لكن أحدهما بقاعدة 100 cSt والآخر بقاعدة 220 cSt. ما القرار الصحيح؟",
+      "options": [
+        "كلاهما متكافئ لأن NLGI متساوية",
+        "الاختيار يحتاج درجة زوجة القاعدة أيضًا: السرعة والحمل يقرران اللزوجة الفعلية للقاعدة",
+        "الشحم الأثقل دائمًا أفضل",
+        "NLGI يحدد كل شيء"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "NLGI يقيس ثخانة الخاثرة فقط؛ زوجة القاعدة تحدد الطبقة الزيتية الفعلية داخل المحمل. شحم بNLGI 2 وقاعدة رقيقة يخدم سرعة عالية وحملًا منخفضًا، والقاعدة الأثقل للحمل الأعلى أو السرعة الأدنى.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q14",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "foundation",
+      "textAr": "معيار ISO 4406 يرمز نظافة الزيت بترميز ثلاثي بالترتيب الثابت لجسيمات بأي أحجام؟",
+      "options": [
+        "1 / 5 / 15 ميكرومتر",
+        "4 / 6 / 14 ميكرومتر",
+        "10 / 20 / 30 ميكرومتر",
+        "2 / 8 / 25 ميكرومتر"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الترتيب الثابت: ≥ 4 ثم ≥ 6 ثم ≥ 14 ميكرومتر في المليلتر. الرقم الأخير ≥ 14 هو الأهم لصحة المحامل والعدد الكبير — والقراءة المعكوسة خطأ شائع.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q15",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "exam",
+      "textAr": "زيادة رقم واحد في ترميز ISO 4406 تعني ماذا؟",
+      "options": [
+        "انخفاض عدد الجسيمات للنصف",
+        "مضاعفة عدد الجسيمات تقريبًا في النطاق المقابل",
+        "لا تغيير عمليًا",
+        "رفع اللزوجة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الرمز رقمي تصاعدي: كل زيادة برقم واحد تعني مضاعفة عدد الجسيمات تقريبًا في النطاق المقابل — ثلاث درجات فوق المستهدف نحو 8 أضعاف جسيمات.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q16",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "exam",
+      "textAr": "عينة زيت هيدروليكي أعطت 19/17/14 والمستهدف 16/14/11. ما القرار الصحيح؟",
+      "options": [
+        "النظافة مقبولة لأن الرقم الأخير 14 منخفض",
+        "نظافة ضعيفة على كل النطاقات — تحسين ترشيح فوري وتحديد مصدر التلوث وإعادة العينة بعد التحسين",
+        "تغيير الزيت بالكامل فورًا",
+        "الاستمرار مع مراقبة شهرية"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "ثلاث درجات فوق المستهدف في كل نطاق تعني نحو 8 أضعاف جسيمات — قرار تحسين ترشيح ومصادر، مع تحقق بعينة بعد التحسين. تغيير الزيت وحده لا يعالج مصدر التلوث.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q17",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "exam",
+      "textAr": "فلتر بـ β₇ = 200. ما كفاءته على جسيمات 7 ميكرومتر؟",
+      "options": [
+        "نحو 50%",
+        "نحو 95%",
+        "نحو 99.5%",
+        "نحو 99.99%"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "الكفاءة = (1 − 1/β) × 100% = (1 − 1/200) × 100% = 99.5%. المعامل Beta هو المعيار القياسي القابل للمقارنة بين الفلاتر — ومطلق Absolute مصطلح تسويقي لا معيارًا.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q18",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "hard",
+      "textAr": "لماذا يُعد الماء أخطر من الجسيمات في بعض الأنظمة؟",
+      "options": [
+        "لأنه أرخص من الجسيمات",
+        "لأنه يكسر طبقة الزيت عند التلامس ويسرّع الأكسدة ويسبب تخريشًا للمحامل قبل ظهور أي علامة اهتزاز ملموسة",
+        "لأنه لا يُكتشف في التحليل",
+        "لأنه يرفع اللزوجة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الماء يهاجم ثلاثيًا: يكسر الطبقة عند التلامس، ويسرّع أكسدة الزيت، ويولد تخريشًا للمحامل يظهر متأخرًا في الاهتزاز — لذلك يُدار بسد التسريب والتهوية المفلترة والمرشحات المائية.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q19",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "exam",
+      "textAr": "متى تُسحب عينة تحليل الزيت الصحيحة؟",
+      "options": [
+        "من معدة متوقفة باردة بعد ساعات",
+        "أثناء التشغيل أو فور إيقافه بينما الزيت في حرارة تشغيل",
+        "قبل التشغيل صباحًا",
+        "بعد تغيير الزيت مباشرة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "العينة أثناء التشغيل أو فور الإيقاف: المواد البالية والجسيمات المعلقة موجودة في الزيت المتداول. العينة الباردة تُظهر ترسبًا ونظافة زائفة وأرقام بلي أقل من الحقيقة.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q20",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "exam",
+      "textAr": "من أي نقطة تُسحب عينة تمثل الزيت المتداول فعلًا؟",
+      "options": [
+        "من قاع الخزان",
+        "من خط العودة قبل الخزان أو بعد الفلتر مباشرة",
+        "من صنبور ميت Dead Leg",
+        "من سطح الزيت"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "خط العودة قبل الخزان يمثل الزيت المتداول الذي لمس الأسطح الحرجة — بينما القاع يلتقط الترسبات وصنبور ميت يلتقط زيتًا ساكنًا لا يمثل التشغيل.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q21",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "hard",
+      "textAr": "عينة مضخة حرجة أعطت معادن بالية منخفضة جدًا رغم عطل ملموس. ما التشخيص الأنسب؟",
+      "options": [
+        "المضخة بحالة ممتازة",
+        "العينة غير ممثلة — ربما سُحبت من قاع الخزان بعد توقف، فترسبت المواد البالية",
+        "التحليل مخبري فاشل",
+        "المضخة بلا حاجة للتحليل"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "القاعدة: عينة غير ممثلة تُقرأ كقرار إعادة سحب لا كقرار صيانة. السحب من قاع خزان بعد توقف يلتقط زيتًا ساكنًا بترسبات — لا حالة التشغيل الفعلية.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q22",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "exam",
+      "textAr": "ما التردد النموذجي لأخذ عينة زيت لمعدة حرجة في برنامج PdM ناضج؟",
+      "options": [
+        "سنويًا في الجرد الدوري",
+        "شهريًا أو كل 500–1,000 ساعة تشغيل",
+        "كل 10,000 ساعة",
+        "عند العطل فقط"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "المعدات الحرجة تُسحب شهريًا أو كل 500–1,000 ساعة تشغيل؛ والمتوسطة كل 2,000–4,000 ساعة؛ والعينة الاستثنائية عند أي تغيّر ظروف تشغيل.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q23",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "exam",
+      "textAr": "ارتفاع متدرج متسارع في Fe عبر ثلاث عينات متتابعة يشير إلى:",
+      "options": [
+        "حالة عادية دائمًا",
+        "تدهور تسارعي في مكونات فولاذية — تروس أو عمود أو محامل",
+        "خطأ مخبري",
+        "تلوث مائي"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الارتفاع المتسارع في المعادن الحديدية إشارة تدهور في مكونات فولاذية — تروس وعمود ومحامل — ويستدعي عينة استثنائية وتحليلًا موازيًا بالاهتزاز وخطط استبدال مبكر.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q24",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "exam",
+      "textAr": "ما الذي يوحي بوجود محامل برونزية في تدهور؟",
+      "options": [
+        "ارتفاع Fe وحده",
+        "ارتفاع Cu مع Fe في اتجاه متزامن",
+        "انخفاض Cu مع ارتفاع Fe",
+        "ارتفاع Pb فقط"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "القراءة المشتركة أقوى: Cu مرتفع مع Fe متسارع يوحي بمحامل برونزية وتروس فولاذية في تدهور متزامن — ونِسَب المعادن أدق من القيم المطلقة.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q25",
+      "moduleSlug": "contamination-analysis",
+      "difficulty": "hard",
+      "textAr": "أي عامل قد يرفع قراءة المعادن البالية دون عطل فعلي؟",
+      "options": [
+        "تحليل مخبري خاطئ دائمًا",
+        "إضافة زيت طازج بعد استنفاد يخفف المعادن الموجودة فتُقرأ خفضًا زائفًا",
+        "حرارة تشغيل منخفضة",
+        "استبدال الفلتر"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "إضافة زيت طازج تخفف المعادن الموجودة فيُقرأ خفضًا زائفًا، وإصلاح حديث يترك بقايا صناعة ترتفع ثم تنخفض — لذلك تُقرأ المعادن في سياق التاريخ والتشغيل.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q26",
+      "moduleSlug": "practices-troubleshooting",
+      "difficulty": "exam",
+      "textAr": "ما الأخطر في استخدام حاوية واحدة لأنواع زيوت مختلفة؟",
+      "options": [
+        "تأخير في التعبئة",
+        "خلط زيتين ينتج خليطًا بخصائص غير معروفة يدخل المعدة دون إنذار",
+        "تلوث لوني فقط",
+        "ارتفاع التكلفة"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الخلط الصامت أخطر أخطاء التشحيم الميداني: خليط بخصائص غير معروفة — لزوجة، إضافات، أداء حراري — يدخل المعدة بلا إنذار. الحل فيزيائي: لون ونقش موحد لكل نوع.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q27",
+      "moduleSlug": "practices-troubleshooting",
+      "difficulty": "exam",
+      "textAr": "ما قواعد التزييت الخمسة التي تُدار في مسارات التشحيم؟",
+      "options": [
+        "النوع، الكمية، الوقت، المكان، الطريقة",
+        "النوع، السعر، المورد، التخزين، التخلص",
+        "الكمية، الحرارة، الضغط، السرعة، العمر",
+        "الوقت، المكان، الأداة، الحاوية، التوسيم"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "قواعد التشحيم الخمسة الكلاسيكية: النوع الصحيح بالكمية الصحيحة في الوقت والمكان والطريقة الصحيحة — وهي أساس أي مسار تشحيم منظم.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q28",
+      "moduleSlug": "practices-troubleshooting",
+      "difficulty": "hard",
+      "textAr": "لماذا يُعد المخزن المغلق مع الفلاتر الداخلي استثمارًا في التحكم بالتلوث؟",
+      "options": [
+        "لأنه يخفض التكلفة",
+        "لأنه يحوّل الزيت المشترى إلى نظافة تشغيلية قبل دخول المعدة ويمنع تلوث التخزين والميدان",
+        "لأنه يسرّع التعبئة",
+        "لأنه يخفض عدد الفنيين"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "الزيت المشترى نظافته لا تكفي دائمًا للمعدات الدقيقة؛ الفلاتر الداخلي والمخزن المغلق يرفعان النظافة إلى مستوى ISO المستهدف قبل الاستعمال ويمنعان تلوث الميدان.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q29",
+      "moduleSlug": "practices-troubleshooting",
+      "difficulty": "exam",
+      "textAr": "مضخة تكرر فشل محاملها بعد كل إصلاح، وتحليل الزيت يظهر ماءً مرتفعًا ونظافة متدهورة. ما القرار الجذري؟",
+      "options": [
+        "استبدال المحامل بماركة أفضل",
+        "معالجة مصدر الماء: إصلاح التسريب وتركيب مرشح تهوية وتحسين الترشيح الداخلي",
+        "زيادة كمية الزيت",
+        "تقصير فترة تغيير الزيت"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "السبب الجذري تلوث مائي وجسيمي مستمر — ومعالجته فيزيائية: سد التسريب، مرشح تهوية، ترشيح أقوى، وتحقق بعينة زيت بعد التحسين. الاستبدال يعيد العطل بنفس المادة.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    },
+    {
+      "id": "mlt-q30",
+      "moduleSlug": "practices-troubleshooting",
+      "difficulty": "exam",
+      "textAr": "محامل تشغيلها حرارة مرتفعة باستمرار وأختام مضغوطة. ما التشخيص التزييتي الأنسب؟",
+      "options": [
+        "تشحيم ناقص",
+        "تشحيم زائد يولد حرارة واضطرابًا داخل المحامل — تصحيح الجرعة وفق المواصفة",
+        "لزوجة عالية جدًا وحدها",
+        "تلوث جسيمي"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "التشحيم الزائد يولّد حرارة واضطرابًا ويضغط الأختام — عكس المفهوم الشائع أن الزيادة حماية. تصحيح الجرعة وفق المواصفة هو القرار الجذري.",
+      "reference": "ICML MLT I/II Body of Knowledge — Machinery Lubrication"
+    }
+  ]
+}

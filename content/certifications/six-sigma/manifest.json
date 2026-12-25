@@ -1,0 +1,24 @@
+{
+  "slug": "six-sigma",
+  "code": "LSS",
+  "track": "management",
+  "titleAr": "شهادة Lean Six Sigma — Green/Black Belt (ASQ/IASSC)",
+  "titleEn": "Lean Six Sigma Green/Black Belt (ASQ/IASSC)",
+  "issuingBody": "ASQ / IASSC — Lean Six Sigma",
+  "badgeColor": "#10B981",
+  "summaryAr": "مسار DMAIC كامل بعمق أساتذة Lean Six Sigma: من الميثاق وCTQ وSIPOC إلى الهدر الثماني وVSM وخط الأساس وDPMO وGage R&R ثم Cp/Cpk واختبارات الفرضية وDOE وPoka-Yoke وSPC وخطة التحكم — بمعادلات KaTeX وأمثلة محلولة خطوة بخطوة.",
+  "summaryEn": "A complete DMAIC track with professor-grade depth: charter, CTQ and SIPOC, eight wastes and VSM, baseline and DPMO with Gage R&R, then Cp/Cpk, hypothesis testing, DOE, Poka-Yoke and SPC control planning — with KaTeX-ready math and fully worked examples.",
+  "targetAudienceAr": "مهندسو الجودة والعمليات، وقادة التحسين، والمتقدمون لشهادات Green/Black Belt من ASQ أو IASSC الراغبون في فهم رياضي عميق لا حفظًا.",
+  "examInfo": {
+    "questionsCount": 100,
+    "durationMin": 180,
+    "passScore": 70,
+    "formatAr": "امتحان محوسب أسئلة متعددة الخيارات وفق جسم معرفة Lean Six Sigma"
+  },
+  "pricing": {
+    "displayPriceAr": "٤,٩٩٩ ج.م / 180 يوم",
+    "displayPriceEn": "EGP 4,999 / 180 days",
+    "productSlug": "CERTIFICATIONS"
+  },
+  "freePreviewLessons": 2
+}

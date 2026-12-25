@@ -1,0 +1,24 @@
+{
+  "slug": "pmp",
+  "code": "PMP",
+  "track": "management",
+  "titleAr": "شهادة PMP — محترف إدارة المشاريع (PMI)",
+  "titleEn": "PMP — Project Management Professional (PMI)",
+  "issuingBody": "PMI — Project Management Institute",
+  "badgeColor": "#F59E0B",
+  "summaryAr": "مسار تحضيري متكامل لنطاقات PMP الثلاثة: الأشخاص والعمليات وبيئة الأعمال، بعمق هندسي يغطي EVM بالمعادلات الكاملة والمسار الحرج وضغط الجدول وإدارة المخاطر الكمية وEMV والتعاقدات وتحقيق الفوائد — بصيغ KaTeX وأمثلة محلولة خطوة بخطوة.",
+  "summaryEn": "A complete PMP preparation track across the three domains: People, Process and Business Environment, with full EVM math, critical path and schedule compression, quantitative risk with EMV, contracting and benefits realization — KaTeX-ready formulas and step-by-step solved examples.",
+  "targetAudienceAr": "مديرو المشاريع الصناعية والفنية، وقادة الفرق الهندسية، والمتقدمون لامتحان PMP الراغبون في فهم رياضي عميق لا حفظًا سطحيًا.",
+  "examInfo": {
+    "questionsCount": 180,
+    "durationMin": 230,
+    "passScore": 70,
+    "formatAr": "امتحان محوسب 180 سؤالًا على النطاقات الثلاثة وفق إطار PMI"
+  },
+  "pricing": {
+    "displayPriceAr": "٤,٩٩٩ ج.م / 180 يوم",
+    "displayPriceEn": "EGP 4,999 / 180 days",
+    "productSlug": "CERTIFICATIONS"
+  },
+  "freePreviewLessons": 2
+}
