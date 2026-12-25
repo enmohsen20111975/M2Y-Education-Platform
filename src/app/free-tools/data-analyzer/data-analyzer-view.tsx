@@ -17,6 +17,7 @@ import {
   summarizeDataset,
   type DatasetSummary,
 } from "@/domains/free-tools/data-analyzer";
+import { AnalyzerHistogram } from "./analyzer-histogram";
 import { AnalyzerStats } from "./analyzer-stats";
 import { ConversionCta } from "../conversion-cta";
 
@@ -260,6 +261,8 @@ export function DataAnalyzerView() {
           </Card>
 
           <AnalyzerStats columns={result.summary.columns} correlations={result.summary.correlations} />
+
+          <AnalyzerHistogram dataset={result.dataset} />
 
           <div className="flex justify-end">
             <Button variant="secondary" onClick={handleExportJson}>

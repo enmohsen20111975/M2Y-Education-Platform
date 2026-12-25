@@ -5,7 +5,13 @@
  * §4 (one implementation per responsibility) and §5 (small modules).
  */
 
-export type FunctionKind = "linear" | "quadratic" | "cubic" | "sine" | "cosine";
+export type FunctionKind =
+  | "linear"
+  | "quadratic"
+  | "cubic"
+  | "sine"
+  | "cosine"
+  | "exponential";
 
 /** Slider coefficients a, b, c (meaning depends on the selected kind). */
 export interface Coeffs {
@@ -21,11 +27,12 @@ export interface Vertex {
 
 /**
  * f(x) per kind:
- *  - linear:    a·x + b            (c unused)
- *  - quadratic: a·x² + b·x + c
- *  - cubic:     a·x³ + b·x² + c·x  (no constant term)
- *  - sine:      a·sin(b·x + c)     (c = phase in radians)
- *  - cosine:    a·cos(b·x + c)
+ *  - linear:      a·x + b            (c unused)
+ *  - quadratic:   a·x² + b·x + c
+ *  - cubic:       a·x³ + b·x² + c·x  (no constant term)
+ *  - sine:        a·sin(b·x + c)     (c = phase in radians)
+ *  - cosine:      a·cos(b·x + c)
+ *  - exponential: a·e^(b·x) + c
  */
 export function evalFunction(kind: FunctionKind, coeffs: Coeffs, x: number): number {
   const { a, b, c } = coeffs;
@@ -40,6 +47,8 @@ export function evalFunction(kind: FunctionKind, coeffs: Coeffs, x: number): num
       return a * Math.sin(b * x + c);
     case "cosine":
       return a * Math.cos(b * x + c);
+    case "exponential":
+      return a * Math.exp(b * x) + c;
   }
 }
 

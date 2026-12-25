@@ -18,7 +18,6 @@ import { projectileResult, trajectoryAt } from "@/app/school/labs/physics-helper
  * the numeric accuracy of the two Active Learning Labs' pure helpers.
  */
 
-const CONTENT_ROOT = path.join(process.cwd(), "content", "school");
 const AREA_FILES: ReadonlyArray<{ area: string; file: string }> = [
   { area: "math/algebra", file: "content/school/math/algebra.json" },
   { area: "math/calculus", file: "content/school/math/calculus.json" },
