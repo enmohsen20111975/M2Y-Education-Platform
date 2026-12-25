@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-25  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** `b93b316` (بعد دمج W8-C Engineering Simulators)
+**آخر Commit على `main`:** `81c2fe3` (W1 → W8-C مدمجة ومختبرة: 27 ملف اختبار / 347 اختباراً + 41 مساراً)
 
 ---
 
@@ -21,11 +21,14 @@
 | **W7** | Free Lead-Magnet Suite (`/free-tools/*`: Data Analyzer فوق المحرك المدمج + PDF بـ `pdf-lib` + Diagram Studio بـ `@xyflow/react`) | ✅ مدمج على `main` | `7e9f89a` (`ed255d8`) | 31 ملفاً، 100% داخل المتصفح، `pdf-lib` + `@xyflow/react` فقط في `package.json`، `npm run verify` ناجح (**24 ملف اختبار / 298 اختباراً** + 37 مساراً) |
 | **W8-A** | Admin Content Studio (إدارة الدورات والدروس وأسئلة الامتحانات داخل `/admin` + مسارات `/api/v1/admin/courses/**` محمية بـ `requireSuperAdmin`) | 🔄 قيد التنفيذ (مبرمج سحابي) | `wave/w8-admin-content-studio` | ننتظر الدفع للمراجعة والدمج |
 | **W8-B** | Commercial Landing Page (`/`) + SEO (`sitemap`/`robots`/`manifest`) + Security Headers & Rate Limiter + حزمة النشر الخفيفة على VPS (`deploy/`) | ✅ مدمج على `main` | `55d384e` (`704b010`) | 20 ملفاً، صفر أسرار مضمنة، `npm run verify` ناجح (**25 ملف اختبار / 320 اختباراً** + 40 مساراً) |
-| **W8-C** | Engineering Simulators (`/engineering/simulators`: Electrical DC MNA & Hydraulic Newton-Raphson فوق `@xyflow/react`) | ✅ مدمج على `main` | `b93b316` (`c2354ac`) | 36 ملفاً، محركات فيزيائية حقيقية، `npm run verify` ناجح (**27 ملف اختبار / 347 اختباراً** + 41 مساراً) |
-| **C1 (محتوى CMRP)** | موسوعة CMRP التجارية الكاملة (25+ درساً عميقاً + 150+ سؤال امتحان SMRP بالشرح المفصل + Flashcards + جداول KPIs) | 🚀 جاهز للإسناد بالتوازي | `wave/c1-cmrp-full-content` | معزول 100% داخل `content/certifications/cmrp/**` و`/certifications/cmrp/flashcards` |
-| **C2 (محتوى وتعلم نشط للثانوية)** | مناهج الثانوية العامة الكاملة (رياضيات وفيزياء: وحدات موسعة، أمثلة محلولة، 120+ سؤال، مختبر تفاعلي للرسوم والدوال والحركة) | 🚀 جاهز للإسناد بالتوازي | `wave/c2-school-content-and-labs` | معزول 100% داخل `content/school/**` و`src/app/school/**` |
-| **C3 (توسعة الحاسبات وتحديات المحاكيات)** | توسعة الحاسبات الهندسية من 8 إلى 20 حاسبة صناعية (كهرباء/ميكانيكا/مدني/HVAC/هيدروليك/اعتمادية) + تحديات تعلم نشط في `/engineering/simulators` | 🚀 جاهز للإسناد بالتوازي | `wave/c3-engineering-calculators-expansion` | معزول 100% داخل `src/domains/engineering/**` و`src/app/engineering/simulators/**` |
-| **W9** | Hardening & Launch Gate (الإطلاق على `smarteducation.sbs` + 301 Redirect من `engisuite.m2y.net` + ترقية بوابة `m2y.net`) | ⏳ المرحلة الأخيرة | — | بعد دمج W8-A و C1/C2/C3 |
+| **W8-C** | Engineering Simulators (`/engineering/simulators`: Electrical DC MNA & Hydraulic Newton-Raphson فوق `@xyflow/react` + إصلاح canvas `ssr:false`) | ✅ مدمج على `main` | `b93b316`, `81c2fe3` | 36 ملفاً، محركات فيزيائية حقيقية، `npm run verify` ناجح (**27 ملف اختبار / 347 اختباراً** + 41 مساراً) |
+| **W8-A** | Admin Content Studio (إدارة الدورات والدروس وأسئلة الامتحانات داخل `/admin` محمية بـ `requireSuperAdmin`) | 🔄 قيد التنفيذ (مبرمج #4) | `wave/w8-admin-content-studio` | ننتظر الدفع للمراجعة والدمج |
+| **C1 (محتوى CMRP)** | موسوعة CMRP التجارية الكاملة (25+ درساً عميقاً + 150+ سؤال امتحان SMRP بالشرح المفصل + Flashcards) | 🔄 قيد التنفيذ (مبرمج #1) | `wave/c1-cmrp-full-content` | ننتظر الدفع للمراجعة والدمج |
+| **C2 (محتوى وتعلم نشط للثانوية)** | مناهج الثانوية العامة الكاملة (رياضيات وفيزياء: 24+ درساً + 120+ سؤال + مختبر تفاعلي للرسوم والحركة) | 🔄 قيد التنفيذ (مبرمج #2) | `wave/c2-school-content-and-labs` | ننتظر الدفع للمراجعة والدمج |
+| **C3 (توسعة الحاسبات وتحديات المحاكيات)** | توسعة الحاسبات الهندسية من 8 إلى 20 حاسبة صناعية + 6 تحديات تعلم نشط في `/engineering/simulators` | 🔄 قيد التنفيذ (مبرمج #3) | `wave/c3-engineering-calculators-expansion` | ننتظر الدفع للمراجعة والدمج |
+| **UX-1 + UX-2** | محرك المعادلات بـ **`KaTeX`** + إصلاح تضارب BiDi (RTL/LTR) + حيوية التصميم البصري + دعم الرسوم والخرائط الذهنية في الدروس + فصل التنقل التجاري (المهني vs الثانوية) | ⏳ التالي مباشرة بعد دمج W8-A/C1/C2/C3 | — | إلزامي بناءً على المعاينة الحية |
+| **CERT-ALL** | استخراج وتشغيل الشهادات الـ 6 الإضافية من `_sources/` (**CAMA, CRE, PMP, Six Sigma, MLT, CRL**) تحت `/certifications/[slug]` (دروس + بنك امتحانات + Flashcards + Formulas + Case Studies + Cheatsheets) | ⏳ بالتوازي مع UX-1/UX-2 | — | الكنز موجود بالفعل (~5.6 MB في `_sources/`) |
+| **W9** | Hardening & Launch Gate (الإطلاق على `smarteducation.sbs` مع حماية الـ VPS لـ `invist.m2y.net` + 301 Redirect من `engisuite.m2y.net` + ترقية بوابة `m2y.net` لكل قطاعات M2Y) | ⏳ المرحلة الأخيرة | — | بعد UX-1/UX-2 و CERT-ALL |
 
 ---
 
@@ -80,4 +83,10 @@
     - **`smarteducation.sbs`:** الدومين الرسمي لإطلاق **`M2Y-Education-Platform`** في المرحلة الأولى (خفيف جداً لأن أدوات PDF/CSV/Diagram/Simulators تعمل 100% في المتصفح، مع خيار MySQL المحلي `127.0.0.1:3306` أو PostgreSQL سحابي، وجاهز للانتقال لأي VPS لاحقاً بملفات `deploy/`).
     - **`engisuite.m2y.net`:** يبقى شغالاً دون مساس حتى اكتمال اختبار `smarteducation.sbs` حياً، ثم يُحوَّل إلى **301 Redirect خفيف (بدون عملية Node.js)** إلى `https://smarteducation.sbs/engineering` لحفظ SEO وتحرير موارد الاستضافة.
 - **2026-12-25 (توسعة خطة ما بعد W9):** إضافة مرحلة مخصصة لتطوير واجهة العلامة التجارية **`m2y.net`** لتصبح بوابة احترافية موحدة لكل مشاريع الشركة (التعليم، الهندسة، الاستثمار، تحليل البيانات، وقطاع إدارة التصنيع المستقبلي مثل LCT وWire Rope).
+- **2026-12-25 (المعيار التعليمي والبصري الإلزامي من المالك — بعد المعاينة الحية):**
+  1. **الطابع البشري ومنطق المدرس المحترف:** كل محتوى تعليمي (شهادات أو ثانوية عامة) يُصاغ بأسلوب بشري مستفيض جداً كمدرس محترف (شرح عميق غير مختصر + أمثلة محلولة خطوة بخطوة + ملخصات + ملاحظات وتنبيهات امتحانية + رسوم بيانية وتوضيحية + خرائط ذهنية + صور/مخططات داعمة للفهم). التفاصيل الصغيرة تصنع الفارق!
+  2. **عرض المعادلات بالـ `KaTeX` (صفر LaTeX خام):** كل معادلة تظهر بالرموز والكسور والأسس الرياضية الطبيعية للكتب والمراجع العلمية مع عزل كامل `dir="ltr"`.
+  3. **إصلاح BiDi (العربي/الإنجليزي):** عزل المصطلحات الإنجليزية بـ `<bdi dir="ltr">` ومنع العناوين الإنجليزية العائمة عشوائياً في الوضع العربي.
+  4. **الحيوية البصرية + الترتيب التجاري والتسويقي:** هوية لونية حية لكل قطاع وفصل واضح في التنقل والتسويق بين **بوابة المهندسين والشهادات الدولية الـ 7** وبين **بوابة الثانوية العامة** والأدوات المجانية.
+  5. **استثمار كنز الـ 7 شهادات في `_sources/`:** `_sources/EngiSuite-Analytics/Master Industry-Leading Certifications/data/courses/{cmrp,cama,cre,pmp,lss,mlt,crl}` (دروس + بنوك امتحانات + Flashcards + Formulas + Case Studies + Cheatsheets) + `_sources/eng_Educations/src/lib/ref-content/` (~5.6 MB إجمالاً).
 - **2026-12-25 (إغلاق W3+W4 و W5+W6 Core بنجاح):** تم دمج الفرعين على `main` بدون أي تعارضات (`ce5c398`, `1692bb8`) واجتاز المشروع `npm run verify` بالكامل (`verify:constitution` + `tsc --noEmit` + `eslint` بـ 0 تحذيرات + `vitest`: 19 suite / 233 tests + `next build`: 30 مساراً). المرحلة التالية تعمل بالتوازي التام بين المبرمج #1 (`wave/w5-w6-engineering-school-ui`) والمبرمج #2 (`wave/w7-free-tools-suite`) بصفر تداخل ملفات.
