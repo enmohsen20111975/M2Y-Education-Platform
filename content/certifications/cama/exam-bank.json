@@ -449,6 +449,546 @@
       "correctIndex": 0,
       "explanationAr": "المدخلات القياسية: نتائج التدقيقات، أداء الأهداف، حالة عدم المطابقات والإجراءات، تغيّرات السياق والمخاطر، وفرص التحسين — لتحوّل المراجعة إلى قرارات موارد وتحديث. الفواتير والمنشورات بيانات تشغيلية لا مدخلات مراجعة نظام.",
       "reference": "WPiAM CAMA Body of Knowledge — ISO 55000 Series Asset Management"
+    },
+    {
+      "id": "cama-hv-001",
+      "moduleSlug": "foundations",
+      "difficulty": "foundation",
+      "textAr": "ISO 55000:2014 defines asset management as 'the coordinated activity of an organization to realize value from its assets.' Which one of the following best captures the four non-negotiable elements of this definition?",
+      "options": [
+        "Coordinated; activity; of an organization; to realize value from its assets",
+        "Plan, Do, Check, Act; continual improvement; risk-based; lifecycle",
+        "Acquisition; utilization; renewal; disposal",
+        "Policy; SAMP; AMP; AM objectives"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "ISO 55000 asset management = coordinated activity of an organization to realize value from its assets. Four elements: coordinated, organization, realize value, from its assets. PDCA, lifecycle stages, and AM documents are downstream of the definition.\n\nلماذا الإجابة الصحيحة: The four elements are: (i) coordinated (cross-functional, not siloed by department); (ii) activity (an ongoing process, not a one-off project); (iii) of an organization (a single accountable legal entity with context, not a loose consortium); (iv) to realize value from its assets (value being present or future, financial or non-financial). The CAMA assessor reads each of these elements when assessing the AM policy and SAMP, because a definition that drops any element becomes operationally meaningless — for example, an AMS run by a single department (not coordinated) or an AMS without a clear owner organization cannot deliver value from assets in the ISO 55000 sense.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option B (Plan, Do, Check, Act, Continual improvement, Risk-based, Lifecycle) confuses ISO 55000's principles with the PDCA cycle and the three operationalizing fundamentals — those are downstream of the definition, not the four definitional elements. (2) Option C (Acquisition, Utilization, Renewal, Disposal) lists four of the asset lifecycle stages — that is the temporal backbone, not the four elements of the asset management definition. (3) Option D (Policy, SAMP, AMP, AM objectives) lists the documents of the AM system — the policy, the SAMP, the AMPs, and the objectives are downstream artefacts, not the four elements of the definition.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Principles | ISO 55000:2014 — Asset management — Overview, principles and terminology"
+    },
+    {
+      "id": "cama-hv-002",
+      "moduleSlug": "foundations",
+      "difficulty": "exam",
+      "textAr": "A water utility compares two material options for 1 km of DN300 distribution main over a 50-year analysis period: ductile-iron (C_acq = €120,000; annual C_op+C_maint = €3,300; C_renew+disp at year 50 = €40,000) and PVC (C_acq = €95,000; annual C_op+C_maint = €2,050; C_renew+disp at year 50 = €30,000). Discount rate r = 5%. P/A(5%, 50) = 18.256 and P/F(5%, 50) = 0.0872. What are the two PV LCCs and the per-km saving?",
+      "options": [
+        "DI €183,733; PVC €135,041; saving €48,692",
+        "DI €183,733; PVC €135,041; saving €5,692",
+        "DI €120,000; PVC €95,000; saving €25,000",
+        "DI €60,245; PVC €37,425; saving €22,820"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "LCC = C_acq + (C_op+C_maint)·P/A(r,T) + (C_renew+C_disp)·P/F(r,T). With r=5%, T=50, P/A=18.256, P/F=0.0872: LCC_DI = €183,733; LCC_PVC = €135,041; saving = €48,692/km. First-cost-only decisions are inconsistent with the ISO 55000 Value principle.\n\nلماذا الإجابة الصحيحة: LCC_DI = 120,000 + 3,300·18.256 + 40,000·0.0872 = 120,000 + 60,245 + 3,488 = €183,733. LCC_PVC = 95,000 + 2,050·18.256 + 30,000·0.0872 = 95,000 + 37,425 + 2,616 = €135,041. Saving = 183,733 − 135,041 = €48,692 per km (≈26% of the DI LCC). The assessor uses this LCC-informed ranking to verify the SAMP renewal policy commits to the lower-LCC material, not to the lower-first-cost material.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (DI €183,733; PVC €135,041; saving €48,692) — the correct values per the LCC formula. (2) Option B (DI €183,733; PVC €135,041; saving €5,692) has the right LCCs but the wrong saving (subtraction error). (3) Option C (DI €120,000; PVC €95,000; saving €25,000) uses only first cost (acquisition), ignoring all operational, maintenance, renewal, and disposal costs — this is the first-cost mistake the LCC method exists to prevent. (4) Option D (DI €60,245; PVC €37,425; saving €22,820) uses only the annuity term (the PV of operating + maintenance costs), ignoring acquisition and end-of-life costs.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Principles | ISO 55000:2014 — Asset management — Overview, principles and terminology"
+    },
+    {
+      "id": "cama-hv-003",
+      "moduleSlug": "foundations",
+      "difficulty": "hard",
+      "textAr": "As CAMA assessor you review a transmission utility's maturity self-assessment. The SAMP subject is scored at L3 ('Defined'). Which of the following sets of evidence is necessary and sufficient to support an L3 finding under the IAM maturity model?",
+      "options": [
+        "SAMP exists; documented process; integrated with AMPs; current under review; roles assigned",
+        "AM team knows what to do; policy communicated; some AMPs drafted",
+        "Quantitative KPI benchmarking on every Anatomy subject; institutionalized innovation programme",
+        "The SAMP exists as a document"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "IAM L3 ('Defined') = AM processes defined, documented, integrated; SAMP and AMPs exist and are used; SAMP translates org objectives into AM objectives and is current; roles & responsibilities assigned. L4 adds quantitative KPI benchmarking; L5 adds institutionalized innovation. L1/L2 are awareness-only, not documented-integrated processes.\n\nلماذا الإجابة الصحيحة: The IAM level-3 ('Defined') definition requires: AM processes are defined, documented, and integrated; the SAMP and AMPs exist and are used; the SAMP translates organizational objectives into AM objectives and is current (under regular review); and roles, responsibilities, and authorities are assigned. An L3 SAMP does not yet need quantitative KPI benchmarking (that is L4) or institutionalized innovation (L5), but it does need documented processes, integrated use, and current content. The assessor verifies each piece of evidence; absence of any one drops the score to L2 ('Aware').\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (the AM team 'knows what to do') is L1/L2 evidence — aspiration, not defined, documented, integrated processes. Scoring L3 on this basis is the most common maturity-inflation error the CAMA assessor uncovers. (2) Option C (every Anatomy subject at L4, quantitative KPI benchmarking, institutionalized innovation) is L4/L5 evidence — not necessary for L3; over-claiming L4/L5 is also a maturity-inflation error and the assessor re-scores to L3 if the L4 quantitative evidence is missing. (3) Option D (the SAMP exists as a document) is necessary but not sufficient — an L3 SAMP must also be defined (a documented process), integrated (used to drive AMPs and operational decisions), and current (under regular review), not merely exist on paper.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Principles | ISO 55000:2014 — Asset management — Overview, principles and terminology"
+    },
+    {
+      "id": "cama-hv-004",
+      "moduleSlug": "foundations",
+      "difficulty": "foundation",
+      "textAr": "ISO 55001 §5.2 specifies four requirements that the asset management policy must meet. Which one of the following lists all four requirements correctly?",
+      "options": [
+        "Appropriate to the purpose; framework for AM objectives; commitment to satisfy applicable requirements; commitment to continual improvement",
+        "Plan, Do, Check, Act; continual improvement; documented information",
+        "Value, alignment, leadership, assurance",
+        "Policy, SAMP, AMP, AM objectives"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "§5.2 four requirements: (a) appropriate to the purpose of the organization; (b) provide a framework for the AM objectives; (c) commit to satisfy applicable requirements; (d) commit to continual improvement. PDCA, the ISO 55000 principles, and the AM document cascade are all related but distinct.\n\nلماذا الإجابة الصحيحة: The four §5.2 requirements are: (a) appropriate to the purpose of the organization; (b) provide a framework for the AM objectives; (c) include a commitment to satisfy applicable requirements; (d) include a commitment to continual improvement. The CAMA assessor checks each of these four against the policy text; failing any one is a §5.2 finding. A policy that reads as a slogan fails (a); a policy with no link to organizational objectives fails (b); a policy that omits regulatory, statutory, customer, and stakeholder requirements fails (c); a policy that names continual improvement without an institutionalized §9.3/§10 mechanism fails (d).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option B (Plan, Do, Check, Act, Continual improvement, Documented information) confuses the PDCA cycle and supporting requirements with the four §5.2 policy requirements. (2) Option C (Value, Alignment, Leadership, Assurance) lists the four ISO 55000 principles — these are the principles that frame the policy, not the four §5.2 requirements the policy itself must meet. (3) Option D (Policy, SAMP, AMP, AM objectives) lists the four AM documents in the cascade — these are downstream artefacts of the policy, not the four §5.2 requirements.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Policy & Strategy | ISO 55000:2014 — Asset management — Overview, principles and terminology"
+    },
+    {
+      "id": "cama-hv-005",
+      "moduleSlug": "foundations",
+      "difficulty": "exam",
+      "textAr": "A refinery's AM policy reads: 'RefineryCo will manage its assets safely, reliably, and at lowest cost.' The CEO has been in post 7 months and has announced a new strategic direction with three net-zero commitments and a new regulator-imposed service-level target. The policy was last reviewed 4 years ago under the previous CEO. As CAMA assessor, which set of findings best characterizes the situation against ISO 55001?",
+      "options": [
+        "§5.2(a)(b)(c) failed; §5.2(d) named but not institutionalized; §5.1(b) failed — redraft policy, align with new strategy, institute §9.3",
+        "Policy compliant; only the SAMP needs updating",
+        "Policy compliant; the new CEO should re-sign the existing policy",
+        "Only §5.2(d) continual improvement is failed; the other three requirements are met"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "A 4-year-old slogan policy under a new CEO with a changed strategic direction fails §5.2(a), (b), (c), and (d) (continual improvement named but not institutionalized) and §5.1(b) (compatibility with strategic direction). Corrective action: redraft with the four §5.2 requirements explicit, align with the new strategy, and institutionalize the §9.3 management review.\n\nلماذا الإجابة الصحيحة: The policy fails three of the four §5.2 requirements: (a) appropriate to the purpose — the policy is a slogan ('safely, reliably, at lowest cost') with no grounding in the refinery's purpose or asset base; (b) framework for AM objectives — no value dimensions named, no link to organizational objectives; (c) commitment to applicable requirements — no statutory, regulatory, customer, or stakeholder requirements named. The §5.2(d) commitment to continual improvement is named but not institutionalized (no §9.3 management review held in 4 years). The §5.1(b) compatibility with strategic direction is also failed — the new CEO's net-zero strategy and the new service-level target are not reflected in the policy. The corrective action: redraft the policy with the four §5.2 requirements explicit, align with the new strategic direction, and institutionalize the §9.3 management review.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (policy is compliant; only the SAMP needs updating) — wrong; the policy fails three of four §5.2 requirements and §5.1(b). The SAMP update alone would not close the §5.2 findings. (2) Option C (policy compliant; the new CEO should re-sign the existing policy) — wrong; re-signing a slogan does not meet §5.2(a) (appropriate to the purpose) or §5.2(c) (commitment to applicable requirements) or §5.1(b) (compatibility with the new strategic direction). (3) Option D (only §5.2(d) continual improvement is failed; the other three requirements are met) — wrong; the policy fails at least (a), (b), and (c) in addition to (d). The slogan text and the absence of any requirements/framework content are §5.2(a), (b), (c) findings, not just (d).",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Policy & Strategy | ISO 55000:2014 — Asset management — Overview, principles and terminology"
+    },
+    {
+      "id": "cama-hv-006",
+      "moduleSlug": "foundations",
+      "difficulty": "hard",
+      "textAr": "Which one of the following correctly describes the role of the Strategic Asset Management Plan (SAMP) in the ISO 55001 document cascade?",
+      "options": [
+        "The SAMP translates organizational objectives into AM objectives, documents the AMP-development approach, and clarifies the role of the AMS — it is the bridge between the policy (apex) and the AM objectives/AMPs",
+        "The SAMP is the apex policy document, signed by top management",
+        "The SAMP is the tactical plan per asset class, equivalent to an AMP",
+        "The SAMP is a one-off project plan for AMS implementation, not maintained after go-live"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "SAMP = the bridge document (ISO 55001 §6.2.1) translating organizational objectives into AM objectives, documenting the AMP-development approach, and clarifying the role of the AMS. Cascade: org objectives → policy (§5.2) → SAMP (§6.2.1) → AM objectives (§6.2) → AMPs → work orders. SAMP is maintained, not a one-off; it sits below the policy (apex) and above the AM objectives and AMPs.\n\nلماذا الإجابة الصحيحة: The SAMP (ISO 55001 §6.2.1, ISO 55002 §6.2.1) is the bridge document that translates organizational objectives into AM objectives, documents the approach for developing AMPs, clarifies the role of the AMS in achieving AM objectives, and links the AM policy (apex) to the AM objectives (§6.2) and the AMPs (tactical). The cascade is: organizational objectives → AM policy (§5.2) → SAMP (§6.2.1) → AM objectives (§6.2) → AMPs (tactical) → operational work orders. The SAMP is not the policy itself (the policy is the apex statement); it is not the AMP (the AMP is tactical, per asset class); and it is not a one-off project plan. The SAMP is reviewed under §9.3 management review and updated when organizational objectives change.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (the SAMP is the apex policy document, signed by top management) — wrong; the AM policy (§5.2) is the apex; the SAMP sits below the policy and translates org objectives into AM objectives. (2) Option C (the SAMP is the tactical plan per asset class, equivalent to an AMP) — wrong; the AMP is the tactical plan per asset class; the SAMP is the strategic-level bridge document. Conflating SAMP and AMP is a common assessor-found error. (3) Option D (the SAMP is a one-off project plan for AMS implementation, not maintained after go-live) — wrong; the SAMP is a maintained, reviewed document under §9.3 management review; treating it as a one-off is one of the most common maturity-limiting errors.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Policy & Strategy | ISO 55000:2014 — Asset management — Overview, principles and terminology"
+    },
+    {
+      "id": "cama-hv-007",
+      "moduleSlug": "foundations",
+      "difficulty": "foundation",
+      "textAr": "ISO 55001 §6.2 specifies four requirements that asset management objectives must meet. Which one of the following lists all four requirements correctly?",
+      "options": [
+        "Consistent with the AM policy; measurable; take applicable requirements into account; monitored and communicated",
+        "Specific, Measurable, Achievable, Relevant, Time-bound",
+        "Plan, Do, Check, Act",
+        "Policy, SAMP, AMP, KPI"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "§6.2 four requirements: (a) consistent with the AM policy; (b) measurable; (c) take applicable requirements into account; (d) monitored and communicated. SMART, PDCA, and AM documents are related but distinct concepts.\n\nلماذا الإجابة الصحيحة: The four §6.2 requirements are: (a) consistent with the AM policy; (b) measurable (achievable through the AM plan and the AMS); (c) take into account applicable requirements; (d) monitored and communicated. The CAMA assessor checks each of these four against every AM objective; failing any one is a §6.2 finding. An objective that does not trace to a policy value dimension fails (a); an objective with no baseline or target fails (b); an objective that conflicts with a regulatory requirement fails (c); an objective with no KPI, no monitoring cadence, and no communication plan fails (d).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option B (Specific, Measurable, Achievable, Relevant, Time-bound) lists the five SMART criteria — these are the practical quality lens, not the four §6.2 requirements. A SMART objective still must meet §6.2(a), (c), and (d); conversely, an objective that meets all four §6.2 requirements but is not SMART would still fail §6.2(b) in practice because non-SMART objectives are not measurable. (2) Option C (Plan, Do, Check, Act) lists the PDCA cycle — the AMS structure, not the AM objective requirements. (3) Option D (Policy, SAMP, AMP, KPI) lists four AM documents — these are the artefacts of the cascade, not the four §6.2 requirements for each AM objective.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Objectives & SAMP | ISO 55000:2014 — Asset management — Overview, principles and terminology"
+    },
+    {
+      "id": "cama-hv-008",
+      "moduleSlug": "foundations",
+      "difficulty": "exam",
+      "textAr": "A regional transmission utility's organizational objective is 'achieve top-quartile reliability among peer utilities by FY28 (SAIDI ≤ 90 min/year, SAIFI ≤ 1.0 events/year) while reducing TCO by 5% PV over 5 years.' The AM objective reads: 'improve fleet reliability.' Which SMART rewrite best meets §6.2(b) and links to the organizational objective?",
+      "options": [
+        "Raise fleet health-index from 0.71 (FY24) to 0.85 by FY28-Q4 via 80 transformer renewals + 240 km line refurbishment, saving €45M PV; quarterly reporting; RCA on criticality-A failures",
+        "Reduce MTBF by 10% in the next 12 months",
+        "Improve fleet reliability through better maintenance",
+        "Achieve top-quartile reliability among peer utilities by FY28"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "SMART rewrite: raise fleet HI from 0.71 (FY24) to 0.85 by FY28-Q4 via 80 transformer renewals + 240 km line refurbishment, saving €45M PV; quarterly reporting; RCA on criticality-A failures. Specific, Measurable, Achievable, Relevant (links to SAIDI/SAIFI + TCO), Time-bound (FY28-Q4, quarterly). Meets §6.2(b) and links to the org objective.\n\nلماذا الإجابة الصحيحة: The SMART rewrite is: 'Raise the fleet health-index from 0.71 (FY24 baseline) to 0.85 by FY28-Q4 through 80 transformer renewals and 240 km of line refurbishment, saving €45M PV versus the FY24 baseline; report quarterly to top management; root-cause-investigate all criticality-A failures.' It is Specific (raise HI to 0.85 via 80 transformer renewals + 240 km line refurbishment), Measurable (HI 0.71 → 0.85; €45M PV saved; quarterly reporting; RCA on criticality-A failures), Achievable (the renewal programme is committed in the AMP), Relevant (links directly to the SAIDI/SAIFI top-quartile objective and the TCO-5% objective), and Time-bound (FY28-Q4; quarterly reporting). It traces to the policy value dimensions (reliability + cost) and the organizational objective.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A ('Reduce MTBF by 10% in the next 12 months') — partially SMART (Specific, Measurable, Time-bound) but not Relevant to the SAIDI/SAIFI top-quartile objective (MTBF is a component-reliability KPI, not a system-reliability KPI like SAIDI/SAIFI) and not Achievable in 12 months for a transmission fleet. (2) Option C ('Improve fleet reliability through better maintenance') — not SMART (no baseline, no target, no time-bound, no measurement) and fails §6.2(b) 'measurable.' (3) Option D ('Achieve top-quartile reliability among peer utilities by FY28') — this is the organizational objective itself, restated as an AM objective. It is not Specific (no mechanism — how?), not Measurable at the AM level (no fleet-level KPI like health-index), and not Achievable through a single AM objective (the cascade requires multiple AM objectives — renewal, RCM, vegetation — each with their own SMART specifications).",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Objectives & SAMP | ISO 55000:2014 — Asset management — Overview, principles and terminology"
+    },
+    {
+      "id": "cama-hv-009",
+      "moduleSlug": "foundations",
+      "difficulty": "hard",
+      "textAr": "Per ISO 55002:2018 §6.2.1, the Strategic Asset Management Plan (SAMP) must contain six elements. Which one of the following lists all six SAMP content elements correctly?",
+      "options": [
+        "Org-to-AM-objective conversion; AMP-development approach; role of the AMS; asset risk approach (§6.1); asset lifecycle approach; AM measures of success (§9.1)",
+        "Policy, SAMP, AMP, AM objectives, KPIs, work orders",
+        "Specific, Measurable, Achievable, Relevant, Time-bound, Monitored",
+        "Plan, Do, Check, Act, Continual improvement, Documented information"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Six SAMP content elements per ISO 55002 §6.2.1: (i) org-to-AM-objective conversion; (ii) AMP-development approach; (iii) role of the AMS; (iv) asset risk approach (linked to §6.1); (v) asset lifecycle approach; (vi) AM measures of success (linked to §9.1).\n\nلماذا الإجابة الصحيحة: The six SAMP content elements per ISO 55002:2018 §6.2.1 are: (i) how organizational objectives are converted into AM objectives (the traceability logic); (ii) the approach for developing AMPs; (iii) the role of the AMS in achieving AM objectives; (iv) the approach for managing asset risks (linked to ISO 55001 §6.1); (v) the approach for managing asset lifecycle activities (creation, utilization, maintenance, renewal, disposal); (vi) the AM measures of success (linked to ISO 55001 §9.1). The CAMA assessor verifies each element is present, current, and integrated with the rest of the AMS; a SAMP missing any one element is a §6.2.1 finding.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Policy, SAMP, AMP, AM objectives, KPIs, work orders) lists six AM documents in the cascade — these are downstream artefacts of the SAMP, not the six content elements of the SAMP itself. (2) Option B (Specific, Measurable, Achievable, Relevant, Time-bound, Monitored) lists the five SMART criteria plus 'Monitored' — these are quality criteria for AM objectives, not SAMP content elements. (3) Option C (Plan, Do, Check, Act, Continual improvement, Documented information) lists PDCA plus two supporting concepts — these are management-system concepts, not SAMP content elements.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Objectives & SAMP | ISO 55000:2014 — Asset management — Overview, principles and terminology"
+    },
+    {
+      "id": "cama-hv-010",
+      "moduleSlug": "planning",
+      "difficulty": "exam",
+      "textAr": "Which ISO 55002:2018 clause specifies the required content elements of an Asset Management Plan (AMP)?",
+      "options": [
+        "§5.2",
+        "§6.2.1",
+        "§6.2.2",
+        "§8.3"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "ISO 55002:2018 §6.2.2 is the AMP content clause; §6.2.1 is the SAMP clause; §5.2 is the policy clause; §8.3 is the lifecycle-activities clause the AMP references.\n\nلماذا الإجابة الصحيحة: ISO 55002:2018 §6.2.2 — 'Asset management plans' — enumerates the eight content elements an AMP must address: objectives supported, scope, lifecycle activities, resources, risk assessment, KPIs, change management, and review/improvement. §6.2.1 covers the SAMP; §8.3 covers lifecycle activities guidance (referenced by the AMP); §5.2 covers the AM Policy (above the AMP in the cascade).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option §6.2.1 — that clause specifies the SAMP (Strategic Asset Management Plan), which sits ABOVE the AMP in the document cascade and converts organizational objectives to AM objectives; it does not enumerate the AMP content elements. (2) Option §5.2 — that clause specifies the AM Policy (top-management statement of intent), which sits at the apex of the cascade above the SAMP and AM objectives; it does not address the tactical AMP at all. (3) Option §8.3 — that clause specifies the requirement to manage asset lifecycle activities (create/acquire, utilize, maintain, renew, dispose); the AMP references §8.3 but the eight content elements are listed in §6.2.2, not §8.3.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Plan (AMP) Development | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-011",
+      "moduleSlug": "planning",
+      "difficulty": "hard",
+      "textAr": "You are auditing a water utility's AMP for its 60-pump fleet. The AMP defines an annual mechanical-seal-replace tactic (T-14, trigger = MTBF 18,000 h reached). The 12-month look-back shows zero completed WOs for T-14. The asset-owner's note reads: 'Only 4 of 60 pumps reached the 18,000 h trigger this year; the work was deferred 3 months due to a pump-out tool shortage.' What is the most defensible finding and severity?",
+      "options": [
+        "TACTIC-EXECUTION FINDING (Minor) — deferral rationale is legitimate but must be tracked in the deferral log and addressed at §9.3.",
+        "No finding — the rationale is legitimate, so no audit issue.",
+        "Remove T-14 from the AMP — it is un-executable.",
+        "KPI-PERFORMANCE finding — availability must have dropped."
+      ],
+      "correctIndex": 0,
+      "explanationAr": "A tactic with zero executed WOs in the look-back is a no-execution pattern; the documented rationale mitigates severity to Minor but does not eliminate the finding. The deferral must be tracked and the §9.3 review must address the root cause (pump-out tool shortage).\n\nلماذا الإجابة الصحيحة: TACTIC-EXECUTION FINDING (severity: Minor, mitigated by the documented deferral rationale). The tactic has zero executed WOs in the look-back (T_down for T-14 = 0/1 = 0.00, below the 0.95 threshold). The deferral rationale (pump-out tool shortage) is plausible, but deferrals must be tracked in the deferral log with rationale and re-schedule date — silent deferrals are findings even when the rationale is legitimate. The §9.3 management review should have surfaced this and triggered a corrective action (procure additional pump-out tools, re-plan the deferred WOs). Severity Minor (not Major) because the AM objective (availability ≥ 98.5%) was not breached — but the no-execution pattern must be closed out before re-audit.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 'No finding — the rationale is legitimate, so no audit issue' — wrong because the deferral must be tracked in the deferral log; a no-execution pattern with no §9.3 follow-up is itself a finding even when the rationale is legitimate. (2) Option 'Remove T-14 from the AMP — it is un-executable' — wrong because T-14 is a sound condition-based tactic with a documented trigger (18,000 h MTBF); the issue is execution (pump-out tool shortage), not tactic design. (3) Option 'KPI-PERFORMANCE finding — availability must have dropped' — wrong because the audit evidence does not show an availability breach; the finding is on tactic execution, not KPI performance.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Plan (AMP) Development | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-012",
+      "moduleSlug": "planning",
+      "difficulty": "exam",
+      "textAr": "A refinery's AMP for its catalytic-cracker wet-gas compressor applies quarterly vibration analysis to all 4 critical compressors and to all 30 non-critical auxiliary pumps in the same scope. What is the assessor's primary AML finding?",
+      "options": [
+        "RISK-BLIND AMP — tactic frequency must scale with asset criticality; recommend re-tiering against the criticality matrix.",
+        "No finding — uniform frequency is simpler to administer and ensures no asset is missed.",
+        "UNFUNDED-MANDATE — quarterly on all 34 assets exceeds the budget.",
+        "NO-EXECUTION — quarterly on 34 assets cannot be completed."
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Uniform tactic frequency across criticality tiers is risk-blind; the assessor's finding is on tactic design — frequency must scale with criticality from the asset risk assessment.\n\nلماذا الإجابة الصحيحة: RISK-BLIND AMP finding. Tactic frequency must scale with asset criticality (ISO 55000 risk-based decision-making fundamental; ISO 55002 §6.2.2 risk-assessment element). Applying the same quarterly vibration-analysis frequency to 4 critical compressors AND to 30 non-critical auxiliary pumps is risk-blind: the high-criticality compressors should be monthly (or higher), the low-criticality pumps should be annual or run-to-failure. The assessor recommends re-tiering the tactic frequency against the asset criticality matrix (see Lesson 3) and rebalancing the resource profile (FTE shifts from low- to high-criticality work).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 'No finding — uniform frequency is simpler to administer and ensures no asset is missed' — wrong because uniform frequency wastes resources on low-criticality assets and under-treats high-criticality ones; this is the canonical anti-pattern for risk-based AM. (2) Option 'Unfunded-mandate finding — quarterly on all 34 assets exceeds the budget' — wrong because the audit evidence does not show a budget breach; the issue is risk-prioritization, not funding. (3) Option 'No-execution finding — quarterly on 34 assets cannot be completed' — wrong because the issue is tactic design (uniform frequency across criticality tiers), not tactic execution (which the audit evidence does not address).",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Management Plan (AMP) Development | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-013",
+      "moduleSlug": "planning",
+      "difficulty": "foundation",
+      "textAr": "Which international standard establishes the Life-Cycle Costing (LCC) methodology for physical assets?",
+      "options": [
+        "ISO 55001",
+        "ISO 55002",
+        "IEC 60300-3-3",
+        "ISO 14224"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "IEC 60300-3-3:2017 is the canonical LCC methodology standard; ISO 55001/55002 reference it; ISO 14224 provides failure-rate inputs.\n\nلماذا الإجابة الصحيحة: IEC 60300-3-3:2017 — Dependability management — Part 3-3: Application guide — Life cycle costing — establishes the LCC methodology: the cost-element breakdown (acquisition, operation, maintenance, failure/disruption, renewal, disposal), the discounting approach (present-value via the annuity factor P/A and single-payment factor P/F), the LCC equation LCC = C_capex + Σ_t [(C_op + C_maint + C_failure)/(1+i)^t] + C_disposal/(1+i)^T, sensitivity analysis, and the relationship between LCC and TCO. ISO 55001/55002 reference IEC 60300-3-3 for the LCC methodology applied under §8.3 lifecycle activities.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option ISO 55001 — that standard specifies the AMS requirements (clauses 4-10); it does not establish the LCC methodology. ISO 55001 §8.3 requires the AMS to manage lifecycle activities but does not prescribe how to compute LCC. (2) Option ISO 55002 — that standard provides application guidelines for ISO 55001 (including §8.3 guidance on lifecycle activities); it references IEC 60300-3-3 for the LCC methodology but does not itself establish the methodology. (3) Option ISO 14224 — that standard provides the equipment-class failure-rate database (especially for Oil & Gas) used as INPUT to LCC failure-cost modelling; it is not the LCC methodology standard itself.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Lifecycle & LCC | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-014",
+      "moduleSlug": "planning",
+      "difficulty": "hard",
+      "textAr": "A water utility compares two centrifugal raw-water pump options over a 20-year analysis period at discount rate i = 6%. Option A: capex USD 50k, opex USD 3k/yr, failure cost USD 8k/yr, disposal USD 5k at year 20. Option B: capex USD 80k, opex USD 1.5k/yr, failure cost USD 2k/yr, disposal USD 5k at year 20. Using P/A(6%, 20) = 11.4699 and P/F(6%, 20) = 0.311804, what is the LCC of each option and the preferred alternative?",
+      "options": [
+        "LCC_A = USD 177.7k, LCC_B = USD 121.7k, prefer B",
+        "LCC_A = USD 61k, LCC_B = USD 91k, prefer A",
+        "LCC_A = USD 193k, LCC_B = USD 137k, prefer B",
+        "LCC_A = USD 50k, LCC_B = USD 80k, prefer A"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "LCC_A = 50 + (3+8) × 11.4699 + 5 × 0.311804 = USD 177.728k. LCC_B = 80 + (1.5+2) × 11.4699 + 5 × 0.311804 = USD 121.704k. Option B preferred; USD 56.024k saved (31.5%).\n\nلماذا الإجابة الصحيحة: Apply the LCC equation LCC = C_capex + (C_op + C_failure) × P/A(i, T) + C_disposal × P/F(i, T). For Option A: LCC_A = 50 + (3 + 8) × 11.4699 + 5 × 0.311804 = 50 + 11 × 11.4699 + 1.559 = 50 + 126.169 + 1.559 = USD 177.728k. For Option B: LCC_B = 80 + (1.5 + 2) × 11.4699 + 5 × 0.311804 = 80 + 3.5 × 11.4699 + 1.559 = 80 + 40.145 + 1.559 = USD 121.704k. LCC_B < LCC_A by USD 56.024k (31.5% reduction) — Option B is preferred on LCC basis despite the USD 30k higher capex.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 'LCC_A = USD 177.7k, LCC_B = USD 121.7k, prefer B' — correct, this is the right answer. (2) Option 'LCC_A = USD 61k, LCC_B = USD 91k, prefer A' — wrong: this is the first-cost-only comparison (capex + annual costs without discounting × 20); it ignores both the discount-rate effect (P/A=11.47 not 20) and the failure cost. (3) Option 'LCC_A = USD 193k, LCC_B = USD 137k, prefer B' — wrong: this uses P/A=11.4699 correctly for opex+failure but adds the capex twice or miscalculates; the correct LCC_A is USD 177.7k, not USD 193k. (4) Option 'LCC_A = USD 50k, LCC_B = USD 80k, prefer A' — wrong: this is the first-cost comparison only (capex), the canonical asset-management anti-pattern; LCC requires all five stages discounted to present value.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Lifecycle & LCC | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-015",
+      "moduleSlug": "planning",
+      "difficulty": "hard",
+      "textAr": "A refinery's LCC comparison at i=6% favours Option B (higher capex, lower failure cost); at i=8% the LCC conclusion flips and Option A (lower capex, higher failure cost) is preferred. The asset-owner has not run any other sensitivity. What is the most defensible CAMA audit finding and the recommended decision criterion?",
+      "options": [
+        "NON-ROBUST LCC (Major) — conclusion flips within ±2pp; supplement LCC with MCDA (strategic, risk, regulatory, resilience); investigate the swing factor (failure-cost differential).",
+        "DISCOUNT-RATE ERROR — re-compute at the regulator's WACC.",
+        "CAPEX TOO HIGH — procure Option A which has lower capex.",
+        "OPEX MIS-MODELLED — re-run LCC with corrected opex."
+      ],
+      "correctIndex": 0,
+      "explanationAr": "An LCC conclusion that flips within the ±2pp discount-rate sensitivity range is non-robust (Major finding); supplement LCC with multi-criteria decision analysis and investigate the swing factor (here, the failure-cost differential).\n\nلماذا الإجابة الصحيحة: NON-ROBUST LCC CONCLUSION finding (Major severity). The LCC conclusion flips within the standard ±2pp discount-rate sensitivity range (6% → 8%), which means the decision is non-robust — the choice depends on the discount-rate assumption, not on a stable economic preference. The recommended decision criterion: do NOT decide on LCC alone; supplement with multi-criteria decision analysis (MCDA) including strategic alignment, risk tolerance, regulatory exposure, and resilience. Also: investigate WHY the conclusion flips (here, the failure-cost differential between A and B is the swing factor — Option B's lower failure cost dominates at low discount rates but is discounted away at higher rates). Improvement action: tier the failure cost over T (bathtub curve); run ±20% opex/failure sensitivity; consult Finance on the appropriate discount rate; raise at §9.3 management review.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 'Discount-rate error — the rate must be wrong; re-compute at the regulator's WACC' — wrong because the LCC methodology is not the issue; the issue is the conclusion's non-robustness within a standard sensitivity range. Re-computing at one rate would mask the non-robustness, not resolve it. (2) Option 'Capex too high — procure Option A which has lower capex' — wrong because the LCC favours A only at i=8% and B at i=6%; deciding on capex alone is the first-cost-override anti-pattern, and the LCC evidence is mixed. (3) Option 'Opex mis-modelled — re-run LCC with corrected opex' — wrong because the audit evidence does not show an opex error; the swing factor is the failure cost, not opex. The finding is non-robustness within the sensitivity range, not a specific input error.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Lifecycle & LCC | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-016",
+      "moduleSlug": "planning",
+      "difficulty": "foundation",
+      "textAr": "Per ISO 55002:2018 §8.2, what are the four risk-treatment options for an asset-related risk?",
+      "options": [
+        "Avoid / Transfer / Mitigate / Accept",
+        "Avoid / Mitigate / Outsource / Insure",
+        "Accept / Reject / Defer / Escalate",
+        "Mitigate / Transfer / Defer / Avoid"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Four ISO 55002 §8.2 / ISO 31000 risk treatments: MITIGATE, TRANSFER, ACCEPT, AVOID. Each Very-High asset needs a documented rationale among these four.\n\nلماذا الإجابة الصحيحة: ISO 55002:2018 §8.2 (and ISO 31000) define four risk-treatment options: (1) MITIGATE — reduce likelihood via PM/CBM or reduce consequence via redundancy/containment; (2) TRANSFER — shift the risk to a third party via insurance or contractor warranty; (3) ACCEPT — tolerate the risk (run-to-failure is the canonical acceptance tactic for Low-criticality assets where the cost of risk-reduction exceeds the expected loss); (4) AVOID — eliminate the risk by redesign, renewal, or decommission (for risks where the consequence is unacceptable at any likelihood). Each Very-High-criticality asset must have a documented treatment rationale among these four.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 'Avoid/Mitigate/Outsource/Insure' — wrong because 'Outsource' and 'Insure' are both sub-types of TRANSFER (one of the four canonical options); listing them as separate options double-counts the transfer category and omits ACCEPT. (2) Option 'Accept/Reject/Defer/Escalate' — wrong because these are not the ISO 31000/55002 risk-treatment vocabulary; 'Reject' and 'Defer' and 'Escalate' are decision-management terms, not risk-treatment options. (3) Option 'Mitigate/Transfer/Defer/Avoid' — wrong because 'Defer' is not an ISO 31000/55002 risk-treatment option; the correct fourth option is ACCEPT (which subsumes run-to-failure for low-criticality assets).",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Risk & Criticality | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-017",
+      "moduleSlug": "planning",
+      "difficulty": "exam",
+      "textAr": "An asset has Likelihood L = 4 (fails ~1/yr) and Consequence C = 5 (catastrophic service impact). Using the 5×5 risk matrix with tiers Low (1-4) / Medium (5-9) / High (10-15) / Very High (16-25), what is the risk score and tier, and what is the recommended tactic frequency per Campbell & Jardine (2001)?",
+      "options": [
+        "R = 20, Very High tier, monthly PM + monthly CBM + annual inspection",
+        "R = 9, Medium tier, annual PM",
+        "R = 20, High tier, quarterly PM",
+        "R = 25, Very High tier, monthly PM"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "R = L × C = 4 × 5 = 20; tier = Very High (16-25); tactic = monthly PM + monthly CBM + annual internal inspection (Campbell & Jardine 2001).\n\nلماذا الإجابة الصحيحة: Risk R = L × C = 4 × 5 = 20. Tier: Very High (16-25 range). Per Campbell & Jardine (2001, Ch. 3) tactic-frequency-to-criticality mapping: Very High → monthly PM + monthly CBM + annual internal inspection. Additionally, the Very-High asset requires a documented risk-treatment rationale (mitigate via monthly PM/CBM; consider transfer via insurance if consequence is financial; consider avoid via scheduled renewal before end-of-life). The 4×5=20 score is one of the highest in the matrix (only L=5/C=5=25 and L=5/C=4=20 are higher-or-equal).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 'R = 9, Medium tier, annual PM' — wrong: 4 × 5 = 20, not 9; the math error likely came from adding L+C (=9) instead of multiplying (=20). Risk is L × C, not L + C. (2) Option 'R = 20, High tier, quarterly PM' — wrong on the tier: 20 falls in the Very High range (16-25), not the High range (10-15). The math (R=20) is correct but the tier classification is wrong. (3) Option 'R = 25, Very High tier, monthly PM' — wrong on the math: 4 × 5 = 20, not 25 (which would be 5 × 5). The tier (Very High) and tactic (monthly) are correct but the score is wrong.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Risk & Criticality | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-018",
+      "moduleSlug": "planning",
+      "difficulty": "hard",
+      "textAr": "An asset-management team runs the asset criticality matrix on its fleet of 50 pumps. The top-20% (10 pumps) account for 25% of total fleet risk. The team applies uniform quarterly PM across all 50 pumps regardless of criticality. What are the two CAMA audit findings and the recommended improvement actions?",
+      "options": [
+        "(1) Non-risk-prioritized portfolio (flat Pareto: top-20% = 25% vs ~80% expected — Major); (2) Risk-blind AMP / uniform tactic frequency (Major). Re-score criticality; re-tier tactic frequency; maturity 1-2.",
+        "No findings — the team is applying consistent treatment to all assets.",
+        "One finding: tactic frequency must be annual, not quarterly.",
+        "One finding: register integrity breach."
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Two findings: (1) non-risk-prioritized portfolio (flat Pareto, 25% vs ~80% expected) — Major; (2) risk-blind AMP / uniform tactic frequency — Major. Together: maturity level 1-2 on 'Asset Criticality' subject.\n\nلماذا الإجابة الصحيحة: TWO findings: (1) NON-RISK-PRIORITIZED PORTFOLIO (Major) — the Pareto profile is flat (top-20% = 25% of total risk instead of the ~80% signature), which means the criticality methodology is failing to differentiate bad actors from low-risk assets. Improvement: re-examine the likelihood calibration and consequence dimensions; re-score; verify the Pareto signature re-emerges. (2) RISK-BLIND AMP / UNIFORM-TACTIC-FREQUENCY (Major) — quarterly PM across all 50 pumps regardless of criticality is the Lesson 1 anti-pattern: it wastes resources on low-criticality pumps and under-treats high-criticality pumps. Improvement: re-tier tactic frequency (Very-High monthly, High quarterly, Medium annual, Low RTF) against the (re-calibrated) criticality matrix; rebalance FTE from low- to high-criticality work. The two findings are linked: a flat Pareto profile + uniform tactic frequency together indicate the asset-management team is at IAM maturity level 1-2 (Initial/Aware) on the 'Asset Criticality' Anatomy subject.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 'No findings — the team is applying consistent treatment to all assets' — wrong because uniform treatment across criticality tiers is the canonical risk-blind anti-pattern (Lesson 1); the flat Pareto profile confirms the methodology is failing to differentiate. (2) Option 'One finding: tactic frequency must be annual, not quarterly' — wrong on two counts: (i) the issue is uniform frequency across tiers (not the specific frequency), and (ii) annual would under-treat Very-High assets even more severely than quarterly. (3) Option 'One finding: register integrity breach' — wrong because the audit evidence does not show a register mismatch; the issue is risk-prioritization (Pareto) and tactic-frequency mapping, not register integrity.",
+      "reference": "WPiAM CAMA Body of Knowledge — Asset Risk & Criticality | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-019",
+      "moduleSlug": "operation-optimization",
+      "difficulty": "foundation",
+      "textAr": "Under ISO 55001 §4.3, what MUST the scope of the Asset Management System include?",
+      "options": [
+        "Be agreed with the regulator before publication",
+        "Be available as documented information, with explicit exclusions and justification",
+        "Cover only safety-critical assets",
+        "Be signed by the asset manager"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "§4.3 requires documented scope with explicit exclusions and justification. ISO 55002:2018 §A.4.3 guides the content (assets, functions, units, geography, exclusions). 'All assets' without exclusions fails conformance.\n\nلماذا الإجابة الصحيحة: ISO 55001 §4.3 requires the organization to determine the boundaries and applicability of the AMS to establish its scope, and the scope MUST be available as documented information. ISO 55002:2018 §A.4.3 further guides that the scope should specify the assets/asset systems included, the functions, the organizational units, the geographic boundaries, and any exclusions with justification. 'Available as documented information with explicit exclusions and justification' captures both the §4.3 requirement and the ISO 55002 guidance.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A ('agreed with the regulator') — ISO 55001 does not require regulator approval of the scope; the regulator may impose requirements the scope must address, but the scope is the organization's determination. (2) Option C ('cover only safety-critical assets') — the scope may include all asset classes relevant to the AM objectives; restricting it to safety-critical only is a nonconformity if the org's asset portfolio is broader. (3) Option D ('be signed by the asset manager') — ISO 55001 does not prescribe the signer; the policy (§5.2) is set by top management, and the scope is determined by the organization.",
+      "reference": "WPiAM CAMA Body of Knowledge — Context of the Organization (ISO 55001 §4) | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-020",
+      "moduleSlug": "operation-optimization",
+      "difficulty": "exam",
+      "textAr": "An organization scores the IAM Maturity 'Stakeholder engagement' subject with S_evidence=4, S_integration=3, S_outcome=3 (default weights w_e=0.4, w_i=0.3, w_o=0.3). What is the maturity score M and the IAM level?",
+      "options": [
+        "M = 2.4 — Level 2 (Aware)",
+        "M = 3.4 — Level 3 (Defined)",
+        "M = 4.0 — Level 4 (Managed)",
+        "M = 10.0 — out of the 1..5 scale"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "M = 0.4·4 + 0.3·3 + 0.3·3 = 1.6 + 0.9 + 0.9 = 3.4 → Level 3 Defined, trending to Level 4 Managed. Improvement actions target S_integration and S_outcome (currently 3).\n\nلماذا الإجابة الصحيحة: M_subject = w_e·S_evidence + w_i·S_integration + w_o·S_outcome = 0.4·4 + 0.3·3 + 0.3·3 = 1.6 + 0.9 + 0.9 = 3.4. The IAM Maturity Model has 5 levels (1 Initial/Ad-hoc, 2 Aware, 3 Defined, 4 Managed, 5 Optimized); a score of 3.4 sits at Level 3 (Defined), trending toward Level 4 (Managed) once integration and outcome scores rise to 4.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (M=2.4, Level 2) — would arise from S_evidence=3, S_integration=2, S_outcome=2; that is not the input set given in the stem. (2) Option B (M=4.0, Level 4) — would require all three scores to be 4 (0.4·4+0.3·4+0.3·4 = 4.0); the integration and outcome scores are 3, not 4. (3) Option D (M=10.0) — sums the raw scores 4+3+3=10 without applying the weights; the IAM maturity score is always a weighted average on the 1..5 level scale.",
+      "reference": "WPiAM CAMA Body of Knowledge — Context of the Organization (ISO 55001 §4) | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-021",
+      "moduleSlug": "operation-optimization",
+      "difficulty": "exam",
+      "textAr": "An Oil & Gas operator's policy statement says: 'We will manage our assets to deliver value to our shareholders.' Which ISO 55001 §5.2 requirement is the policy MOST clearly missing?",
+      "options": [
+        "Be appropriate to the organization's purpose (§5.2a)",
+        "Provide a framework for AM objectives (§5.2b)",
+        "Include a commitment to continual improvement (§5.2d)",
+        "Be available as documented information (§7.5)"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "A shareholder-only policy omits the commitment to continual improvement (§5.2d). A conforming policy addresses all four §5.2 requirements: purpose, framework, requirements, continual improvement — invoking the four ISO 55000 principles.\n\nلماذا الإجابة الصحيحة: ISO 55001 §5.2 requires the AM policy to (a) be appropriate to the organization's purpose, (b) provide a framework for AM objectives, (c) include a commitment to satisfy applicable requirements, and (d) include a commitment to continual improvement. A policy focused only on 'deliver value to shareholders' most clearly omits the commitment to continual improvement (§5.2d) and is also weak on the framework for objectives (§5.2b) and on satisfying applicable requirements (§5.2c, e.g., HSE regulations, environmental permits). The clearest single omission flagged by an assessor is the continual-improvement commitment.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (appropriate to org purpose) — the policy is at least appropriate to a shareholder-value-driven operator; this requirement is technically met. (2) Option B (framework for objectives) — the policy is silent on objectives but the omission of continual improvement is more glaring; an assessor would flag both but rank continual improvement as the clearest single gap. (3) Option D (available as documented information) — the policy is documented (we have the text); §7.5 documented-information control is met for the policy statement.",
+      "reference": "WPiAM CAMA Body of Knowledge — Context of the Organization (ISO 55001 §4) | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-022",
+      "moduleSlug": "operation-optimization",
+      "difficulty": "foundation",
+      "textAr": "Under ISO 55001 §7.2, the organization must do all of the following EXCEPT:",
+      "options": [
+        "Determine the necessary competence of persons doing AM work",
+        "Ensure persons acquired competence (training, recruitment, experience)",
+        "Evaluate the effectiveness of actions taken to acquire competence",
+        "Require external certification (e.g., IAM Cert) for every AM role"
+      ],
+      "correctIndex": 3,
+      "explanationAr": "§7.2 does not require external certification for every AM role; the organization chooses the basis (education, training, experience, and optionally external certification). The IAM Cert is a best practice, not an ISO 55001 requirement.\n\nلماذا الإجابة الصحيحة: ISO 55001 §7.2 requires the organization to (a) determine the necessary competence of persons doing work under the AMS that affects its performance, (b) ensure these persons are competent on the basis of education, training, or experience, (c) where applicable, take actions to acquire needed competence and evaluate the effectiveness of these actions, and (d) retain appropriate documented information as evidence of competence. The standard does NOT require external certification for every AM role — the organization may use any combination of education, training, experience, and (where the organization determines it appropriate) external certification. Requiring external certification for every role would be an over-interpretation.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (determine necessary competence) — this is §7.2a; required. (2) Option B (ensure persons acquired competence via training/recruitment) — this is §7.2b-c; required. (3) Option C (evaluate the effectiveness of actions taken) — this is §7.2c (effectiveness evaluation); required.",
+      "reference": "WPiAM CAMA Body of Knowledge — Leadership & Support (§5, §7) | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-023",
+      "moduleSlug": "operation-optimization",
+      "difficulty": "exam",
+      "textAr": "An Oil & Gas operator requires 80 maintenance technicians to hold the IVT (Independent Verification Technician) certificate. Records show 56 with current IVT. What is the competency gap % and the conformance classification (threshold 20%)?",
+      "options": [
+        "12% — conformant",
+        "24% — nonconformity",
+        "30% — nonconformity",
+        "56% — conformant"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "Gap% = (80 − 56) / 80 × 100 = 30%. Above the 20% threshold = nonconformity. Corrective action: enrol 24 technicians in IVT programme; target Gap% ≤ 5% in 12 months; evaluate effectiveness by sampling IVT outputs feed the work-management system.\n\nلماذا الإجابة الصحيحة: Gap% = (N_required − N_met) / N_required × 100 = (80 − 56) / 80 × 100 = 24 / 80 × 100 = 30%. The CAMA conformance threshold is 20%: gap > 20% = nonconformity. At 30%, this is a §7.2 nonconformity requiring corrective action (enrol the 24 technicians without current IVT in the certification programme).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (12% — conformant) — would be (80−56)/80 if the org mistakenly divided by N_met, not N_required; arithmetically wrong. (2) Option B (24% — nonconformity) — would arise from computing (80−56) = 24 as a percentage of 100 (raw count, not as a fraction of the required pool). (3) Option D (56% — conformant) — confuses N_met with the gap% (the 56 verified is the absolute count, not a percentage); arithmetically wrong.",
+      "reference": "WPiAM CAMA Body of Knowledge — Leadership & Support (§5, §7) | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-024",
+      "moduleSlug": "operation-optimization",
+      "difficulty": "exam",
+      "textAr": "A utility's SAMP development process is owned by 'the Asset Management team' with no individual named as accountable. Under ISO 55001 §5.3, what is the correct assessment?",
+      "options": [
+        "Conforms — team ownership is acceptable under §5.3",
+        "Conforms — only the SAMP requires an accountable owner, and 'team' suffices",
+        "Nonconformity — §5.3 requires named individual accountability",
+        "Nonconformity — but only §7.5 documented information applies"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "§5.3 requires named accountable (A) and responsible (R) owners for every AMS process. Anonymous team ownership fails conformance. Corrective action: name an individual (e.g., Asset Strategy Director) as A for the SAMP.\n\nلماذا الإجابة الصحيحة: ISO 55001 §5.3 requires organizational roles, responsibilities, and authorities to be assigned and communicated — meaning every AMS process must have a named accountable (A) owner, not an anonymous team. 'The Asset Management team' is anonymous ownership and fails §5.3 conformance. The assessor must raise a §5.3 nonconformity and require the assignment of a named individual (e.g., 'Asset Strategy Director') as accountable (A) for the SAMP, with named responsible (R) executors.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (conforms — team ownership is acceptable) — §5.3 requires named individual accountability; team ownership is nonconforming. (2) Option B (conforms — only the SAMP requires an accountable owner, and 'team' is acceptable for SAMP) — §5.3 applies to every AMS process, SAMP included; team ownership is nonconforming. (3) Option D (only §7.5 documented information applies — SAMP is a document) — SAMP is a strategic plan requiring process ownership under §5.3, not merely a controlled document under §7.5.",
+      "reference": "WPiAM CAMA Body of Knowledge — Leadership & Support (§5, §7) | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-025",
+      "moduleSlug": "operation-optimization",
+      "difficulty": "foundation",
+      "textAr": "Under ISO 55001 §8.3, the organization MUST ensure that outsourced AM processes are:",
+      "options": [
+        "Transferred to the provider with no further control",
+        "Controlled",
+        "Eliminated",
+        "Audited annually by the provider"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "§8.3 requires the organization to control outsourced AM processes — through contract AMS-requirements, monitoring of provider conformance, and periodic contract review. Accountability is not transferred.\n\nلماذا الإجابة الصحيحة: ISO 55001 §8.3 requires the organization to ensure that outsourced processes are controlled. The organization remains accountable for AMS conformance of outsourced work — control is exercised through the contract (specifying AMS requirements), the monitoring of the provider's conformance, and periodic contract review. The other options are incorrect: §8.3 does not allow transferring outsourced processes without control (option A); does not require elimination of outsourcing (option C); does not delegate auditing to the provider (option D — the organization audits or monitors the provider's conformance, not the other way around).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (transferred to the provider with no further control) — §8.3 explicitly requires control; transferring without control fails conformance. (2) Option C (eliminated) — ISO 55001 does not prohibit outsourcing; it requires control. Many organizations legitimately outsource asset-condition surveys, tree-cutting, protection-relay testing. (3) Option D (audited annually by the provider) — the organization remains accountable; the provider may self-audit but the organization independently verifies conformance.",
+      "reference": "WPiAM CAMA Body of Knowledge — Operation & Performance Evaluation (§8, §9) | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-026",
+      "moduleSlug": "operation-optimization",
+      "difficulty": "exam",
+      "textAr": "A utility's internal audit programme covers 36 AMS processes over a 3-year cycle (12/year). Year-1 findings: 4 major + 12 minor + 8 observations + 5 OFIs. What is the total finding count N_total and the audit-programme coverage %?",
+      "options": [
+        "N_total = 24, coverage = 75%",
+        "N_total = 29, coverage = 100% over 3 years",
+        "N_total = 29, coverage = 75%",
+        "N_total = 36, coverage = 100%"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "N_total = 4+12+8+5 = 29 (per ISO 19011:2018 classification). Coverage % = 12/36 = 33.3% per year; 36/36 = 100% over the 3-year cycle (conformant on coverage; findings to be closed per §10.2).\n\nلماذا الإجابة الصحيحة: N_total = N_major + N_minor + N_observation + N_OFI = 4 + 12 + 8 + 5 = 29. Coverage % = N_processes_audited / N_processes_in_scope × 100 = 12/36 × 100 = 33.3% per year, but over the 3-year cycle: 36/36 × 100 = 100% (the 3-year coverage target). The assessor reports both: per-year coverage (33.3%) and 3-year-cycle coverage (100%). The finding count is 29.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (N_total = 24, coverage = 75%) — would arise from summing only major + minor + observations (4+12+8=24) and computing 3-year coverage as 27/36=75% (incorrectly excluding OFIs and miscounting). (2) Option B (N_total = 29, coverage = 75%) — finding count correct, but coverage % wrong (75% would require 27/36 — not matching the inputs). (3) Option D (N_total = 36, coverage = 100%) — confusing the finding count with the number of AMS processes in scope (36).",
+      "reference": "WPiAM CAMA Body of Knowledge — Operation & Performance Evaluation (§8, §9) | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-027",
+      "moduleSlug": "operation-optimization",
+      "difficulty": "exam",
+      "textAr": "An Oil & Gas operator's internal audit programme assigns an auditor to audit the MOC process he was previously responsible for (he has now moved to a different department). Under ISO 19011:2018, what is the correct assessment?",
+      "options": [
+        "§8.2 nonconformity — MOC process is flawed",
+        "§9.2 nonconformity — auditor independence breached",
+        "§9.3 nonconformity — management review flawed",
+        "§7.2 nonconformity — auditor competence gap"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "ISO 19011:2018 independence principle: auditors do not audit their own work, including prior work. Reassign to an independent auditor; institute a conflict-of-interest register. §9.2 nonconformity.\n\nلماذا الإجابة الصحيحة: ISO 19011:2018 auditing principle 'independence' requires that auditors do not audit their own work — and that includes work they were previously responsible for, even if they have moved departments. The previous decisions are in scope of the audit; the auditor's prior role creates a conflict-of-interest that biases the audit (consciously or subconsciously). The correct assessment is a §9.2 nonconformity (auditor independence), requiring the assignment to be reassigned to an independent auditor and a conflict-of-interest register to be instituted.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (§8.2 nonconformity — MOC process) — the MOC process itself is not the issue; the issue is the auditor's independence. (2) Option C (§9.3 nonconformity — management review) — management review is not the issue; the audit assignment is. (3) Option D (§7.2 nonconformity — competence) — the auditor is competent (the issue is independence, not competence).",
+      "reference": "WPiAM CAMA Body of Knowledge — Operation & Performance Evaluation (§8, §9) | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-028",
+      "moduleSlug": "implementation-audit",
+      "difficulty": "foundation",
+      "textAr": "Under ISO 55001, which clause requires the organization to determine what shall be monitored and measured, the methods, the criteria, when monitoring is performed, when results are recorded/analyzed/evaluated, and at what level results are reported?",
+      "options": [
+        "§9.2 — Internal Audit",
+        "§9.1 — Monitoring, Measurement, Analysis, Evaluation",
+        "§9.3 — Management Review",
+        "§10.1 — Improvement"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "§9.1 = monitoring/measurement/analysis/evaluation; §9.2 = internal audit; §9.3 = management review; §10 = improvement. §9.1 defines the KPI set.\n\nلماذا الإجابة الصحيحة: ISO 55001 §9.1 'Monitoring, measurement, analysis and evaluation' is the clause that requires the organization to determine what shall be monitored and measured, the methods, the criteria, when monitoring is performed and results recorded/analyzed/evaluated, and at what level the results are reported (asset, asset system, asset class, organizational, regulatory). §9.2 is internal audit, §9.3 is management review, §10.1 is improvement — none of these cover the §9.1 KPI definition obligation.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option §9.2 — §9.2 is the internal audit clause (audit programme at planned intervals, conforming to ISO 19011, by independent auditors); it does not define the KPI monitoring set. (2) Option §9.3 — §9.3 is the management review clause (8 inputs, 4 outputs); it consumes the §9.1 results but does not define them. (3) Option §10.1 — §10.1 is the improvement clause (suitability, adequacy, effectiveness); it acts on §9.1 results but does not define them.",
+      "reference": "WPiAM CAMA Body of Knowledge — Performance Monitoring & Asset KPIs | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-029",
+      "moduleSlug": "implementation-audit",
+      "difficulty": "exam",
+      "textAr": "An asset has OEE Availability A = 0.92 (Run Time 8052 h / Planned Production 8760 h), Performance P = 0.88 (speed loss), and Quality Q = 0.98 (2% reject). What is the OEE and which factor contributes the dominant loss?",
+      "options": [
+        "OEE = 0.85, Availability is the dominant loss",
+        "OEE = 0.92, no dominant loss",
+        "OEE = 0.79 (79.3%), Performance is the dominant loss",
+        "OEE = 0.79, Quality is the dominant loss"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "OEE = 0.92 × 0.88 × 0.98 = 0.7934 = 79.3%. Loss decomposition: A gap 0.08, P gap 0.12, Q gap 0.02 — Performance is the dominant loss; investigate speed-loss root cause.\n\nلماذا الإجابة الصحيحة: OEE = A × P × Q = 0.92 × 0.88 × 0.98 = 0.7934 = 79.3%. To identify the dominant loss, examine each factor's gap to 1.0: A gap = 0.08, P gap = 0.12, Q gap = 0.02. The largest gap is Performance (0.12), so Performance (speed loss) is the dominant loss. The assessor would recommend investigating the speed-loss root cause (settling velocity, filter run-length, pump efficiency, throughput caps) before targeting Availability or Quality improvements.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option OEE = 0.85, Availability dominant — arithmetic is wrong (0.92 × 0.88 × 0.98 ≠ 0.85; correct is 0.7934); and the dominant loss is Performance not Availability (P gap 0.12 > A gap 0.08). (2) Option OEE = 0.92, no dominant loss — OEE ≠ A; OEE is the product, not just Availability; the composite 0.92 ignores Performance and Quality. (3) Option OEE = 0.79, Quality dominant — OEE 0.79 is correct but Quality gap (0.02) is the smallest, not the dominant loss; Performance gap (0.12) is the dominant loss.",
+      "reference": "WPiAM CAMA Body of Knowledge — Performance Monitoring & Asset KPIs | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-030",
+      "moduleSlug": "implementation-audit",
+      "difficulty": "exam",
+      "textAr": "An Oil & Gas refinery's §9.1 dashboard reports: MTBF, MTTR, OEE, Cost per Barrel, Failure Rate, Process Safety Events (Tier 1/2), Maintenance Cost per Barrel, Unplanned Outage Hours. Which KPI MUST be added to balance the dashboard with a LEADING indicator?",
+      "options": [
+        "Maintenance Cost per Barrel",
+        "Unplanned Outage Hours",
+        "Mechanical Integrity Inspection Compliance % (API RP 580/581 RBVI)",
+        "Process Safety Events Tier 1/2 (API RP 754)"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "A balanced dashboard pairs each lagging KPI with a leading KPI. The refinery's dashboard is 100% lagging; adding Mechanical Integrity Inspection Compliance % (a leading indicator of future pressure-vessel reliability) balances the dashboard.\n\nلماذا الإجابة الصحيحة: Every KPI listed is lagging (reports past performance — failures already happened, costs already incurred, incidents already occurred). To balance the dashboard per §9.1 best practice (target ≥ 50% leading), the refinery MUST add at least one leading KPI — Mechanical Integrity Inspection Compliance %, Condition-Monitoring Alert Closure %, Asset Health Index, or PM Compliance % — that predicts future asset performance and enables preventive intervention. Of the listed options, only 'Mechanical Integrity Inspection Compliance % (API RP 580/581 RBVI)' is a leading indicator that predicts future pressure-vessel and piping reliability.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 'Maintenance Cost per Barrel' — already on the dashboard; it is lagging (reports past spending); adding it again does not balance leading/lagging. (2) Option 'Unplanned Outage Hours' — already on the dashboard; it is lagging (reports past outages); does not predict future asset performance. (3) Option 'Process Safety Events Tier 1/2 (API RP 754)' — already on the dashboard; it is lagging (reports past incidents); adding more lagging KPIs increases the imbalance.",
+      "reference": "WPiAM CAMA Body of Knowledge — Performance Monitoring & Asset KPIs | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-031",
+      "moduleSlug": "implementation-audit",
+      "difficulty": "foundation",
+      "textAr": "ISO 19011:2018 specifies how many audit principles, and which one is the cornerstone that ISO 55001 §9.2 audit programmes must ensure by appointing auditors who are NOT responsible for the work being audited?",
+      "options": [
+        "4 principles; Confidentiality",
+        "5 principles; Fair presentation",
+        "6 principles; Independence",
+        "8 principles; Due professional care"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "ISO 19011:2018 specifies 6 audit principles (integrity, fair presentation, due professional care, confidentiality, independence, evidence-based). Independence requires the auditor to NOT be responsible for the work being audited.\n\nلماذا الإجابة الصحيحة: ISO 19011:2018 §4 specifies 6 audit principles: (1) Integrity, (2) Fair presentation, (3) Due professional care, (4) Confidentiality, (5) Independence, (6) Evidence-based approach. The principle that requires auditors not to be responsible for the work being audited is Independence (§4 g). ISO 55001 §9.2 requires the organization to define an audit programme conforming to ISO 19011, including independence. A lead auditor who is also the §9.1 KPI owner (the work being audited) violates the Independence principle and fails §9.2 conformance — a Major NC.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option '4 principles; Confidentiality' — incorrect count (6, not 4) and wrong principle (Confidentiality concerns handling of sensitive information, not auditor-auditee separation). (2) Option '5 principles; Fair presentation' — incorrect count (6, not 5) and wrong principle (Fair presentation concerns truthful and accurate reporting of findings, not auditor independence). (3) Option '8 principles; Due professional care' — incorrect count (6, not 8) and wrong principle (Due professional care concerns the auditor's judgement and diligence, not auditor-auditee separation).",
+      "reference": "WPiAM CAMA Body of Knowledge — Internal Audit & Management Review | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-032",
+      "moduleSlug": "implementation-audit",
+      "difficulty": "exam",
+      "textAr": "A CAMA assessor examines the §9.3 management-review minutes of a water utility and finds 7 of the 8 §9.3.1 mandatory inputs present (missing 'audit results' summary) and 3 of the 4 §9.3.2 mandatory outputs recorded (missing 'resource needs'). What is the correct finding classification?",
+      "options": [
+        "Major NC §9.3 (§9.3.1 + §9.3.2)",
+        "Minor NC §9.3 (single-instance gap)",
+        "Observation §9.3 (noted weakness, not yet an NC)",
+        "OFI §9.3 (suggestion for improvement)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "§9.3 has 8 mandatory inputs (§9.3.1) and 4 mandatory outputs (§9.3.2). Missing any input or any output is a nonconformity; systemic omission (agenda template gap) escalates to Major NC under §9.3.1 (missing input 'audit results') and §9.3.2 (missing output 'resource needs').\n\nلماذا الإجابة الصحيحة: ISO 55001 §9.3.1 mandates 8 inputs and §9.3.2 mandates 4 outputs; ISO 55002:2018 §A.9.3 reinforces that all 8 inputs must be presented in detail and all 4 outputs must be recorded with owners and dates. Missing any input or any output is a failure to meet the requirement — and because the gap is systemic (the §9.3 agenda template itself omits 'audit results' and 'resource needs'), the correct classification is a Major Nonconformity under §9.3 (specifically §9.3.1 for the missing input and §9.3.2 for the missing output). A Minor NC would be appropriate only if a single instance were missing; an Observation would not apply because a requirement is not met; an OFI would not apply because this is not a suggestion for improvement but a clear gap against the standard.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 'Minor NC §9.3' — would apply only if an isolated instance of an input/output were missing; the systemic omission of 'audit results' input and 'resource needs' output (agenda template gaps) is a Major NC. (2) Option 'Observation §9.3' — observations apply to noted weaknesses that do NOT constitute a nonconformity; a missing mandatory input/output IS a nonconformity. (3) Option 'OFI §9.3' — OFIs are suggestions for improvement that are neither NCs nor observations; a missing mandatory input/output is a clear NC, not a suggestion.",
+      "reference": "WPiAM CAMA Body of Knowledge — Internal Audit & Management Review | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-033",
+      "moduleSlug": "implementation-audit",
+      "difficulty": "exam",
+      "textAr": "A power generator's §9.2 audit programme covers 12 audits (4 process + 8 asset-system) per year. In Q4 the findings log shows: 1 Major NC, 3 Minor NCs, 5 Observations, 2 OFIs (11 total). Closure within the period: 1/1 Major (closed in 28 days), 3/3 Minor (closed in 88, 76, 65 days), 4/5 Observations (next cycle), 1/2 OFIs (next §6.2 cycle). Compute C_find (closure rate).",
+      "options": [
+        "9/12 = 75% (denominator = audit count)",
+        "11/11 = 100% (all findings closed)",
+        "9/11 = 82% (findings closed / findings open)",
+        "4/11 = 36% (only Obs+OFI closures counted)"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "C_find = N_closed / N_open = (1 Major + 3 Minor + 4 Obs + 1 OFI) / (1 + 3 + 5 + 2) = 9/11 = 0.818 = 82% closure rate. Major+Minor closed 100% within SLA (30d/90d); the 18% gap is Observation/OFI carry to next cycle (typical).\n\nلماذا الإجابة الصحيحة: C_find = N_closed_in_period / N_open_in_period = (1 + 3 + 4 + 1) / (1 + 3 + 5 + 2) = 9/11 = 0.818 = 82%. The Major NC closed in 28 days (within 30-day SLA); the Minor NCs closed in 88, 76, 65 days (all within 90-day SLA); 4 of 5 Observations closed within the audit cycle (12 months); 1 of 2 OFIs prioritized in §6.2 re-planning. The 82% rate is below the 90% target — the gap is in Observation/OFI carry, which is typical (these typically carry to the next cycle, unlike Major/Minor which have hard SLAs).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 9/12 = 75% — incorrectly uses 12 (the audit count) as the denominator instead of 11 (the findings count); closure rate is about findings, not audits. (2) Option 11/11 = 100% — counts all findings as closed; only 9 of 11 were closed within the period (2 Observations + 1 OFI carry to the next cycle). (3) Option 4/11 = 36% — only counts the Observations + OFIs that closed (4 + 1 = 5, not 4), ignoring Major+Minor closures (1+3=4); arithmetic error.",
+      "reference": "WPiAM CAMA Body of Knowledge — Internal Audit & Management Review | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-034",
+      "moduleSlug": "implementation-audit",
+      "difficulty": "foundation",
+      "textAr": "Under ISO 55001 §10.2, when a nonconformity occurs, the organization must take which sequence of actions?",
+      "options": [
+        "Identify → record → escalate → close",
+        "Plan → Do → Check → Act",
+        "React → evaluate need → implement → review effectiveness → update risks → change AMS",
+        "Audit → report → findings → closure"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "§10.2 has 6 mandatory steps: (a) react; (b) evaluate need (RCA); (c) implement; (d) review effectiveness; (e) update risks; (f) change AMS. The 6 steps must be in order; missing or reordering any fails §10.2 conformance.\n\nلماذا الإجابة الصحيحة: ISO 55001 §10.2 specifies 6 mandatory steps when a nonconformity occurs: (a) react to the nonconformity and take action to control and correct it, and deal with the consequences; (b) evaluate the need for action to eliminate the causes of the nonconformity, in order for it not to recur or occur elsewhere, by reviewing the root-cause analysis; (c) implement any action needed; (d) review the effectiveness of any corrective action taken; (e) update risks and opportunities, if necessary; (f) make changes to the AMS, if necessary. 'React → evaluate need → implement → review effectiveness → update risks → change AMS' captures the 6 steps in order. The other options omit or reorder steps, failing §10.2 conformance.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 'Identify → record → escalate → close' — not ISO 55001 §10.2; this is a generic problem-management sequence, missing RCA, effectiveness review, risk update, AMS change. (2) Option 'Plan → Do → Check → Act' — this is the PDCA cycle, not the §10.2 CAPA sequence; PDCA is the AMS framework, not the corrective-action steps. (3) Option 'Audit → report → findings → closure' — this is the §9.2 audit process, not the §10.2 CAPA process; §9.2 produces findings, §10.2 acts on them.",
+      "reference": "WPiAM CAMA Body of Knowledge — Continual Improvement & Maturity | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-035",
+      "moduleSlug": "implementation-audit",
+      "difficulty": "exam",
+      "textAr": "An organization's IAM self-assessment scores 9 PI subjects as follows: Performance Monitoring = 3, Audit & Assurance = 3, CAPA = 2, Continual Improvement = 2, Asset Risk = 3, AM Strategy = 3, Lifecycle Delivery = 2, AM Decision-Making = 2, Asset Information = 2. Compute M_org (organizational maturity, mean of the 9 subjects) and identify the IAM level.",
+      "options": [
+        "M_org = 22.0 (sum of scores)",
+        "M_org = 4.0 (Level 4 Managed)",
+        "M_org = 2.4 (Level 2 Aware trending to Defined)",
+        "M_org = 2.0 (Level 2 Aware, stable)"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "M_org = (1/N) · Σ M_subject_j = (1/9) · (3+3+2+2+3+3+2+2+2) = 22/9 = 2.444 ≈ 2.4. IAM Level 2 (Aware) trending to Level 3 (Defined). Gap to Level 4 (Managed) target = 1.6 levels.\n\nلماذا الإجابة الصحيحة: M_org = (1/N) · Σ M_subject_j where N = 9 and the subjects sum to 3 + 3 + 2 + 2 + 3 + 3 + 2 + 2 + 2 = 22. M_org = 22 / 9 = 2.444 ≈ 2.4 (rounded to one decimal). The IAM Maturity Model has 5 levels (1 Initial, 2 Aware, 3 Defined, 4 Managed, 5 Optimized); a score of 2.4 sits at Level 2 (Aware) trending to Level 3 (Defined). The organization's de-facto ISO 55001 target is Level 4 (Managed), so the improvement gap ΔM = 4.0 − 2.4 = 1.6 levels.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option M_org = 22.0 — sums the 9 scores (22) without dividing by N=9; M_org is the MEAN, not the sum; 22 is on a 9-45 scale, not the 1-5 maturity scale. (2) Option M_org = 4.0 — would be the mean if all 9 subjects scored 4 (sum 36); the actual scores include five 2s and four 3s, sum 22, mean 2.44. (3) Option M_org = 2.0 — would be the mean if the sum were 18 (e.g., all 2s); the actual sum is 22 (with four 3s), so M_org = 22/9 = 2.44.",
+      "reference": "WPiAM CAMA Body of Knowledge — Continual Improvement & Maturity | ISO 55001:2014 — Asset management — Management systems — Requirements"
+    },
+    {
+      "id": "cama-hv-036",
+      "moduleSlug": "implementation-audit",
+      "difficulty": "exam",
+      "textAr": "An Oil & Gas operator's CI function proposes three improvement actions for the §10.1 continual-improvement programme. Which one is correctly classified as a §10.2 CORRECTIVE ACTION (triggered by a nonconformity) versus an Opportunity for Improvement (OFI, fed to §10.1)?",
+      "options": [
+        "Pilot ML-based Asset Health Index to replace rule-based AHI",
+        "Benchmark maintenance cost per barrel against concowe benchmark",
+        "Implement 5-Whys RCA + EAM CAPA module (30d/90d SLAs) after §9.2 audit found 4/12 CAPAs overdue >180 days",
+        "Form cross-functional CI team to review top-3 risk register items monthly"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "§10.2 corrective actions are triggered by nonconformities (requirements not met) and aim to eliminate the cause via RCA. OFIs and §10.1 improvement opportunities are proactive enhancements, not triggered by NCs. The CAPA on the overdue-closure NC is the only §10.2 action.\n\nلماذا الإجابة الصحيحة: A §10.2 corrective action is triggered by a nonconformity (a requirement not met) — its purpose is to eliminate the cause of the NC so it does not recur. The action 'Implement 5-Whys RCA + EAM CAPA module with 30d/90d SLAs after the §9.2 audit found 4/12 corrective actions overdue >180 days' is a §10.2 corrective action — triggered by a clear NC (CAPA closure rate 33% < 90% target = requirement not met) and aimed at eliminating the cause (no CI Manager + no SLA tracking). The other two options (ML-based AHI pilot; benchmark against concowe; cross-functional CI team) are §10.1 improvement opportunities / OFIs — they are proactive, not triggered by an NC.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option 'Pilot ML-based Asset Health Index to replace rule-based AHI' — this is a §10.1 improvement opportunity / OFI, not a §10.2 corrective action; no NC triggered it; it is a proactive enhancement. (2) Option 'Benchmark maintenance cost per barrel against concowe downstream-refinery benchmark' — this is a §10.1 benchmarking initiative / OFI, not a §10.2 corrective action; no NC triggered it. (3) Option 'Form cross-functional CI team to review top 3 risk register items monthly' — this is a §10.1 process enhancement / OFI, not a §10.2 corrective action; no NC triggered it.",
+      "reference": "WPiAM CAMA Body of Knowledge — Continual Improvement & Maturity | ISO 55001:2014 — Asset management — Management systems — Requirements"
     }
   ]
 }

@@ -11,6 +11,11 @@ import { lessonBlockSchema } from "@/domains/certifications/content-schema";
  * domain, and enforces commercial minimums, global uniqueness, module-slug
  * referential integrity and balanced KaTeX delimiters — so the packs load
  * cleanly on main and render seamlessly with the KaTeX/BiDi engine.
+ *
+ * HARVEST-CERT-DEEP raised the lesson/question minimums for the harvested
+ * packs (cama, cre, pmp, six-sigma) after merging the staged 24-section
+ * scientific reference corpus; mlt/crl are untouched by that wave and keep
+ * their original minimums.
  */
 
 const PACKS = ["cama", "cre", "pmp", "six-sigma", "mlt", "crl"] as const;
@@ -19,10 +24,10 @@ const MINIMUMS: Record<(typeof PACKS)[number], {
   modules: number; lessons: number; questions: number;
   flashcards: number; formulas: number; caseStudies: number; cheatsheets: number;
 }> = {
-  cama: { modules: 4, lessons: 8, questions: 30, flashcards: 20, formulas: 6, caseStudies: 3, cheatsheets: 4 },
-  cre: { modules: 5, lessons: 10, questions: 35, flashcards: 20, formulas: 10, caseStudies: 3, cheatsheets: 4 },
-  pmp: { modules: 3, lessons: 9, questions: 35, flashcards: 20, formulas: 8, caseStudies: 3, cheatsheets: 4 },
-  "six-sigma": { modules: 5, lessons: 10, questions: 35, flashcards: 20, formulas: 8, caseStudies: 3, cheatsheets: 4 },
+  cama: { modules: 4, lessons: 20, questions: 66, flashcards: 20, formulas: 6, caseStudies: 3, cheatsheets: 4 },
+  cre: { modules: 5, lessons: 34, questions: 107, flashcards: 20, formulas: 10, caseStudies: 3, cheatsheets: 4 },
+  pmp: { modules: 3, lessons: 20, questions: 68, flashcards: 20, formulas: 8, caseStudies: 3, cheatsheets: 4 },
+  "six-sigma": { modules: 5, lessons: 22, questions: 74, flashcards: 20, formulas: 8, caseStudies: 3, cheatsheets: 4 },
   mlt: { modules: 4, lessons: 8, questions: 30, flashcards: 20, formulas: 6, caseStudies: 3, cheatsheets: 4 },
   crl: { modules: 4, lessons: 8, questions: 30, flashcards: 20, formulas: 6, caseStudies: 3, cheatsheets: 4 },
 };
@@ -322,8 +327,8 @@ describe("six packs global integrity", () => {
     const totalFormulas = allPacks.reduce((sum, p) => sum + p.aids.formulas.length, 0);
     const totalCases = allPacks.reduce((sum, p) => sum + p.aids.caseStudies.length, 0);
     const totalSheets = allPacks.reduce((sum, p) => sum + p.aids.cheatsheets.length, 0);
-    expect(totalLessons).toBeGreaterThanOrEqual(53);
-    expect(totalQuestions).toBeGreaterThanOrEqual(195);
+    expect(totalLessons).toBeGreaterThanOrEqual(112);
+    expect(totalQuestions).toBeGreaterThanOrEqual(375);
     expect(totalFlashcards).toBeGreaterThanOrEqual(120);
     expect(totalFormulas).toBeGreaterThanOrEqual(44);
     expect(totalCases).toBeGreaterThanOrEqual(18);

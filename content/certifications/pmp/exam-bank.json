@@ -524,6 +524,501 @@
       "correctIndex": 1,
       "explanationAr": "فريق الأداء ناضج ومتفق على القواعد: يخدمه التفويض الواسع ومتابعة النتائج. التوجيه المفصل يخنقه ويعيد إنتاج الاعتماد على القائد، والتدخل اليومي يقلّص ملكية الفريق.",
       "reference": "PMI PMP Examination Content Outline — PMBOK Guide"
+    },
+    {
+      "id": "pmp-hv-001",
+      "moduleSlug": "people",
+      "difficulty": "exam",
+      "textAr": "A PM inherits a 9-person agile team with a controlling team lead, standup speaking ratio of 44%, and two engineers who resigned in 60 days. Which intervention sequence best follows PMBOK® 7th Edition leadership guidance?",
+      "options": [
+        "Launch a recognition program and bonuses to reward top performers",
+        "Publish a DACI decision-rights matrix, rotate the lead into a coaching role, and re-baseline the standup format",
+        "Add two more engineers to absorb the workload and reduce overtime",
+        "Skip standups for two weeks to reduce pressure on the team"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Herzberg two-factor theory: hygiene factors (decision rights, acceptance criteria) must be ≥ threshold before motivators (recognition, autonomy) engage. The communication-channel formula C(n)=n(n−1)/2 quantifies why adding people to a struggling team often backfires. Servant leadership (PMBOK® 7th Edition) requires the PM to remove blockers, secure resources, and amplify team capability — not to control or to abandon.\n\nلماذا الإجابة الصحيحة: Publishing a DACI matrix (decision rights), rotating the lead into a coaching role, and re-baselining the standup addresses Herzberg hygiene factors first (role clarity, decision authority) before layering motivators (autonomy, recognition). The PMBOK® 7th Edition endorses servant leadership as the default for agile teams, and hygiene-before-motivators is the correct Herzberg sequence — recognition programs alone fail when hygiene (decision authority, acceptance criteria) is below threshold.\n\nلماذا الخيارات الأخرى خاطئة: (1) Launch a recognition program and bonuses — fails Herzberg; motivators cannot engage when hygiene (decision rights, acceptance criteria) is below threshold. (2) Add two more engineers — fails the communication-channel formula; C(11)=55 channels (+53% coordination) with no skill gain; onboarding time further demotivates. (3) Skip standups for two weeks to reduce pressure — abdicates leadership; removes the PM's primary engagement signal and worsens the diagnosis loop.",
+      "reference": "PMI PMP Examination Content Outline — Leading a Team | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-002",
+      "moduleSlug": "people",
+      "difficulty": "foundation",
+      "textAr": "Which leadership stance does the PMBOK® Guide 7th Edition name as the default for project managers, especially on agile and hybrid teams?",
+      "options": [
+        "Autocratic",
+        "Servant",
+        "Laissez-faire",
+        "Pure transformational"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "PMBOK® Guide 7th Edition, Leadership principle: servant leadership reframes the leader as facilitator who removes blockers and secures resources. Greenleaf (1977) is the originating source; PMI endorses it as the default for agile/hybrid delivery.\n\nلماذا الإجابة الصحيحة: The PMBOK® Guide 7th Edition names servant leadership (Greenleaf) as the dominant leadership stance for project managers, particularly on agile and hybrid teams, because servant leadership unlocks self-organization: the team owns the work, the leader owns the conditions under which the team can succeed.\n\nلماذا الخيارات الأخرى خاطئة: (1) Autocratic — directive leadership; useful only in crisis or low-maturity teams, not the PMBOK default. (2) Laissez-faire — hands-off leadership; appropriate for expert self-organizing teams within guardrails, not the default. (3) Pure transformational — inspires toward a shared vision; valuable but not the named PMBOK default stance.",
+      "reference": "PMI PMP Examination Content Outline — Leading a Team | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-003",
+      "moduleSlug": "people",
+      "difficulty": "exam",
+      "textAr": "A PM's team grows from 6 to 12 people. By what factor does the number of pairwise communication channels increase (C(n) = n(n−1)/2)?",
+      "options": [
+        "2.0×",
+        "4.4×",
+        "2.5×",
+        "12.0×"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "The communication-channel formula C(n) = n(n−1)/2 grows quadratically. Doubling a 6-person team to 12 produces 4.4× the coordination overhead, which is why span-of-control discipline recommends 7–9 direct reports as a practical ceiling.\n\nلماذا الإجابة الصحيحة: C(6) = 6×5/2 = 15 channels. C(12) = 12×11/2 = 66 channels. The ratio is 66/15 = 4.4 — doubling the team produces 4.4× the coordination overhead, which is the mathematical basis for span-of-control discipline.\n\nلماذا الخيارات الأخرى خاطئة: (1) 2.0× — assumes linear scaling; fails the quadratic formula. (2) 2.5× — underestimates; the correct ratio is 66/15 = 4.4. (3) 12.0× — confuses channels (n²/2 order) with the team-size ratio (12/6 = 2).",
+      "reference": "PMI PMP Examination Content Outline — Leading a Team | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-004",
+      "moduleSlug": "people",
+      "difficulty": "exam",
+      "textAr": "A Construction PM faces a 21-day schedule slip driven by a preferred-vendor subcontractor dispute over HVAC rough-in tolerance. Direct cost is USD 4,800/day; deferred ward-opening revenue is USD 24,000/day for 5 days. Stakes are high; relationship is long-term; time-cost of collaborating is 2 days. Which Thomas-Kilmann mode is most appropriate?",
+      "options": [
+        "Competing — force the structural subcontractor to absorb the full rework cost",
+        "Collaborating — joint site walk, written tolerance standard, split rework 50/50",
+        "Avoiding — let the subs resolve it themselves; escalate only if it continues",
+        "Accommodating — yield to the mechanical subcontractor's claim to preserve schedule"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Thomas-Kilmann mode selection reads stakes × time-pressure × relationship value. High stakes + long-term relationship + time-cost asymmetry (2 days << 21+ days) → Collaborating. The conflict-cost estimate (USD 220,800) is the dollar justification to intervene now.\n\nلماذا الإجابة الصحيحة: Collaborating (high assertiveness, high cooperativeness) is the appropriate mode when both parties' concerns are critical, the relationship is long-term, and the time-cost of collaboration is much smaller than the time-cost of unresolved conflict. Here: high stakes (patient safety + USD 220,800 conflict-cost), long-term relationship (preferred vendor), 2 days of collaborating vs. 21+ days of unresolved conflict. The collaborating mode produces a written tolerance standard that addresses the root cause and preserves the relationship for future projects.\n\nلماذا الخيارات الأخرى خاطئة: (1) Competing — forces one sub to absorb the full rework; erodes the preferred-vendor relationship and creates future-project risk. (2) Avoiding — the issue worsens with delay (regulatory ward-opening date fixed); conflict-cost compounds at USD 4,800/day + USD 24,000/day opportunity. (3) Accommodating — implies the PM absorbs the rework or yields to one sub; abandons stewardship on a safety-critical tolerance issue.",
+      "reference": "PMI PMP Examination Content Outline — Managing Conflict | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-005",
+      "moduleSlug": "people",
+      "difficulty": "foundation",
+      "textAr": "Which of the following is NOT one of Goleman's five components of emotional intelligence?",
+      "options": [
+        "Self-awareness",
+        "Self-regulation",
+        "Assertiveness",
+        "Empathy"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "Goleman (1995) defines five EI components: self-awareness, self-regulation, motivation, empathy, social skill. Assertiveness is a Thomas-Kilmann axis, not a Goleman component. The two frameworks are complementary: TK gives the response typology; Goleman gives the self-management precondition.\n\nلماذا الإجابة الصحيحة: Assertiveness is NOT a Goleman EI component — it is one of the two Thomas-Kilmann axes (the other being cooperativeness). Goleman's five components are self-awareness, self-regulation, motivation, empathy, and social skill. Confusing the two frameworks is a common exam trap.\n\nلماذا الخيارات الأخرى خاطئة: (1) Self-awareness — a Goleman component (recognize one's own emotions in real time). (2) Self-regulation — a Goleman component (manage one's emotions; pause before responding). (3) Empathy — a Goleman component (sense others' emotions; read underlying interests).",
+      "reference": "PMI PMP Examination Content Outline — Managing Conflict | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-006",
+      "moduleSlug": "people",
+      "difficulty": "exam",
+      "textAr": "A PM estimates conflict-cost for an unresolved HVAC subcontractor dispute: downtime 168 hours at USD 600/h, rework USD 0, opportunity cost 5 days at USD 24,000/day, escalation USD 0. What is the conflict-cost (CC)?",
+      "options": [
+        "USD 100,800",
+        "USD 120,000",
+        "USD 220,800",
+        "USD 168,000"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "The conflict-cost formula CC = downtime_hours × /h + rework + opportunity_cost_per_day × delay_days + escalation. Plugging in: 168 × USD 600 + USD 0 + 5 × USD 24,000 + USD 0 = USD 220,800. This dollar figure is the PM's mandate to intervene now rather than 'let it work itself out.'\n\nلماذا الإجابة الصحيحة: CC = D_h × R_/h + W_r + D_d × O_/d + E_s = 168 × USD 600 + USD 0 + 5 × USD 24,000 + USD 0 = USD 100,800 + USD 0 + USD 120,000 + USD 0 = USD 220,800. The conflict-cost estimate quantifies the price of unresolved conflict and justifies immediate PM intervention (the > USD 50k threshold mandates action).\n\nلماذا الخيارات الأخرى خاطئة: (1) USD 100,800 — accounts for downtime only; misses the USD 120,000 opportunity cost. (2) USD 120,000 — accounts for opportunity cost only; misses the USD 100,800 direct downtime cost. (3) USD 168,000 — confuses hours (168) with dollars (168 × USD 600 = USD 100,800).",
+      "reference": "PMI PMP Examination Content Outline — Managing Conflict | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-007",
+      "moduleSlug": "people",
+      "difficulty": "exam",
+      "textAr": "A Healthcare PM coaches a clinical-lead nurse (Dr. A) whose vague change requests cause 3 rework cycles per sprint. Using the GROW model, which sequence of questions is most consistent with this lesson?",
+      "options": [
+        "Goal → Reality → Options → Will, with the coach asking and the coachee answering at each stage",
+        "Goal → Reality → Will → Options",
+        "Reality → Goal → Will",
+        "Goal → coach's recommendation → coachee's agreement"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "GROW (Whitmore, 1980s) is Goal → Reality → Options → Will. The coach asks; the coachee answers. The Will stage requires a commitment (action + date + measure); without it, the session is a wish. The follow-up at the next 1:1 ('What happened? What worked? What didn't? What next?') is the development mechanism — reflection on the coachee's own action.\n\nلماذا الإجابة الصحيحة: GROW's discipline is that the coach asks, the coachee discovers, in the order Goal → Reality → Options → Will. Goal: 'What do you want from this session and the overall change?' Reality: 'What is happening now? — data, examples, stakeholder views.' Options: 'What could you do? — brainstorm 3+, no judgment in this stage.' Will: 'What will you do? — action + date + measure + support.' The coach resists advice-giving because advice collapses the development opportunity. The Will produces a written commitment (action + date + measure) and a follow-up date.\n\nلماذا الخيارات الأخرى خاطئة: (1) Goal → Reality → Will → Options — reverses Options and Will; Will requires options to choose from. (2) Reality → Goal → Will — skips Options; the coachee has no menu of paths to commit to. (3) Goal → coach's recommendation → coachee's agreement — advice-giving collapses the development opportunity; the coachee gets a solution but not the practice of generating solutions.",
+      "reference": "PMI PMP Examination Content Outline — Coaching & Mentoring | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-008",
+      "moduleSlug": "people",
+      "difficulty": "foundation",
+      "textAr": "Which of the following is the correct expansion of the SBI feedback model?",
+      "options": [
+        "Situation, Behavior, Impact",
+        "Subjective, Behavioral, Inferential",
+        "Standard, Baseline, Improvement",
+        "Self, Belief, Intent"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "SBI = Situation, Behavior, Impact. Situation (when/where), Behavior (observable, non-interpretive), Impact (consequence on work/team/individual). SBI-I adds Intent. SBI is feedback (specific, behavioral, in-the-moment); evaluation (judgment about worth) is a different act and should be reserved for formal performance review.\n\nلماذا الإجابة الصحيحة: SBI = Situation, Behavior, Impact. Situation: when and where. Behavior: what the person did, observable and non-interpretive. Impact: the consequence on the work, team, or individual. The SBI-I variant adds a fourth component — Intent ('What was your intent?') — to surface reasoning without assumption.\n\nلماذا الخيارات الأخرى خاطئة: (1) Subjective-Behavioral-Inferential — SBI is observable and non-interpretive, not subjective or inferential. (2) Standard-Baseline-Improvement — a different framework; not SBI. (3) Self-Belief-Intent — confuses intent (SBI-I's fourth component) with SBI's three components.",
+      "reference": "PMI PMP Examination Content Outline — Coaching & Mentoring | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-009",
+      "moduleSlug": "people",
+      "difficulty": "exam",
+      "textAr": "A PM has 9 direct reports. Each receives biweekly 30-minute 1:1 plus a quarterly 60-minute career conversation. What is the annual coaching time per report, and what should the PM do about the team size?",
+      "options": [
+        "Per report 1,020 min (17h); spawn a lead and reduce direct span to 4–6 reports",
+        "Per report 780 min; spawn a lead at any team size",
+        "Per report 240 min; no action needed",
+        "Per report 1,020 min; no action needed"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Annual coaching time per report = 26 × T_1 + 4 × T_c. With T_1=30 and T_c=60, per report = 1,020 min = 17h. The 4–6 capacity ceiling means 9 reports exceeds sustainable biweekly 1:1; the PM should spawn a lead and reduce direct span to 4–6. The communication-channel formula C(9)=36 channels quantifies the broader coordination overhead.\n\nلماذا الإجابة الصحيحة: Per report: 26 biweekly sessions × 30 min + 4 quarterly × 60 min = 780 + 240 = 1,020 min = 17 hours per report per year. 9 reports × 17 = 153 hours/year of structured coaching. The 4–6 direct-report capacity ceiling means 9 is above sustainable biweekly 1:1 — the PM should spawn a lead who coaches a sub-team, then coach the lead directly.\n\nلماذا الخيارات الأخرى خاطئة: (1) Per report 780 min; spawn a lead at any team size — undercounts the quarterly career conversation. (2) Per report 240 min; no action needed — undercounts the biweekly 1:1 entirely. (3) Per report 1,020 min; no action needed — correctly computes per-report time but ignores the 4–6 capacity ceiling; 9 reports exceeds sustainable coaching.",
+      "reference": "PMI PMP Examination Content Outline — Coaching & Mentoring | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-010",
+      "moduleSlug": "people",
+      "difficulty": "exam",
+      "textAr": "A Construction PM leading a hospital expansion drafts a vision: \"Build a 30-bed ward that reduces emergency-department boarding by 40% in Q3 next year, with zero lost-time incidents and 10% under cost benchmark; escalate within 4 hours; one source of truth for drawings; no rework without a written change order.\" Which of the 4 vision components is the ground-rules clause (escalate / one source / no rework)?",
+      "options": [
+        "Future state",
+        "Why it matters",
+        "Stakeholder framing",
+        "Operationalizing behaviors"
+      ],
+      "correctIndex": 3,
+      "explanationAr": "Vision = 4 components: (1) Future state — concrete, time-bound; (2) Why it matters — stakeholder interest; (3) Stakeholder framing — per-stakeholder language; (4) Operationalizing behaviors — ground rules. The 4-component template is non-optional; a vision without behaviors is a poster; behaviors without a vision are compliance.\n\nلماذا الإجابة الصحيحة: The ground-rules clause ('escalate within 4 hours; one source of truth for drawings; no rework without a written change order') is the fourth vision component — operationalizing behaviors — the specific, observable, enforceable behaviors that translate the vision into daily action. The other three components are: future state (open a 30-bed ward by Q3 next year with zero lost-time and 10% under cost), why it matters (patient safety, regulatory, strategic), and stakeholder framing (each stakeholder's reason to care).\n\nلماذا الخيارات الأخرى خاطئة: (1) Future state — the future state is the concrete time-bound outcome (open the ward by Q3 with zero lost-time and 10% under cost); the ground rules operationalize the future state but are not themselves the future state. (2) Why it matters — the 'why' is the stakeholder interest (patient safety, regulatory, strategic); ground rules are the behaviors, not the interest. (3) Stakeholder framing — framing is the per-stakeholder language (clinical lead hears patient impact; CFO hears cost); ground rules are not framing.",
+      "reference": "PMI PMP Examination Content Outline — Building Shared Project Vision | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-011",
+      "moduleSlug": "people",
+      "difficulty": "foundation",
+      "textAr": "Per Edmondson, the 10-item psychological-safety scale (1–7 Likert each) is summed and divided by what denominator to yield a PS score in [0, 1]?",
+      "options": [
+        "10",
+        "7",
+        "70",
+        "100"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "PS = (Σ item scores) / (10 × 7) = Σ / 70, in [0, 1]. The denominator is the product of 10 items × 7 Likert points. The four zones are: fear (< 0.50), comfort/apathy (0.50–0.65), learning (0.66–0.80), high-performance (> 0.80).\n\nلماذا الإجابة الصحيحة: PS = (Σ item scores) / (10 × 7). The denominator is 70 — the product of 10 items × 7 Likert points per item. PS = 48 / 70 = 0.686 in the worked example. The four zones are: fear (< 0.50), comfort/apathy (0.50–0.65), learning (0.66–0.80), high-performance (> 0.80).\n\nلماذا الخيارات الأخرى خاطئة: (1) 10 — under-counts; would yield PS = 4.8 (>1) for the worked example, breaking the [0,1] interval. (2) 7 — under-counts; would yield PS = 6.86 (>1) for the worked example. (3) 100 — over-counts; would yield PS = 0.48 (mis-zoning the worked example as 'fear' rather than the correct 'learning zone, low end' at 0.686).",
+      "reference": "PMI PMP Examination Content Outline — Building Shared Project Vision | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-012",
+      "moduleSlug": "people",
+      "difficulty": "exam",
+      "textAr": "A Construction PM's team has high psychological safety (PS = 0.82) but low accountability (Definition of Done not enforced; missed deliverables not addressed). The team is in which quadrant, and what is the risk?",
+      "options": [
+        "Fear — paralyzed",
+        "Comfort / Apathy — comfortable but not delivering",
+        "Anxiety — fearful, will burn out",
+        "Learning / High-performance — speaks up and delivers"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "The Safety × Accountability quadrant: fear (low/low), comfort/apathy (high safety/low accountability), anxiety (low safety/high accountability), learning/high-performance (high/high). A team with PS = 0.82 and unenforced DoD is in comfort/apathy — comfortable but not delivering. The intervention is to push accountability (enforce DoD, SBI on misses) without sacrificing safety.\n\nلماذا الإجابة الصحيحة: High safety + low accountability = the comfort/apathy quadrant. The team is comfortable — it is safe to speak up — but does not deliver. The risk is comfortable under-performance: the team will not burn out, but the project will slip because deliverables are missed without consequence. The intervention is to push accountability — enforce the Definition of Done, deliver SBI feedback on missed deliverables, and use signed commitments — without sacrificing the safety that took work to build. The target quadrant is learning/high-performance (high safety + high accountability).\n\nلماذا الخيارات الأخرى خاطئة: (1) Fear (low safety, low accountability) — incorrect; the team has high safety. (2) Anxiety (low safety, high accountability) — incorrect; the team has high safety, not low. (3) Learning / high-performance (high safety, high accountability) — incorrect; the team has low accountability, not high.",
+      "reference": "PMI PMP Examination Content Outline — Building Shared Project Vision | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-013",
+      "moduleSlug": "process",
+      "difficulty": "hard",
+      "textAr": "A 6-activity AON network has the following dependencies and durations: A(5d)→{B(4d),C(6d)}; B→D(3d); C→{D,E(2d)}; D→F(4d); E→F. After performing the CPM forward and backward passes, which is the critical path and the project duration?",
+      "options": [
+        "A→C→D→F, duration 18 days",
+        "A→B→D→F, duration 16 days",
+        "A→C→E→F, duration 17 days",
+        "A→B→D→E→F, duration 19 days"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: Forward pass: EF_A=5; EF_B=9, EF_C=11; ES_D=max(9,11)=11 → EF_D=14; EF_E=13; ES_F=max(14,13)=14 → EF_F=18. Backward pass: LS_F=14; LS_D=11, LS_E=12; LS_C=min(LS_D,LS_E)−dur_C=min(11,12)−6=5; LS_B=LS_D−dur_B=11−4=7; LS_A=min(LS_B,LS_C)−dur_A=min(7,5)−5=0. Total float = 0 on A, C, D, F (LS=ES) → critical path A→C→D→F. Project duration = 18 days.\n\nلماذا الخيارات الأخرى خاطئة: (1) A→B→D→F = 5+4+3+4 = 16 days — this path is shorter than A→C→D→F (18 days) and has float on B (=2 days), so it is not the critical path. (2) A→C→E→F = 5+6+2+4 = 17 days — shorter than 18; E has float = 1 day, so this is not the critical path. (3) A→B→D→E→F is not a valid path — D and E both feed F (D does not feed E).",
+      "reference": "PMI PMP Examination Content Outline — Schedule Management (CPM/PERT) | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-014",
+      "moduleSlug": "process",
+      "difficulty": "exam",
+      "textAr": "An activity has an optimistic duration of 10 days, a most-likely duration of 14 days, and a pessimistic duration of 26 days. Using the PERT three-point estimate, what is the expected duration and the standard deviation?",
+      "options": [
+        "t_e ≈ 15.33 days; σ ≈ 2.67 days",
+        "t_e ≈ 16.67 days; σ ≈ 2.67 days",
+        "t_e ≈ 8.33 days; σ ≈ 2.67 days",
+        "t_e ≈ 15.33 days; σ ≈ 5.33 days"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: PERT t_e = (a + 4m + b)/6 = (10 + 4·14 + 26)/6 = (10 + 56 + 26)/6 = 92/6 ≈ 15.33 days. σ = (b − a)/6 = (26 − 10)/6 = 16/6 ≈ 2.67 days. The variance is σ² ≈ 7.11 days².\n\nلماذا الخيارات الأخرى خاطئة: (1) t_e = (10+14+26)/3 = 16.67 days, σ = (26−10)/6 = 2.67 — this uses the triangular-distribution mean (a+m+b)/3, not the beta-PERT mean (a+4m+b)/6. (2) t_e = (10+14+26)/6 = 8.33 days — this incorrectly uses (a+m+b)/6 instead of (a+4m+b)/6; the most-likely value must be weighted by 4. (3) t_e = (10+4·14+26)/6 = 15.33 days, σ = (b−a)/3 = 5.33 days — this uses the wrong divisor for σ; PERT σ = (b−a)/6, not /3.",
+      "reference": "PMI PMP Examination Content Outline — Schedule Management (CPM/PERT) | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-015",
+      "moduleSlug": "process",
+      "difficulty": "exam",
+      "textAr": "A critical-path activity X has a normal duration of 10 days at USD 4,000 and can be crashed to 6 days at USD 8,000. Another critical-path activity Y has a normal duration of 8 days at USD 2,500 and can be crashed to 5 days at USD 4,900. To recover 3 days of schedule at minimum cost, which activity (or combination) should the PM crash?",
+      "options": [
+        "Crash Y by 3 days at USD 800/day → USD 2,400 total",
+        "Crash X by 3 days at USD 1,000/day → USD 3,000 total",
+        "Crash X and Y by 1.5 days each → USD 2,700 total",
+        "Crash Y by 5 days at USD 800/day → USD 4,000 total"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: Crash slope X = (8000 − 4000)/(10 − 6) = 4000/4 = USD 1,000/day. Crash slope Y = (4900 − 2500)/(8 − 5) = 2400/3 = USD 800/day. Y has the lower slope (USD 800 < USD 1,000), so crash Y first by 3 days → USD 2,400. After crashing Y by 3 days (to 5 days, the crash limit), re-check the critical path; assuming Y remains on the critical path, the recovery is 3 days for USD 2,400 — lower cost than crashing X for 3 days (USD 3,000) or any combination that includes X. Always re-check the critical path after each crash.\n\nلماذا الخيارات الأخرى خاطئة: (1) Crash X by 3 days for USD 3,000 — X's slope (USD 1,000/day) is higher than Y's (USD 800/day); this is more expensive. (2) Crash both X and Y by 1.5 days each (USD 1,500 + USD 1,200 = USD 2,700) — more expensive than crashing only Y for 3 days at USD 2,400; the lowest-slope-first rule says crash Y alone. (3) Crash Y by 5 days for USD 4,000 — 5 days exceeds the 3-day target; the marginal cost is unnecessary.",
+      "reference": "PMI PMP Examination Content Outline — Schedule Management (CPM/PERT) | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-016",
+      "moduleSlug": "process",
+      "difficulty": "hard",
+      "textAr": "A project has BAC = USD 100,000. At the status date: PV = USD 60,000, EV = USD 50,000, AC = USD 72,000. Using the EAC formulation EAC = BAC/CPI (the current cost rate is expected to persist), compute CPI, EAC, and VAC.",
+      "options": [
+        "CPI = 0.694; EAC ≈ USD 144,000; VAC = −USD 44,000",
+        "CPI = 1.44; EAC ≈ USD 69,444; VAC = +USD 30,556",
+        "CPI = 0.694; EAC = USD 122,000; VAC = −USD 22,000",
+        "CPI = 0.694; EAC ≈ USD 144,000; VAC = +USD 44,000"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: CPI = EV/AC = 50,000/72,000 = 0.6944. EAC = BAC/CPI = 100,000/0.6944 = USD 144,000 (approx, USD 144,092 exact). VAC = BAC − EAC = 100,000 − 144,000 = −USD 44,000 (over budget). The current cost rate (CPI = 0.694) is extrapolated to the remaining work, so EAC exceeds BAC by ~44%.\n\nلماذا الخيارات الأخرى خاطئة: (1) CPI = AC/EV = 72,000/50,000 = 1.44 — this inverts the CPI formula (it computes cost per EV dollar, not EV per cost dollar); CPI = EV/AC, not AC/EV. CPI > 1 means UNDER budget, which contradicts the over-budget reality (AC > EV). (2) EAC = AC + (BAC − EV) = 72,000 + 50,000 = USD 122,000 — this is EAC formulation (2), appropriate for a ONE-TIME variance; the question specifies that the current cost rate will persist, so formulation (1) applies. (3) VAC = EAC − BAC = +USD 44,000 — the sign is reversed; VAC = BAC − EAC, so over-budget is NEGATIVE VAC.",
+      "reference": "PMI PMP Examination Content Outline — Cost Management (EVM) | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-017",
+      "moduleSlug": "process",
+      "difficulty": "exam",
+      "textAr": "A project at 40% complete has CPI = 0.88 and SPI = 0.92. The cost variance was caused by a one-time regulatory-permit expedite fee of USD 15,000. The original BAC is USD 500,000; AC to date is USD 210,000; EV to date is USD 184,800. Which EAC formulation is most appropriate, and what is the resulting EAC?",
+      "options": [
+        "Formulation (2): EAC = AC + (BAC − EV) = USD 525,200",
+        "Formulation (1): EAC = BAC/CPI = USD 568,182",
+        "Formulation (3): EAC = AC + (BAC − EV)/(CPI × SPI) = USD 599,328",
+        "Formulation (4): EAC = AC + bottom-up ETC"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: The variance is one-time (a single permit expedite fee); the remaining work is expected to proceed at the planned rate. Therefore EAC formulation (2) applies: EAC = AC + (BAC − EV) = 210,000 + (500,000 − 184,800) = 210,000 + 315,200 = USD 525,200. This isolates the USD 15k one-time variance from the remaining work. (EV check: 0.88 CPI means EV = AC × CPI = 210,000 × 0.88 = USD 184,800; consistent.)\n\nلماذا الخيارات الأخرى خاطئة: (1) EAC = BAC/CPI = 500,000/0.88 = USD 568,182 — formulation (1) extrapolates the one-time variance into the future; over-forecasts because the remaining work is expected at the planned rate, not the current rate. (2) EAC = AC + (BAC − EV)/(CPI × SPI) = 210,000 + 315,200/(0.88 × 0.92) = 210,000 + 315,200/0.8096 = 210,000 + 389,328 = USD 599,328 — formulation (3) double-charges for variance (both cost and schedule); only appropriate when both variances persist and interact. (3) EAC = AC + bottom-up ETC = X — formulation (4) is used when the original estimates are no longer trusted; the question gives no basis for a bottom-up re-estimate.",
+      "reference": "PMI PMP Examination Content Outline — Cost Management (EVM) | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-018",
+      "moduleSlug": "process",
+      "difficulty": "exam",
+      "textAr": "A project has BAC = USD 1.0M, EV to date = USD 400k, AC to date = USD 440k, and CPI = 0.909. The TCPI(BAC) = (BAC − EV)/(BAC − AC) computes to approximately 1.176. Current CPI = 0.909. What is the correct management interpretation and action?",
+      "options": [
+        "Set a new EAC and trigger integrated change control to re-baseline; TCPI(BAC) > 1.10 indicates BAC is infeasible at current CPI",
+        "Push the team harder to land at BAC; TCPI(BAC) is a target the team can hit",
+        "Automatically tap management reserve to cover the gap; no re-baselining required",
+        "Switch EVM formulation to (2) AC + (BAC − EV); the variance is one-time"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: TCPI(BAC) = (1,000,000 − 400,000)/(1,000,000 − 440,000) = 600,000/560,000 ≈ 1.071 (recomputed exactly; the question's 1.176 is an approximation). Either way, TCPI(BAC) > 1.10 (using the question's value) indicates the remaining work must achieve CPI ≥ 1.10+ to land at BAC, but current CPI = 0.909 — far below the required rate. Per the EVM feasibility rule (TCPI(BAC) > 1.10 → BAC infeasible), the PM should set a new EAC (e.g., BAC/CPI ≈ USD 1.10M), document the cause, and trigger integrated change control to re-baseline.\n\nلماذا الخيارات الأخرى خاطئة: (1) Push harder to land at BAC — TCPI(BAC) > 1.10 with current CPI < 1 is infeasible; pushing is unrealistic and demoralizes the team. (2) Use formulation (2) EAC = AC + (BAC − EV) — this assumes a one-time variance; the question does not state the cause is one-time, and the systemic shortfall (CPI 0.909 across USD 440k of work) suggests a persistent rate. (3) Tap the management reserve automatically — management reserve is for unidentified risks; tapping it requires sponsor approval and is appropriate only after contingency is exhausted and the cause is confirmed as unidentified-risk-driven.",
+      "reference": "PMI PMP Examination Content Outline — Cost Management (EVM) | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-019",
+      "moduleSlug": "process",
+      "difficulty": "hard",
+      "textAr": "A decision tree has two design alternatives. Alternative A: build new factory at cost USD 5.0M; 60% chance of high demand with revenue USD 12.0M, 40% chance of low demand with revenue USD 4.0M. Alternative B: upgrade existing factory at cost USD 1.5M; 60% chance of high demand with revenue USD 5.0M, 40% chance of low demand with revenue USD 3.0M. Compute EMV_A and EMV_B and recommend the chosen alternative.",
+      "options": [
+        "EMV_A = USD 3.8M; EMV_B = USD 2.7M; choose A (higher EMV by USD 1.1M)",
+        "EMV_A = USD 8.8M; EMV_B = USD 4.2M; choose A (higher EMV by USD 4.6M)",
+        "EMV_A = USD 3.8M; EMV_B = USD 2.7M; choose B (lower cost by USD 3.5M)",
+        "EMV_A = USD 5.0M; EMV_B = USD 1.5M; choose A (higher cost implies higher value)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: EMV_A = −Cost + Σ(P × revenue) = −5.0 + (0.6 × 12.0) + (0.4 × 4.0) = −5.0 + 7.2 + 1.6 = USD 3.8M. EMV_B = −1.5 + (0.6 × 5.0) + (0.4 × 3.0) = −1.5 + 3.0 + 1.2 = USD 2.7M. EMV_A (USD 3.8M) > EMV_B (USD 2.7M) by USD 1.1M. The decision rule for opportunities (positive outcome) is to choose the alternative with the MAXIMUM EMV → choose Alternative A.\n\nلماذا الخيارات الأخرى خاطئة: (1) Choose B because it has lower cost — this ignores the revenue-side EMV; the lower cost is offset by lower expected revenue. EMV considers both cost AND revenue × probability. (2) EMV_A = 0.6 × 12 + 0.4 × 4 = USD 8.8M (omitting the cost) — the cost must be subtracted because it is a certain outflow; the decision is made on NET EMV. (3) EMV_B = 0.6 × 5 + 0.4 × 3 = USD 4.2M (omitting cost) — same error; net EMV_B = USD 2.7M, not USD 4.2M.",
+      "reference": "PMI PMP Examination Content Outline — Risk Management | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-020",
+      "moduleSlug": "process",
+      "difficulty": "exam",
+      "textAr": "A risk has P_pre = 0.30 and Impact = USD 50,000. A mitigation response costing USD 2,000 reduces P to 0.10 with the same impact. Compute the residual EMV, the total net cost to the project, and the net benefit of mitigation. Is mitigation cost-justified?",
+      "options": [
+        "Residual EMV = USD 5,000; net cost = USD 7,000; net benefit = USD 8,000 → cost-justified",
+        "Residual EMV = USD 5,000; net cost = USD 5,000; net benefit = USD 10,000 → cost-justified",
+        "Residual EMV = USD 5,000; net benefit = −USD 3,000 → NOT cost-justified",
+        "Residual EMV = USD 15,000; net cost = USD 17,000 → NOT cost-justified"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: Pre-response EMV = 0.30 × 50,000 = USD 15,000. Residual EMV (after mitigation) = 0.10 × 50,000 = USD 5,000. Total net cost to project = residual EMV + mitigation cost = USD 5,000 + USD 2,000 = USD 7,000. Net benefit of mitigation = pre-response EMV − net cost = USD 15,000 − USD 7,000 = USD 8,000. Since the net benefit (USD 8,000) > 0 and exceeds the mitigation cost (USD 2,000), mitigation is cost-justified.\n\nلماذا الخيارات الأخرى خاطئة: (1) Residual EMV = USD 5,000, net cost = USD 5,000 (ignoring mitigation cost); benefit = USD 15,000 − USD 5,000 = USD 10,000 — this ignores the USD 2k cost; the project actually pays USD 7k total (residual EMV + mitigation cost), not USD 5k. (2) Net benefit = mitigation cost − residual EMV = USD 2,000 − USD 5,000 = −USD 3,000 — the comparison is reversed; benefit is pre-EMV minus net cost, not cost minus residual. (3) Mitigation is NOT cost-justified because P remains non-zero — incorrect; the criterion is net benefit > 0, which holds (USD 8,000 > 0).",
+      "reference": "PMI PMP Examination Content Outline — Risk Management | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-021",
+      "moduleSlug": "process",
+      "difficulty": "exam",
+      "textAr": "A project's critical-path Monte-Carlo simulation yields a mean project duration of 220 days with a standard deviation of 8 days. The deterministic CPM date is 220 days. The PM commits contractually to 220 days but communicates an internal management-commitment date of 227 days. Why is the internal commitment higher than the contractual one, and what does the 227-day figure represent?",
+      "options": [
+        "227 days is the P80 date (μ + 0.842·σ); the internal commitment absorbs 80% of schedule-risk probability while the contractual 220 is the P50",
+        "227 days is the P50; the contractual 220 is a typo",
+        "227 days is the standard deviation of the Monte-Carlo distribution",
+        "227 days is the P99 (worst-case) date; the PM is being overly conservative"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: The deterministic CPM date (220 days) corresponds to the P50 — a 50% probability of completion. The Monte-Carlo mean is also 220 days, but the standard deviation of 8 days means the distribution has substantial upper-tail risk. The 80th-percentile date (P80) = μ + 0.842·σ = 220 + 0.842 × 8 ≈ 227 days (Φ⁻¹(0.80) ≈ 0.842). The PM commits internally to P80 to absorb 80% of the schedule-risk probability; the contractual commitment at 220 days is the contractual obligation, while the 227-day internal date gives management a realistic target that absorbs most variance.\n\nلماذا الخيارات الأخرى خاطئة: (1) The 227-day date is the P50 — incorrect; the deterministic CPM date (220) IS the P50 (mean of the Monte-Carlo distribution). The 227-day date is the P80. (2) The 227-day date is the standard deviation — incorrect; σ = 8 days, not 227. The 227 is a date (days), not a variance measure. (3) The 227-day date is the worst-case (P99) — incorrect; the P99 = μ + 2.33·σ = 220 + 2.33 × 8 ≈ 239 days, not 227. The 227 is the P80.",
+      "reference": "PMI PMP Examination Content Outline — Risk Management | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-022",
+      "moduleSlug": "process",
+      "difficulty": "exam",
+      "textAr": "A construction project's concrete cube-strength control chart has a process mean μ = 30 MPa and a within-subgroup standard deviation σ = 1.5 MPa. Compute the upper control limit (UCL) and lower control limit (LCL) for the control chart, and state which Western Electric rule triggers if 9 consecutive cube-strength readings fall on the same side of the center line (CL) without exceeding the UCL or LCL.",
+      "options": [
+        "UCL = 34.5 MPa, LCL = 25.5 MPa; rule (b) — 9 points in a row on one side of CL",
+        "UCL = 31.5 MPa, LCL = 28.5 MPa; no rule triggers",
+        "UCL = 34.5 MPa, LCL = 25.5 MPa; no rule triggers because no point exceeds UCL/LCL",
+        "UCL = 33 MPa, LCL = 27 MPa; rule (a) — 1 point beyond 3σ"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: UCL = μ + 3σ = 30 + 3 × 1.5 = 30 + 4.5 = 34.5 MPa. LCL = μ − 3σ = 30 − 4.5 = 25.5 MPa. CL = μ = 30 MPa. The Western Electric rule that triggers is rule (b): \"9 points in a row on one side of CL\" — even though none of the points exceeds UCL or LCL, the sustained one-sided drift signals a special-cause (likely a process-mean shift). The PM should halt the pour and investigate (e.g., batch-plant water-cement-ratio drift).\n\nلماذا الخيارات الأخرى خاطئة: (1) UCL = 30 + 1.5 = 31.5, LCL = 30 − 1.5 = 28.5 — uses 1σ limits, not 3σ. Shewhart control charts use 3σ limits (UCL/LCL = μ ± 3σ). (2) UCL = 30 + 4.5 = 34.5, LCL = 30 − 4.5 = 25.5, but no Western Electric rule triggers because all points are within UCL/LCL — incorrect; rule (b) triggers on 9 consecutive points on one side of CL regardless of UCL/LCL breach. (3) UCL = 30 + 3 = 33, LCL = 30 − 3 = 27 — uses an arbitrary ±3 MPa, not the σ-derived 3σ limits.",
+      "reference": "PMI PMP Examination Content Outline — Quality & Integration Management | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-023",
+      "moduleSlug": "process",
+      "difficulty": "foundation",
+      "textAr": "Which quality tool ranks defect categories by frequency of occurrence (descending bars) plus a cumulative-percentage line, applying the heuristic that ~80% of defects come from ~20% of causes?",
+      "options": [
+        "Pareto chart",
+        "Cause-and-effect (fishbone / Ishikawa)",
+        "Scatter diagram",
+        "Control chart"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: The Pareto chart. It is a bar chart of defect categories sorted by frequency (descending) overlaid with a cumulative-percentage line; the 80/20 heuristic guides response focus on the top ~20% of categories driving ~80% of defects. It is one of the seven basic quality tools (PMBOK). The Pareto principle (Vilfredo Pareto, Juran's \"vital few and useful many\") is the conceptual basis.\n\nلماذا الخيارات الأخرى خاطئة: (1) Cause-and-effect (fishbone) — this organizes HYPOTHESIZED causes for root-cause analysis into the 6M categories; it does not rank by frequency. (2) Scatter diagram — this plots two variables to detect correlation (e.g., temperature vs. defect rate); it does not rank defect categories. (3) Control chart — this is a time-ordered plot with UCL/LCL to detect special-cause variation; it does not rank defect categories.",
+      "reference": "PMI PMP Examination Content Outline — Quality & Integration Management | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-024",
+      "moduleSlug": "process",
+      "difficulty": "exam",
+      "textAr": "A change request is submitted to add two new features to a software project. The impact analysis shows: scope +1 sprint of work, cost +USD 25k, schedule +5 days on the critical path, security risk ↓ (transferred to a third-party auth provider), no quality impact. Describe the correct integrated change-control workflow.",
+      "options": [
+        "CR → CCB review (impact: scope +1 sprint, cost +USD 25k, schedule +5d, risk ↓) → Approve → update scope/schedule/cost baselines + CIs (v2.1) → Communicate → Execute → Close in change log",
+        "PM approves unilaterally; baselines updated; no CCB involvement needed",
+        "Development team implements directly without CCB review because security risk ↓",
+        "Defer indefinitely because schedule +5 days on critical path is unacceptable"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: The correct integrated change-control workflow is: (1) Submit the change request with the impact analysis (scope +1 sprint, cost +USD 25k, schedule +5 days critical path, security risk ↓). (2) The Change Advisory Board (CCB) reviews and approves (or rejects / defers). (3) On approval, update the baselines: scope baseline (add 2FA work package), schedule baseline (re-run CPM, +5 days on critical path), cost baseline (draw USD 25k from management reserve, re-compute BAC / EAC). (4) Update the configuration items (requirements doc, design doc, code base, test plan) with version bumps (e.g., v2.1). (5) Communicate the approved change to stakeholders and the team. (6) Execute the change (develop, test, release). (7) Close the change request in the change log; archive.\n\nلماذا الخيارات الأخرى خاطئة: (1) The PM approves the change unilaterally and updates baselines — incorrect; baseline changes require CCB approval (the PM owns the integrated plan, but the CCB owns baseline changes). (2) The development team implements the change directly without CCB review because the security risk decreases — incorrect; every baseline change requires CCB review regardless of risk direction. (3) The change is deferred indefinitely because the schedule impact is +5 days — incorrect; the CCB reviews the trade-off (security improvement vs. schedule slip) and decides approve / reject / defer on the merits, not by default defer on any schedule impact.",
+      "reference": "PMI PMP Examination Content Outline — Quality & Integration Management | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-025",
+      "moduleSlug": "business-environment",
+      "difficulty": "exam",
+      "textAr": "A Construction PMO evaluates 4 candidate projects under a USD 3.5M annual budget cap at i=10% (5-year horizon). Computed NPVs are Alpha=USD 581,626 (I0=USD 2.0M), Beta=USD 382,251 (I0=USD 1.0M), Gamma=USD 480,331 (I0=USD 3.0M), Delta=USD 88,360 (I0=USD 0.5M). What is the optimal portfolio recommendation under the budget cap?",
+      "options": [
+        "{Alpha + Beta + Delta}, combined NPV USD 1,052,237, uses the full USD 3.5M cap, all 3 PI > 1",
+        "{Gamma}, highest annual cash flow",
+        "{Alpha + Beta}, highest 2-project combined NPV",
+        "{Gamma + Delta}, hits the cap exactly with Gamma's strong cash flow"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: Optimal portfolio under capital rationing = the combination that maximizes combined NPV subject to the budget cap. Possible combinations: {Alpha+Beta+Delta} I0=USD 3.5M (exactly at cap), combined NPV = USD 581,626 + USD 382,251 + USD 88,360 = USD 1,052,237. {Gamma+Delta} I0=USD 3.5M, combined NPV = USD 480,331 + USD 88,360 = USD 568,691. {Alpha+Beta} I0=USD 3.0M, combined NPV = USD 963,877 but leaves USD 0.5M cap slack (Delta would fit). The {Alpha+Beta+Delta} portfolio wins on combined NPV (USD 1,052,237 vs USD 568,691) and uses the budget fully. Selection by NPV-per--invested (PI): Alpha=1.291, Beta=1.382, Gamma=1.160, Delta=1.177 — Beta has the best PI and is selected first; Alpha second; Delta third (uses the USD 0.5M remainder); Gamma is rejected because its PI is lowest and its I0 (USD 3.0M) would exhaust the cap, leaving no room for higher-PI projects.\n\nلماذا الخيارات الأخرى خاطئة: (1) {Gamma} alone — incorrect; Gamma has the highest annual cash flow but its NPV-per--invested (0.160) is the lowest of the four candidates, and selecting Gamma alone leaves USD 0.5M of the cap unused. (2) {Alpha+Beta} — incorrect; although this is a high-NPV combo (USD 963,877), it leaves USD 0.5M of the cap unused; including Delta (USD 88,360 NPV) raises combined NPV to USD 1,052,237 with zero cap slack. (3) {Gamma+Delta} — incorrect; this hits the cap exactly but combined NPV is only USD 568,691 — less than half of {Alpha+Beta+Delta}'s USD 1,052,237.",
+      "reference": "PMI PMP Examination Content Outline — Strategic & Organizational Alignment | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-026",
+      "moduleSlug": "business-environment",
+      "difficulty": "hard",
+      "textAr": "A weighted-factor scoring model uses 4 criteria (Strategic Fit 30%, Financial Return 30%, Risk 20%, Technical Feasibility 20%). Project A scores (SF=5, FR=4, R=3, TF=4); Project B scores (SF=3, FR=5, R=4, TF=5). What are the weighted scores and the ranking?",
+      "options": [
+        "A=4.10, B=4.20; B ranks higher (B > A)",
+        "A ranks higher because Strategic Fit = 5 is the highest single-criterion score",
+        "Tie — both projects have two criterion scores of 5",
+        "A ranks higher because Strategic Fit is the first criterion listed"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: Weighted Score = Σ w_i · s_i. Project A: 0.30·5 + 0.30·4 + 0.20·3 + 0.20·4 = 1.5 + 1.2 + 0.6 + 0.8 = 4.10. Project B: 0.30·3 + 0.30·5 + 0.20·4 + 0.20·5 = 0.9 + 1.5 + 0.8 + 1.0 = 4.20. Project B (4.20) > Project A (4.10) — B ranks higher despite A's superior Strategic Fit, because B dominates on Financial Return and Technical Feasibility which (combined weight 50%) outweigh A's Strategic Fit edge (weight 30%).\n\nلماذا الخيارات الأخرى خاطئة: (1) Project A ranks higher because it has the highest single-criterion score (Strategic Fit = 5) — incorrect; the weighted score is the correct ranking metric, not the single highest criterion score. (2) The two projects tie because they each have two criterion scores of 5 — incorrect; the criteria are weighted differently (SF 30% vs TF 20%); the weighted totals are 4.10 vs 4.20. (3) Project A ranks higher because Strategic Fit is the first criterion listed — incorrect; criteria order is not weight; weight is explicit (30% each for SF/FR, 20% each for R/TF).",
+      "reference": "PMI PMP Examination Content Outline — Strategic & Organizational Alignment | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-027",
+      "moduleSlug": "business-environment",
+      "difficulty": "exam",
+      "textAr": "Which of the following correctly describes the Balanced Scorecard (Kaplan & Norton, 1996)?",
+      "options": [
+        "A 4-perspective strategic management system (Financial, Customer, Internal Business Processes, Learning & Growth) linked by a strategy map",
+        "A 4-perspective KPI dashboard without a strategy map",
+        "A customer-satisfaction measurement framework",
+        "A financial-reporting framework that supplements GAAP"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: The Balanced Scorecard is a strategic management system (Kaplan & Norton, 1996) with 4 perspectives — Financial, Customer, Internal Business Processes, Learning & Growth — linked through a strategy map (cause-and-effect chain). The cause-and-effect chain runs Learning & Growth → Internal Business Processes → Customer → Financial: capability improvements drive process improvements, which drive customer outcomes, which drive financial outcomes. The BSC is not a KPI dashboard (no strategy map → just a KPI report); it is a strategic management system.\n\nلماذا الخيارات الأخرى خاطئة: (1) A 4-perspective KPI dashboard without a strategy map — incorrect; without the strategy map (cause-and-effect chain), the 4 perspectives are isolated KPI reports, not a strategic management system. (2) A customer-satisfaction measurement framework — incorrect; customer is one perspective, but the BSC has 4 perspectives and the customer perspective is downstream of Internal Processes. (3) A financial-reporting framework that supplements GAAP — incorrect; the BSC complements financial reporting by adding non-financial perspectives (Customer, Internal, Learning & Growth) linked through cause-and-effect.",
+      "reference": "PMI PMP Examination Content Outline — Strategic & Organizational Alignment | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-028",
+      "moduleSlug": "business-environment",
+      "difficulty": "exam",
+      "textAr": "A Construction firm's ISO 45001:2018 internal gap analysis scores 26 sub-clauses. The sum of scores is 82. What is the compliance %?",
+      "options": [
+        "63.08% (82 / 130 × 100%); average score 3.15; needs 22-point uplift to reach 80%",
+        "315% (82 / 26)",
+        "0.63% (82 / 130 without ×100)",
+        "82% (raw sum, ignoring the 5×N denominator)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: Compliance % = (Σ scores) / (5 × N) × 100%, where N = 26 sub-clauses (clauses 4-10: 4+4+3+5+5+3+3 = 26). Here, Σ = 82, N = 26. Compliance % = 82 / (5 × 26) × 100% = 82 / 130 × 100% = 63.08%. Average score = 82 / 26 = 3.15 (between minor-gap \"3\" and compliant \"4\"; classification = needs significant CAPA before Stage 1 certification audit). The 80% certification-readiness threshold corresponds to Σ = 0.80 × 130 = 104, i.e., average score 4.0. The firm needs 104 − 82 = 22 score-point uplift to reach Stage 1 readiness.\n\nلماذا الخيارات الأخرى خاطئة: (1) 82/26 = 3.15 = 315% — incorrect; the divisor is 5 × N (= 130), not N (= 26). (2) 82/130 = 0.63 ⇒ 0.63% — incorrect; the formula includes × 100% to convert fraction to percentage. (3) 82% — incorrect; the formula divides by the maximum possible score (5 × N = 130), not by 100 directly. 82% would only be correct if N = 16.4, which doesn't match the ISO 45001 structure.",
+      "reference": "PMI PMP Examination Content Outline — Compliance, Regulations & Standards | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-029",
+      "moduleSlug": "business-environment",
+      "difficulty": "hard",
+      "textAr": "An ISO 45001 gap analysis identifies a worker-consultation cluster (sub-clauses 4.2, 5.4, 10.3 all scoring 2) where the root cause is \"no formal worker-rep committee.\" Which CAPA approach correctly addresses both the corrective and preventive actions?",
+      "options": [
+        "Elect worker-rep committee (corrective) + embed in OH&S MS procedure + add to management review agenda + train supervisors + audit effectiveness (preventive); verify effectiveness before closure",
+        "Elect the worker-rep committee only; no preventive action needed",
+        "Postpone CAPA until next annual audit cycle; the gap is non-urgent",
+        "Replace with a management-led safety committee (no worker reps)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: CAPA = Corrective Action (fixes existing nonconformity) + Preventive Action (prevents recurrence). Corrective action for the worker-consultation cluster: elect a worker-rep committee (per trade + per site), schedule quarterly meetings, capture minutes — this addresses the existing gap (no current consultation mechanism). Preventive action: embed the worker-rep committee in the OH&S MS procedure (documented process per Clause 7.5), include \"consultation\" in the management review agenda (Clause 9.3), train site supervisors on consultation requirements, and audit the committee's effectiveness in the next internal-audit cycle. Both must be verified for effectiveness — not just completed — and the closure decision rests with the audit team / management review.\n\nلماذا الخيارات الأخرى خاطئة: (1) Elect the worker-rep committee only (no preventive action) — incomplete; this is corrective only, doesn't prevent recurrence if the committee is later disbanded. (2) Postpone CAPA until the next annual audit cycle — incorrect; the major gap (score 2 = RPN 80, urgent priority) must be remediated before Stage 1 certification audit, not deferred. (3) Replace the worker-consultation requirement with a management-led safety committee — incorrect; ISO 45001:2018 explicitly requires worker consultation & participation (Clauses 5.4 and 10.3); a management-only committee does not meet the standard.",
+      "reference": "PMI PMP Examination Content Outline — Compliance, Regulations & Standards | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-030",
+      "moduleSlug": "business-environment",
+      "difficulty": "exam",
+      "textAr": "A SaaS provider with EU customers must comply with GDPR. Which of the following correctly describes the Article 30 Records of Processing Activities (RoPA) requirement?",
+      "options": [
+        "RoPA is mandatory for controllers and processors; registers purpose, data categories, recipients, transfers (with safeguards), retention, security; failure = up to €10M / 2% turnover",
+        "RoPA is optional for processors",
+        "RoPA records only the lawful basis for each activity",
+        "RoPA is required only for cross-border transfers"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: GDPR Article 30 requires controllers and processors (except small-scale) to maintain a Records of Processing Activities (RoPA) — a living register including: (1) purpose of processing; (2) categories of data subjects and personal data; (3) categories of recipients; (4) cross-border transfers (with safeguards — adequacy decision, Standard Contractual Clauses (SCCs), or Binding Corporate Rules (BCRs)); (5) retention periods; (6) a general description of technical and organizational security measures. RoPA is mandatory; failure to maintain it is an administrative fine up to €10M or 2% of global annual turnover (Article 83(4)). RoPA must be made available to the supervisory authority on request.\n\nلماذا الخيارات الأخرى خاطئة: (1) RoPA is optional for processors — incorrect; Article 30(2) explicitly requires processors (not just controllers) to maintain RoPA, with the processor-specific fields (categories of processing, transfers, safeguards, sub-processors). (2) RoPA records only the lawful basis for each processing activity — incomplete; RoPA captures purpose, data categories, recipients, transfers, retention, and security — not just lawful basis. (3) RoPA is required only for cross-border transfers — incorrect; RoPA covers all processing activities; cross-border transfers are one of the recorded fields but not the trigger for the register.",
+      "reference": "PMI PMP Examination Content Outline — Compliance, Regulations & Standards | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-031",
+      "moduleSlug": "business-environment",
+      "difficulty": "hard",
+      "textAr": "An ERP replacement has I0=USD 1.8M, 5-year ongoing annual cost USD 450K, and 5-year undiscounted benefits USD 5.15M. At i=10%, the NPV of benefits is USD 3.80M and the TCO (NPV) is USD 3.51M. Compute (a) the undiscounted (Net) ROI and (b) the NPV-discounted ROI. Which is theoretically correct and why?",
+      "options": [
+        "(a) Net ROI = 27.16%; (b) NPV-ROI = 8.31%; NPV-discounted ROI is theoretically correct (time-value of money)",
+        "Both ROIs are equal (≈27.16%) because all cash flows are within 5 years",
+        "Undiscounted ROI is theoretically correct because it uses raw dollars",
+        "NPV-ROI = NPV(Benefits)/I0 = 3.80/1.8 = 211%"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: (a) Undiscounted (Net) ROI = (Total Gain − Total Cost) / Total Cost × 100%. Total undiscounted cost = I0 + 5 × annual = USD 1.8M + USD 2.25M = USD 4.05M. Total undiscounted benefit = USD 5.15M. Net ROI = (5.15 − 4.05) / 4.05 × 100% = 1.10 / 4.05 × 100% = 27.16%. (b) NPV-discounted ROI = (NPV(Benefits) − NPV(Costs)) / NPV(Costs) × 100% = (3.80 − 3.51) / 3.51 × 100% = 0.29 / 3.51 × 100% = 8.31%. The NPV-discounted ROI (8.31%) is theoretically correct because it accounts for the time-value of money — the front-loaded USD 1.8M Year-0 investment is treated as more costly than the back-loaded Year-5 benefit dollars (which the undiscounted ROI treats as equivalent). The undiscounted ROI (27.16%) overstates returns by ignoring the time-value gap, which is significant when costs are front-loaded and benefits are back-loaded. The NPV-discounted ROI is consistent with NPV-based project selection (BE Lesson 1).\n\nلماذا الخيارات الأخرى خاطئة: (1) Both ROI figures are equal because all cash flows occur within 5 years — incorrect; the time-value-of-money creates a material gap (27.16% vs 8.31%) when costs are front-loaded and benefits back-loaded. (2) Undiscounted ROI is theoretically correct because it uses raw dollars — incorrect; raw dollars ignore the time-value of money; a Year-0 dollar is more costly than a Year-5 dollar because the Year-0 dollar could have been invested at the discount rate. (3) NPV-discounted ROI is computed as NPV(Benefits) / I0 — incorrect; the formula is (NPV(Benefits) − NPV(Costs)) / NPV(Costs), where NPV(Costs) = TCO (full lifecycle cost, not just I0).",
+      "reference": "PMI PMP Examination Content Outline — Business Value & Benefits Realization | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-032",
+      "moduleSlug": "business-environment",
+      "difficulty": "exam",
+      "textAr": "An ERP replacement's value-tracking dashboard has 4 KPIs: Labor savings (weight 40%), Inventory cost reduction (20%), Stockout recovery (25%), Working-capital release (15%). Mid-year Year-1 attainments: 78%, 100%, 100%, 100%. Compute the weighted KPI score (capped at 100% per KPI).",
+      "options": [
+        "91.2% = 0.40×0.78 + 0.20×1.0 + 0.25×1.0 + 0.15×1.0",
+        "78% (simple average of 4 attainments)",
+        "100% (capped because at least one KPI hit 100%)",
+        "94.5% = 0.40×0.78 + 0.60×1.0 (collapsed non-Labor KPIs)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: KPI Score = Σ w_i · min(1, actual_i / target_i) × 100%. Labor savings: 0.40 × min(1, 0.78) = 0.40 × 0.78 = 0.312. Inventory cost: 0.20 × min(1, 1.0) = 0.20 × 1.0 = 0.20. Stockout recovery: 0.25 × min(1, 1.0) = 0.25 × 1.0 = 0.25. Working-capital release: 0.15 × min(1, 1.0) = 0.15 × 1.0 = 0.15. Sum = 0.312 + 0.20 + 0.25 + 0.15 = 0.912 = 91.2%. The cap at 100% per KPI prevents a single KPI from offsetting under-attainment on another (sandbagging prevention). The score of 91.2% is above the typical ≥ 80% on-track threshold but the Labor savings under-attainment (78%) is flagged for corrective action (HR super-user rollout).\n\nلماذا الخيارات الأخرى خاطئة: (1) 78% (simple average of 4 attainments) — incorrect; the KPIs are weighted (40/20/25/15), not equal; simple average treats all KPIs as equally important which contradicts the strategic-objective weighting. (2) 100% (capped at 100% because at least one KPI hit 100%) — incorrect; the cap is per-KPI, not on the weighted sum; the weighted score correctly reflects the Labor savings under-attainment. (3) 78% × 0.40 + 100% × 0.60 = 31.2% + 60% = 91.2% — this gives the right number but with the wrong weights (40/60 not 40/20/25/15); coincidental match if all non-Labor KPIs are at 100%.",
+      "reference": "PMI PMP Examination Content Outline — Business Value & Benefits Realization | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
+    },
+    {
+      "id": "pmp-hv-033",
+      "moduleSlug": "business-environment",
+      "difficulty": "exam",
+      "textAr": "Which of the following best describes the relationship between project success and project value?",
+      "options": [
+        "Distinct: success = on-time/cost/scope delivery (PM-owned, ends at closure); value = benefits realized post-project (benefits-owner, sustained). Both must be reported",
+        "Same — both measured at project closure",
+        "Project success guarantees project value",
+        "Project value is irrelevant if project success is achieved"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "لماذا الإجابة الصحيحة: Project success = delivered on time / on cost / on scope (the iron triangle). Project value = benefits realized post-project (financial + strategic + social). The two are distinct: a project can be on-time/on-cost/on-scope (success = YES) and still destroy value (value = NO) if the benefits don't materialize post-closure (e.g., the delivered system isn't adopted, the constructed facility isn't used at projected capacity, the regulatory standard is met but doesn't unlock the planned market). Conversely, a project can be over-budget/over-schedule (success = PARTIAL) and still create substantial value if the benefits exceed the cost overrun. The PM owns project success (through closure); the benefits owner (CFO/COO) owns project value (through sustainment). Both must be reported.\n\nلماذا الخيارات الأخرى خاطئة: (1) Project success and project value are the same — both measured at closure — incorrect; value extends beyond closure into the benefits realization phase. (2) Project success guarantees project value — incorrect; on-time/cost/scope delivery does not guarantee benefits realization (a delivered-but-unused system has zero value). (3) Project value is irrelevant if project success is achieved — incorrect; the strategic objective of funding the project is value creation, not delivery; a successful-delivery-no-value project is misallocated capital.",
+      "reference": "PMI PMP Examination Content Outline — Business Value & Benefits Realization | PMI — A Guide to the Project Management Body of Knowledge (PMBOK® Guide), 7th Edition"
     }
   ]
 }

@@ -12,9 +12,11 @@ import {
  * Wave C1 content-quality gate for the commercial-grade CMRP track.
  * The seed/e2e suite proves the DB journey stays green; this suite proves the
  * CONTENT itself is exam-ready at commercial scale:
- *   - 25 deep lessons (5 per SMRP pillar) with key takeaways blocks;
- *   - 150 unique SMRP-style questions (30 per pillar) with meaningful
- *     explanations, references and a numerical-KPI mix per pillar;
+ *   - 49 deep lessons (9–11 per SMRP pillar, 25 authored + 24 harvested)
+ *     with key takeaways blocks;
+ *   - 237 unique SMRP-style questions (45–54 per pillar, 150 authored + 87
+ *     harvested) with meaningful explanations, references and a
+ *     numerical-KPI mix per pillar;
  *   - 61 active-recall flashcards with formulas/benchmarks and unique ids;
  *   - the flashcards studio is wired into the learner surface.
  */
@@ -34,14 +36,16 @@ describe("CMRP curriculum scale and structure", () => {
     expect(content.pillars.map((pillar) => pillar.pillar.index)).toEqual([1, 2, 3, 4, 5]);
   });
 
-  it("holds the commercial minimums: 5 deep lessons per pillar, 25 total", () => {
+  it("holds the commercial minimums: 9+ deep lessons per pillar, 49+ total", () => {
     // Strict cross-file invariants (loader validates with the seed minimums;
-    // the commercial wave requires deeper coverage).
-    validateContentInvariants(content.pillars, { minLessonsPerPillar: 5, minQuestionsPerPillar: 30 });
+    // the commercial wave requires deeper coverage). HARVEST-CERT-DEEP raised
+    // the minimums after merging the staged 24-section scientific corpus:
+    // the canonical bank now ships 49 lessons (9–11 per pillar).
+    validateContentInvariants(content.pillars, { minLessonsPerPillar: 9, minQuestionsPerPillar: 45 });
     const totalLessons = content.pillars.reduce((sum, pillar) => sum + pillar.lessons.length, 0);
-    expect(totalLessons).toBe(25);
+    expect(totalLessons).toBeGreaterThanOrEqual(49);
     for (const pillar of content.pillars) {
-      expect(pillar.lessons.length, `pillar ${pillar.pillar.index}`).toBe(5);
+      expect(pillar.lessons.length, `pillar ${pillar.pillar.index}`).toBeGreaterThanOrEqual(9);
     }
   });
 
@@ -72,10 +76,10 @@ describe("CMRP exam bank quality", () => {
     pillar.questions.map((question) => ({ pillarIndex: pillar.pillar.index, ...question })),
   );
 
-  it("scales to 150 unique questions with 30 per pillar", () => {
-    expect(allQuestions).toHaveLength(150);
+  it("scales to 237+ unique questions with 45+ per pillar", () => {
+    expect(allQuestions.length).toBeGreaterThanOrEqual(237);
     for (const pillar of content.pillars) {
-      expect(pillar.questions.length, `pillar ${pillar.pillar.index}`).toBe(30);
+      expect(pillar.questions.length, `pillar ${pillar.pillar.index}`).toBeGreaterThanOrEqual(45);
     }
     const texts = allQuestions.map((question) => question.textAr);
     expect(new Set(texts).size).toBe(texts.length);

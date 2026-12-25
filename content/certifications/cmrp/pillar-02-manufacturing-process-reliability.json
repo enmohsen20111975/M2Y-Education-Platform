@@ -312,6 +312,1640 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "mpr-process-design",
+      "titleAr": "تصميم العمليات للموثوقية والقابلية للصيانة الكامنة",
+      "titleEn": "Designing Processes for Inherent Reliability & Maintainability",
+      "estimatedMinutes": 32,
+      "summaryAr": "يشرح تصميم العمليات للموثوقية والقابلية للصيانة الفطرية من مرحلة التصور، ومعايير اختيار التقنية، ودور هندسة RAM في المواصفات والقبول.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "تصميم العمليات للموثوقية والقابلية للصيانة الكامنة",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Process Design, the first MPR competency, is the engineering discipline that determines process reliability before the asset is ever built. The thesis is that reliability is an attribute that is \"designed-in\" not \"maintained-in\": a process designed with low-failure-rate equipment, redundancy for the dominant failure modes, accessible maintenance envelopes, and a P-F (Potential to Functional failure) interval long enough to be inspected, will outperform any reactive maintenance program no matter how disciplined. The CMRP Body of Knowledge places Process Design first in the MPR pillar because the choices made at the design stage (sizing, materials, configuration, redundancy, instrumentation, access) define the ceiling of reliability the operating plant can ever reach. ISO 55000:2014 frames this as the asset-lifecycle \"acquisition\" stage, where asset-management value is largely determined — typically 60–80% of life-cycle cost is locked in by design decisions."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define \"inherent reliability\" and distinguish it from \"operational reliability\" and \"achieved reliability\" (Ebeling §1.3).",
+            "Apply a RAM (Reliability/Availability/Maintainability) analysis at the design stage to predict steady-state process availability and to justify design choices against a target availability.",
+            "Construct a Reliability Block Diagram (RBD) for a multi-stage process and compute series/parallel/standby availability with the correct formulas.",
+            "Define the P-F interval (Moubray / Jardine & Tsang) and use it to set inspection frequency for condition-driven failure modes (the basis of condition-based maintenance).",
+            "Apply Life-Cycle Costing (LCC) at design: translate reliability numbers into NPV of avoided lost-production, repair, and standby-capacity cost.",
+            "Identify the design choices (sizing margin, materials of construction, redundancy, instrumentation, maintenance access, P-F extension) that move the inherent-reliability ceiling of a process."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Engineering statistics: the exponential, Weibull, and lognormal distributions; the relationship λ = 1/MTBF for the exponential case.",
+            "CMMS / asset-hierarchy concepts: system, asset, component; functional location; criticality.",
+            "FMEA / FMECA (failure modes, effects, and criticality analysis) at a basic level — used at design to enumerate the failure modes RAM must address.",
+            "Reading of P&ID and process flow diagrams (PFD) so the learner can construct an RBD from a PFD.",
+            "ISO 55000 asset-management terminology (asset, asset lifecycle, asset-management plan) — the framework within which Process Design sits."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Process Design, in the MPR pillar, is the design-stage engineering of process reliability, maintainability, and the P-F interval. The competency covers four interlocking sub-disciplines. First, inherent reliability — the reliability that exists in the asset before any maintenance is performed, set by component selection, materials, sizing margin, and configuration (Mobley §3, Ebeling §1.3). Inherent reliability is the ceiling: maintenance can preserve it but cannot raise it. Second, RAM analysis at design — the construction of a Reliability Block Diagram and the calculation of steady-state availability for the proposed process, used to verify that the design meets an availability target (e.g., ≥ 0.95) before commitment of capital. Third, the P-F interval — the time between the point at which a failure can first be detected (Potential failure, P) and the point at which the asset is functionally failed (F); this interval sets the maximum inspection frequency that can intercept the failure mode and is the technical basis of condition-based maintenance. Fourth, design-for-maintainability — geometric access, lifting provisions, isolation, standardization, and ergonomic envelopes that determine MTTR and therefore availability."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55000:2014 frames Process Design as the asset-lifecycle \"acquisition\" stage. The standard emphasizes that the value generated by asset management is largely determined during acquisition — typically 60–80% of life-cycle cost is committed at design. The MPR competency thus precedes the Work-Management pillar: the W-M cycle (planning, scheduling, execution, CMMS) operates a process whose reliability characteristics have already been fixed. The CMRP exam tests this competency because maintenance and reliability engineers are the customer of the design engineer: if the design fails to meet reliability or maintainability requirements, no amount of maintenance discipline will recover the gap."
+        },
+        {
+          "type": "paragraph",
+          "text": "The discipline is upstream of RCM (Reliability-Centered Maintenance) and of Condition-Based Maintenance. RCM analyses failure modes against their consequences and selects a default strategy (RTF, on-condition, scheduled restoration, scheduled discard, one-off redesign); but RCM operates on a designed asset. Process Design, by contrast, can eliminate a failure mode altogether — for instance by selecting a mechanical seal with a redundant set of faces, by upgrading the material of construction, or by sizing a pump with 1.2× the required head margin so that wear does not move the operating point into the cavitation regime. The mechanical analogy: RCM is preventive medicine; Process Design is genetic engineering."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Inherent vs Operational Reliability. A pump has an inherent MTBF set by the bearing selection (L10 life), seal selection, hydraulic design (NPSH-margin, BEP location), and material of construction. The operational MTBF realized in service is lower than the inherent MTBF because lubrication may be missed, the operating point may sit off-BEP, the seal flush may be misconfigured, and the alignment may drift. The reliability engineer's first task is to quantify the gap: the ratio of operational to inherent MTBF is a measure of how much maintenance discipline is recovering the design. A plant with operational MTBF = 0.55 × inherent MTBF has substantial headroom that maintenance can recover; one at 0.95 × inherent MTBF is near the design ceiling and must redesign to improve. Closing the gap by maintenance alone has a hard ceiling at the inherent MTBF — beyond that, redesign is required (Mobley §3)."
+        },
+        {
+          "type": "paragraph",
+          "text": "RAM analysis at design. A RAM study takes the PFD, builds the RBD, assigns failure-rate and repair-rate data to each block (from sources like OREDA, IEEE 493, or vendor FAT data), and computes: (a) steady-state availability, (b) reliability over a target mission (e.g., R(8,760 h) for a one-year run length), (c) system MTBF, (d) the dominant contributor — the block whose failure rate contributes most to system unavailability. The dominant contributor is the design lever: a RAM study that shows the cooling-water heat exchanger fouling is 65% of system unavailability motivates a design choice (a back-washable exchanger, a side-stream filter, or upgraded metallurgy). Ebeling's textbook develops the mathematics for series, active-parallel, k-of-n, and standby redundancy; the engineer selects the configuration that meets the availability target at minimum LCC. A common error is to design for the steady-state availability alone and ignore the mission reliability: a process with A = 0.95 has only R(8,760 h) ≈ 0.0003 for the corresponding exponential λ — i.e., the steady-state is reached via many failures per year. For a process that must run campaign length (e.g., a biotech fermenter that cannot be restarted mid-campaign), the mission reliability is the controlling metric."
+        },
+        {
+          "type": "paragraph",
+          "text": "P-F interval and design. The P-F interval is the time between the first detectable symptom (the Potential failure) and the Functional failure. For a rolling-element bearing, P is the moment a vibration spectrum first shows a defect frequency at the outer-race ball-pass frequency; F is the moment the bearing seizes or the vibration drives a trip. The P-F interval depends on the failure mode and the operating conditions, but is typically 1–6 months for medium-speed bearings (Moubray). The engineering significance is two-fold. First, the maximum inspection interval that can intercept the failure is P-F/2 — at P-F/2 the probability of detecting the symptom before F is high; at P-F, half the failures will be missed. Second, the P-F interval is itself a design variable: a bearing selected with L10 life 5× the design life has a longer P-F interval than one selected at L10 = 1.0× design life; a mechanical seal with a flush plan API 53A (dual pressurized) extends the P-F interval of seal degradation by buffering the seal environment. Process Design thus optimizes P-F/2 against inspection cost: longer P-F ⇒ cheaper inspection regime ⇒ lower maintenance cost."
+        },
+        {
+          "type": "paragraph",
+          "text": "Design-for-maintainability. The Maintainability axis of RAM is governed at design by geometric and procedural choices: (a) access — can a 2-kg bearing be removed without removing the motor? (b) lifting — are lifting eyebolts or hoist trolleys provided? (c) isolation — are block-and-bleed valves fitted so the asset can be LOTO'd without emptying the line? (d) standardization — are bearings, seals, and gaskets of a common type across the plant to reduce spares and skill-mix burden? (e) ergonomics — can the work be done without working-at-height, in confined space, or in thermal stress? Maintainability is the M in RAM; an asset with high inherent reliability but poor maintainability will still have low availability because MTTR is high. The classic trap is over-reliance on reliability margin: the designer who specifies L10 = 3× design life and ignores maintainability will see the realized availability lower than the calculated, because when failure does occur, the access penalty dominates MTTR."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Inherent Reliability: the reliability of an asset in the absence of maintenance, set by its design and construction. Synonymous with \"design reliability\" (Ebeling §1.3).",
+            "Operational (Achieved) Reliability: the reliability realized in service, reflecting maintenance effectiveness, operating envelope, and environment. Operational ≥ Inherent is impossible; Operational ≤ Inherent is the normal case where maintenance is imperfect.",
+            "RAM: Reliability, Availability, Maintainability — the three-axis analysis applied to a process design (Ebeling Ch. 6, Mobley §3).",
+            "Reliability Block Diagram (RBD): a logic diagram (series, parallel, k-of-n, standby) that represents the functional dependencies of a system; each block has an associated failure rate and repair rate.",
+            "Availability (steady-state): the long-run probability that the asset is in an operating state; A = MTBF / (MTBF + MTTR).",
+            "P-F Interval: the time between the point at which a failure is first detectable (Potential failure, P) and the point at which the asset's function is lost (Functional failure, F). Moubray's concept, formalized in Jardine & Tsang.",
+            "Bathtub Curve: the time-varying hazard function h(t) — early \"infant mortality\" (decreasing), useful life (approximately constant for electronics, slowly rising for mechanical), wear-out (steeply rising). Modeled by the Weibull distribution with shape β < 1, = 1, > 1 respectively.",
+            "MTBF (Mean Time Between Failures): repairable-system reliability parameter; MTBF = 1 / λ for the exponential case.",
+            "MTTR (Mean Time To Repair): the mean repair time including access, isolation, fault-finding, parts retrieval, replacement, and return-to-service.",
+            "Life-Cycle Cost (LCC): the NPV of all costs of an asset from acquisition to disposal — capital + operating + maintenance + lost-production + disposal. Process Design optimizes LCC, not first cost.",
+            "Maintainability: the probability that a failed asset is restored to operating condition within a specified time, given a stated maintenance resource (Ebeling §7).",
+            "Failure mode: the physical manner in which an asset fails (e.g., bearing-inner-race spalling, seal-face blistering, impeller cavitation-erosion)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Reliability is designed-in, not maintained-in. Inherent reliability is the ceiling; maintenance preserves it but does not raise it. Redesign is the only path beyond the inherent-reliability ceiling (Mobley §3).",
+            "Design for the dominant failure mode. Identify (via FMEA) the failure mode with the highest criticality (RPN) and design it out — by material, sizing, redundancy, or environment — before designing the rest.",
+            "Optimize Life-Cycle Cost, not first cost. LCC = capital + operating + maintenance + lost-production + disposal, all NPV-discounted. A USD 45 k redundancy that avoids USD 11 k/h of downtime pays back if the avoided downtime NPV exceeds the capital.",
+            "Set inspection frequency by the P-F interval. The maximum useful inspection interval is t_PF / 2 (Moubray's rule). A longer P-F (achieved by design) buys a cheaper inspection regime.",
+            "RAM analysis is the language of process design trade-offs. It converts design choices (redundancy, material, sizing, access) into a single availability number that can be compared to a target.",
+            "Maintainability is part of RAM. An asset with low MTTR (achieved by access, isolation, standardization, ergonomics) has higher availability than the same asset with high MTTR — even with identical MTBF."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Reliability Block Diagram (RBD): the topology of the process — series, parallel, k-of-n, standby. Each block carries a failure rate λ and repair rate μ.",
+            "Failure-mode data sources: OREDA (Offshore Reliability Data), IEEE 493 (industrial power systems), vendor FAT data, plant historical CMMS data.",
+            "RAM model / simulator: a Monte Carlo simulator (e.g., Maros, Optagon, RAM Commander) that propagates distributions through the RBD and produces availability, reliability, and criticality outputs.",
+            "FMEA / FMECA matrix: the structured list of failure modes, effects, causes, controls, and RPN — the input that tells the design which failure modes to eliminate.",
+            "P-F curve: the time-vs-condition curve plotting the asset from new → potential failure (P) → functional failure (F); defines the on-condition inspection window.",
+            "Life-Cycle Cost (LCC) model: the spreadsheet or model that sums capital + O&M + lost-production + disposal in NPV.",
+            "Maintainability checklist: a designer's checklist (access, lifting, isolation, standardization, ergonomics, spares commonality) applied at the P&ID and 3D-model stage.",
+            "Design-review gate: the formal stage-gate at which RAM, FMEA, LCC, and maintainability are signed off before procurement."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define the function, duty, and environment of the process (operating window, fluid properties, ambient conditions, operating envelope).",
+            "Build the PFD and the candidate RBD (series, parallel, standby options).",
+            "Run a design-stage FMEA / FMECA: enumerate failure modes, effects, causes, severity, occurrence, detection, RPN. Identify the top-5 critical failure modes.",
+            "Assign failure-rate and repair-rate data to each RBD block (OREDA / IEEE 493 / vendor / plant history).",
+            "Compute system availability, MTBF, and mission reliability for each candidate configuration.",
+            "Compute the dominant contributor for each configuration (the block whose unavailability drives system unavailability).",
+            "Design-out the dominant contributor where possible (upgrade material, add redundancy, change the configuration, specify a longer-P-F component).",
+            "Apply the maintainability checklist (access, lifting, isolation, standardization, ergonomics).",
+            "Set inspection intervals for residual on-condition failure modes at t_PF / 2.",
+            "Build the LCC for each candidate; select the candidate with the lowest LCC meeting the availability target.",
+            "Document the inherent-reliability basis (MTBF, MTTR, A) for handover to operations and to the W-M pillar (this is the RAM \"as-designed\" baseline)."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{R(t)} = \\text{e\\textasciicircum (-λt) = e\\textasciicircum (-t/MTBF)}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{MTBF\\_series} = \\text{1 / Σ(1/MTBF\\_i)   [equivalently λ\\_series = Σ λ\\_i]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{A} = \\text{MTBF /}",
+          "note": "MTBF + MTTR"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{A\\_series} = \\text{Π A\\_i}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{A\\_parallel} = \\text{1 − (1 − A)\\textasciicircum 2}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{t\\_PF} = \\text{t\\_F − t\\_P}"
+        },
+        {
+          "type": "worked-example",
+          "title": "تصميم العمليات للموثوقية والقابلية للصيانة الكامنة",
+          "given": [
+            "A chemical plant is designing a reactor-feed section with three centrifugal pumps in series — a feed pump, a booster, and a high-pressure injection pump — feeding a fixed-bed reactor. The vendor data and the plant experience give the following per-pump parameters:",
+            "| Stage | MTBF (h) | MTTR (h) |",
+            "|-------|----------|-----------|",
+            "| 1 Feed pump | 8,000 | 24 |",
+            "| 2 Booster pump | 12,000 | 36 |",
+            "| 3 HP injection pump| 10,000 | 30 |",
+            "The design target is steady-state availability ≥ 0.980. Compute (a) the system MTBF, (b) the system availability, (c) the dominant contributor, and (d) the residual on-condition inspection interval for the feed-pump bearing failure mode whose P-F interval is 4 months (≈ 2,880 h)."
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — System MTBF (series).",
+              "detail": "λ_i = 1/MTBF_i; λ_series = Σ λ_i.\n λ_1 = 1/8,000 = 0.0001250 /h\n λ_2 = 1/12,000 = 0.0000833 /h\n λ_3 = 1/10,000 = 0.0001000 /h\n λ_series = 0.0003083 /h"
+            },
+            {
+              "label": "Step 2 — Per-block availability.",
+              "detail": "A_1 = 8,000 / (8,000 + 24) = 0.99701\n A_2 = 12,000 / (12,000 + 36) = 0.99701\n A_3 = 10,000 / (10,000 + 30) = 0.99701\n (Interesting — with MTBF/MTTR ≈ same ratio, A_i is identical at the 4-decimal level.)"
+            },
+            {
+              "label": "Step 3 — System availability (series).",
+              "detail": "A_series = A_1 × A_2 × A_3 = 0.99701^3 ≈ 0.99106"
+            },
+            {
+              "label": "Step 4 — Dominant contributor.",
+              "detail": "The block with the largest λ (or equivalently the smallest MTBF) is the dominant contributor — here the Feed pump (λ_1 = 0.0001250 /h, 40.5% of λ_series). Design alternatives: (a) upgrade the feed pump's bearing to a higher L10 design raising MTBF to 16,000 h; (b) add a standby feed pump (active-parallel 1oo2).\n - (a) λ_1_new = 1/16,000 = 0.0000625; λ_series_new = 0.0002458;"
+            },
+            {
+              "label": "Step 5 — Inspection interval for the feed-pump bearing failure.",
+              "detail": "The P-F interval for the bearing failure mode (vibration symptom at the ball-pass frequency → functional seizure) is t_PF = 2,880 h. The Moubray rule sets t_insp ≤ t_PF / 2 ="
+            }
+          ],
+          "result": "The as-designed series system has MTBF ≈ 3,244 h and A ≈ 99.11%, meeting the 0.980 target. The dominant contributor is the feed pump; the active-parallel standby redesign raises A to 99.40% with a +USD 45 k LCC-positive capital. The bearing-failure P-F interval justifies a 30-day vibration route (≤ 1,440 h, conservative). Document this RAM basis for handover to operations and to the W-M planning function."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Chemical — reactor-feed pump section. The worked example above is the canonical chemical-plant scenario: a series of centrifugal pumps feeding a high-pressure reactor, with a standby redundancy decision to be made on LCC. The chemical-specific design levers are materials of construction (Hastelloy vs 316L for chloride service), seal flush plans (API 53A dual pressurized for hazardous service), and the use of magnetic-coupled pumps for zero-leak service — all choices that move the inherent-reliability ceiling."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — subsea booster to FPSO. A subsea gas-b injection system has 2x100% subsea pumps (active-parallel) feeding a single 12-mile pipeline to an FPSO. Each pump MTBF = 6,000 h, MTTR = 600 h (intervention is a rig-mobilization — 25 days). Single-pump A = 6,000/(6,000+600) = 0.909. Active-parallel A = 1 − (1−0.909)^2 = 0.9917. Pipeline is single-line (no redundancy) with A = 0.999. System A = 0.9917 × 0.999 ≈ 0.9907 (target ≥ 0.97). The MTTR of 600 h dominates the unavailability; design-for-maintainability (intervention-friendly pulling tabs, ROV-friendly connections, on-deck spares) is the lever that moves the LCC."
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — combined-cycle HRSG feedwater. A 3×50% feedwater-pump configuration (any 2 of 3 in service meets full load). Each pump MTBF = 18,000 h, MTTR = 48 h. The 2-of-3 (k-of-n) model yields A_system ≈ 0.9998 (Ebeling §6.6). The 3×50% design (vs 2×100% + standby) trades higher capital for materially higher availability and zero transition risk on loss of one pump — the standard choice for utility-scale power where lost-production is contractually penalized."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A 1,200-MW combined-cycle power plant is being designed for a 25-year asset life. The availability target is ≥ 95% (contractual capacity factor). A design-stage RAM study is commissioned before Final Investment Decision (FID). The RBD has 4 gas turbines (each 2×100% synch condenser + 1×100% lube-oil skid), 4 HRSGs with 3×33% feedwater pumps each, and 1 steam turbine with 2×100% condensate-extraction pumps.\n\nThe first RAM iteration produces A = 0.928 — below the 0.95 target. The dominant contributors are (a) the gas-turbine lube-oil skid (single point of failure per GT; MTBF = 12,000 h, MTTR = 36 h), and (b) the steam-turbine condensate pump (no redundancy). The design team runs two alternatives: (A1) upgrade the lube-oil skid to 2×100% active-parallel (cost +USD 1.2 M × 4 = USD 4.8 M); (A2) add a standby condensate pump (+USD 2.8 M).\n\nThe LCC model at 8% discount over 25 years: lost-production cost = USD 4,200/MWh (contractual liquidated damages). (A1) reduces GT unavailability by 65% — raises plant A by 2.6 points; (A2) raises plant A by 1.1 points. Combined (A1+A2) raises plant A to 0.964 (above the 0.95 target). NPV of avoided lost-production over 25 years = USD 287 M; capital = USD 7.6 M. The LCC decision: proceed with (A1+A2).\n\nAdditionally, the design-stage FMEA flags the condenser-tube fouling failure mode with P-F interval = 6 months; the design specifies a back-washable tube bundle and an inspection interval of 3 months (t_PF/2). The plant's W-M pillar receives an inherent-reliability baseline (A_inherent = 0.964, MTBF_system = 5,200 h, MTTR_system = 194 h) for handover — the ceiling against which operational reliability will be measured."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "RBD diagram (series): three rectangles in a row (Feed | Booster | HP), connected by lines, the failure of any one breaks the chain.",
+            "RBD diagram (1oo2 parallel): two rectangles side by side, joined at a common input and common output — system survives if at least one survives.",
+            "Bathtub curve: x-axis = time, y-axis = hazard h(t); three regions: infant mortality (β < 1, decreasing), useful life (β = 1, flat), wear-out (β > 1, increasing).",
+            "P-F curve: x-axis = time, y-axis = condition (e.g., vibration velocity); the curve rises slowly from \"new\", steepens at the \"P\" point (first-detectable symptom), and reaches the failure threshold at \"F\". The vertical P-F bar shows the inspection window.",
+            "LCC waterfall: stacked bars of capital + O&M + maintenance + lost-production + disposal, NPV-discounted, for each design alternative; the lowest-bar alternative is selected."
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "A RAM simulator (Monte Carlo over the RBD): the learner is given a PFD and a target availability; the simulator exposes per-block MTBF, MTTR, redundancy options, and a capital-cost slider. The learner iterates the configuration until the target is met, then runs a 25-year Monte Carlo to read the realized availability distribution. A second tier adds LCC: the learner picks the configuration that meets A_target at minimum LCC. A third tier adds mission reliability — a \"1-year campaign\" target R(8,760 h) that forces redesign of the dominant contributor."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Confusing inherent vs operational reliability: the engineer reports operational MTBF as the asset's \"MTBF\" without normalizing to inherent — the gap (operational / inherent) is invisible, so the headroom for maintenance improvement is unknown.",
+            "Ignoring the dominant contributor: the team adds redundancy everywhere except the dominant block, then is puzzled that system availability barely moves.",
+            "Designing for steady-state availability, ignoring mission reliability: a campaign process (biotech, batch chemical) has R(t_campaign) as the controlling metric — a high-A design can still have near-zero one-year survival.",
+            "Setting inspection intervals by tradition, not by P-F: the plant sets \"vibration route every 90 days\" because that is the historic practice — for a bearing with P-F = 60 days, this misses half the failures before functional loss.",
+            "Treating maintainability as an afterthought: the designer optimizes for first cost and reliability, then realizes at commissioning that the bearing cannot be replaced without removing the motor — MTTR explodes and availability collapses.",
+            "Using first cost instead of LCC: the procurement decision goes to the low-bid pump; the LCC of lost-production over 25 years is 100× the capital difference.",
+            "Assuming exponential failure distribution everywhere: the bathtub's wear-out region is not exponential (β > 1); using λ = 1/MTBF for a wear-out failure mode understates early-life reliability and overstates late-life reliability."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Inherent reliability is bounded by physics: there is no design that makes a centrifugal pump bearing last forever; the lever is a longer L10 life, not infinite life.",
+            "RAM analysis is only as good as the failure-rate data: OREDA is offshore-skewed; vendor FAT data is optimistic; plant history may be too short to stabilize.",
+            "The P-F interval is failure-mode-specific and operating-condition-dependent; a single number for \"the pump's P-F\" is an oversimplification.",
+            "Maintainability checklists are qualitative; the conversion of access geometry to MTTR reduction is engineering judgment, not formula.",
+            "LCC depends on the discount rate and the lost-production unit cost — both contested inputs; the LCC decision can flip with r = 8% vs 12%.",
+            "Design-stage FMEA cannot enumerate every failure mode; surprise failure modes discovered in service are the residual risk of any RAM model."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Process Design vs RCM: Process Design sets the inherent-reliability ceiling at design; RCM selects the operating-maintenance strategy for the as-designed asset. RCM operates on the as-built; Process Design operates on the as-drawn.",
+            "Process Design vs Condition-Based Maintenance (CBM): Process Design extends the P-F interval (longer window for CBM to operate); CBM exploits the P-F interval as designed. A longer P-F lowers the cost of CBM.",
+            "RAM vs FMEA: FMEA asks \"what can fail and how badly?\"; RAM asks \"given the failure rates, what is the system availability?\" Both are required; FMEA provides the failure modes to design-out, RAM quantifies the redesign payoff.",
+            "Inherent reliability vs Achieved reliability: inherent is the ceiling (set at design); achieved is the realized value in service. The ratio achieved/inherent is the maintenance-effectiveness metric."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "At the design stage: build the PFD, FMEA, RBD; run the RAM simulator; pick the configuration that meets A_target at minimum LCC; document the inherent-reliability baseline for handover.",
+            "At the procurement stage: translate the RAM basis into a specification with MTBF and MTTR acceptance values, L10 life for bearings, seal-life target, and a FAT reliability demonstration test.",
+            "At handover to operations: pass the RAM basis (A_inherent, MTBF_system, MTTR_system, dominant contributors, P-F intervals per failure mode) as a formal deliverable; the W-M pillar's KPIs (MTBF_achieved, MTTR_achieved) are measured against this baseline.",
+            "In service: when operational reliability approaches inherent reliability (gap → 0), the plant has exhausted the maintenance lever; redesign is the only path to higher reliability. The reliability engineer's annual report must show the gap-trend."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the reliability engineer at a chemical plant. The plant is designing a new reactor-feed section (3 series pumps, target A ≥ 0.98). The RAM study returns A = 0.9911 (above target). The lead engineer proposes two design alternatives: (A) upgrade the feed-pump bearing to raise MTBF from 8,000 to 16,000 h (capital +USD 15 k); (B) add a standby feed pump (1oo2 active-parallel, capital +USD 45 k). Lost-production is USD 11 k/h; expected avoided failures = 4/year × 8 h/event; asset life 20 years; discount rate 8%."
+        },
+        {
+          "type": "paragraph",
+          "text": "Compute the LCC of each:\n - (A) Raises MTBF_series from 3,244 to 4,069 h (+25%) but A barely moves (0.9911 → 0.9916). NPV of avoided lost-production = 25% × 4 events × 8 h × USD 11 k × 20-yr annuity factor @8% = USD 11,600/yr × 9.818 = USD 114 k. NPV avoided = USD 114 k vs USD 15 k capital — payback < 1 year.\n - (B) Raises A to 0.9940 (+0.29 pts). Avoided downtime ≈ 0.0029 × 8,760 h × USD 11 k = USD 279 k/yr × 9.818 = USD 2,740 k NPV vs USD 45 k capital — payback < 1 quarter."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: do BOTH — they are not mutually exclusive and both have payback under a year. (B) is the higher-impact lever; (A) extends the P-F interval (longer bearing L10) and reduces CBM inspection cost. Sequence: (B) first (availability), (A) second (P-F / CBM cost). If forced to choose one, choose (B) — availability is the controlling metric and the LCC differential is decisive."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define inherent reliability and distinguish it from operational reliability.",
+            "Compute the MTBF of a 3-stage series process with per-stage MTBFs 8,000 / 12,000 / 10,000 h. (Answer: ≈ 3,244 h.)",
+            "A failure mode has a P-F interval of 4 months. What is the maximum useful inspection interval? (Answer: 2 months.)",
+            "A 1oo2 active-parallel redundancy of two identical blocks each with A = 0.95 yields what system availability? (Answer: 1 − 0.05² = 0.9975.)",
+            "State why designing for steady-state availability is insufficient for a campaign process.",
+            "List the four components of the LCC formula and explain why first cost is the smallest of them."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Process Design as the first MPR competency. SMRP-aligned sample prompts:\n(a) Define inherent vs operational reliability and identify which is the ceiling.\n(b) Compute the MTBF of an n-block series system given per-block MTBFs.\n(c) Apply the P-F/2 rule to set inspection interval for an on-condition failure mode.\n(d) Identify the dominant contributor of an RBD from per-block unavailability.\nThe questions in this lesson's question bank are aligned to these Process Design competencies.",
+          "commonMistake": "Confusing inherent vs operational reliability: the engineer reports operational MTBF as the asset's \"MTBF\" without normalizing to inherent — the gap (operational / inherent) is invisible, so the headroom for maintenance improvement is unknown."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Reliability is designed-in: inherent reliability is the ceiling, maintenance preserves it, redesign is the only path beyond it.",
+            "MTBF of a series system = 1 / Σ(1/MTBF_i); the dominant contributor is the block with the largest λ (smallest MTBF).",
+            "Availability of 1oo2 active-parallel = 1 − (1−A)²; redundancy pays back when NPV of avoided lost-production exceeds the capital.",
+            "Inspection interval ≤ P-F/2 (Moubray rule); a longer P-F (achieved by design) buys a cheaper inspection regime.",
+            "LCC = capital + O&M + maintenance + lost-production + disposal, NPV-discounted; first cost is typically the smallest term.",
+            "Document the inherent-reliability baseline (A_inherent, MTBF_system, MTTR_system, P-F per failure mode) for handover to operations."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Process Design is the design-stage engineering of inherent reliability, RAM, the P-F interval, and maintainability. It sets the ceiling that operations and maintenance can never exceed. The discipline's tools — RBD, FMEA, RAM simulator, P-F/2 rule, LCC — convert design choices (redundancy, material, sizing, access) into a single availability number that can be compared to a target. The CMRP exam tests the engineer's fluency in moving from a process-flow diagram to a quantified RAM, identifying the dominant contributor, and selecting the design alternative that minimizes LCC. The output of Process Design — the inherent-reliability baseline — is the handover to the Work-Management pillar: every operational KPI is measured against this design-stage baseline."
+        }
+      ]
+    },
+    {
+      "slug": "mpr-installation-commissioning",
+      "titleAr": "تركيب الأصول واختبارات القبول والتشغيل التجريبي للموثوقية",
+      "titleEn": "Asset Installation, Acceptance Testing & Commissioning for Reliability",
+      "estimatedMinutes": 30,
+      "summaryAr": "يغطي تركيب الأصول واختبارات القبول والتشغيل التجريبي وضمان تحقيق الموثوقية المصممة قبل التشغيل الصناعي الكامل بمثال صناعي مفصل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "تركيب الأصول واختبارات القبول والتشغيل التجريبي للموثوقية",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Installation & Commissioning (I&C) is the second MPR competency — the lifecycle stage at which the as-designed inherent reliability of a process is verified against the as-built reality, and at which residual defects that would otherwise limit operational reliability are removed before the asset enters service. The competency covers the activities from mechanical completion (the asset is physically installed per the drawings) through acceptance testing (Factory Acceptance Test, FAT, and Site Acceptance Test, SAT) through commissioning (the systematic verification that each subsystem performs to spec under process conditions) and into startup reliability — the period immediately after handover during which early-life failure modes (infant mortality) are revealed and removed. The CMRP Body of Knowledge treats I&C as a reliability competency because commissioning is the last opportunity to detect design and installation defects before they become operating failures. ISO 55000:2014 frames this as the transition between the acquisition and use stages of the asset lifecycle — the gate through which inherent reliability passes into operational reliability."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish mechanical completion, FAT, SAT, commissioning, and startup reliability as discrete reliability gates.",
+            "Specify acceptance criteria (vibration per ISO 10816 / API standards, alignment TIR, hydrotest, run-in duration, performance) for a commissioning program.",
+            "Apply a reliability-acceptance-test (RAT) computation to derive the lower confidence bound on MTBF for a time-truncated test (Ebeling §13).",
+            "Apply reliability-growth modeling (Duane / AMASS / Crow-AMSAA) to interpret early-life failure rate during the startup window.",
+            "Specify the role of the commissioning database (test records, punch-list, snag-list, baseline vibration spectrum, baseline performance curve).",
+            "Identify the handover gate criteria that close the I&C competency and transfer the asset to operations."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Process Design (the previous MPR competency) — the inherent-reliability baseline (MTBF, MTTR, A_inherent, P-F intervals per failure mode) handed over from design.",
+            "Reading of mechanical drawings (P&ID, isometric, general-arrangement, OEM installation drawings).",
+            "Vibration analysis basics (ISO 10816 zones; spectrum vs. overall reading; accelerometer mounting).",
+            "Hydrotest code (ASME B31.3 for process piping; ASME Section VIII for pressure vessels).",
+            "Statistics for reliability testing (chi-square distribution, time-truncated vs failure-truncated tests)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Installation & Commissioning sits between Process Design and the operational reliability pillars (Equipment Reliability, Work Management). The competency is the gate through which the as-designed asset is verified as the as-built asset: the test program confirms that the inherent reliability predicted at design has been realized in the field, and the punch-list / snag-list captures residual defects that would otherwise emerge as infant-mortality failures in the first weeks of operation."
+        },
+        {
+          "type": "paragraph",
+          "text": "The discipline is structured into five discrete stages. (1) Mechanical completion — the asset is physically installed per the drawings: foundations, anchor bolts, leveling, alignment, piping, electrical, instrumentation. Mechanical completion is verified against an inspector's checklist; no process fluids are introduced. (2) Factory Acceptance Test (FAT) — at the vendor's shop, before shipment, the asset is run no-load (or load where possible) against a documented test procedure; the buyer's witness signs the FAT certificate. The FAT is the design-stage reliability demonstration: vibration, bearing temperature, performance, and control-system response are measured against the procurement spec. (3) Site Acceptance Test (SAT) — at the plant, after mechanical completion, the asset is run on process fluids under process conditions for a defined duration (typically 24–72 h). The SAT verifies that the asset survives transport and installation without distortion, that the field installation matches the design, and that the process environment (foundations, piping loads, electrical supply) is benign. (4) Commissioning — the systematic verification of every subsystem against its functional spec: instrumentation loops, interlocks, alarms, safety systems, sequential logic, permissives, and overrides. Commissioning is the integration test: each subsystem passes SAT, then they are combined to demonstrate process-level function. (5) Startup reliability — the period immediately after handover (typically 168 h to 30 days) during which early-life failures (infant mortality, installation defects, integration surprises) are revealed; the asset accrues run-hours against a reliability-demonstration criterion before operations \"owns\" it."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55000:2014 frames I&C as the transition gate between acquisition and use. The asset-management plan (AMP) should specify the handover deliverables: the as-built drawing set, the baseline vibration spectrum, the baseline performance curve, the punch-list closeout record, the spare-parts list, the operating procedures, and the training record. These are the operational baseline against which the W-M pillar will measure drift. The CMRP exam tests this competency because a poorly-commissioned asset will never meet its operational reliability target, no matter how good the design or the maintenance program — infant-mortality failures in the first 30 days will dominate the MTBF statistic and corrupt the reliability baseline."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Mechanical completion. The mechanical-completion inspector verifies that the asset is installed per drawing and per code. The checklist items include: foundation grout (no cracks, full bearing); anchor bolts (torqued to spec, properly tensioned); leveling (≤ 0.1 mm/m typical for rotating equipment); piping (nozzle loads within OEM allowables — the most common MC defect is pipe strain from misaligned piping that distorts the casing and accelerates bearing failure); driver alignment (≤ 0.05 mm TIR for flexible couplings, ≤ 0.02 mm for rigid); electrical (motor megger, rotation check, terminal torque); instrumentation (calibration certificates current, loop checks signed, impulse lines sloped and not trapped); lubrication (oil specs verified, reservoir flushed to NAS 8); safety (LOTO provisions in place, guards fitted, reliefs set and tagged). A common trap is to perform MC and immediately release to commissioning: the punch-list discovered at MC must close before SAT — otherwise the SAT will be contaminated by installation defects that are not failure modes of the asset itself."
+        },
+        {
+          "type": "paragraph",
+          "text": "FAT vs SAT. The FAT is the design-stage reliability demonstration at the vendor's shop. The vendor's incentive is to pass the test — the test procedure must therefore be buyer-controlled: it specifies the run duration, the load profile, the instrumentation (vibration probes at the bearing housings, accelerometers in two orthogonal planes, key-phasor for spectrum), the acceptance bands (per API 611/613/617 for the equipment class, or ISO 10816 for general rotating machinery), and the data retention (time-waveform, spectrum, DC trends). The buyer's witness — typically a rotating-equipment engineer — signs the FAT certificate and authorizes shipment. The SAT is the field test: the asset is run on process fluids under process conditions. SAT is where transport damage, installation defects, and process-environment effects appear. A well-designed SAT replicates the FAT measurements (so a deviation between FAT and SAT isolates the transport/installation/environment effect) and adds the run-in duration (24–72 h continuous, with no unplanned trip permitted). The test report is the baseline against which operational reliability will be measured."
+        },
+        {
+          "type": "paragraph",
+          "text": "Reliability Acceptance Test (RAT). The RAT is a statistical demonstration that MTBF ≥ MTBF_target at a specified confidence (Ebeling §13). The two common forms: time-truncated (run for time T, observe r failures; accept if r ≤ r_accept) and failure-truncated (run until r failures occur at cumulative time T; accept if T ≥ T_accept). The lower confidence bound on MTBF for a time-truncated test with r failures observed at time T is MTBF_L = 2T / χ²(α, 2r+2) — the chi-square with 2r+2 degrees of freedom at the lower α point. A standard commissioning criterion: run for 168 h (one week), accept if zero failures; the lower 60% confidence bound on MTBF with r = 0, T = 168 h is MTBF_L = 2 × 168 / χ²(0.4, 2) = 336 / 1.832 ≈ 183 h — modest, but adequate to demonstrate that gross defects are absent. For higher confidence, extend the run: 1,000 h with r = 0 gives MTBF_L ≈ 1,086 h at 60% confidence. The RAT is the formal reliability gate between commissioning and operations."
+        },
+        {
+          "type": "paragraph",
+          "text": "Reliability growth. During commissioning, failures occur and are fixed — the asset's reliability grows. The Duane model (Ebeling §14) describes this growth: MTBF(t) = a · t^b, where a is the initial MTBF, b is the growth rate (typical 0.1–0.3 for well-managed programs, 0.05–0.10 for typical). A commissioning program with a = 100 h, b = 0.25, over 1,000 h reaches MTBF(1,000) = 100 × 1,000^0.25 ≈ 562 h — a 5.6× growth. The growth-curve slope (b) is the management metric: a program with b < 0.10 is not fixing root causes; one with b > 0.25 is in genuine reliability-growth mode. The Crow-AMSAA model extends Duane to a non-homogeneous Poisson process and is the modern standard for military and aerospace programs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Startup reliability. The first 168 h to 30 days after handover is the early-life window where infant mortality (β < 1 in the Weibull sense) is revealed. A well-commissioned asset enters service with the infant-mortality failures removed; a poorly-commissioned asset enters service with them intact and dominates the operational MTBF statistic for months. The startup reliability index (unplanned trips in first 168 h / run-hours) is a single metric: target = 0 (no unplanned trips in the first week). The asset is not formally accepted by operations until the index = 0 for the demonstration period. The reliability engineer's role in this window is to root-cause every trip — not to reset and re-run, which only defers the failure into the operational period where it will recur."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mechanical Completion (MC): the asset is physically installed per drawings — foundations, anchor bolts, leveling, alignment, piping, electrical, instrumentation — verified against an inspector's checklist; no process fluids.",
+            "FAT (Factory Acceptance Test): test at the vendor shop before shipment, run no-load or load, witnessed and signed by the buyer.",
+            "SAT (Site Acceptance Test): test at site after mechanical completion, on process fluids under process conditions, typically 24–72 h.",
+            "Commissioning: systematic verification of every subsystem (instrumentation, interlocks, alarms, safety systems, sequential logic) against its functional spec; integration test.",
+            "Pre-commissioning / Cold commissioning: activities between MC and hot commissioning — loop checks, instrument calibration, valve stroking, motor bump, relay testing.",
+            "Hot commissioning: process-fluid introduction and run-in.",
+            "Startup reliability: the first 168 h to 30 days after handover — the early-life window where infant mortality is revealed and removed.",
+            "Punch-list / Snag-list: the open items list discovered during commissioning — defect, owner, due date, status.",
+            "Reliability Acceptance Test (RAT): a statistical test that demonstrates MTBF ≥ MTBF_target at confidence 1−α (Ebeling §13).",
+            "Reliability growth (Duane / AMASS / Crow-AMSAA): the model of how MTBF improves during a development / commissioning program as fixes are incorporated.",
+            "Baseline (vibration / performance): the as-commissioned reference spectrum or performance curve; subsequent operational drift is measured against this baseline.",
+            "Handover: the formal transfer of the asset from the project / commissioning team to operations, gated by handover deliverables."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Commissioning is a reliability gate, not a mechanical formality. The test program demonstrates that the as-built asset matches the as-designed inherent reliability.",
+            "FAT isolates design; SAT isolates transport + installation + environment. Deviations between FAT and SAT measurements diagnose the source.",
+            "The reliability-acceptance test (RAT) is a statistical gate. It quantifies the confidence with which MTBF ≥ MTBF_target has been demonstrated.",
+            "Reliability growth during commissioning is real and measurable. The Duane/Crow-AMSAA slope (b) is the management metric.",
+            "The startup window is where infant mortality is removed. A well-commissioned asset enters service with infant mortality burned off.",
+            "The as-commissioned baseline is the operational reference. Vibration spectrum, performance curve, and acceptance bands handed to operations are the drift-measurement baseline."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mechanical-completion checklist (per equipment class): foundation, grout, anchor bolts, leveling, piping nozzle loads, alignment, electrical, instrumentation, lubrication, safety.",
+            "FAT procedure: run duration, load profile, instrumentation, acceptance bands, data retention, witness sign-off.",
+            "SAT procedure: FAT-equivalent measurements at site + run-in duration + process-condition verification.",
+            "Commissioning matrix: subsystem × test × status — every interlock, alarm, permissive, and override is tested and signed.",
+            "Punch-list / snag-list: defect, owner, due date, status — closed before handover.",
+            "Baseline records: vibration spectrum, performance curve, alignment record, oil sample, motor current signature.",
+            "Reliability Acceptance Test (RAT): time-truncated or failure-truncated, with stated confidence (1−α).",
+            "Reliability-growth model (Duane / Crow-AMSAA): MTBF(t) curve over the commissioning program.",
+            "Handover deliverable set: as-built drawings, baseline records, O&M manuals, spares list, training record, warranty start date."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mechanical completion: inspect against MC checklist; close all punch-list items; baseline instrumentation; sign MC certificate.",
+            "Pre-commissioning (cold): loop checks, instrument calibration, valve stroking, motor bump (direction of rotation, uncoupled run), relay tests, interlock logic tests (de-energized).",
+            "Hot commissioning: introduce process fluids; bring to operating conditions in stages (warm-up ramps, pressure ramps, speed ramps).",
+            "SAT run-in: 24–72 h continuous at full load; record vibration, bearing temperature, performance, seal leakage, motor current.",
+            "Subsystem integration tests: permissives, interlocks, alarms, trip logic — verify each against its functional spec.",
+            "Performance test: ASME PTC (e.g., PTC 10 for compressors) to verify flow/head/efficiency meets spec.",
+            "Reliability Acceptance Test (RAT): time-truncated run (e.g., 168 h) with acceptance criterion (r ≤ r_accept).",
+            "Reliability-growth tracking: plot MTBF(t) vs t; confirm the growth slope (b) meets target.",
+            "Punch-list closeout: every item closed before handover; residual items formally risk-assessed and accepted.",
+            "Handover gate: deliver the as-built pack, baseline records, O&M manuals, spares list, training record; operations signs acceptance.",
+            "Startup reliability window: 168 h to 30 days post-handover; root-cause every unplanned trip; asset is formally accepted by operations at the end of the window."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{MTBF\\_L} = \\text{2T / χ2(α, 2r + 2)}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{MTBF(t)} = \\text{a · t\\textasciicircum b}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{E[N(t)]} = \\text{λ · t\\textasciicircum β; cumulative failure intensity = λ · β · t\\textasciicircum (β − 1)}"
+        },
+        {
+          "type": "worked-example",
+          "title": "تركيب الأصول واختبارات القبول والتشغيل التجريبي للموثوقية",
+          "given": [
+            "A Power plant is commissioning a new 25-MW condensing steam turbine. The procurement spec requires MTBF ≥ 4,000 h. The FAT was witnessed at the vendor's shop (4-h no-load run, zero failures, vibration ≤ 1.8 mm/s RMS). The SAT is to be a 24-h full-load run on steam",
+            "the commissioning engineer must specify (a) SAT acceptance criteria, (b) the lower 60% confidence bound on MTBF if the SAT records zero failures over 24 h, (c) the 168-h reliability demonstration criterion for handover, and (d) the lower 60% confidence bound on MTBF if the 168-h run records zero failures."
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — SAT acceptance criteria.",
+              "detail": "- Vibration: per ISO 10816 zone A/B for large steam turbines, ≤ 2.8 mm/s RMS at the bearing housings (DE and NDE, two orthogonal planes).\n - Bearing temperature: ≤ 85 °C at the journal bearings (≤ 95 °C at the thrust bearing); oil outlet temperature ≤ 75 °C.\n - Overspeed trip: mechanical bolt trip at 110% of rated speed (3,300 rpm for a 3,000-rpm turbine), demonstrated by actual overspeed test.\n - Performance: per ASME PTC 6 — steam flow, exhaust pressure, generator output within ±2% of contract.\n - 24-h continuous full-load run, zero unplanned trips.\n - Vibration spectrum trend (no rising component, e.g., 1× indicating misalignment drift)."
+            },
+            {
+              "label": "Step 2 — Lower 60% confidence bound on MTBF with r = 0, T = 24 h.",
+              "detail": "MTBF_L = 2T / χ²(α, 2r + 2) = 2 × 24 / χ²(0.40, 2) = 48 / 1.832 ≈ 26.2 h.\n This is a very low lower bound — 24 h of test time is statistically thin. It demonstrates \"no gross defect,\" not \"MTBF ≥ 4,000 h.\" Conclusion: the SAT alone does not statistically demonstrate the MTBF spec; it must be supplemented by the 168-h reliability demonstration run."
+            },
+            {
+              "label": "Step 3 — 168-h reliability demonstration run.",
+              "detail": "Criterion: zero unplanned trips in 168 h (1 week) of continuous operation at the rated duty. If a trip occurs, the root cause is identified, fixed, and the 168-h clock restarts. The asset is not handed over to operations until 168 h clean."
+            },
+            {
+              "label": "Step 4 — Lower 60% confidence bound on MTBF with r = 0, T = 168 h.",
+              "detail": "MTBF_L = 2 × 168 / χ²(0.40, 2) = 336 / 1.832 ≈ 183.4 h.\n This is a stronger demonstration than the SAT but still below the 4,000-h spec. To demonstrate MTBF ≥ 4,000 h at 60% confidence, the test time must satisfy: 2T / χ²(0.4, 2) ≥ 4,000 ⇒ T ≥ 4,000 × 1.832 / 2 ≈ 3,664 h (≈ 22 weeks). This is infeasible at commissioning; the practical approach is to use the 168-h demonstration as the gate for handover, then continue the demonstration in service with operational failure data, monitoring the lower confidence bound as it rises."
+            },
+            {
+              "label": "Step 5 — Reliability growth interpretation.",
+              "detail": "During the 168-h run, suppose 3 failures occur (a vibration trip on day 2 from misalignment drift; a seal-gas pressure trip on day 4; a control-valve instability trip on day 6) — each fixed, root-caused, and the clock restarted. The cumulative test time is 168 + (re-run time after each fix) ≈ 250 h. The growth-slope b can be estimated: with failures at 24, 96, 144 h and a final clean 168-h run, the cumulative MTBF rises from 24 (first interval) to 96 (second) to 144 (third) to 312 h (final); the slope b ≈ 0.4 (a strong growth rate, indicating the fixes are addressing root causes). With b = 0.4 and a = 24 h, projected MTBF(1,000) = 24 × 1,000^0.4 ≈ 380 h, MTBF(10,000) = 24 × 10,000^0.4 ≈ 955 h. The asset will reach the 4,000-h spec after ~40,000 h of operation if the growth slope is maintained — a stretch but not implausible for a well-managed program."
+            }
+          ],
+          "result": "SAT acceptance: ISO 10816 zone A/B (≤ 2.8 mm/s RMS), bearing ≤ 85 °C, overspeed trip at 110%, PTC 6 performance within ±2%, 24-h run zero unplanned trips. SAT alone (24 h, r=0) gives MTBF_L ≈ 26 h at 60% confidence — insufficient. The 168-h reliability demonstration run is the handover gate; r=0 at T=168 h gives MTBF_L ≈ 183 h at 60% confidence — adequate to demonstrate absence of gross defects, not the 4,000-h MTBF spec. The full spec demonstration is deferred to in-service operation, with the lower confidence bound rising as operational data accrues. The growth slope (b ≈ 0.4 if failures are root-caused and fixed) indicates a strong reliability-growth program."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — 25-MW steam turbine commissioning. The worked example above is the canonical power-plant scenario: FAT at the vendor shop, SAT at site on steam, 168-h reliability demonstration run. The Power-specific reliability risks are steam-quality (silica deposits on blades causing vibration), condenser-vacuum stability (control challenges at low load), and the overspeed trip (a safety, not a reliability, gate but a regulatory must)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — 250-t/h centrifugal compressor commissioning. A gas-plant compressor has a 6-week commissioning program: 2 weeks MC (lube-oil flush to NAS 8 is the long pole), 1 week pre-commissioning (loop checks, motor bump, surge-control logic), 5 days SAT (24-h full-load run on process gas, surge demonstrations at 3 points, seal-gas system leak-tight), 7 days reliability demonstration run (168 h clean). The commissioning database captures the baseline vibration spectrum (per ISO 10816 zone A), the baseline performance curve (per ASME PTC 10), and the seal-gas consumption baseline."
+        },
+        {
+          "type": "paragraph",
+          "text": "Chemical — reactor-feed pump commissioning. A centrifugal reactor-feed pump (3-stage, 180 °C, 40 barg) has a 3-week commissioning program: MC (alignment to ≤ 0.05 mm TIR, piping nozzle loads within API 686 allowables), pre-commissioning (loop checks, mechanical seal flush plan API 53A commissioning), SAT (warm-up ramp at 30 °C/h to 180 °C, 24-h full-load run), handover. The chemical-specific risk is thermal distortion: a pump commissioned cold and started hot without warm-up will distort the casing and accelerate seal failure — the warm-up ramp is the commissioning control."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A chemical plant is commissioning a new reaction section (4 stirred-tank reactors in series, with a complex heat-removal jacket control system). The design MTBF per reactor is 6,000 h. The SAT passes per reactor, but the 168-h reliability demonstration run reveals 12 unplanned trips in the first week — far above the target of zero. The commissioning team's first reaction is to reset and re-run, but the reliability engineer intervenes: each trip must be root-caused before the clock restarts.\n\nRoot causes uncovered in the first week: (a) jacket-coolant control-valve stiction (8 trips — the valve was specified for on-off but operated in modulating mode); (b) reactor-level instrument drift (2 trips — the radar gauge was mis-calibrated at installation); (c) interlock logic error in the permissive (1 trip — the design intent was overridden during implementation); (d) pump-bearing infant mortality (1 trip — a manufacturing defect in the bearing cage). Each fix removes a distinct failure mode: (a) the control valve is replaced with a characterized trim; (b) the radar gauge is recalibrated; (c) the interlock logic is corrected and re-tested; (d) the bearing is replaced and the failed bearing sent to the OEM for analysis.\n\nAfter the fixes, the 168-h run completes clean. The reliability-growth slope (b) is estimated at 0.35 — a strong growth rate. The lower 60% confidence bound on MTBF after the 168-h clean run is ≈ 183 h, but the operational data over the next 90 days accrues 2,160 h with 2 failures (one of which was a maintenance-induced failure during PM) — operational MTBF ≈ 1,080 h, with the lower 60% bound at ≈ 920 h, well within reliability-growth trajectory toward the 6,000-h design target. The case demonstrates that commissioning without root-cause of each trip would have deferred all four failure modes into operations, where they would have dominated the MTBF statistic for months and corrupted the reliability baseline."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Commissioning program timeline: Gantt bars for MC → Pre-commissioning → SAT → Reliability demonstration → Handover → Startup window. The handover gate is the gate between project and operations.",
+            "FAT vs SAT vibration comparison: two overlaid spectra (FAT at vendor shop, SAT at site). A deviation isolates the transport/installation/environment effect.",
+            "Reliability growth curve: x = cumulative test time, y = cumulative MTBF; the slope b is the growth rate.",
+            "ISO 10816 zones: a horizontal bar divided into A | B | C | D, with the as-commissioned vibration velocity marked (must be in A or B).",
+            "Handover deliverable set: a stacked diagram of as-built drawings | baseline records | O&M manuals | spares list | training record | warranty start."
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "A commissioning simulator: the learner is given an asset, a commissioning program (MC, pre-commissioning, SAT, reliability demonstration), and a stream of failures during the 168-h run. The learner must decide for each failure: reset and re-run (cheap, defers the failure) or root-cause and fix (expensive, prevents recurrence). The simulator scores: (a) 168-h-clean time, (b) total program cost, (c) operational MTBF in the first 90 days post-handover. The lesson: the root-cause path dominates over the reset path on operational MTBF."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Reset and re-run on a trip: the failure is deferred into operations, where it recurs and corrupts the reliability baseline.",
+            "Confusing FAT with SAT: a passing FAT does not exempt the asset from SAT — the transport + installation + environment effects appear at SAT.",
+            "Skipping the 168-h reliability demonstration: the asset is handed over after the SAT (24-h run); the first 168 h of operation then reveal infant mortality, and operations \"owns\" the asset during the failure window.",
+            "Mechanical completion not closed before SAT: installation defects contaminate the SAT, and the punch-list never closes.",
+            "No baseline vibration spectrum / performance curve: operational drift has no reference; condition monitoring cannot detect incipient faults.",
+            "Accepting the asset on first clean run without root-cause: the clean run may have been lucky — every prior trip must be root-caused.",
+            "Treating the punch-list as a paperwork exercise: open items at handover become operational defects."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Commissioning cannot demonstrate the full MTBF spec in a practical time (the 4,000-h example needs ~22 weeks of test for 60% confidence).",
+            "Reliability-growth extrapolation is fragile — the slope b can break if a new failure mode appears.",
+            "The 168-h clean run demonstrates absence of gross defects, not absence of slow failure modes.",
+            "Baseline records are point-in-time — a baseline taken during commissioning can be off-design if the process was not yet at the operating envelope.",
+            "The punch-list at handover always has residual items; the risk-acceptance decision is engineering judgment.",
+            "Commissioning is weather- and schedule-constrained — a compressed program trades reliability demonstration for schedule."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "FAT vs SAT: FAT isolates the design and the vendor's build; SAT isolates transport + installation + environment. Both are required.",
+            "Commissioning vs Maintenance: commissioning verifies that the asset meets its inherent-reliability baseline at handover; maintenance preserves that baseline in service. Commissioning happens once; maintenance is continuous.",
+            "Reliability demonstration vs Reliability growth: demonstration answers \"is MTBF ≥ X at confidence?\"; growth answers \"how is MTBF improving over the program?\" Both apply during commissioning.",
+            "MC vs Pre-commissioning vs Hot commissioning: MC = physically installed; pre-commissioning = subsystems tested cold; hot commissioning = process fluids and run-in. Each stage gates the next."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "At procurement: the FAT procedure is a buyer-controlled document; the buyer's witness signs the FAT certificate; data retention (time-waveform, spectrum, DC trends) is specified.",
+            "At mechanical completion: the MC checklist is signed off; the punch-list is opened; no SAT until the MC is closed.",
+            "At SAT: full-load run on process fluids, 24–72 h; baseline vibration spectrum and performance curve captured.",
+            "At reliability demonstration: 168-h clean run with zero unplanned trips; every trip root-caused.",
+            "At handover: deliverable set signed by operations — as-built drawings, baseline records, O&M manuals, spares list, training record, warranty start date.",
+            "In the startup window: 168 h to 30 days; root-cause every unplanned trip; operational MTBF accrues against the lower confidence bound, which rises as data accrues."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the commissioning engineer. The SAT of a new 25-MW steam turbine has passed (vibration ≤ 2.8 mm/s RMS, 24-h full-load run clean). The project manager asks to hand over immediately to recover schedule. The reliability engineer objects: the 168-h reliability demonstration run has not been done, and one trip was reset during the SAT without root-cause. The project manager offers three options:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(A) Hand over now; run the 168-h in service with operations owning the asset.\n (B) Run the 168-h in commissioning mode; reset any trip and continue.\n (C) Run the 168-h in commissioning mode; root-cause every trip; restart the clock after each fix."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: (C). The 168-h clean run with root-cause is the reliability gate; (A) and (B) defer infant-mortality failures into operations, where they will dominate the MTBF statistic and corrupt the reliability baseline. The schedule cost of (C) is at most a few weeks; the operational cost of (A) or (B) is a corrupted baseline that takes months to recover. The reliability engineer's authority to hold the gate is the operational lever — without it, the project trades reliability for schedule at the worst point in the asset lifecycle."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish FAT from SAT in one sentence each.",
+            "Compute the lower 60% confidence bound on MTBF for r = 0 failures at T = 168 h. (Answer: ≈ 183 h.)",
+            "State the Duane reliability-growth model and the typical range of the growth slope b.",
+            "List the handover deliverable set.",
+            "Give an example of a punch-list item that should NOT be deferred past handover.",
+            "State why a \"reset and re-run\" decision on a commissioning trip is a reliability mistake."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Installation & Commissioning as the second MPR competency. SMRP-aligned sample prompts:\n(a) Distinguish FAT, SAT, commissioning, and startup reliability.\n(b) Compute the lower confidence bound on MTBF for a time-truncated test (chi-square, 2r+2 degrees of freedom).\n(c) Recognize the 168-h reliability-demonstration run as the handover gate.\n(d) Identify that the reliability-growth slope (b) is the commissioning management metric.\nThe questions in this lesson's question bank are aligned to these I&C competencies.",
+          "commonMistake": "Reset and re-run on a trip: the failure is deferred into operations, where it recurs and corrupts the reliability baseline."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Five discrete stages: mechanical completion, FAT, SAT, commissioning, startup reliability.",
+            "FAT isolates design; SAT isolates transport + installation + environment; commissioning integrates subsystems.",
+            "MTBF_L (lower confidence bound, time-truncated) = 2T / χ²(α, 2r+2) — the statistical demonstration gate.",
+            "Duane growth: MTBF(t) = a · t^b; b = 0.1–0.3 typical; b < 0.1 indicates the program is not fixing root causes.",
+            "168-h clean run is the handover gate; root-cause every trip — reset and re-run defers failures into operations.",
+            "As-commissioned baseline (vibration spectrum, performance curve) is the operational drift-measurement reference."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Installation & Commissioning is the gate through which inherent reliability passes into operational reliability. The five discrete stages — mechanical completion, FAT, SAT, commissioning, and startup reliability — verify that the as-built asset matches the as-designed inherent-reliability baseline. The statistical tools (RAT, MTBF lower confidence bound, Duane / Crow-AMSAA growth models) quantify the demonstration; the 168-h clean run is the handover gate; the as-commissioned baseline (vibration spectrum, performance curve) is the operational reference. The CMRP exam tests the engineer's fluency in designing the commissioning program, the statistical demonstration, and the reliability-growth interpretation. The output — the as-commissioned baseline and the handover deliverable set — is the operational reference against which the Equipment Reliability and Work Management pillars will measure drift."
+        }
+      ]
+    },
+    {
+      "slug": "mpr-reliability-maintainability",
+      "titleAr": "هندسة الموثوقية والقابلية للصيانة للعملية — مخططات الكتل، نمذجة التوافر والتكرار",
+      "titleEn": "Process RAM Engineering — RBDs, Availability Modeling & Redundancy",
+      "estimatedMinutes": 34,
+      "summaryAr": "يقدم هندسة الموثوقية والتوافر وقابلية الصيانة للعمليات: مخططات الموثوقية ونمذجة الاعتمادية والزيادة والاحتياط مع معادلات الحساب ومثال محلول.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "هندسة الموثوقية والقابلية للصيانة للعملية — مخططات الكتل، نمذجة التوافر والتكرار",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Reliability & Maintainability (R&M) is the third MPR competency — the quantitative engineering of process-level availability. Where Process Design applies RAM at the design stage to size and configure the asset, R&M is the standing competency that maintains, refines, and uses the RAM model throughout the asset lifecycle: re-running the model as failure data accrues, applying it to redundancy decisions, spares provisioning, maintenance-resource sizing, and asset-life extension. The competency covers Reliability Block Diagrams (series, parallel, k-of-n, standby), availability modeling (steady-state, mission, interval), and redundancy strategies (active, standby, voting, cascading). The CMRP Body of Knowledge treats R&M as the quantitative core of the MPR pillar — the engineer's fluency in moving from an RBD to a quantified availability, and in choosing the redundancy strategy that meets the availability target at minimum LCC, is the testable output. Ebeling's textbook develops the mathematics; Jardine & Tsang apply it to maintenance decisions."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Construct an RBD for a multi-stage process (series, active-parallel, k-of-n, standby) from a PFD.",
+            "Compute steady-state availability, mission reliability, and interval availability for the RBD.",
+            "Distinguish active, standby, voting, and cascading redundancy strategies; choose the strategy that meets A_target at minimum LCC.",
+            "Compute the unavailability of each block and identify the dominant contributor — the design lever.",
+            "Apply the small-U approximation (U_series ≈ Σ U_i) for first-cut estimates and identify when it breaks down.",
+            "Translate the RAM model into a spares-provisioning and maintenance-resource-sizing decision."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Process Design (MPR competency 1) — the inherent-reliability baseline and RBD concepts.",
+            "Installation & Commissioning (MPR competency 2) — the as-commissioned baseline data.",
+            "Probability and statistics: the exponential and Weibull distributions; the Markov steady-state concept.",
+            "Combinatorics for k-of-n calculations: C(n,k) = n! / (k! (n−k)!).",
+            "Familiarity with the CMMS asset hierarchy (functional location → equipment → component) so the RBD mirrors the asset structure."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Reliability & Maintainability engineering is the quantitative core of the MPR pillar. Where Process Design uses RAM once at the design stage, R&M is the standing competency that owns the model throughout the asset lifecycle: the RBD is updated as failure data accrues, the availability target is revisited as the operating context changes (new feedstock, new production rate, new environmental constraints), and the redundancy strategy is reconsidered at every life-extension decision point."
+        },
+        {
+          "type": "paragraph",
+          "text": "The discipline rests on three formal tools. (1) The Reliability Block Diagram — the topology of the process. Series blocks (the system fails if any block fails), active-parallel blocks (the system survives if at least k of n blocks survive — k-of-n redundancy), standby blocks (a redundant block is held in reserve and switched in on failure of the primary), and voting blocks (a 2oo3 sensor subsystem requires at least 2 of 3 sensors to agree for the trip). The RBD is the engineer's mental model of the process; without it, availability numbers are not defensible. (2) Availability modeling — the steady-state (long-run probability the asset is up), mission (probability of surviving a specific mission time t), and interval (expected fraction of an interval the asset is up). The three metrics answer different questions: steady-state for production planning, mission for campaign operations, interval for SLA reporting. (3) Redundancy strategies — the choice between active (all blocks running; instantaneous failover), standby (redundant blocks held in reserve; switching required), voting (a 2oo3 logic for safety systems), and cascading (multi-level redundancy for high-consequence systems). Each strategy has a different MTBF, MTTR, capital cost, and complexity; the choice is governed by the availability target and the LCC."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55000:2014 frames R&M as the analytical engine under the asset-management plan: the AMP specifies availability targets; the R&M competency quantifies the design choices that meet them. The CMRP exam tests this competency because every maintenance and reliability engineer must be fluent in moving from an RBD to a quantified availability, in identifying the dominant contributor, and in choosing the redundancy strategy that meets the target at minimum LCC. Ebeling's textbook develops the mathematics (series, parallel, k-of-n, standby, voting); Jardine & Tsang apply it to maintenance decisions (spares provisioning, inspection optimization, replacement optimization)."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Series availability. For n blocks in series, the system is up only when all blocks are up. With statistical independence, A_series = Π A_i. With exponential failure distributions, λ_series = Σ λ_i, so MTBF_series = 1 / Σ(1/MTBF_i). The dominant contributor is the block with the smallest MTBF (the largest λ). The small-U approximation (U_series ≈ Σ U_i when each U_i is small) is a useful first-cut: a series of three blocks each with A = 0.999 has U ≈ 0.003 (A ≈ 0.997), as does the exact product 0.999³ = 0.997003 — they agree to four decimals. The approximation breaks down when U is not small (a block with A = 0.95 makes the small-U approximation error of order 0.5%)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Active-parallel availability (k-of-n). For n identical blocks in active-parallel with at-least-k-required, the system survives if at least k blocks survive. The probability is the binomial sum: A_koon = Σ over j=k to n of [C(n,j) · A^j · (1−A)^(n−j)]. For 1oo2 (k=1, n=2): A = 1 − (1−A)². For 2oo3 (k=2, n=3): A = 3A² − 2A³. For 3oo4: A = 4A³ − 3A⁴. The 2oo3 voting configuration is the standard safety-instrumented-system (SIS) architecture: it requires 2 of 3 sensors to agree for a trip, which suppresses both dangerous failures (a single failed sensor cannot prevent a needed trip) and spurious trips (a single failed sensor cannot initiate a false trip). The 2oo3 voting is a fundamental reliability / safety trade-off: it raises both reliability (against spurious trip) and safety (against dangerous failure)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Standby redundancy. A standby block is held in reserve and switched in on failure of the primary. The mathematics is more complex because the standby may or may not fail while in reserve, and the switching may be perfect or imperfect. For 1oo2 standby with perfect switching, no standby failures, identical blocks: A_standby = (2λμ + μ²) / (2λ² + 2λμ + μ²). With A = μ/(λ+μ) and ρ = λ/μ = MTTR/MTBF, this becomes A_standby = (1 + 2ρ) / (1 + 2ρ + 2ρ²). For ρ small (high availability), A_standby ≈ 1 − 2ρ²/2 = 1 − ρ² — twice as good as active-parallel 1oo2 (1 − ρ² vs 1 − 2ρ + ρ² ≈ 1 − 2ρ). In practice, the standby advantage is offset by switching failure and by standby failure-while-in-reserve (the standby can seize from corrosion, lubrication dry-out, bearing brinelling). The active-parallel configuration is the more common choice for high-availability processes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Common-cause failure (CCF). A single event can defeat multiple redundant blocks simultaneously: a common power supply fails, a common environmental insult (fire, flood, dust) disables both blocks, a common firmware bug crashes both controllers. The β-factor model: the total failure rate is split into an independent portion (1−β)λ and a common-cause portion βλ; the independent portion is subject to redundancy, the common-cause portion is not. For 1oo2 active-parallel with β = 0.1 (10% of failures are common-cause), the effective system failure rate is λ_system = (1−β)²λ²/(2μ) + βλ ≈ βλ for small λ — the common-cause term dominates. A redundancy design that ignores CCF over-estimates availability by orders of magnitude; the β-factor is the design parameter that brings the model back to reality."
+        },
+        {
+          "type": "paragraph",
+          "text": "Reliability vs Availability. Reliability R(t) is a probability — the asset survives to time t. Availability A is a long-run fraction — the asset is up. A high-A system can have low R(t) (many short failures); a high-R(t) system has high A. Mission-critical systems (a satellite, a campaign chemical process) optimize R(t_campaign); production-continuous systems (a refinery, a power plant) optimize A. The two metrics must be computed separately; the engineer's first question is which one is the controlling metric for the asset under analysis."
+        },
+        {
+          "type": "paragraph",
+          "text": "The dominant-contributor principle. For a series RBD, the block with the largest U_i (= 1 − A_i) contributes most to system unavailability; the design lever is to reduce that block's U. For a parallel RBD, the system is robust against individual block failures but vulnerable to common-cause — the design lever is to reduce CCF (separate power supplies, separate environmental zones, diverse-vendor controllers). The R&M engineer's recurring task is to recompute the dominant contributor as failure data accrues and to redesign the dominant block before it dominates system unavailability."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Reliability Block Diagram (RBD): the logic topology (series, parallel, k-of-n, standby, voting) of a process.",
+            "Series blocks: the system fails if any one block fails; A_series = Π A_i; λ_series = Σ λ_i.",
+            "Active-parallel blocks: all redundant blocks are running; the system survives if at least k of n survive (k-of-n redundancy).",
+            "Standby redundancy: a redundant block is held in reserve and switched in on failure of the primary; switching may be perfect or imperfect.",
+            "Voting blocks: a 2oo3 sensor subsystem requires at least 2 of 3 sensors to agree; used in safety systems to suppress spurious trips.",
+            "Availability (steady-state): A = MTBF / (MTBF + MTTR) = μ / (λ + μ); long-run probability the asset is up.",
+            "Mission reliability: R(t) = probability of surviving to time t; for series exponential, R_series(t) = e^(−λ_series · t).",
+            "Interval availability: expected fraction of [0,T] the asset is up; for steady-state Markov, equal to A.",
+            "Unavailability: U = 1 − A; for series with small U, U_series ≈ Σ U_i.",
+            "Dominant contributor: the block whose U_i is largest; the design lever for the next iteration.",
+            "k-of-n redundancy: the system survives if at least k of n identical blocks survive.",
+            "Standby switching: perfect (no failure to switch) or imperfect (the switch or the standby can fail to take over).",
+            "Common-cause failure (CCF): a single event that defeats multiple redundant blocks simultaneously (e.g., a common power supply, a common environmental insult); modeled with a β-factor (the fraction of failures that are common-cause)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "The RBD is the engineer's mental model. Without it, availability numbers are not defensible.",
+            "Series: weakest link dominates; parallel: common-cause dominates. Different redundancy strategies have different failure modes.",
+            "The dominant contributor is the design lever. Reduce U of the dominant block first.",
+            "Reliability and Availability answer different questions. Mission-critical → R(t); production-continuous → A. Compute the right one.",
+            "Redundancy is not free. Each parallel block adds capital, complexity, and common-cause risk; the LCC must justify it.",
+            "CCF must be modeled. A redundancy design without a β-factor over-estimates availability by orders of magnitude."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "RBD topology: series, active-parallel (k-of-n), standby, voting, nested (mixed series-parallel).",
+            "Per-block failure rate λ and repair rate μ: from OREDA, IEEE 493, vendor data, plant CMMS history.",
+            "Availability formulas: A = μ/(λ+μ); A_series = Π A_i; A_koon = binomial sum; A_standby = (2λμ+μ²)/(2λ²+2λμ+μ²).",
+            "Reliability formulas: R(t) = e^(-λt); R_series(t) = e^(-λ_series·t); R_parallel(t) = 1 − (1 − e^(-λt))^n.",
+            "β-factor model: total λ split into (1−β)λ independent and βλ common-cause.",
+            "RAM simulator: Monte Carlo propagation of distributions through the RBD; outputs A distribution, R(t), criticality.",
+            "LCC model: capital + O&M + maintenance + lost-production + disposal, NPV-discounted."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Build the RBD from the PFD: identify the function (what the system must do), the blocks (component-level entities with λ and μ), and the topology (series, parallel, k-of-n, standby, voting).",
+            "Assign failure-rate and repair-rate data to each block (OREDA / IEEE 493 / vendor / plant history).",
+            "Compute single-block availability A_i = MTBF_i / (MTBF_i + MTTR_i).",
+            "Compute the system availability for the topology:",
+            "Series: A_series = Π A_i.",
+            "Active-parallel (koo-n): A_koon = Σ_{j=k}^n C(n,j) · A^j · (1−A)^(n−j).",
+            "Standby (1oo2, perfect switching): A_standby = (2λμ + μ²) / (2λ² + 2λμ + μ²).",
+            "Compute the dominant contributor: per-block unavailability U_i = 1 − A_i; the largest U_i is the design lever.",
+            "Add the β-factor: model common-cause; the system availability is re-computed with the common-cause term added.",
+            "Compute the mission reliability R(t) if the asset is mission-critical (campaign processes, batch operations).",
+            "Run Monte Carlo for the availability distribution and for sensitivity analysis (which λ matters most?).",
+            "Compute the LCC for each candidate redundancy strategy; select the minimum-LCC meeting A_target.",
+            "Update the model annually as failure data accrues; the RBD is a living document, not a one-time artifact."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{A} = \\text{MTBF / (MTBF + MTTR) = μ /}",
+          "note": "λ + μ"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{A\\_series} = \\text{Π A\\_i;  λ\\_series = Σ λ\\_i;  MTBF\\_series = 1 / Σ(1/MTBF\\_i)}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{A\\_parallel} = \\text{1 − (1 − A)2}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{A\\_koon} = \\text{Σ\\_\\{j=k\\}\\textasciicircum \\{n\\} C(n,j) · A\\textasciicircum j ·}",
+          "note": "1−A)^(n−j"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{A\\_standby} = \\text{(2λμ + μ2) /}",
+          "note": "2λ² + 2λμ + μ²"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{U} = \\text{1 − A;  U\\_series ≈ Σ U\\_i}",
+          "note": "small-U approximation"
+        },
+        {
+          "type": "worked-example",
+          "title": "هندسة الموثوقية والقابلية للصيانة للعملية — مخططات الكتل، نمذجة التوافر والتكرار",
+          "given": [
+            "A chemical-plant reactor-feed section has the following RBD:",
+            "- Two parallel feed pumps (1oo2 active-parallel, identical): each MTBF = 8,000 h, MTTR = 24 h.",
+            "- In series with a heat exchanger: MTBF = 30,000 h, MTTR = 48 h.",
+            "- In series with a control valve: MTBF = 25,000 h, MTTR = 12 h.",
+            "Compute (a) the steady-state availability of the 1oo2 parallel pump subsystem, (b) the steady-state availability of the series combination, (c) the dominant contributor, and (d) the system availability if a common-cause failure β = 0.10 is added to the pump subsystem."
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — Single-block availability per pump.",
+              "detail": "A_pump = MTBF / (MTBF + MTTR) = 8,000 / (8,000 + 24) = 8,000 / 8,024 = 0.99701.\n λ_pump = 1/8,000 = 0.0001250 /h. μ_pump = 1/24 = 0.0417 /h. ρ = λ/μ = 0.0030."
+            },
+            {
+              "label": "Step 2 — 1oo2 active-parallel availability (pump subsystem).",
+              "detail": "A_parallel = 1 − (1 − A_pump)² = 1 − (1 − 0.99701)² = 1 − (0.00299)² = 1 − 8.94×10^−6 = 0.99999106."
+            },
+            {
+              "label": "Step 3 — Single-block availability of the heat exchanger and the control valve.",
+              "detail": "A_HX = 30,000 / (30,000 + 48) = 30,000 / 30,048 = 0.99840.\n A_CV = 25,000 / (25,000 + 12) = 25,000 / 25,012 = 0.99952."
+            },
+            {
+              "label": "Step 4 — Series availability (pump subsystem + HX + CV).",
+              "detail": "A_total = A_parallel × A_HX × A_CV = 0.99999106 × 0.99840 × 0.99952\n = 0.99999106 × 0.99840 = 0.99839131 (round to 5 decimal)\n × 0.99952 = 0.99791319"
+            },
+            {
+              "label": "Step 5 — Dominant contributor.",
+              "detail": "Per-block unavailabilities:\n U_pump_subsystem = 1 − 0.99999106 = 8.94×10^−6.\n U_HX = 1 − 0.99840 = 1.60×10^−3.\n U_CV = 1 − 0.99952 = 4.80×10^−4."
+            },
+            {
+              "label": "Step 6 — Common-cause failure (β = 0.10) added to the pump subsystem.",
+              "detail": "With β = 0.10, 10% of pump failures are common-cause (defeat both pumps simultaneously — common power supply, common environmental insult).\n λ_CCF = β · λ_pump = 0.10 × 0.0001250 = 1.25×10^−5 /h.\n A_CCF = MTBF_CCF / (MTBF_CCF + MTTR_CCF) where MTBF_CCF = 1/λ_CCF = 80,000 h, MTTR_CCF = 24 h (assuming the repair is the same).\n A_CCF = 80,000 / (80,000 + 24) = 0.99970.\n New pump subsystem availability (in series with the common-cause \"block\"):\n A_pump_subsystem_with_CCF = A_parallel × A_CCF = 0.99999106 × 0.99970 = 0.99969133."
+            },
+            {
+              "label": "Step 7 — Mission reliability (if the asset must survive a 1-year campaign = 8,760 h).",
+              "detail": "Without redundancy: λ_series (HX + CV alone, ignoring pump subsystem CCF) ≈ 1/30,000 + 1/25,000 + 1.25×10^−5 = 3.33×10^−5 + 4.00×10^−5 + 1.25×10^−5 = 8.58×10^−5 /h.\n R(8,760) = e^(−8,760 × 8.58×10^−5) = e^(−0.7516) ≈ 0.4717 (47%)."
+            }
+          ],
+          "result": "— campaign redesign (parallel HX) is required if the process is mission-critical. The design lever is the heat exchanger (reduce U_HX); the CCF lever is to separate power supplies and environmental zones between the two pumps."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Chemical — reactor-feed section. The worked example above is the canonical chemical-plant scenario: 1oo2 parallel pumps in series with a heat exchanger and a control valve. The chemical-specific design lever is the heat exchanger — a back-washable bundle (e.g., plate-and-frame with clean-in-place) or a side-stream filter on the cooling-water side reduces U_HX materially."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — subsea gas-injection. A subsea 2x100% gas-injection pump with a single-line pipeline. Each pump MTBF = 6,000 h, MTTR = 600 h. Single-pump A = 6,000/6,600 = 0.909. Parallel A = 1 − (1 − 0.909)² = 1 − 0.0083 = 0.9917. Pipeline A = 0.999 (single line, no redundancy). System A = 0.9917 × 0.999 ≈ 0.9907. The MTTR of 600 h (rig-mobilization) dominates U; the design-for-maintainability lever (intervention-friendly pulling tabs, ROV-friendly connections) is the LCC-positive choice."
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — 3×50% feedwater. A 3×50% feedwater-pump configuration (any 2 of 3 in service meets full load = 2oo3). Each pump MTBF = 18,000 h, MTTR = 48 h, A = 0.99734. A_2oo3 = 3A² − 2A³ = 3 × 0.99734² − 2 × 0.99734³ = 2.99204 − 1.98411 = 1.00793... (error — let's recompute: 3A²(1−2A/3) — better: A_2oo3 = 3·0.99734² − 2·0.99734³ = 3 × 0.994687 − 2 × 0.992057 = 2.98406 − 1.98411 = 0.99995). A_2oo3 ≈ 0.99995 — the 3×50% design trades +1 pump capital for materially higher availability and zero transition risk on loss of one pump."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A 1,000-MW combined-cycle power plant is in its 5th year of operation. The original RAM model (from the design stage) had the gas-turbine lube-oil skid at A = 0.9990 (single skid per GT, 4 GTs total). After 5 years, the operational MTBF is 8,200 h (vs the design MTBF of 12,000 h — a gap of 32%). The reliability engineer re-runs the RAM model with the operational data and finds the lube-oil skid's A has dropped to 0.9970 (vs 0.9990 design) — the dominant contributor to plant unavailability.\n\nTwo redesign alternatives: (A) 2×100% active-parallel lube-oil skids (capital USD 1.2 M × 4 = USD 4.8 M); (B) 2×100% with diverse-vendor controllers (β = 0.05 vs 0.15 for same-vendor) at +USD 0.5 M premium (USD 5.3 M total).\n\nRe-run the RAM:\n - (A) with β = 0.15: A_skid_subsystem = (1 − (1−0.9970)²) × (1 − 0.15 × 0.0001220) ≈ 0.99999 × 0.99998 ≈ 0.99997.\n - (B) with β = 0.05: A_skid_subsystem = (1 − (1−0.9970)²) × (1 − 0.05 × 0.0001220) ≈ 0.99999 × 0.999994 ≈ 0.99998.\n\nThe two alternatives give nearly identical availability; (A) is cheaper; but (B) reduces CCF exposure — for high-consequence assets (the GT is USD 40 M), the USD 0.5 M diverse-vendor premium is justified. The case demonstrates that the β-factor is the lever that distinguishes a credible redundancy design from an over-optimistic one. Operations selects (B); the LCC pays back the USD 5.3 M via avoided lost-production over 3 years (one GT trip = USD 0.4 M in lost production; 4 avoided trips/year × 3 years × USD 0.4 M = USD 4.8 M, plus the lower CCF probability avoids the catastrophic common-cause event whose insurance value is much larger)."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "RBD diagram (1oo2 active-parallel + series): two rectangles (Pump A | Pump B) side by side, joined at common input/output → series with HX → series with CV. The pump block is internally a 1oo2 parallel.",
+            "k-of-n binomial curve: x = per-block A, y = system A; curves for 1oo2, 2oo3, 3oo4 — the 2oo3 curve is the SIS sweet spot.",
+            "β-factor impact on parallel availability: a curve showing system availability vs β for 1oo2 — the curve is steep at β > 0.10.",
+            "Dominant-contributor Pareto: per-block U in descending order; the leftmost bar is the design lever.",
+            "Mission reliability vs steady-state availability: two curves over time; the A line is flat at 0.998, the R(t) line decays exponentially — the campaign-mission trade-off."
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "A RAM simulator: the learner is given an RBD (series + 1oo2 parallel + HX + CV) and sliders for per-block MTBF, MTTR, β-factor, and configuration (1oo2, 2oo3, 3oo4). The simulator computes A_total, R(8,760 h), U_per_block, dominant contributor. A second tier adds LCC: the learner picks the configuration that meets A_target at minimum LCC. A third tier adds Monte Carlo: the simulator draws per-block lifetimes and repairs 10,000 times and reports the realized availability distribution."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Assuming redundancy doubles MTBF: for identical exponential blocks, MTBF_parallel = 1.5 × MTBF_single, not 2× (Ebeling §6.4).",
+            "Ignoring the β-factor: a redundancy design without a CCF model over-estimates availability by orders of magnitude.",
+            "Confusing reliability with availability: a high-A system can have low R(t) (many short failures); mission-critical systems optimize R(t).",
+            "Optimizing availability without considering LCC: redundancy is not free; each parallel block adds capital, complexity, and CCF.",
+            "Mis-identifying the dominant contributor: adding redundancy to non-dominant blocks moves A marginally.",
+            "Using the small-U approximation when U is not small: breaks down below A = 0.99 per block.",
+            "Treating the RBD as a one-time artifact: the model must be updated as failure data accrues."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "The Markov steady-state assumption (constant λ, μ) breaks for wear-out (β > 1 in Weibull) — the model over-estimates late-life availability.",
+            "The β-factor is hard to estimate from data; values 0.05–0.15 are typical but plant-specific.",
+            "Standby switching is rarely perfect; the model assumption (perfect switching, no standby failures) over-estimates the standby advantage.",
+            "Mission reliability is computed per-block in series; for parallel configurations, the joint distribution is harder.",
+            "Monte Carlo simulator outputs are distribution-dependent; rare-event tail behavior is fragile.",
+            "LCC depends on the contested inputs (r, C_L); the redundancy decision can flip with r = 8% vs 12%."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Series vs Parallel: series — weakest link dominates, no redundancy, lowest capital. Parallel — common-cause dominates, redundancy gain, higher capital + complexity.",
+            "Active vs Standby: active — all blocks running, instantaneous failover, simple. Standby — reserve block held cold, switching required, switching failure risk.",
+            "k-of-n vs 1oo1: k-of-n buys availability at the cost of n − k redundant blocks; 1oo1 has no redundancy gain.",
+            "Voting (2oo3) vs Active-parallel (1oo3): voting suppresses both spurious trips and dangerous failures; active-parallel 1oo3 maximizes availability but is unsafe against a dangerous sensor failure. The choice is safety-system-specific.",
+            "Reliability (R(t)) vs Availability (A): R(t) — survival probability to time t; A — long-run fraction up. Mission-critical → R(t); production-continuous → A."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "At design: build the RBD, compute A_total, identify the dominant contributor, design it out.",
+            "Annually in service: re-run the RAM with operational failure data; compare A_operational to A_inherent; investigate the gap.",
+            "At life-extension decisions: re-run the RAM with the projected MTBF/MTTR for the extended life; decide whether the redundancy strategy needs to change.",
+            "At spares provisioning: use the dominant-contributor analysis to set spares-stock policy (more spares for dominant blocks, ROP based on MTTR and lead-time).",
+            "At maintenance-resource sizing: use the MTTR distribution to size the maintenance crew (skill mix, headcount).",
+            "At the safety-system design: use the 2oo3 voting configuration to balance reliability against safety; document the SIL (Safety Integrity Level) justification."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the reliability engineer at a Power plant. The 3×50% feedwater-pump configuration has A = 0.99995. A new regulatory requirement sets the boiler-feedwater reliability target at A ≥ 0.99999. Two alternatives:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(A) Add a 4th pump (4×50%, 2oo4 configuration): capital +USD 2.8 M; A_2oo4 = 4A²(1 + A² − A) ≈ 0.99999 (with the small gain over 3×50%).\n (B) Upgrade the heat exchanger (parallel HX, 1oo2): capital +USD 3.5 M; reduces U_HX from 1.6×10^−3 to 1×10^−6; A_total rises to ≈ 0.99996."
+        },
+        {
+          "type": "paragraph",
+          "text": "The RAM re-run shows (B) actually fails the 0.99999 target (the HX is not the dominant contributor any more after the pump upgrade — the new dominant contributor is the deaerator at U = 4×10^−5). (A) meets the 0.99999 target. Decision: (A). The lesson: the dominant-contributor analysis is iterative — after each redesign, the next-dominant contributor emerges. A redesign that targets the wrong block wastes capital without meeting the target."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Compute the availability of a 2oo3 voting configuration with per-sensor A = 0.999. (Answer: 3 × 0.999² − 2 × 0.999³ = 2.994003 − 1.994010 ≈ 0.999993.)",
+            "State the small-U approximation and its limit of validity. (Answer: U_series ≈ Σ U_i; valid when each U_i < 0.01.)",
+            "For identical exponential blocks, what is MTBF_parallel (1oo2) in units of MTBF_single? (Answer: 1.5 × MTBF_single, not 2×.)",
+            "Give one example each of an active-parallel, standby, and voting redundancy configuration in a process plant.",
+            "State the β-factor model and explain why it dominates 1oo2 system failure rate when β is non-trivial.",
+            "Distinguish mission reliability R(t) from steady-state availability A; give an example asset for which each is the controlling metric."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Reliability & Maintainability as the third MPR competency. SMRP-aligned sample prompts:\n(a) Compute A_total for an RBD with series + 1oo2 parallel + series blocks.\n(b) Compute the 2oo3 voting availability (3A² − 2A³).\n(c) Recognize that MTBF_parallel (identical exponential, 1oo2) = 1.5 × MTBF_single, not 2×.\n(d) Recognize that the β-factor (CCF) dominates 1oo2 system failure rate when β is non-trivial.\nThe questions in this lesson's question bank are aligned to these R&M competencies.",
+          "commonMistake": "Assuming redundancy doubles MTBF: for identical exponential blocks, MTBF_parallel = 1.5 × MTBF_single, not 2× (Ebeling §6.4)."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "A_series = Π A_i; λ_series = Σ λ_i; MTBF_series = 1/Σ(1/MTBF_i).",
+            "A_1oo2 = 1 − (1−A)²; A_2oo3 = 3A² − 2A³; A_koon = Σ C(n,j)·A^j·(1−A)^(n−j).",
+            "MTBF_parallel (1oo2 identical, exponential) = 1.5 × MTBF_single, NOT 2×.",
+            "CCF (β-factor) dominates 1oo2 system failure rate when β is non-trivial (typical 0.05–0.15).",
+            "The dominant contributor is the design lever; redesign the largest-U block first.",
+            "Reliability (R(t)) ≠ Availability (A); mission-critical optimizes R(t), production-continuous optimizes A."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Reliability & Maintainability engineering is the quantitative core of the MPR pillar. The RBD, the availability formulas (series, parallel, k-of-n, standby), the β-factor model of common-cause failure, and the LCC decision are the engineer's tools. The recurring task is to re-run the RAM model with operational data, identify the dominant contributor, and redesign the dominant block before it dominates system unavailability. The CMRP exam tests the engineer's fluency in computing availability for mixed series/parallel RBDs, recognizing the limits of redundancy (1.5× not 2× MTBF, CCF dominating with non-trivial β), and choosing the redundancy strategy that meets the target at minimum LCC. The output — the RAM model and the dominant-contributor Pareto — is the recurring deliverable that feeds spares provisioning, maintenance-resource sizing, and life-extension decisions."
+        }
+      ]
+    },
+    {
+      "slug": "mpr-maintenance-technologies",
+      "titleAr": "اختيار وتطبيق تقنيات الصيانة عبر العملية",
+      "titleEn": "Selecting & Applying Maintenance Technologies Across a Process",
+      "estimatedMinutes": 30,
+      "summaryAr": "يغطي اختيار وتطبيق تقنيات الصيانة عبر العملية من الوقائي والتنبؤي إلى التصحيحي، ومصفوفة اختيار التقنية وفق حرجية الأصل ونمط الفشل.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "اختيار وتطبيق تقنيات الصيانة عبر العملية",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Maintenance Technologies is the fourth MPR competency — the selection, deployment, and integration of condition-based maintenance (CBM) technologies across a process. The competency covers the four canonical PdM technologies (vibration analysis, oil analysis, infrared thermography, airborne ultrasonic) plus motor-current signature analysis (MCSA), acoustic emission, performance trending, and the integration of these technologies with the CMMS, the planning function, and the reliability-engineering analytics. The CMRP Body of Knowledge treats Maintenance Technologies as the operating-arm of the P-F interval: each technology is selected because it detects a specific failure mode early enough (in the P-F window) for the planning function to intercept before functional failure. The selection is governed by a technology-fit matrix (failure mode × technology × detection capability) and is justified by ROI (cost of technology vs NPV of avoided failures). Mobley's handbook (§6) is the canonical technology reference; Jardine & Tsang develop the inspection-optimization mathematics."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "List the four canonical PdM technologies (vibration, oil, IR, ultrasonic) plus MCSA, acoustic emission, performance trending.",
+            "For each failure mode of a process asset, select the appropriate PdM technology and justify the selection by detection capability.",
+            "Apply the P-F interval to set the inspection frequency for each technology route.",
+            "Compute the ROI of a PdM program (NPV avoided failures vs PdM cost).",
+            "Integrate PdM technologies with the CMMS (routes, alarm thresholds, work-order generation) and the planning function.",
+            "Distinguish PdM (predictive, condition-based) from PM (preventive, time-based) and from RTF (run-to-failure)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Process Design (MPR 1) — P-F interval, RBD, failure-mode analysis.",
+            "Installation & Commissioning (MPR 2) — baseline vibration spectrum, baseline performance curve.",
+            "Reliability & Maintainability (MPR 3) — availability modeling, dominant-contributor analysis.",
+            "Vibration analysis basics (ISO 10816 zones; FFT spectrum; defect frequencies BPFO/BPFI/BSF/FTF).",
+            "Tribology and oil-analysis basics (viscosity, particle count, ferrous debris, water content).",
+            "Weibull distribution basics (shape β, characteristic life η)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Maintenance Technologies is the operating-arm of the P-F interval. Each technology is selected because it detects a specific failure mode early enough for the planning function to intercept before functional failure. The competency is integration-heavy: a technology deployed without integration to the CMMS (route scheduling, alarm thresholds, work-order generation) and to the planning function (work-order planning from a PdM alert) is a research exercise, not a maintenance program."
+        },
+        {
+          "type": "paragraph",
+          "text": "The discipline is structured around four concepts. (1) The technology-fit matrix — a 2-D matrix of failure mode × technology, with each cell scored by detection capability (excellent / good / poor / not applicable). The matrix is the engineer's first-cut selection tool. (2) The P-F interval per failure mode — sets the maximum inspection interval for the technology that detects that mode. A technology that detects at the P-point (early in the P-F window) buys time for planning; one that detects at the F-point (functional failure) is too late. (3) The ROI justification — the cost of the PdM program (capital + labor + training + software) versus the NPV of avoided failures (lost-production + repair cost); a positive ROI is the gate for deployment. (4) The integration with CMMS and planning — routes scheduled, alarm thresholds set, work-order auto-generation on alarm, closed-loop feedback from PdM alert to planned WO to actual failure code. Without this integration, the technology finds defects that the planning function never acts on."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55000:2014 frames Maintenance Technologies as the operating-arm of the asset-management plan's condition-monitoring strategy. The CMRP exam tests this competency because the four canonical technologies (vibration, oil, IR, ultrasonic) cover ~80% of plant failure modes — the engineer must be fluent in each technology's detection capability, the failure modes it addresses, the inspection frequency it justifies, and the integration architecture. Mobley's handbook (§6) is the canonical reference; Jardine & Tsang develop the inspection-optimization mathematics (the optimal inspection interval that minimizes total expected cost = inspection cost + failure cost)."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Vibration analysis. The most widely-deployed PdM technology for rotating equipment. An accelerometer mounted on the bearing housing measures the time-waveform of vibration; the FFT (Fast Fourier Transform) decomposes the waveform into its frequency components, each component being a mechanical signature. The defect frequencies of a rolling-element bearing are predicted by the bearing geometry (BPFO, BPFI, BSF, FTF — see formulas). The presence of energy at the BPFO frequency, with sidebands, is the signature of an outer-race spall; at the BPFI, an inner-race defect; at the BSF, a ball defect; at the FTF, a cage defect. Imbalance shows at 1× running speed; misalignment at 2×; looseness at multiple harmonics; resonance at a natural frequency excited by a forcing function. The technology detects bearing, gear, coupling, and rotor failure modes — typically 50–70% of rotating-equipment failures. The P-F interval for a bearing-failure mode is typically 1–6 months from the first detectable defect frequency to functional seizure. The inspection interval: monthly to quarterly vibration routes (route-based, walk-around) plus permanently-installed continuous-monitoring systems for critical machines."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil analysis. The most widely-deployed PdM technology for lubricated components. A sample of in-service lubricant is analyzed for: viscosity (the lubricant's most basic property — a 15% drop indicates dilution, a 15% rise indicates oxidation); particle count (ISO 4406 cleanliness code — the count of particles >4, >6, >14 µm per mL); ferrous debris (PQ index — the magnetic mass of ferrous wear particles); water content (Karl Fischer — water is the dominant lubricant contaminant); additive elements (ICP spectroscopy — Ba, B, Ca, Mg, P, Zn for additive depletion); wear metals (Fe, Cr, Ni, Cu, Pb, Sn, Al — for component-specific wear). The technology detects wear, contamination, and lubricant degradation — typically 20–30% of rotating-equipment failures beyond what vibration catches (lubrication loss, contamination ingress, oil-degradation-driven wear). The P-F interval for a lubrication-loss failure mode is typically 2–8 weeks from the first ferrous-debris rise to functional failure. The inspection interval: monthly oil sampling for critical equipment; quarterly for non-critical."
+        },
+        {
+          "type": "paragraph",
+          "text": "Infrared thermography. Imaging of surface temperature. The technology detects: electrical hot-spots (loose connections, overloaded breakers, imbalanced phases — typically 5–10°C above ambient in the early stage, 30+°C in the late stage); bearing overheating (friction from lubrication loss or pre-load); insulation degradation (motor winding shorted turns); refractory damage (furnace and boiler hot-spots indicating refractory failure); steam-trap failure (a failed-open trap is hot at the outlet; a failed-closed trap is cold). The technology is unique in detecting failure modes that no other PdM technology catches: electrical hot-spots, refractory damage. The P-F interval for an electrical-hot-spot failure mode is typically 2–12 weeks from the first 5°C rise to insulation failure. The inspection interval: monthly for switchgear; quarterly for motors and bearings; annual surveys for refractory."
+        },
+        {
+          "type": "paragraph",
+          "text": "Airborne ultrasonic. Detection of high-frequency (40 kHz) sound above the human hearing range. The technology detects: compressed-air and gas leaks (the hiss of a leak is broadband ultrasonic); steam-trap failure (a passing trap has a continuous ultrasonic signature; a healthy trap has an intermittent discharge); bearing friction (early lubrication loss generates ultrasonic emission before vibration rises); partial discharge in switchgear (corona, arcing). The technology is unique in detecting gas leaks and partial discharge — failure modes that no other PdM technology catches. The P-F interval for a gas-leak failure mode is typically immediate (the leak is functional failure already), but for bearing-friction it is 2–6 weeks before vibration rises. The inspection interval: monthly for compressed-air surveys; quarterly for steam traps; route-based for switchgear."
+        },
+        {
+          "type": "paragraph",
+          "text": "Technology-fit matrix. For a centrifugal pump:\n | Failure mode | Vibration | Oil | IR | Ultrasonic | MCSA |\n |--------------------------|-----------|------|------|------------|------|\n | Bearing outer-race spall | Excellent | Good | Good | Good | Good |\n | Bearing inner-race defect| Excellent | Good | Poor | Fair | Good |\n | Lubrication loss | Fair | Excellent | Excellent | Excellent | Fair |\n | Contamination ingress | Fair | Excellent | Fair | Fair | Fair |\n | Seal face blistering | Fair | Fair | Good | Excellent | Fair |\n | Impeller cavitation | Excellent | Fair | Fair | Good | Good |\n | Coupling misalignment | Excellent | Poor | Fair | Fair | Good |\n | Driver rotor-bar fault | Poor | N/A | Fair | N/A | Excellent |\n | Driver winding short | N/A | N/A | Excellent | N/A | Good |"
+        },
+        {
+          "type": "paragraph",
+          "text": "The matrix is the engineer's first-cut selection tool: each failure mode has a primary and a secondary technology. Vibration is the primary for 4 modes; oil for 2; IR for 1; ultrasonic for 1; MCSA for 1. The secondary adds redundancy and confirms the primary alarm. The matrix is built per asset class (pump, motor, compressor, gear, fan) and re-used across the plant."
+        },
+        {
+          "type": "paragraph",
+          "text": "ROI justification. The PdM program is justified by the avoided-failure NPV. Each technology has a capital + labor + training + software cost; the avoided failures are valued at the lost-production + repair cost that would have occurred without the PdM detection. The standard ROI calculation: ROI = (NPV avoided failures − PdM cost) / PdM cost × 100. A positive ROI is the gate for deployment. The standard example (above) gives ROI ≈ 70% with payback ≈ 7 months. The ROI is sensitive to: (a) the failure rate (more failures = higher avoided-NPV), (b) the lost-production cost (higher C_L = higher avoided-NPV), (c) the PdM detection effectiveness (detection at the P-point vs the F-point — earlier detection = more planning time = less lost-production), and (d) the integration with CMMS and planning (a PdM alert that generates a planned WO is worth 5–10× one that sits in an unattended report)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Integration with CMMS and planning. The PdM technology generates a condition alert; the alert must be triaged (true positive vs false positive); the true positive must generate a planned WO in the CMMS; the WO is planned by the planner (per the WM pillar — scope, BOM, labor, tools, safety, procedure, standard); the WO is scheduled and executed; the actual failure code is fed back to the PdM database (closing the loop on the alarm threshold). Without this integration, the technology detects defects that the planning function never acts on — the technology's value is not realized. The integration is the work that converts a PdM investment into avoided lost-production."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Predictive Maintenance (PdM) / Condition-Based Maintenance (CBM): maintenance triggered by the condition of the asset, as measured by a PdM technology.",
+            "Preventive Maintenance (PM): time-based or usage-based maintenance (e.g., lubricate every 30 days, replace every 10,000 h).",
+            "Run-to-Failure (RTF): maintenance only after functional failure; appropriate for non-critical assets where the cost of prevention exceeds the cost of failure.",
+            "Vibration analysis: the analysis of the time-waveform and FFT spectrum of a rotating asset's vibration velocity, acceleration, or displacement; detects bearing defects, imbalance, misalignment, looseness, resonance.",
+            "Oil analysis: the analysis of in-service lubricant for viscosity, particle count, ferrous debris, water content, additive depletion; detects wear, contamination, lubricant degradation.",
+            "Infrared thermography (IR): imaging of surface temperature; detects electrical hot-spots (loose connections, overloaded breakers), bearing overheating, insulation degradation, refractory damage.",
+            "Airborne ultrasonic: detection of high-frequency (40 kHz) airborne or structure-borne sound; detects compressed-air/gas/steam leaks, bearing friction (early lubrication loss), partial discharge in switchgear.",
+            "Motor-Current Signature Analysis (MCSA): FFT of the motor supply current; detects rotor-bar faults, bearing-wear sidebands, load oscillations.",
+            "Acoustic emission (AE): detection of transient elastic waves from crack growth, cavitation, leaks; used for pressure-vessel and storage-tank inspection.",
+            "Performance trending: tracking of process data (flow, head, efficiency, current draw) over time; detects fouling, wear, drift.",
+            "P-F interval: the time between first-detectable symptom (P) and functional failure (F); sets the maximum useful inspection interval (t_PF/2).",
+            "Technology-fit matrix: failure mode × technology, scored by detection capability."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "PdM operates the P-F interval. Each technology is selected because it detects a specific failure mode in the P-F window.",
+            "The technology-fit matrix is the selection tool. Failure mode × technology, scored by detection capability.",
+            "ROI is the deployment gate. A positive ROI (NPV avoided failures > PdM cost) justifies the technology.",
+            "Integration with CMMS and planning realizes the value. Without integration, PdM detects defects that the planning function never acts on.",
+            "PdM ≠ PM ≠ RTF. PdM is condition-based; PM is time-based; RTF is failure-based. Each has its scope of application.",
+            "Detection at P > detection at F. Earlier detection = more planning time = less lost-production = higher ROI."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Vibration analyzer (route-based walk-around or continuous-monitoring): accelerometer, data collector, FFT software, route scheduler.",
+            "Oil-analysis lab (in-house or third-party): sample bottles, sample port kit, lab equipment (viscometer, particle counter, PQ meter, Karl Fischer, ICP spectroscopy).",
+            "Infrared camera (radiometric, calibrated): IR imager, reporting software, trend database.",
+            "Ultrasonic gun (airborne, 40 kHz): ultrasonic detector, headset or display, leak-rate estimator.",
+            "MCSA / Electrical signature analyzer: current-clamp, FFT software, motor-specific defect library.",
+            "Performance trending: process-data historian (PI, Aspen IP21), digital twin, or asset-performance-management (APM) platform.",
+            "CMMS integration: route scheduler, alarm thresholds, work-order auto-generation rules, closed-loop feedback from WO closeout to PdM alarm threshold."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Identify the asset criticality and failure modes (from the FMEA / RCM analysis — failure mode × criticality).",
+            "Build the technology-fit matrix for each asset class (pump, motor, compressor, gear, fan).",
+            "Select the primary and secondary PdM technologies for each failure mode (highest detection capability).",
+            "Set the inspection interval per technology route from the P-F interval (t_insp ≤ t_PF/2).",
+            "Justify the deployment by ROI (capital + labor + training + software vs NPV avoided failures).",
+            "Procure and install the technology (sensor + analyzer + software + integration).",
+            "Baseline the asset (as-commissioned vibration spectrum, oil sample, IR image, ultrasonic reading) — the reference for drift measurement.",
+            "Schedule the routes in the CMMS (route-based, walk-around) or configure the continuous-monitoring alarms.",
+            "Triage alerts (true positive vs false positive) — by the reliability engineer.",
+            "Generate planned WOs from true-positive alerts, planned by the planner per the WM pillar.",
+            "Close the feedback loop: actual failure code from WO closeout updates the PdM alarm threshold; the alarm threshold is recalibrated annually as failure data accrues.",
+            "Annual review: revisit the technology-fit matrix and the ROI; adjust routes and thresholds as failure data accrues."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{BPFO (outer race)} = \\text{Nb/2 · (1 − bd·cos(β)/pd) · RPM/60}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{BPFI (inner race)} = \\text{Nb/2 · (1 + bd·cos(β)/pd) · RPM/60}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{BSF (ball spin)} = \\text{pd/(2·bd) · (1 − (bd·cos(β)/pd)2) · RPM/60}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{FTF (cage)} = \\text{0.5 · (1 − bd·cos(β)/pd) · RPM/60}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{BPFO (outer race)} = \\text{(Nb/2) · (1 − bd·cos(β)/pd) ·}",
+          "note": "RPM/60"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{BPFI (inner race)} = \\text{(Nb/2) · (1 + bd·cos(β)/pd) ·}",
+          "note": "RPM/60"
+        },
+        {
+          "type": "worked-example",
+          "title": "اختيار وتطبيق تقنيات الصيانة عبر العملية",
+          "given": [
+            "A chemical plant is building a PdM program for its centrifugal-pump fleet (40 pumps, average MTBF = 12,000 h, average repair + lost-production cost = USD 14 k per failure). Build the PdM technology matrix, set the inspection intervals, compute the program cost, and justify the program by ROI."
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — Failure-mode analysis (FMEA summary).",
+              "detail": "For a centrifugal pump in chemical service, the top failure modes are:\n - Bearing outer-race spall (35% of failures, P-F = 4 months).\n - Lubrication loss / oil degradation (20%, P-F = 6 weeks).\n - Seal face blistering / flush blockage (15%, P-F = 3 months).\n - Impeller cavitation (10%, P-F = 8 weeks).\n - Coupling misalignment (10%, P-F = 6 months).\n - Contamination ingress (5%, P-F = 4 weeks).\n - Other (5%)."
+            },
+            {
+              "label": "Step 2 — Technology-fit matrix",
+              "detail": "(per failure mode, primary + secondary):\n | Failure mode | Primary | Secondary |\n |--------------------------|------------|-------------|\n | Bearing outer-race spall | Vibration | Oil |\n | Lubrication loss | Oil | IR |\n | Seal face blistering | Ultrasonic | IR |\n | Impeller cavitation | Vibration | Ultrasonic |\n | Coupling misalignment | Vibration | MCSA |\n | Contamination ingress | Oil | Vibration |"
+            },
+            {
+              "label": "Step 3 — Inspection intervals",
+              "detail": "(t_insp ≤ t_PF/2):\n - Vibration route: covers bearing (P-F=4mo), cavitation (P-F=8wk), misalignment (P-F=6mo). Min P-F = 8wk ⇒ t_insp ≤ 4wk."
+            },
+            {
+              "label": "Step 4 — Program cost.",
+              "detail": "- Vibration: 1 route analyzer (@ USD 18 k) + 1 accelerometer (@ USD 2 k) + software (@ USD 4 k) + 1 vibration tech @ USD 85 k/year (loaded) = USD 109 k capital + labor.\n - Oil analysis: in-house lab capacity (viscometer @ USD 8 k, particle counter @ USD 9 k, PQ meter @ USD 4 k, Karl Fischer @ USD 15 k, ICP @ USD 40 k = USD 76 k capital) + 1 lubricant analyst @ USD 70 k/year = USD 146 k. (Alternative: third-party lab at USD 25/sample × 40 pumps × 12/year = USD 12 k/year, no capital.)\n - IR: 1 radiometric IR camera (@ USD 9 k) + 1 thermographer part-time @ USD 40 k/year = USD 49 k.\n - Ultrasonic: 1 ultrasonic gun (@ USD 5 k) + part-time tech @ USD 15 k/year = USD 20 k.\n -"
+            },
+            {
+              "label": "Step 5 — Avoided failures (NPV).",
+              "detail": "Without PdM, the 40-pump fleet fails at 40 × 8,760 / 12,000 = 29.2 failures/year × USD 14 k = USD 409 k/year in repair + lost-production cost. With PdM, the reliability engineer estimates 60% of failures can be intercepted (P-F detected and a planned WO issued) — the planned WO reduces the cost per event from USD 14 k (unplanned, breakdown) to USD 4 k (planned, scheduled, no lost-production). Avoided cost = 29.2 × 60% × (USD 14 k − USD 4 k) = 17.5 × USD 10 k = USD 175 k/year."
+            },
+            {
+              "label": "Step 6 — ROI.",
+              "detail": "With in-house lab: total 5-year PdM cost = USD 109 k capital + USD 210 k × 5 = USD 1,159 k. ROI = (USD 699 k avoided − USD 1,159 k) / USD 1,159 k × 100 = −39.7% (negative — in-house lab is over-capitalized for 40 pumps).\n With third-party lab: total 5-year PdM cost = USD 33 k capital + USD 134 k × 5 + USD 12 k × 5 (lab fees) = USD 793 k. ROI = (USD 699 k − USD 793 k) / USD 793 k × 100 = −11.9% (still negative).\n Re-examine: the avoided cost includes only the differential (unplanned → planned). The full benefit also includes reduced failure rate (PdM detects lubrication loss before the bearing seizes, raising MTBF from 12,000 to ~16,000 h): new failure rate = 40 × 8,760 / 16,000 = 21.9 failures/year; new avoided = 21.9 × 60% × (USD 14 k − USD 4 k) = USD 131 k/year PLUS the MTBF rise reduces total failures = 21.9 × 0.4 × USD 14 k = USD 122.6 k/year avoided (the no-PdM failure rate × 40% not intercepted × avoided because of MTBF rise). Total NPV avoided ≈ (USD 131 k + USD 122.6 k) × 3.993 = USD 1,013 k."
+            },
+            {
+              "label": "Step 7 — Integration with CMMS and planning.",
+              "detail": "Configure the vibration route in the CMMS (route ID, asset list, measurement points, baseline spectrum). Set alarm thresholds (per ISO 10816 zones A/B/C/D) and alert thresholds (band alarms — energy in a specific frequency band exceeding a baseline-derived threshold). Configure the work-order auto-generation rule: any Zone-C alert generates a planned WO; the planner plans it (per the WM pillar) within the P-F window. After WO closeout, the actual failure code feeds back to the vibration database, recalibrating the alarm threshold for the next similar event. This integration is what converts a USD 33 k capital investment into USD 1,013 k of avoided lost-production over 5 years."
+            }
+          ],
+          "result": "PdM program for 40 centrifugal pumps: vibration (monthly), oil (monthly, third-party lab), IR (monthly motor / quarterly pump), ultrasonic (quarterly seal). Total 5-year cost = USD 793 k. NPV avoided = USD 1,013 k. ROI ≈ 27.7%, payback ≈ 3.5 years. The dominant lever is the MTBF rise (PdM intercepts lubrication loss and bearing wear before the asset seizes), not just the planned-vs-unplanned cost differential. The CMMS integration (alarm thresholds, WO auto-generation, closed-loop feedback) is what realizes the ROI."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Chemical — centrifugal-pump fleet. The worked example above is the canonical chemical-plant scenario. The chemical-specific technology choices include: API 610 vibration probe locations (DE and NDE bearing housings); API 614 lube-oil sampling ports (upstream of the filter, downstream of the pump); IR surveys on the motor terminal box (electrical hot-spots in corrosive atmospheres); ultrasonic for seal-failure detection in volatile organic service (where visible-leak detection is too late)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — centrifugal gas-compressor train. A 5-MW gas-compressor train (driver + gearbox + compressor) uses continuous-monitoring vibration (permanently-installed accelerometers + proximity probes on the journal bearings), monthly oil sampling (sampling ports on the gearbox and compressor bearings), IR surveys on the lube-oil cooler and the motor windings, ultrasonic for gas-leak detection at the seal gas system. The PdM capital is ~USD 120 k (continuous-monitoring system); the avoided failures (USD 0.8 M per avoided compressor trip) justify a 2-month payback."
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — boiler-feed-pump train. A BFP train (motor + coupling + 5-stage barrel-casing pump) uses monthly vibration routes (accelerometer on the motor DE/NDE, the coupling guard, the pump DE/NDE), monthly oil sampling (synthetic ISO VG 32 lubricant, critical for high-speed / high-temperature service), IR surveys on the motor terminal box and the coupling guard (for misalignment-induced heating), ultrasonic for the steam-trap fleet upstream of the BFP. The BFP is the second-highest-criticality asset in a power plant (after the GT/ST); the PdM program is justified at any reasonable ROI."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A 200-pump chemical plant has a PdM program consisting of a quarterly vibration route (one vibration tech, 200 pumps × 4/year = 800 measurements, 0.5 h each = 400 h/year = 0.2 FTE) and an annual oil sample (200 samples × USD 25 = USD 5 k/year). The program costs ~USD 35 k/year (labor + analyzer depreciation + oil lab fees). The plant MTBF is 8,500 h; avoided failures are estimated at 12/year × USD 14 k = USD 168 k/year. ROI = (168 − 35) / 35 × 100 = 380% — looks excellent.\n\nBut: the W-M pillar audit reveals that of the 12 PdM alerts raised last year, only 4 were converted to planned WOs; the other 8 sat in the vibration tech's spreadsheet and the failures occurred as unplanned breakdowns. The actual avoided failures are 4 × USD 14 k = USD 56 k/year. The true ROI = (56 − 35) / 35 × 100 = 60% — still positive but materially lower than the headline.\n\nThe plant reliability engineer implements the CMMS integration: vibration alerts auto-generate planned WOs; the planner plans them within the P-F window; the closed-loop feedback from WO closeout updates the alarm thresholds. After one year, the alert-to-WO conversion rises from 33% to 92%; the avoided failures rise to 11 × USD 14 k = USD 154 k; the true ROI = (154 − 35) / 35 × 100 = 340% — closer to the headline. The case demonstrates that PdM ROI is gated by CMMS integration, not by the technology alone. The technology investment is wasted without the work-management investment."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Technology-fit matrix: a heatmap of failure mode (rows) × technology (columns), with color-coded detection capability (green = excellent, yellow = good, orange = fair, red = N/A).",
+            "P-F curve with technology markers: the time-condition curve with markers showing where each PdM technology first detects the symptom — vibration at the bearing-defect-frequency onset, oil at the ferrous-debris rise, ultrasonic at the bearing-friction onset.",
+            "ROI waterfall: capital + labor + training + software vs NPV avoided failures; the gap is the program value.",
+            "PdM-to-WO workflow: alert → triage → planned WO → scheduler → execution → closeout feedback → alarm threshold recalibration.",
+            "ISO 10816 zones: horizontal bar A | B | C | D with the as-commissioned and current vibration velocity marked."
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "A PdM-deployment simulator: the learner is given a 40-pump fleet, the failure modes, the technology-fit matrix, the per-technology cost, and the failure-rate / lost-production data. The learner iterates the route configuration (which technology, which pumps, what frequency) to maximize ROI. A second tier injects CMMS-integration quality (alert-to-WO conversion rate from 33% to 92%) and shows how the integration is the dominant lever. A third tier adds an asset-health-management (APM) platform that auto-routes and auto-triages, raising conversion further."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Deploying PdM without CMMS integration: the technology finds defects that the planning function never acts on; the ROI is not realized.",
+            "Setting inspection intervals by tradition, not by P-F/2: the route frequency is inherited from the previous plant and never re-justified against the P-F interval.",
+            "Treating all PdM technologies as interchangeable: vibration does not detect gas leaks; ultrasonic does not detect bearing outer-race spalls at the early stage; each technology has its detection niche.",
+            "No baseline (as-commissioned) spectrum: drift has no reference; the alarm thresholds are absolute (ISO 10816) and miss the asset-specific early-stage defects.",
+            "No closed-loop feedback: actual failure codes from WO closeout do not update the alarm thresholds; the thresholds drift away from the asset's true behavior.",
+            "Over-capitalizing the in-house lab for a small fleet: the in-house oil-analysis lab is over-capitalized below ~200 critical assets; a third-party lab is cheaper.",
+            "Confusing PdM with PM: PM (time-based) and PdM (condition-based) are different; deploying PdM where PM was the right strategy, or vice versa, wastes both."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "PdM does not intercept infant-mortality (β < 1) failure modes — the P-F interval is too short.",
+            "PdM does not intercept common-cause failures (a single event defeats both the asset and the PdM technology).",
+            "The P-F interval is failure-mode-specific; a single per-asset \"P-F\" is an oversimplification.",
+            "The ROI calculation is sensitive to the failure-rate estimate, the lost-production cost, and the integration quality — three contested inputs.",
+            "The technology-fit matrix is generic; each plant has unique failure modes that require a custom matrix.",
+            "Continuous-monitoring systems generate false-positive alerts that erode operator trust if not triaged promptly."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "PdM vs PM: PdM is condition-based (alarm-triggered); PM is time-based (calendar-triggered). PdM is more cost-effective for high-criticality assets with well-defined P-F intervals; PM is more cost-effective for low-criticality assets with wear-out-only failure modes.",
+            "PdM vs RTF: RTF is appropriate for non-critical assets where the cost of prevention exceeds the cost of failure (e.g., a USD 200 light bulb).",
+            "Vibration vs Oil: vibration is the primary for bearing-defect failure modes; oil is the primary for lubrication-loss and contamination failure modes. They are complementary, not interchangeable.",
+            "IR vs Ultrasonic: IR is unique for electrical hot-spots and refractory damage; ultrasonic is unique for gas leaks and partial discharge. They address different failure-mode classes.",
+            "Route-based vs Continuous-monitoring: route-based (walk-around, monthly) is cost-effective for general fleets; continuous-monitoring is justified for high-criticality assets where the P-F interval is short and the lost-production cost is high."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "At PdM program design: build the technology-fit matrix per asset class; set inspection intervals by P-F/2; justify the program by ROI; deploy the capital and labor.",
+            "At CMMS integration: configure routes in the CMMS; set alarm thresholds (per ISO 10816); configure WO auto-generation on alarm.",
+            "At route execution: the vibration tech / lubricant analyst / thermographer walks the route, uploads the data, and triages alerts.",
+            "At planning integration: true-positive alerts generate planned WOs; the planner plans them within the P-F window (per the WM pillar).",
+            "At closeout feedback: the actual failure code from WO closeout updates the alarm threshold in the PdM database.",
+            "At annual review: revisit the technology-fit matrix, the ROI, and the alarm thresholds; adjust routes and integration quality."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the reliability engineer at a Power plant. The BFP train has a PdM program of monthly vibration + monthly oil + quarterly IR. The CFO challenges the USD 35 k/year program cost. The CIO offers to fund an asset-performance-management (APM) platform (USD 80 k capital + USD 15 k/year software) that auto-triages alerts and auto-generates WOs; the APM platform is projected to raise the alert-to-WO conversion from 33% to 92% and reduce the labor cost from USD 25 k to USD 10 k/year. Compute the trade-off."
+        },
+        {
+          "type": "paragraph",
+          "text": "- Without APM: 5-year PdM cost = USD 35 k × 5 = USD 175 k; avoided failures at 33% conversion = USD 56 k/year × 5 = USD 280 k; ROI = (280 − 175) / 175 × 100 = 60%.\n - With APM: 5-year PdM cost = USD 80 k capital + USD 10 k × 5 labor + USD 15 k × 5 software = USD 205 k; avoided failures at 92% conversion = USD 154 k/year × 5 = USD 770 k; ROI = (770 − 205) / 205 × 100 = 275%."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: fund the APM platform. The integration quality is the dominant lever — the APM platform pays back the USD 80 k capital in < 1 year via the conversion rise. The case demonstrates that the technology-investment (APM) and the work-management investment (CMMS integration, planning) are joint levers; either alone underperforms."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "List the four canonical PdM technologies and one failure mode each is the primary detector for.",
+            "Compute BPFO for an 8-ball bearing with Nb=8, bd=12.7 mm, pd=77.2 mm, β=0°, at 3,600 RPM. (Answer: BPFO = (8/2)·(1 − 12.7·1/77.2)·(3600/60) = 4·0.8354·60 = 200.5 Hz.)",
+            "A failure mode has P-F = 4 months. What is the maximum useful inspection interval? (Answer: 2 months.)",
+            "Compute the ROI of a USD 35 k PdM program with NPV avoided failures = USD 280 k. (Answer: (280 − 35)/35 × 100 = 700%.)",
+            "State why a PdM program without CMMS integration underperforms its headline ROI.",
+            "Distinguish PdM from PM and RTF, with one example each."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Maintenance Technologies as the fourth MPR competency. SMRP-aligned sample prompts:\n(a) Select the appropriate PdM technology for a given failure mode (technology-fit matrix).\n(b) Apply the P-F/2 rule to set inspection interval per technology route.\n(c) Compute ROI of a PdM program (capital + labor + training + software vs NPV avoided failures).\n(d) Recognize that CMMS integration (alert → planned WO → closeout feedback) is the dominant lever on PdM ROI.\nThe questions in this lesson's question bank are aligned to these Maintenance Technologies competencies.",
+          "commonMistake": "Deploying PdM without CMMS integration: the technology finds defects that the planning function never acts on; the ROI is not realized."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "The four canonical PdM technologies: vibration, oil, IR, ultrasonic. Each addresses a specific failure-mode class.",
+            "The technology-fit matrix (failure mode × technology) is the selection tool.",
+            "Inspection interval ≤ P-F/2 (Moubray rule); each route frequency is justified by the shortest P-F it covers.",
+            "ROI = (NPV avoided failures − PdM cost) / PdM cost × 100; positive ROI is the deployment gate.",
+            "CMMS integration (alarm → planned WO → closeout feedback) is the dominant lever on PdM ROI.",
+            "PdM ≠ PM ≠ RTF; PdM is condition-based, PM is time-based, RTF is failure-based."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Maintenance Technologies is the operating-arm of the P-F interval. The four canonical technologies (vibration, oil, IR, ultrasonic) plus MCSA and performance trending cover ~80% of plant failure modes; each is selected per the technology-fit matrix, deployed at an inspection interval justified by P-F/2, and justified by ROI. The CMMS integration — alarm thresholds, WO auto-generation, closed-loop feedback — is the dominant lever that converts a PdM investment into avoided lost-production. The CMRP exam tests the engineer's fluency in selecting the right technology for a failure mode, setting the inspection interval from the P-F interval, computing the ROI, and integrating the technology with the CMMS and the planning function. The output — the technology-fit matrix, the routes, the alarm thresholds, and the closed-loop feedback — is the recurring deliverable of the MPR pillar's operating arm."
+        }
+      ]
     }
   ],
   "questions": [
@@ -674,6 +2308,198 @@
       "correctIndex": 1,
       "explanationAr": "التدهور المتدرج في المحامل يغير الخلوصات والاهتزاز فترتفع نسبة الرفض قبل أي توقف كامل — وهذه حالة نموذجية لتصنيف المشكلة تحت عنصر الآلة في 6M، وتعالج بأدوات الصيانة المبنية على الحالة لا بالتدريب أو تغيير المورد. ربط بيانات الجودة ببيانات حالة المعدات هو مهارة محور اعتمادية عمليات التصنيع الأساسية.",
       "reference": "SMRP Body of Knowledge — Pillar 2: Manufacturing Process Reliability"
+    },
+    {
+      "textAr": "Which statement correctly distinguishes inherent reliability from operational reliability?",
+      "options": [
+        "Inherent reliability is the ceiling set at design; operational reliability is the realized value in service and is ≤ inherent.",
+        "Operational reliability is always greater than inherent reliability",
+        "Inherent reliability is measured in service; operational is computed at design",
+        "The two terms are synonymous and interchangeable"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Inherent reliability = design ceiling; operational reliability = achieved in service. Operational ≤ inherent; the ratio operational/inherent measures how much maintenance is recovering the design.\n\nلماذا الإجابة الصحيحة: Inherent reliability is the ceiling set by design and construction; operational reliability is the realized value in service, which is ≤ inherent because maintenance is imperfect (Ebeling §1.3, Mobley §3).\n\nلماذا الخيارات الأخرى خاطئة: (1) Operational reliability is always greater than inherent reliability — impossible, since maintenance cannot raise the design ceiling. (2) Inherent reliability is measured in service while operational is computed at design — reversed; inherent is the design value, operational is measured. (3) The two terms are synonymous and interchangeable — they are distinct; the gap between them quantifies maintenance effectiveness.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Process Design | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "A 3-stage series process has per-stage MTBFs of 8,000 / 12,000 / 10,000 h. What is the system MTBF?",
+      "options": [
+        "≈ 3,244 h",
+        "10,000 h",
+        "30,000 h",
+        "8,000 h"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Series reliability: λ_series = Σ λ_i, so MTBF_series = 1/Σ(1/MTBF_i). The system is weaker than its weakest link because failures from all blocks add up.\n\nلماذا الإجابة الصحيحة: For a series system, λ_series = Σ λ_i = 1/8000 + 1/12000 + 1/10000 = 0.0001250 + 0.0000833 + 0.0001000 = 0.0003083 /h. MTBF_series = 1/λ_series ≈ 3,244 h.\n\nلماذا الخيارات الأخرى خاطئة: (1) 10,000 h — this is the average of the three, not the harmonic-style sum; series reliability is not arithmetic-mean. (2) 30,000 h — this is the sum of the three MTBFs, which over-estimates because series systems are weaker, not stronger, than their weakest link. (3) 8,000 h — this is the smallest (weakest link); for exponential failure, the system MTBF is below the smallest MTBF, not equal to it.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Process Design | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "A bearing-failure mode has a P-F interval of 4 months. Per the Moubray rule, what is the maximum useful inspection interval that will reliably intercept the failure before functional loss?",
+      "options": [
+        "2 months (t_PF / 2)",
+        "4 months (= t_PF)",
+        "6 months (> t_PF)",
+        "1 month (t_PF / 4)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "t_PF/2 is the maximum inspection interval that keeps probability of intercept high; longer intervals progressively miss failures before F.\n\nلماذا الإجابة الصحيحة: Moubray's rule sets t_insp ≤ t_PF/2 = 4/2 = 2 months. At t_PF/2 the probability of detecting the symptom before functional failure is high; at t_PF (4 months) half the failures are missed.\n\nلماذا الخيارات الأخرى خاطئة: (1) 4 months — at t_PF, half of failures are missed before functional loss; this is the upper bound, not a reliable inspection interval. (2) 6 months — exceeds t_PF; failures will reach functional loss before the next inspection. (3) 1 month — conservative and safe, but not the maximum useful; the maximum useful is t_PF/2.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Process Design | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "A 1,200-MW combined-cycle plant RAM study returns A = 0.928 (target ≥ 0.95). The dominant contributor is the gas-turbine lube-oil skid (single point of failure, MTBF = 12,000 h, MTTR = 36 h). Which redesign alternative most directly addresses the dominant contributor at minimum capital?",
+      "options": [
+        "Upgrade the lube-oil skid to 2×100% active-parallel, removing the single point of failure",
+        "Add a standby to a non-dominant block (e.g., condensate pump)",
+        "Upgrade materials of construction on a non-dominant component",
+        "Increase the inspection frequency of the lube-oil skid from quarterly to monthly"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Per the dominant-contributor principle, the highest-payoff redesign is the one that removes the single point of failure at the dominant block. Non-dominant improvements move A marginally.\n\nلماذا الإجابة الصحيحة: Upgrading the lube-oil skid to 2×100% active-parallel removes the single point of failure at the dominant contributor — the lever with the highest payoff. Active-parallel A = 1 − (1−0.997)^2 ≈ 0.99999 vs 0.997 for single — raises plant A by ~2.6 points.\n\nلماذا الخيارات الأخرى خاطئة: (1) Adding a standby to a non-dominant block (e.g., the condensate pump whose contribution is small) — moves A marginally because the dominant block is unchanged. (2) Upgrading the materials of construction on a non-dominant component — long L10 life helps, but does not address the dominant contributor that drives system unavailability. (3) Increasing the inspection frequency of the lube-oil skid from quarterly to monthly — useful but does not change the inherent reliability of the single skid; the failure still occurs.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Process Design | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "Which statement correctly distinguishes a Factory Acceptance Test (FAT) from a Site Acceptance Test (SAT)?",
+      "options": [
+        "FAT runs at the vendor shop and isolates design/build defects; SAT runs at site and isolates transport/installation/environment effects",
+        "The SAT is run at the vendor's shop before shipment",
+        "FAT and SAT are synonymous",
+        "The FAT is on process fluids and the SAT is no-load"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "FAT isolates design and the vendor's build quality at the shop; SAT isolates transport, installation, and process-environment at site. Both are required and they complement each other.\n\nلماذا الإجابة الصحيحة: The FAT is run at the vendor's shop before shipment and isolates design / build defects; the SAT is run at the plant site after installation and isolates transport, installation, and process-environment effects (Mobley §9).\n\nلماذا الخيارات الأخرى خاطئة: (1) The SAT is run at the vendor's shop before shipment — reversed; SAT is at site. (2) FAT and SAT are synonymous — they are not; they run at different stages and isolate different failure-source categories. (3) The FAT is on process fluids and the SAT is no-load — reversed; FAT is typically no-load or shop-load, SAT is on process fluids under process conditions.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Installation & Commissioning | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "A 25-MW steam turbine commissioning program runs a 168-hour reliability demonstration with zero failures. Using the time-truncated chi-square formula at 60% confidence (α = 0.4, χ²(0.4, 2) ≈ 1.832), what is the lower 60% confidence bound on MTBF?",
+      "options": [
+        "≈ 183 h",
+        "4,000 h",
+        "168 h",
+        "336 h"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "MTBF_L = 2T / χ²(α, 2r+2). For r = 0, T = 168 h, α = 0.4 (60% confidence), the lower bound is ≈ 183 h. To demonstrate MTBF ≥ 4,000 h at 60% confidence requires T ≈ 22 weeks — infeasible at commissioning, so the full spec demonstration is deferred to in-service operation.\n\nلماذا الإجابة الصحيحة: MTBF_L = 2T / χ²(α, 2r+2) = 2 × 168 / χ²(0.4, 2) = 336 / 1.832 ≈ 183.4 h. The 168-h run with zero failures demonstrates (at 60% confidence) that MTBF is at least ~183 h — adequate for absence of gross defects but far below the typical 4,000-h MTBF spec.\n\nلماذا الخيارات الأخرى خاطئة: (1) 4,000 h — the spec value, but the test does not statistically demonstrate this; the lower bound from 168 h with r=0 is far lower. (2) 168 h — this is the test time, not the lower confidence bound; the chi-square factor (≈ 1.832) means the bound is roughly T × 1.09, not equal to T. (3) 336 h — this is 2T, ignoring the chi-square divisor; the correct denominator is χ²(0.4, 2) ≈ 1.832.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Installation & Commissioning | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "During the 168-h reliability demonstration run of a new compressor, an unplanned trip occurs on day 3. Which commissioning decision is consistent with reliability engineering best practice?",
+      "options": [
+        "Root-cause the trip, fix the underlying defect, and restart the 168-h clock",
+        "Reset and re-run, continuing the 168-h clock",
+        "Hand over to operations now and let them deal with the trip",
+        "Reduce the demonstration duration to 96 h so the trip falls outside the window"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "The 168-h clean run is the handover gate; every trip must be root-caused before the clock restarts. Reset-and-rerun is the most common commissioning mistake — it corrupts the operational reliability baseline.\n\nلماذا الإجابة الصحيحة: Root-cause the trip, fix the underlying defect, and restart the 168-h clock from zero. Reset-and-rerun defers the failure into operations; continuing the clock hides the failure; handing over with a known defect transfers the problem to operations.\n\nلماذا الخيارات الأخرى خاطئة: (1) Reset and re-run, continuing the 168-h clock — defers the failure into operations where it will recur. (2) Hand over to operations now and let them deal with the trip — the asset is not formally accepted by operations until 168 h clean. (3) Reduce the demonstration duration to 96 h so the trip falls outside the window — the demonstration is no longer statistically meaningful.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Installation & Commissioning | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "A steam turbine SAT has passed (vibration ≤ 2.8 mm/s RMS, 24-h full-load run clean). The project manager asks to hand over immediately to recover schedule; the 168-h reliability demonstration has not been done. What is the reliability engineering best-practice response?",
+      "options": [
+        "Hold the handover gate until the 168-h reliability demonstration run completes clean",
+        "Hand over now and run the 168-h in service with operations owning the asset",
+        "Skip the 168-h and rely on the SAT's 24-h run",
+        "Run the 168-h but reset-and-rerun any trip without root-cause"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "The 168-h clean run is the handover gate; the schedule cost of holding it is at most a few weeks; the operational cost of skipping it is a corrupted baseline that takes months to recover.\n\nلماذا الإجابة الصحيحة: Hold the handover gate until the 168-h reliability demonstration run completes clean. The 168-h run is the gate that distinguishes commissioning-mode failures (root-caused and fixed) from operations-mode failures (deferred and corrupting the MTBF baseline).\n\nلماذا الخيارات الأخرى خاطئة: (1) Hand over now and run the 168-h in service — operations then owns the asset during the failure window, and the baseline is corrupted. (2) Skip the 168-h and rely on the SAT's 24-h run — the 24-h run gives MTBF_L ≈ 26 h, statistically thin; it does not demonstrate the absence of slow failure modes. (3) Run the 168-h but reset-and-rerun any trip without root-cause — defers failures into operations, the most common commissioning mistake.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Installation & Commissioning | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "Two identical centrifugal pumps operate in a 1oo2 active-parallel configuration. Each pump has MTBF = 8,000 h and MTTR = 24 h. What is the steady-state availability of the 1oo2 subsystem?",
+      "options": [
+        "≈ 0.99999106",
+        "0.99701",
+        "0.99403",
+        "1.0 (exactly)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "1oo2 active-parallel: A = 1 − (1 − A_single)². The redundancy gain is huge (single A=0.997 → parallel A≈0.99999) but the gain is on the independent failure mode; common-cause failure (CCF) must be added separately.\n\nلماذا الإجابة الصحيحة: Single-pump A = MTBF/(MTBF+MTTR) = 8,000/(8,000+24) = 0.99701. For 1oo2 active-parallel: A = 1 − (1 − A)² = 1 − (1 − 0.99701)² = 1 − (0.00299)² = 1 − 8.94×10⁻⁶ ≈ 0.99999106.\n\nلماذا الخيارات الأخرى خاطئة: (1) 0.99701 — this is the single-pump availability, not the 1oo2 subsystem; the parallel redundancy gain is missing. (2) 0.99403 — this is the product of two single-pump availabilities (A×A), which is the wrong formula for parallel — that's the series formula. (3) 1.0 — the parallel availability is very high but not exactly 1; the correct value is 0.99999106, demonstrating that both pumps would have to fail simultaneously to take the system down.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Reliability & Maintainability | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "For two identical blocks with exponential failure distribution (MTBF_single = 1/λ) operating in 1oo2 active-parallel, what is the system MTBF in units of MTBF_single?",
+      "options": [
+        "1.5 × MTBF_single",
+        "2 × MTBF_single",
+        "1 × MTBF_single",
+        "0.5 × MTBF_single"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "For two identical exponential blocks in active-parallel, MTBF_system = 3/(2λ) = 1.5 × MTBF_single. The 2× misconception arises from naive arithmetic; the actual gain is 1.5× for the steady-state of identical exponentials.\n\nلماذا الإجابة الصحيحة: MTBF_parallel (1oo2 identical, exponential) = 3/(2λ) = (3/2) × MTBF_single = 1.5 × MTBF_single. Redundancy does NOT double MTBF for identical exponential blocks — the standard result is 1.5× (Ebeling §6.4).\n\nلماذا الخيارات الأخرى خاطئة: (1) 2 × MTBF_single — the common misconception; for identical exponential blocks, the redundancy gain is 1.5×, not 2×. (2) 1 × MTBF_single — this would mean no redundancy gain at all, which is incorrect. (3) 0.5 × MTBF_single — this is the inverse; would mean redundancy worsens MTBF, which is wrong.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Reliability & Maintainability | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "A 3-of-4 (3oo4) feedwater-pump subsystem has four identical pumps each with MTBF = 18,000 h and MTTR = 48 h. Compute the steady-state availability of the 3oo4 subsystem.",
+      "options": [
+        "≈ 0.99995",
+        "0.997337",
+        "0.989384",
+        "0.998933"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "A_3oo4 = 4·A³·(1−A) + A⁴ — the binomial sum for j=3 to 4. With A = 0.997337, the result is ≈ 0.99995 — the 3×50% configuration is a high-availability choice.\n\nلماذا الإجابة الصحيحة: Per-pump A = 18,000/(18,000+48) = 0.997337. For 3oo4: A = Σ_{j=3}^4 C(4,j)·A^j·(1−A)^(4−j) = C(4,3)·A^3·(1−A) + C(4,4)·A^4 = 4·0.997337^3·0.002663 + 0.997337^4 = 4·0.992024·0.002663 + 0.989384 ≈ 0.010566 + 0.989384 ≈ 0.99995.\n\nلماذا الخيارات الأخرى خاطئة: (1) 0.997337 — this is the single-pump availability, not the 3oo4 system; the redundancy gain is missing. (2) 0.989384 — this is only the A^4 term (all 4 up); the 3-up-1-down term (4·A^3·(1−A)) is missing. (3) 0.998933 — this is A_2oo3 (=3A² − 2A³), the wrong configuration; 3oo4 is different.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Reliability & Maintainability | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "A subsea gas-injection system has 2x100% pumps (single MTBF = 6,000 h, MTTR = 600 h) feeding a single 12-mile pipeline. The 1oo2 pump subsystem availability computes to 0.9917; the pipeline availability is 0.999. The system availability is therefore 0.9907. Which design lever most directly raises system availability at minimum cost?",
+      "options": [
+        "Design-for-maintainability — reduce MTTR via intervention-friendly features and pre-staged spares",
+        "Add a third pump (3x100%) to raise redundancy",
+        "Replace the single pipeline with a parallel pipeline",
+        "Increase pump inspection frequency to reduce λ"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "The dominant contributor is identified by per-block unavailability: U_pump_subsystem = 1 − 0.9917 = 0.0083, U_pipeline = 0.001. The pump subsystem dominates (89% of U_total), and within it the MTTR of 600 h dominates the single-pump A. Design-for-maintainability is the lever.\n\nلماذا الإجابة الصحيحة: The dominant contributor is the pump MTTR (600 h rig-mobilization), not the pipeline or the redundancy configuration. Design-for-maintainability (intervention-friendly pulling tabs, ROV-friendly connections, on-deck spares, intervention-contract pre-staged) is the lever that raises system availability at minimum cost — reducing MTTR from 600 to 200 h raises single-pump A from 0.909 to 0.968 and parallel A from 0.9917 to 0.9989, raising system A from 0.9907 to 0.9979.\n\nلماذا الخيارات الأخرى خاطئة: (1) Add a third pump (3x100%) — adds capital and complexity; the dominant contributor is MTTR, not failure rate, so adding pumps moves A only marginally. (2) Replace the single pipeline with a parallel pipeline — adds enormous capital; the pipeline A=0.999 is already high; the lever is MTTR not pipeline redundancy. (3) Increase the pump inspection frequency to reduce λ — λ is already known; reducing MTTR (the dominant lever) is the better trade.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Reliability & Maintainability | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "Which PdM technology is the PRIMARY detector for a rolling-element bearing outer-race spall in a centrifugal pump?",
+      "options": [
+        "Vibration analysis (BPFO defect frequency)",
+        "Oil analysis (ferrous debris count)",
+        "Infrared thermography (bearing overheating)",
+        "Ultrasonic (bearing friction)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Vibration analysis detects bearing-defect frequencies (BPFO/BPFI/BSF/FTF) at the early stage of the P-F interval; oil is secondary (ferrous debris after particles shed); IR detects the late-stage overheating. Vibration is the primary for bearing outer-race spalling.\n\nلماذا الإجابة الصحيحة: Vibration analysis is the primary detector for bearing outer-race spalling — the defect generates energy at the BPFO (ball-pass frequency outer race) in the FFT spectrum, detectable months before functional seizure. Oil analysis is a useful secondary (ferrous debris rises), but vibration is the primary.\n\nلماذا الخيارات الأخرى خاطئة: (1) Oil analysis is the secondary detector (ferrous debris rises once wear particles are shed); vibration detects the defect earlier via BPFO. (2) Infrared thermography detects bearing overheating (a late-stage symptom) but not the early-stage outer-race spall — vibration catches it 1–6 months earlier. (3) Ultrasonic detects bearing friction (lubrication loss) but is less specific than vibration for an outer-race spall; vibration at BPFO is the canonical primary.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Maintenance Technologies | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "A failure mode has a P-F interval of 4 months. Per the Moubray rule, what is the maximum useful PdM inspection interval that will reliably intercept the failure before functional loss?",
+      "options": [
+        "2 months (t_PF / 2)",
+        "4 months (= t_PF)",
+        "6 months (> t_PF)",
+        "1 month (t_PF / 4)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Moubray's rule: t_insp ≤ t_PF/2. At t_PF/2, the inspection cadence is dense enough to catch the symptom before functional failure with high probability. Longer intervals progressively miss failures before F.\n\nلماذا الإجابة الصحيحة: t_insp ≤ t_PF / 2 = 4 / 2 = 2 months. At t_PF/2 the probability of detecting the symptom before functional failure is high; at t_PF (4 months) half of failures are missed.\n\nلماذا الخيارات الأخرى خاطئة: (1) 4 months (= t_PF) — half of failures are missed before functional loss. (2) 6 months (> t_PF) — failures will reach functional loss before the next inspection. (3) 1 month (t_PF/4) — conservative and safe but not the maximum useful; the maximum useful is t_PF/2.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Maintenance Technologies | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "A chemical plant operates a 40-pump fleet with a PdM program: monthly vibration, monthly oil (third-party lab), quarterly IR, quarterly ultrasonic. The 5-year PdM cost is USD 793 k; the NPV of avoided failures is USD 1,013 k. What is the program ROI?",
+      "options": [
+        "≈ 27.7%",
+        "127.7%",
+        "380%",
+        "−21.7%"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "ROI = (NPV avoided − PdM cost) / PdM cost × 100. With NPV avoided = USD 1,013 k and PdM cost = USD 793 k, ROI ≈ 27.7%. The integration with CMMS and planning is what realizes this ROI; without it, the headline figure drops to single digits.\n\nلماذا الإجابة الصحيحة: ROI = (NPV avoided failures − PdM cost) / PdM cost × 100 = (USD 1,013 k − USD 793 k) / USD 793 k × 100 = USD 220 k / USD 793 k × 100 ≈ 27.7%. Positive ROI justifies the program.\n\nلماذا الخيارات الأخرى خاطئة: (1) 127.7% — adds (not subtracts) the PdM cost to the avoided NPV; ROI is (avoided − cost)/cost, not (avoided + cost)/cost. (2) 380% — overstates; uses the headline ROI (which assumes 100% alert-to-WO conversion) instead of the realized ROI (27.7%). (3) −21.7% — inverts the subtraction, computing (cost − avoided)/cost = (USD 793 k − USD 1,013 k)/USD 793 k; the right structure but wrong sign convention.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Maintenance Technologies | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
+    },
+    {
+      "textAr": "A 200-pump chemical plant PdM program reports a headline ROI of 380% but a realized ROI of only 60%. The WM-pillar audit reveals that only 33% of PdM alerts are converted to planned work orders. Which investment most directly closes the realized-headline gap?",
+      "options": [
+        "CMMS integration that auto-generates planned WOs from alerts and feeds closeout failure codes back to alarm thresholds",
+        "Buy more PdM technologies (e.g., add acoustic emission)",
+        "Increase the inspection frequency from quarterly to monthly",
+        "Replace the third-party oil-analysis lab with an in-house lab"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "The case demonstrates that PdM ROI is gated by CMMS integration. The realized-headline gap is the alert-to-WO conversion rate. The investment that most directly closes the gap is the CMMS integration that auto-generates planned WOs and closes the feedback loop — the joint lever of MPR (technology) and WM (work management).\n\nلماذا الإجابة الصحيحة: CMMS integration that auto-generates planned WOs from PdM alerts and feeds closeout failure codes back to the alarm thresholds is the dominant lever — it raises the alert-to-WO conversion from 33% to 92% and lifts the realized ROI from 60% to ~340%. The technology investment is wasted without the work-management investment.\n\nلماذا الخيارات الأخرى خاطئة: (1) Buy more PdM technologies (e.g., add acoustic emission) — the bottleneck is the alert-to-WO conversion, not the technology coverage; adding technologies without integration just produces more unattended alerts. (2) Increase the inspection frequency (from quarterly to monthly) — denser alerts without integration just produces more unattended alerts. (3) Replace the third-party oil-analysis lab with an in-house lab — adds capital; the bottleneck is integration, not lab capacity.",
+      "reference": "SMRP Body of Knowledge — Manufacturing Process Reliability pillar: Maintenance Technologies | SMRP CMRP Body of Knowledge — Manufacturing Process Reliability pillar"
     }
   ]
 }

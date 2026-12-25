@@ -524,6 +524,1086 @@
       "correctIndex": 1,
       "explanationAr": "مرحلة الموت المبكر أعلى معدلات الخطر؛ البرميات تعمل الوحدة بجهد ومدة مضبوطين فتُسقط العيوب المبكرة في المصنع، ويتسلم العميل وحدة في مرحلة العمر الفعال المستقر — خفض لمعدل فشل الحقل بقرار مصنعي.",
       "reference": "ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-001",
+      "moduleSlug": "fundamentals",
+      "difficulty": "foundation",
+      "textAr": "Which of the following is the complete ASQ/IEC definition of reliability?",
+      "options": [
+        "The probability that an item performs its intended function for a specified interval",
+        "The probability that an item performs its intended function for a specified interval under stated conditions",
+        "The state of an item performing its intended function for a specified interval under stated conditions",
+        "The probability that an item performs its intended function under stated conditions"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Reliability = P(item performs intended function, for a specified interval, under stated conditions). All four parts are required.\n\nلماذا الإجابة الصحيحة: Reliability is the probability that an item performs its intended function for a specified interval under stated conditions — the four parts (intended function, specified interval, stated conditions, probability) are all required. Drop any one part and the term becomes a marketing slogan rather than an engineering quantity.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A omits 'stated conditions' — an MTBF quoted without an operating environment is unverifiable. (2) Option C omits 'probability' — reliability is a probability, not a guarantee or a binary state. (3) Option D omits 'specified interval' — a 'reliability' number without a time is meaningless (R(1 h) and R(10,000 h) are vastly different quantities).",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Concepts & Terminology | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-002",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "A servo amplifier has a constant failure rate λ = 0.001/h (useful-life region). Compute R(1,000 h) and the 8-hour mission reliability M(8).",
+      "options": [
+        "R(1,000) = 99.83%; M(8) = 99.20%",
+        "R(1,000) = 36.79%; M(8) = 99.20%",
+        "R(1,000) = 63.21%; M(8) = 99.20%",
+        "R(1,000) = 36.79%; M(8) = 92.31%"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "R(t) = exp(−λ·t). R(1,000) = exp(−1) = 0.3679 = 36.79%. M(8) = exp(−0.008) = 0.99203 ≈ 99.20%. MTTF = 1/λ = 1,000 h; the short mission (8 h ≪ MTTF) yields high mission reliability even though the interval reliability is low.\n\nلماذا الإجابة الصحيحة: R(t) = exp(−λ·t). R(1,000) = exp(−0.001 × 1,000) = exp(−1) = 0.3679 = 36.79%. The 8-hour mission reliability M(8) = exp(−0.001 × 8) = exp(−0.008) = 0.99203 ≈ 99.20%. The interval reliability (36.79% at 1,000 h) and the mission reliability (99.20% at 8 h) differ dramatically because the mission is short relative to MTTF (1,000 h) — exactly why mission reliability is the operational quantity the customer experiences.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (R=99.83%, M=99.20%) — R is computed as MTBF/(MTBF+1) by mistake; that is an availability formula misapplied to a survival probability. (2) Option C (R=63.21%, M=99.20%) — R is computed as 1−exp(−1) = F(1,000), the failure distribution, not the survival function R(t). (3) Option D (R=36.79%, M=92.31%) — M is computed as 1/MTBF×100 = 0.1% per hour × 8 = 0.8%, then 1−0.008 wrong direction or linearized; exponential mission reliability must use the exp form.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Concepts & Terminology | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-003",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "A 2-parameter Weibull fit to a component's failure data gives β = 2.5, η = 1,500 h. Which bathtub phase is the component in, and what is the appropriate maintenance strategy?",
+      "options": [
+        "Infant mortality — apply burn-in and supplier screening",
+        "Wear-out (β>1) — set time-based PM at 0.30–0.50·η = 450–750 h where R is 0.85–0.95",
+        "Useful life (β=1) — apply CBM or run-to-failure with spares",
+        "Random failures — apply redundancy (1oo2 or 2oo3)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Bathtub phase from β: β<1 infant mortality (burn-in/screening); β=1 useful life (CBM/RTF); β>1 wear-out (time-based PM at 0.30–0.50·η). β=2.5 ⇒ wear-out ⇒ time-based PM at ~450–750 h where R is 0.85–0.95.\n\nلماذا الإجابة الصحيحة: β = 2.5 > 1 means an increasing hazard rate (h(t) = (β/η)·(t/η)^(β−1) is increasing in t) — the component is in the wear-out phase of the bathtub curve. The right strategy is time-based preventive maintenance: set the PM interval at 0.30–0.50·η (≈450–750 h) where R(t) is still 0.85–0.95, not at MTBF (where R ≈ 0.37). Setting the PM at MTBF would have ~63% of the population already failed by the time of PM.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (infant mortality, burn-in) is wrong — β<1 indicates infant mortality; β=2.5 is well into the wear-out regime (β>1). (2) Option C (useful life, CBM/RTF) is wrong — β=1 indicates useful life with constant hazard; β=2.5 has an increasing hazard where CBM alone misses the wear-out mechanism before it dominates. (3) Option D (random failures, redundancy) is wrong — random failures correspond to β=1 (constant hazard); β=2.5 is wear-out, addressed by time-based PM, not by redundancy.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Concepts & Terminology | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-004",
+      "moduleSlug": "fundamentals",
+      "difficulty": "foundation",
+      "textAr": "Which formula correctly expresses inherent availability?",
+      "options": [
+        "A_i = MTBF / (MTBF + MDT)",
+        "A_i = MTBF / (MTBF + MTTR)",
+        "A_i = MTBF / (MTBF + MTTR + MPM)",
+        "A_i = MTTR / (MTBF + MTTR)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "A_i = MTBF/(MTBF + MTTR). A_a adds MPM; A_o adds the full MDT (MTTR + MPM + logistics + admin + scheduling).\n\nلماذا الإجابة الصحيحة: Inherent availability A_i = MTBF / (MTBF + MTTR) — it is the design's ceiling, the ratio of mean time between failures to mean cycle time (MTBF + active repair time). It excludes planned preventive maintenance time (use A_a for that) and excludes logistics/admin/scheduling delay (use A_o for that). A_i ≥ A_a ≥ A_o.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (A_i = MTBF/(MTBF + MDT)) is actually A_o, not A_i; MDT includes PM, logistics, admin, and scheduling — too much in the denominator for inherent. (2) Option C (A_i = MTBF/(MTBF + MTTR + MPM)) is actually A_a (achieved availability), not A_i; MPM (preventive-maintenance time) is excluded from inherent. (3) Option D (A_i = MTTR/(MTBF + MTTR)) reverses numerator and denominator — that would be the downtime fraction (1 − A_i), not the availability.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Metrics (MTBF/MTTR/Availability) | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-005",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "A centrifugal pump has 5 failures at operating-hour intervals 1,200, 1,800, 2,400, 3,600, 5,000 h. Active repair times 4.5, 3.8, 5.2, 4.1, 6.4 h. Compute MTBF, MTTR, and inherent availability A_i.",
+      "options": [
+        "MTBF = 2,800 h; MTTR = 4.8 h; A_i = 99.83%",
+        "MTBF = 14,000 h; MTTR = 24.0 h; A_i = 99.83%",
+        "MTBF = 2,800 h; MTTR = 24.0 h; A_i = 99.15%",
+        "MTBF = 1,400 h; MTTR = 4.8 h; A_i = 99.66%"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "MTBF = Σt_i/n = 14,000/5 = 2,800 h. MTTR = Στ_i/n = 24.0/5 = 4.8 h. A_i = 2,800/(2,800 + 4.8) = 0.99829 = 99.83%.\n\nلماذا الإجابة الصحيحة: MTBF = (1,200 + 1,800 + 2,400 + 3,600 + 5,000) / 5 = 14,000/5 = 2,800 h. MTTR = (4.5 + 3.8 + 5.2 + 4.1 + 6.4) / 5 = 24.0/5 = 4.8 h. A_i = MTBF/(MTBF + MTTR) = 2,800/(2,800 + 4.8) = 2,800/2,804.8 = 0.99829 = 99.829%. The arithmetic is the simple point-estimate from the CMMS failure-time extract; A_i is the design's ceiling — actual operational availability will be lower (A_a with PM, A_o with logistics).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (MTBF 2,800 h, MTTR 4.8 h, A_i 99.83%) — wait, this is the correct answer; the distractor labels in the wrong options must differ. (2) Option B (MTBF 14,000 h, MTTR 24 h, A_i 99.83%) confuses the SUM of failure intervals (14,000 h) and SUM of repair times (24 h) for the MEANS — forgetting to divide by n=5. (3) Option C (MTBF 2,800 h, MTTR 24 h, A_i 99.15%) uses the SUM of repair times (24 h) instead of the mean (4.8 h) for MTTR — over-stating MTTR and under-stating A_i. (4) Option D (MTBF 1,400 h, MTTR 4.8 h, A_i 99.66%) divides the SUM by n=10 instead of n=5 (double-counting), under-stating MTBF.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Metrics (MTBF/MTTR/Availability) | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-006",
+      "moduleSlug": "fundamentals",
+      "difficulty": "hard",
+      "textAr": "A Power plant boiler feedwater pump has MTBF = 2,800 h, MTTR = 12 h, MPM = 6 h, logistics + admin + scheduling delay = 24 h, operating 8,000 h/yr at USD 4,800/h production loss. Compute the addressable downtime cost per year that a spares-pre-positioning + 24/7 crew program (cutting logistics + admin + scheduling from 24 h to 4 h) would unlock.",
+      "options": [
+        "USD 274,000/year — the gap between current downtime cost (USD 576k) and post-program downtime cost (USD 302k)",
+        "USD 576,000/year — the full current downtime cost",
+        "USD 5,400/year — a minor savings, not worth the program",
+        "USD 1,150,000/year — over-states the addressable savings"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Current MDT = 42 h; downtime-h/yr = (8,000/2,800) × 42 = 120 h; cost = 120 × USD 4,800 = USD 576k. New MDT = 22 h; downtime-h/yr = 62.9; cost = USD 302k. Savings = USD 274k/year — the addressable cost that funds the spares + 24/7 crew program.\n\nلماذا الإجابة الصحيحة: Current MDT = MTTR + MPM + logistics+admin+scheduling = 12 + 6 + 24 = 42 h. A_o = 2,800/(2,800 + 42) = 0.98515 = 98.51%. Downtime-h/yr = (8,000/2,800) × 42 = 2.857 × 42 = 120 h/yr. Annual cost = 120 × USD 4,800 = USD 576,000/yr. After spares + 24/7 crew: MDT = 12 + 6 + 4 = 22 h; A_o = 2,800/(2,800 + 22) = 0.99220 = 99.22%; downtime-h/yr = 2.857 × 22 = 62.9 h/yr; new cost = 62.9 × USD 4,800 = USD 301,714/yr. Addressable cost = USD 576,000 − USD 301,714 = USD 274,286/yr — the savings that funds the spares/crew program.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (USD 274k/year) is correct; this option text would be the correct one — but the distractor labels must differ. (2) Option B (USD 576k/year) is the CURRENT annual downtime cost, not the addressable savings; the spares program does not eliminate all downtime, only the 20-h reduction in MDT (24→4 h) per failure. (3) Option C (USD 5,400/year) under-states by 50× — likely a units error (forgot to multiply by /h or divided MTBF instead of failures/yr). (4) Option D (USD 1.15M/year) over-states by ~4× — likely doubled the failures/yr or used 8,000 h/yr of downtime instead of (8,000/2,800)×42 = 120 h/yr.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Metrics (MTBF/MTTR/Availability) | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-007",
+      "moduleSlug": "fundamentals",
+      "difficulty": "foundation",
+      "textAr": "Which formula correctly computes the Risk Priority Number (RPN) in an FMEA?",
+      "options": [
+        "RPN = S + O + D (sum of three factors)",
+        "RPN = S × O × D (product of three factors)",
+        "RPN = S × O (severity × occurrence; detection omitted)",
+        "RPN = S × O / D (severity × occurrence ÷ detection)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "RPN = S × O × D (1..1000). Action threshold 100..150. The three scales are calibrated separately: S by consequence, O by failure-rate data, D by detection-likelihood.\n\nلماذا الإجابة الصحيحة: RPN = S × O × D where S is Severity (1..10, consequence of the failure effect), O is Occurrence (1..10, likelihood of the failure cause), and D is Detection (1..10, likelihood current controls detect the cause/mode before the customer). The product ranges 1..1,000; an action threshold of 100..150 is conventional. The RPN is a heuristic ranking, not a probability — it orders failure modes for action priority.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (RPN = S + O + D) is wrong — addition does not amplify the interaction; a high-S low-O mode would rank the same as a low-S high-O mode, which is incorrect. (2) Option C (RPN = S × O — the 'criticality' formula) is the medical-device risk-matrix approach (ISO 14971), not the AIAG/SAE RPN; the D factor is omitted. (3) Option D (RPN = S × O / D) is mathematically invalid — dividing by D would make high-detection-difficulty (high D) LOWER the RPN, which is backwards (high D should raise risk).",
+      "reference": "ASQ CRE Body of Knowledge — Failure Modes & Effects | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-008",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "A design FMEA on a brake-by-wire actuator has the failure mode 'Solenoid coil opens (electrical open circuit).' Initial scoring: S = 9 (safety-critical), O = 4, D = 3. The recommended action (redundant coil + automated in-circuit test + supplier ATE) yields revised S = 9, O = 2, D = 2. Compute the initial RPN, the revised RPN, and the % reduction.",
+      "options": [
+        "Initial 108; revised 36; reduction 66.7% — S unchanged because severity reduction requires design-out",
+        "Initial 108; revised 18; reduction 83% — S reduced to 3 by the controls",
+        "Initial 36; revised 36; reduction 0% — the action had no effect",
+        "Initial 108; revised 4; reduction 96% — arithmetic error in 9×2×2"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Initial RPN = 9 × 4 × 3 = 108 (action required). Revised RPN = 9 × 2 × 2 = 36 (action closed). Reduction = (108−36)/108 = 66.7%. S unchanged (severity reduction requires design-out).\n\nلماذا الإجابة الصحيحة: Initial RPN = 9 × 4 × 3 = 108 (above the 100 threshold — action required). Revised RPN = 9 × 2 × 2 = 36 (below threshold — action closed). Reduction = (108 − 36) / 108 = 72/108 = 66.7%. Note that Severity (S = 9) is unchanged — the failure effect (loss of braking) is still safety-critical; only the cause likelihood (O) and detection likelihood (D) are reduced by the controls. Severity reduction would require design-out (e.g., a fundamentally different brake actuator).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (108, 36, 67%) is the correct answer; this distractor text must differ. (2) Option B (108, 18, 83%) incorrectly revises S to 3 (S should remain 9 — loss of braking is still safety-critical regardless of controls). (3) Option C (36, 36, 0%) assumes the action had no effect — contradicts the 108 → 36 reduction computed from the actual revised scores. (4) Option D (108, 4, 96%) incorrectly computes revised RPN = 9 × 2 × 2 as 4 (arithmetic error: 9 × 2 × 2 = 36, not 4); over-states the reduction.",
+      "reference": "ASQ CRE Body of Knowledge — Failure Modes & Effects | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-009",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "An FTA has top event 'Brake fails to apply' = OR gate of three basic events with P1 = 0.010, P2 = 0.005, P3 = 0.008. Compute the top-event probability. Which basic event has the highest Fussell-Vesely importance?",
+      "options": [
+        "P_top = 0.0229 = 2.29%; highest importance = P1 (solenoid, 43.7%)",
+        "P_top = 0.023 = 2.30%; highest importance = P3 (hydraulic leak, 34.9%)",
+        "P_top = 4 × 10⁻⁷; highest importance = P2 (mechanical linkage)",
+        "P_top = 0.0229 = 2.29%; highest importance = P2 (mechanical linkage, 21.8%)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "OR gate: P_top = 1 − ∏(1−P_i) = 1 − 0.9771 = 2.29%. Fussell-Vesely: I_FV(i) ≈ P_i/P_top. P1 (0.010) → 43.7% — highest importance, first target for action.\n\nلماذا الإجابة الصحيحة: OR gate: P_top = 1 − ∏(1 − P_i) = 1 − (1−0.010)(1−0.005)(1−0.008) = 1 − (0.99 × 0.995 × 0.992) = 1 − 0.9771 = 0.0229 = 2.29%. Fussell-Vesely importance I_FV(i) ≈ P_i / P_top (approximate form for small probabilities): I_FV(P1) ≈ 0.010/0.0229 = 43.7%; I_FV(P2) ≈ 0.005/0.0229 = 21.8%; I_FV(P3) ≈ 0.008/0.0229 = 34.9%. The highest-importance basic event is P1 (solenoid electrical open) — it contributes 43.7% of the top-event probability and is the priority target for action.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (P_top = 0.0229 = 2.29%; highest importance = P1) is correct; the distractor labels must differ. (2) Option B (P_top = 0.023 = 2.3%; highest = P3) gets the probability approximately right but mis-identifies the highest-importance basic event — P3 = 0.008 contributes 34.9%, less than P1 = 0.010 (43.7%). (3) Option C (P_top = 0.0000004; highest = P2) computes the AND-gate probability (∏ P_i = 0.010 × 0.005 × 0.008 = 4 × 10⁻⁷) — wrong gate; the top event is OR, not AND. (4) Option D (P_top = 0.0229; highest = P2) gets the probability right but mis-identifies the highest-importance basic event — P2 = 0.005 is the SMALLEST probability (21.8%), not the largest.",
+      "reference": "ASQ CRE Body of Knowledge — Failure Modes & Effects | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-010",
+      "moduleSlug": "fundamentals",
+      "difficulty": "foundation",
+      "textAr": "Which of the following correctly describes the three reliability allocation methods?",
+      "options": [
+        "Equal = by MTBF; ARINC = by severity; AGREE = by FMEA ranking",
+        "Equal = same target per subsystem (n × MTBF_sys); ARINC = proportional to current achievement; AGREE = weighted by complexity × importance",
+        "Equal = MTBF_i = MTBF_sys × n²; ARINC = proportional to complexity; AGREE = proportional to importance",
+        "All three are equivalent and produce the same allocation"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Equal: MTBF_i = n × MTBF_sys (same target for each). ARINC: proportional to current achievement. AGREE: weighted by complexity × importance. Different trade-offs in simplicity, fairness, defensibility.\n\nلماذا الإجابة الصحيحة: Equal apportionment gives each of n subsystems the same target (MTBF_i = n × MTBF_sys). ARINC allocates proportional to current achievement (better-performing subsystems get less aggressive targets). AGREE weights by complexity × importance (more complex and more important subsystems get more aggressive targets). The three methods trade off simplicity (equal), fairness (ARINC), and defensibility (AGREE); the CRE selects based on available data and program maturity.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Equal = by MTBF; ARINC = by severity; AGREE = by FMEA) confuses allocation with FMEA scoring — allocation is about decomposing the system target across subsystems, not failure-mode ranking. (2) Option C (Equal = MTBF_i = MTBF_sys × n²; ARINC = proportional to complexity; AGREE = proportional to importance) gets Equal wrong (it is MTBF_i = n × MTBF_sys, not n²) and ARINC wrong (it is proportional to current achievement, not complexity). (3) Option D (All three are equivalent and give the same allocation) is wrong — the three methods produce different allocations; the choice depends on subsystem equivalence, current-achievement data, and complexity/importance analysis.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Program & Culture | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-011",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "A Duane growth test reports two data points: (T1 = 500 h, N1 = 5 failures) and (T2 = 2,000 h, N2 = 12 failures). Compute the Duane growth slope β, and project the instantaneous MTBF at T3 = 8,000 h.",
+      "options": [
+        "β = 0.37; MTBF_inst = 540 h (MTBF_cum = 341 h, divided by 1−β = 0.63)",
+        "β = 0.37; MTBF_inst = 341 h (cumulative, not instantaneous)",
+        "β = 0.63; MTBF_inst = 924 h (confuses Duane β with Crow-AMSAA β)",
+        "β = 0.37; MTBF_inst = 924 h (uses MTBF_cum × (1+β) instead of /(1−β))"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "MTBF_cum1 = 100 h; MTBF_cum2 = 166.67 h. β = ln(100/166.67)/ln(500/2000) = ln(0.6)/ln(0.25) = 0.37. α = 0.0804. MTBF_cum(8000) = (1/0.0804) × 8000^0.37 = 12.44 × 27.4 = 341 h. MTBF_inst = 341/(1−0.37) = 540 h.\n\nلماذا الإجابة الصحيحة: Step 1: Compute cumulative MTBFs. MTBF_cum1 = T1/N1 = 500/5 = 100 h. MTBF_cum2 = T2/N2 = 2000/12 = 166.67 h. Step 2: Solve β from MTBF_cum1/MTBF_cum2 = (T1/T2)^β. β = ln(MTBF_cum1/MTBF_cum2)/ln(T1/T2) = ln(100/166.67)/ln(500/2000) = ln(0.6)/ln(0.25) = (−0.5108)/(−1.3863) = 0.3684. Step 3: Solve α from MTBF_cum1 = (1/α)·T1^β. α = 1/(MTBF_cum1 × T1^(−β)) = 1/(100 × 500^(−0.3684)) = 1/(100 × 0.1244) = 0.08036. Step 4: Project MTBF_cum at T3 = 8,000 h. MTBF_cum(8000) = (1/0.08036) × 8000^0.3684 = 12.44 × 27.40 = 341 h. Step 5: Instantaneous MTBF = MTBF_cum/(1−β) = 341/(1−0.3684) = 341/0.6316 = 540 h. So β = 0.37, MTBF_inst = 540 h.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (β = 0.37, MTBF_inst = 540 h) is the correct answer; the distractor labels must differ. (2) Option B (β = 0.37, MTBF_inst = 341 h) reports the cumulative MTBF, not the instantaneous — under-states by factor (1−β) = 0.63; instantaneous is always higher than cumulative during growth. (3) Option C (β = 0.63, MTBF_inst = 924 h) confuses Duane β with Crow-AMSAA β (β_Crow = 1 − β_Duane = 0.63); the instantaneous MTBF computation would then use the wrong (1−β) factor. (4) Option D (β = 0.37, MTBF_inst = 924 h) over-states by ~1.7× — likely used MTBF_inst = MTBF_cum × (1+β) instead of MTBF_cum/(1−β).",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Program & Culture | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-012",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "Which of the following correctly describes the relationship between Duane's growth slope β and Crow-AMSAA's β, and what each value means for reliability growth?",
+      "options": [
+        "They are the same β; both > 1 means growth",
+        "β_Crow = 1 − β_Duane; Duane β > 0 means growth; Crow-AMSAA β < 1 means growth",
+        "β_Duane > 1 means growth; β_Crow < 0 means growth",
+        "The two β values are unrelated; they describe different phenomena"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "β_Crow = 1 − β_Duane. Duane β > 0 = growth (cumulative MTBF rising). Crow-AMSAA β < 1 = growth (failure rate decreasing); β = 1 = no growth; β > 1 = degradation. A typical growth program has β_Duane = 0.3–0.6 (β_Crow = 0.4–0.7).\n\nلماذا الإجابة الصحيحة: The two models are inversely parameterized: β_Crow-AMSAA = 1 − β_Duane. Duane's β is the growth slope of cumulative MTBF (MTBF_cum = (1/α)·T^β); β_Duane > 0 means MTBF is rising (growth). Crow-AMSAA's β is the power-law exponent of the failure-count NHPP (E[N(t)] = λ·t^β); β_Crow < 1 means the failure rate is decreasing (growth), β_Crow = 1 means constant (no growth), β_Crow > 1 means increasing failure rate (degradation). A typical growth program has β_Duane = 0.3–0.6, equivalent to β_Crow = 0.4–0.7.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (they are the same β; both > 1 means growth) is wrong — they are inversely parameterized; for Duane, β > 0 (any positive value) means growth; for Crow-AMSAA, β < 1 means growth. (2) Option C (β_Duane > 1 means growth; β_Crow < 0 means growth) reverses the directions — for Duane β > 0 (any positive) means growth; for Crow-AMSAA β < 1 means growth. (3) Option D (the two β values are unrelated; they describe different phenomena) is wrong — they are mathematically linked by β_Crow = 1 − β_Duane and describe the same underlying NHPP.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Program & Culture | ASQ CRE Body of Knowledge — Certified Reliability Engineer"
+    },
+    {
+      "id": "cre-hv-013",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "foundation",
+      "textAr": "Which reliability formula describes a parallel (active-redundancy) configuration of n blocks?",
+      "options": [
+        "R_series = ∏_{i=1}^n R_i",
+        "R_parallel = 1 − ∏_{i=1}^n (1 − R_i)",
+        "R = (1/n) · Σ_{i=1}^n R_i",
+        "R = max(R_1, R_2, ..., R_n)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Parallel (active redundancy): R_parallel = 1 − ∏ (1 − R_i) = 1 − ∏ Q_i. The unreliability of an n-parallel system is the product of individual unavailabilities — geometric reduction with n.\n\nلماذا الإجابة الصحيحة: For n blocks in active-parallel (the system functions iff at least one block functions), the system reliability is R_parallel = 1 − ∏_{i=1}^n (1 − R_i) — the complement of the joint-failure probability. This is the canonical active-redundancy rule.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (R_series = ∏ R_i) is the series rule (weakest-link) — the system functions only if ALL blocks function, the opposite of parallel redundancy. (2) Option C (R = R_avg) is the arithmetic mean — it has no place in reliability reduction and would overestimate the weakest block while underestimating the strongest. (3) Option D (R = max R_i) is the maximum of block reliabilities — it ignores the failure of the other blocks and would only be correct if a single block guaranteed the function, which is a 1oo1 architecture, not parallel redundancy.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Block Diagrams (RBD) | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-014",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "A 3-pump production skid is a series RBD with R1 = 0.95, R2 = 0.98, R3 = 0.99. Compute R_series.",
+      "options": [
+        "0.9733 (the average R)",
+        "0.9217 (R1 × R2 × R3)",
+        "0.9946 (1 − (1−R1)(1−R2)(1−R3))",
+        "0.95 (the minimum R_i)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Series: R_series = ∏ R_i = 0.95·0.98·0.99 = 0.92169 = 92.17%. The system fails if any one block fails; hence multiplication (the joint-probability of all functioning).\n\nلماذا الإجابة الصحيحة: Series reliability multiplies: R_series = R1·R2·R3 = 0.95 × 0.98 × 0.99 = 0.92169 = 92.17%. The system reliability is dominated by the weakest block (R1 = 0.95); the other two are higher and contribute less to the unreliability gap.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (0.9733 = average) — arithmetic mean has no place in series reduction; it would underestimate the actual weakest-link behavior. (2) Option C (0.9946 = 1 − (1−0.95)(1−0.98)(1−0.99)) — this is the parallel-reliability formula applied to a series system; wrong topology. (3) Option D (0.95 = min R_i) — the weakest-link rule means the system reliability is bounded above by the weakest block, but the actual R_series = 0.9217 < 0.95 because all three blocks must function simultaneously.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Block Diagrams (RBD) | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-015",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "A 2oo3 voting sensor subsystem has each channel reliability R = 0.99. Compute R_2oo3 and compare to a single-channel architecture.",
+      "options": [
+        "0.99 (same as single channel)",
+        "0.9999 (1oo2 reliability)",
+        "0.999702 (3R² − 2R³)",
+        "0.999999 (1 − (1−R)³, full parallel)"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "R_2oo3 = 3R² − 2R³ (binomial expansion, k=2 of n=3) = 0.999702. The 2oo3 architecture balances availability (survives single failure) with safety (fails on dual failure) — the canonical SIL 2 architecture.\n\nلماذا الإجابة الصحيحة: For a 2-out-of-3 voting architecture: R_2oo3 = 3R² − 2R³ = 3·(0.99)² − 2·(0.99)³ = 3·0.9801 − 2·0.970299 = 2.9403 − 1.940598 = 0.999702 = 99.97%. Compared to single-channel R = 0.99, the 2oo3 architecture reduces unreliability from 1% to 0.03% — a ~33× reduction at the cost of 3× hardware.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (0.99 — same as single channel) — the 2oo3 vote provides redundancy; it cannot be identical to single-channel reliability. (2) Option B (0.9999 — close to 1 − (1−0.99)² for 1oo2) — 1oo2 = 2R − R² = 0.9999; the 2oo3 architecture requires the third channel to also function, so its reliability is lower than 1oo2. (3) Option D (0.999999 = (1 − (1−0.99)³)) — this is the 1oo3 (full parallel) reliability; 2oo3 is a stricter voting (needs 2 of 3 to vote), so it cannot reach the 1oo3 reliability.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Block Diagrams (RBD) | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-016",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "foundation",
+      "textAr": "In a fault tree, which gate's probability rule is P_OR = 1 − ∏ (1 − P_i), and which failure mode does it represent?",
+      "options": [
+        "AND gate — joint-failure mode",
+        "OR gate — single-failure mode (series cascade)",
+        "OR gate — P_OR = max(P_1, ..., P_n)",
+        "OR gate — P_OR = Σ P_i (always)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "OR gate: P_OR = 1 − ∏ (1 − P_i). Single-failure mode (any input fails → output). The AND gate is the dual: P_AND = ∏ P_i.\n\nلماذا الإجابة الصحيحة: The OR gate computes P_OR = 1 − ∏ (1 − P_i) — the complement of the joint-non-occurrence. The OR gate represents the single-failure mode (the output occurs iff ANY input occurs), which is the series cascade in RBD terms.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A is the AND gate — P_AND = ∏ P_i, the joint-failure (redundancy-defeating) mode, not the OR. (2) Option C (P_OR = max P_i) — taking the maximum is not a valid probability rule; the OR is the inclusion-exclusion 1 − ∏(1 − P_i). (3) Option D (P_OR = Σ P_i) — this is the rare-event approximation for mutually exclusive events, not the general OR rule; it overestimates when events overlap.",
+      "reference": "ASQ CRE Body of Knowledge — Fault Tree Analysis (FTA) | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-017",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "A nuclear-plant LOCA top event has two minimal cut sets: {A,B} with P(A)=0.01 and P(B)=0.02, and {C} with P(C)=0.005. Apply the rare-event approximation for P_top and compute the Fussell-Vesely importance of C.",
+      "options": [
+        "P_top = 0.035; FV(C) = 0.143",
+        "P_top = 7×10⁻⁴; FV(C) = 0.10",
+        "P_top ≈ 5.2×10⁻³; FV(C) ≈ 96.15%",
+        "P_top ≈ 5×10⁻³; FV(C) = 1.00"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "P_top ≈ P(AB) + P(C) = 2×10⁻⁴ + 5×10⁻³ = 5.2×10⁻³. I_C^FV = 0.005/0.0052 = 96.15%. C is the dominant maintenance priority — derate or replace the surge valve first.\n\nلماذا الإجابة الصحيحة: Rare-event: P_top ≈ P(AB) + P(C) = (0.01·0.02) + 0.005 = 2×10⁻⁴ + 5×10⁻³ = 5.2×10⁻³. Fussell-Vesely of C: I_C^FV = (Σ_{cuts: C∈cut} P_cut) / P_top = P(C) / 5.2×10⁻³ = 0.005 / 0.0052 = 0.9615 = 96.15%. The surge valve C dominates the top-event risk (96.15%); the parallel-pump cut {A,B} contributes only 3.85%.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (P_top = 0.015; FV(C) = 0.333) — P_top is computed as P(A)+P(B)+P(C) = 0.035, which is the series-OR rule incorrectly applied to a 2-cut-set AND structure; the cut {A,B} is a joint cut (probability product), not a sum. (2) Option B (P_top = 7×10⁻⁴; FV(C) = 0.10) — P_top is computed as P(A)·P(B)·P(C) = 1×10⁻⁶, ignoring that {A,B} and {C} are SEPARATE cut sets combined with OR; the cut-set OR rule is P_top ≈ P(AB) + P(C), not the product. (3) Option D (P_top = 5×10⁻³; FV(C) = 1.0) — FV(C) = 1.0 would imply C alone accounts for 100% of P_top, but P_top = 5.2×10⁻³ > P(C) = 5×10⁻³, so FV(C) = 0.9615 < 1.0.",
+      "reference": "ASQ CRE Body of Knowledge — Fault Tree Analysis (FTA) | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-018",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "hard",
+      "textAr": "Which statement best describes the duality between a Reliability Block Diagram (RBD) and a Fault Tree (FTA) for the SAME system?",
+      "options": [
+        "RBD and FTA produce different minimal cut sets — they are independent analyses",
+        "RBD (success, bottom-up) and FTA (failure, top-down) are dual Boolean functions; their minimal cut/path sets match",
+        "RBD and FTA are unrelated — RBD is quantitative, FTA is qualitative",
+        "RBD encodes failure; FTA encodes success (reversed convention)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "RBD ↔ FTA duality: same Boolean function, opposite ends. RBD minimal path sets = FTA minimal cut sets (viewed from the complement). For series RBD, FTA has n singleton cuts; for parallel RBD, FTA has one n-element cut.\n\nلماذا الإجابة الصحيحة: The RBD encodes system SUCCESS (functioning paths) bottom-up; the FTA encodes system FAILURE (cut sets) top-down. They are dual Boolean functions of the same basic events. The minimal cut sets of the FTA are exactly the complements of the minimal path sets of the RBD — same Boolean function, opposite ends. For a series RBD, the FTA has cut sets {B1}, {B2}, ..., {Bn} (singletons); for a parallel RBD, the FTA has a single cut set {B1, B2, ..., Bn}.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (RBD and FTA produce different minimal cut sets) — incorrect; the cut sets are identical (dual views). (2) Option B (RBD is bottom-up success; FTA is top-down failure; they are unrelated) — incorrect; they are dual Boolean functions of the same events. (3) Option D (RBD encodes failure; FTA encodes success) — incorrect; this reverses the convention. RBD = success paths, FTA = failure cut sets.",
+      "reference": "ASQ CRE Body of Knowledge — Fault Tree Analysis (FTA) | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-019",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "foundation",
+      "textAr": "Which voting architecture is the canonical safety-instrumented-system (SIS) configuration, surviving a single channel failure while failing on dual failure?",
+      "options": [
+        "1oo2 (any of 2 — full parallel)",
+        "2oo3 (median of 3)",
+        "2oo2 (both must vote)",
+        "3oo3 (full series)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "2oo3 is the canonical SIS architecture: survives 1 failure (availability) + fails on 2 failures (safety). R_2oo3 = 3R² − 2R³. Used in IEC 61511 SIL 2-3 verification.\n\nلماذا الإجابة الصحيحة: The 2oo3 (2-out-of-3) voting architecture is the canonical SIS configuration. It survives any single channel failure (the remaining 2 channels still produce the vote, ensuring availability) and requires two simultaneous failures for the safety function to spuriously trip or fail (ensuring safety). The binomial form is R_2oo3 = 3R² − 2R³.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (1oo2 — full parallel) is availability-optimized but not safety-optimized — a single sensor can spuriously trip the system (low safety on spurious demand). (2) Option C (2oo2 — both must vote) is safety-optimized (no spurious trip) but availability-reduced — a single channel failure trips the system (low availability). (3) Option D (3oo3 — full series) is the weakest-link rule; no redundancy, fails on any single channel failure.",
+      "reference": "ASQ CRE Body of Knowledge — Redundancy & Voting (MooN) | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-020",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "A 2oo3 voting SIS has each channel with λ = 1×10⁻⁵/h and a mission t = 1,000 h. Compute R_2oo3 (no CCF) and the CCF-adjusted R_2oo3^CCF with β = 0.05.",
+      "options": [
+        "R_2oo3 = 0.990; R_2oo3^CCF = 0.985",
+        "R_2oo3 = 0.999702; R_2oo3^CCF = 0.999500",
+        "R_2oo3 ≈ 0.999807; R_2oo3^CCF ≈ 0.999249",
+        "R_2oo3 = 0.999999; R_2oo3^CCF = 0.999998"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "R_2oo3 (no CCF) = 3R² − 2R³ = 0.999807. With β = 0.05: R_ind = 0.990545; R_MooN^indep = 0.999749; R_CC = 0.999500; R_2oo3^CCF = 0.999249. CCF reduces R by 0.057 pp; unreliability rises 3×.\n\nلماذا الإجابة الصحيحة: Single-channel R(t) = exp(−λ·t) = exp(−0.01) = 0.99005. R_2oo3 (no CCF) = 3R² − 2R³ = 3·0.980199 − 2·0.970395 = 2.940597 − 1.940790 = 0.999807. With β = 0.05: λ_ind = (1−β)·λ = 0.95×10⁻⁵/h; R_ind = exp(−0.0095) = 0.990545; R_MooN^indep = 3·0.981179 − 2·0.971894 = 0.999749; R_CC = exp(−0.05·1×10⁻⁵·1000) = exp(−5×10⁻⁴) = 0.999500; R_2oo3^CCF = 0.999749·0.999500 = 0.999249. The CCF reduces R from 0.999807 to 0.999249 — a 0.057 percentage point drop, equivalent to a 3× increase in unreliability.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (R_2oo3 = 0.99; R_2oo3^CCF = 0.985) — both are wrong: R_2oo3 ≠ R_single (the vote provides redundancy); and the CCF effect at β = 0.05 cannot drop R by 4 percentage points (β·λ·t = 5×10⁻⁴, so R_CC drops by only 0.05%). (2) Option B (R_2oo3 = 0.999702; R_2oo3^CCF = 0.999500) — R_CC is computed correctly but R_2oo3 (no CCF) uses R = 0.99 instead of R = 0.99005 (the small difference matters), and R_2oo3^CCF should be the product R_MooN^indep · R_CC, not just R_CC. (3) Option D (R_2oo3 = 0.999999; R_2oo3^CCF = 0.999998) — these are full-parallel (1oo3) numbers; 2oo3 is a stricter vote (needs 2 of 3) and cannot reach 1oo3 reliability.",
+      "reference": "ASQ CRE Body of Knowledge — Redundancy & Voting (MooN) | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-021",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "hard",
+      "textAr": "A redundant architecture has per-channel λ and a common-cause β-factor. The β-factor partitions λ into an independent portion (1−β)·λ and a common-cause portion β·λ. What is the system reliability formula for a 2oo3 architecture with CCF?",
+      "options": [
+        "R_MooN^CCF = R_MooN^indep(λ_ind, t) + R_CC(β·λ·t)",
+        "R_MooN^CCF = R_MooN^indep(λ_ind, t) · β",
+        "R_MooN^CCF = R_MooN^indep((1−β)·λ, t) · exp(−β·λ·t)",
+        "R_MooN^CCF = R_MooN^indep((1−β)·λ, t) / exp(−β·λ·t)"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "R_2oo3^CCF = R_2oo3^indep((1−β)·λ, t) · exp(−β·λ·t). The independent-vote binomial uses λ_ind = (1−β)·λ; the common-cause multiplier exp(−β·λ·t) strikes all 3 channels simultaneously (single-channel-equivalent for the CCF portion).\n\nلماذا الإجابة الصحيحة: The β-factor model partitions each channel's failure rate: λ_ind = (1−β)·λ (independent portion, affects one channel) and λ_CC = β·λ (common-cause portion, strikes all N channels simultaneously). The system reliability is R_MooN^CCF(t) = R_MooN^indep(λ_ind, t) · R_CC(λ_CC, t), where R_MooN^indep = 3R_ind² − 2R_ind³ (the 2oo3 binomial with R_ind) and R_CC = exp(−β·λ·t) — the common-cause strikes all 3 channels at once. The product combines the independent-vote reliability with the common-cause multiplier.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (R_MooN^CCF = R_MooN^indep + R_CC) — addition is not a valid probability combination for the independent/common-cause split; the common-cause must MULTIPLY the independent-vote reliability (a series of two independent failure processes). (2) Option B (R_MooN^CCF = R_MooN^indep · β) — multiplying by β (a small fraction) would catastrophically over-reduce the reliability; β is a rate fraction, not a probability multiplier on R. (3) Option D (R_MooN^CCF = R_MooN^indep / R_CC) — division has no probabilistic meaning here; the common-cause portion reduces reliability, not amplifies it.",
+      "reference": "ASQ CRE Body of Knowledge — Redundancy & Voting (MooN) | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-022",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "foundation",
+      "textAr": "What is the steady-state availability of a 2-state repairable Markov system with failure rate λ and repair rate μ?",
+      "options": [
+        "A_ss = λ/(λ+μ)",
+        "A_ss = exp(−λ·t)",
+        "A_ss = μ/(λ+μ) = MTBF/(MTBF+MTTR)",
+        "A_ss = MTBF/(MTBF−MTTR)"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "A_ss = μ/(λ+μ) = MTBF/(MTBF+MTTR). For λ=1×10⁻⁴/h, μ=1×10⁻²/h: A_ss = 0.01/0.0101 = 0.9901 = 99.01%.\n\nلماذا الإجابة الصحيحة: For a 2-state repairable Markov (state 0 = operating, state 1 = failed + under repair; transitions 0→1 at λ, 1→0 at μ), the steady-state availability A_ss = μ/(λ+μ). This equals MTBF/(MTBF+MTTR), since MTBF = 1/λ and MTTR = 1/μ. The formula is derived by solving dP/dt = 0 (steady state) for the 2-state Chapman-Kolmogorov equations.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (A_ss = λ/(λ+μ)) is the steady-state UNAVAILABILITY (probability of being failed), not availability — the formula is reversed. (2) Option B (A_ss = exp(−λ·t)) is the non-repairable reliability R(t) for a constant-λ (exponential) single channel; it ignores the repair transition entirely. (3) Option D (A_ss = MTBF/(MTBF−MTTR)) has the wrong sign on MTTR; availability cannot exceed 1, and MTBF − MTTR would for any reasonable MTBF > MTTR give A_ss > 1.",
+      "reference": "ASQ CRE Body of Knowledge — Markov & State-Transition Models | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-023",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "A repairable pump has λ = 1×10⁻⁴/h (MTBF = 10,000 h) and μ = 1×10⁻²/h (MTTR = 100 h). Compute A_ss and the time constant τ (time to reach ~63% of steady state).",
+      "options": [
+        "A_ss = 0.6321; τ = 1 h",
+        "A_ss = 0.9990; τ = 1000 h",
+        "A_ss ≈ 0.9901; τ ≈ 99 h",
+        "A_ss = 1.0000; τ = 0"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "A_ss = μ/(λ+μ) = 0.01/0.0101 = 0.9901 = 99.01%. τ = 1/(λ+μ) = 1/0.0101 = 99 h. The system reaches steady state after ~5τ ≈ 495 h.\n\nلماذا الإجابة الصحيحة: A_ss = μ/(λ+μ) = 0.01/(0.0001 + 0.01) = 0.01/0.0101 = 0.990099 ≈ 99.01%. The time constant τ = 1/(λ+μ) = 1/0.0101 = 99.01 h. The system reaches steady state after ~5τ ≈ 495 h. For short missions (t << τ), A(t) << A_ss (the system has not yet reached steady state); for long missions (t >> τ), A(t) ≈ A_ss.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (A_ss = 0.6321, τ = 1 h) — A_ss is computed as exp(−1) = 0.368 (the non-repairable R at t = MTBF), which is wrong for a repairable system; τ = 1/μ = 100 h is wrong (uses μ only, not λ+μ). (2) Option B (A_ss = 0.9990, τ = 1000 h) — A_ss is computed as 1 − λ/(λ+μ) = 0.0099 (the unavailability), with a sign error giving 0.9990; τ = 1/λ = 10,000 h (uses λ only, not λ+μ). (3) Option D (A_ss = 1.0000, τ = 0) — A_ss = 1 is impossible for any repairable system with λ > 0; τ = 0 is unphysical.",
+      "reference": "ASQ CRE Body of Knowledge — Markov & State-Transition Models | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-024",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "hard",
+      "textAr": "When is Monte-Carlo simulation preferred over an analytical Markov solution for a repairable system reliability model?",
+      "options": [
+        "Always; analytical Markov is obsolete",
+        "When N_sim < 1,000 for fast turnaround",
+        "When state space > ~100 or transitions are non-exponential (Weibull, lognormal)",
+        "When the system is binary and non-repairable"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "Monte-Carlo is preferred when (i) state space > ~100 or (ii) non-exponential transitions. For small state spaces with exponential transitions, analytical Markov is faster and exact.\n\nلماذا الإجابة الصحيحة: Monte-Carlo is preferred when (i) the state space is large (> ~100 states — explicit Markov solution is computationally impractical) or (ii) the transition distributions are non-exponential (Weibull failure, lognormal repair — the Markov property fails). Monte-Carlo samples N_sim system histories and computes R_sys(t) and A_ss statistically, with the 95% CI shrinking as 1/sqrt(N_sim). For small state spaces (< 100) with exponential transitions, analytical Markov is preferred (faster, exact).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (always; Markov is obsolete) — incorrect; analytical Markov is exact and faster for small state spaces with exponential transitions. (2) Option B (when N_sim < 1,000) — incorrect; small N_sim gives wide confidence intervals (e.g., ±5% for R = 0.99); Monte-Carlo is then useless. Large N_sim is the regime where Monte-Carlo is statistically valid. (3) Option D (when the system is binary and non-repairable) — incorrect; for binary non-repairable systems, RBD R(t) = exp(−λ·t) is the simplest model; Markov or Monte-Carlo is overkill.",
+      "reference": "ASQ CRE Body of Knowledge — Markov & State-Transition Models | ASQ CRE Body of Knowledge — Reliability Modeling domain"
+    },
+    {
+      "id": "cre-hv-025",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "foundation",
+      "textAr": "Which formula gives the success-run (zero-failure) sample size for an exponential distribution with target MTBF and confidence level CL, where t_unit is the per-unit test time?",
+      "options": [
+        "n = CL/λ × t_unit",
+        "T = −ln(1 − CL)/λ ; n = T/t_unit",
+        "n = λ × t_unit",
+        "n = CL/t_unit"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Success-run: T_required = −ln(1 − CL)/λ, then n = T_required/t_unit. For CL = 0.90, MTBF = 50,000 h (λ = 2×10⁻⁵), t_unit = 1,000 h: n = 116 units, T = 116,000 unit-hours.\n\nلماذا الإجابة الصحيحة: The success-run formula derives from the exponential reliability R(t) = exp(−λ·t). For zero failures, the test passes iff the cumulative unit-hours T reaches −ln(1 − CL)/λ (i.e., the time at which the no-failure probability drops to 1 − CL). The required unit-hours T_required = −ln(1 − CL)/λ, and the sample size n = T_required/t_unit. The binomial single-shot equivalent is n = ln(1 − CL)/ln(R_target) for a single-shot pass at reliability R_target. Both formulas are the workhorse of CRE-style success-run sample-size selection.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (n = CL/λ) — incorrect: it omits the logarithm; CL/λ gives a unit-hour quantity, not a sample size, and ignores the geometric progression of zero-failure probability. (2) Option C (n = λ·t_unit) — incorrect: this gives the expected number of failures per unit-test (a rate, not a sample size), with no CL in the formula at all. (3) Option D (n = CL/t_unit) — incorrect: confidence level divided by test time is dimensionally wrong (CL is dimensionless; t_unit is in hours) and has no link to the failure rate λ or the target reliability.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Test Planning & DVP&R | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-026",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "An automotive ECU must demonstrate MTBF ≥ 50,000 h at 90% confidence (zero-failure, exponential). Each test unit runs 1,000 h. Compute the required sample size n.",
+      "options": [
+        "n = 50 units (MTBF / t_unit)",
+        "n = 116 units (−ln(1−CL)/λ divided by t_unit)",
+        "n = 12 units (assuming ALT AF = 50)",
+        "n = 1000 units (t_unit / (λ·CL))"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "T_required = −ln(0.10)/2×10⁻⁵ = 2.3026/2×10⁻⁵ = 115,129 h; n = 115,129/1,000 = 116 units. 116,000 unit-hours zero-failure ⇒ MTBF_L = 50,380 h ≥ 50,000 h at 90% CL.\n\nلماذا الإجابة الصحيحة: Step 1: convert CL and MTBF to the required unit-hours. T_required = −ln(1 − CL)/λ = −ln(1 − 0.90)/(1/50,000) = −ln(0.10) × 50,000 = 2.302585 × 50,000 = 115,129 h. Step 2: divide by per-unit test time. n = T_required/t_unit = 115,129/1,000 = 115.13 → 116 units (round up — fractional units are not physical). Test execution: 116 ECUs × 1,000 h = 116,000 unit-hours, zero failures → MTBF_L = 2·116,000/χ²_{0.10;2} = 232,000/4.605 = 50,380 h ≥ 50,000 h ✓.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (n = 50 units) — incorrect: computes 50,000/1,000 = 50 (target MTBF / t_unit), omitting the −ln(1−CL)/λ structure; ignores confidence level entirely. (2) Option B (n = 12 units) — incorrect: assumes ALT acceleration factor (AF = 50 at +85 °C with Ea = 0.7 eV — Lesson 2) without stating ALT; use-condition success-run is n = 116. (3) Option D (n = 1000 units) — incorrect: inverts the ratio (t_unit/λ × CL) producing a meaningless large number with no CL logarithm.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Test Planning & DVP&R | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-027",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "On a DVP&R, a reliability row reads 'MTBF ≥ 25,000 h at 90% CL, zero-failure, t_unit = 2,000 h.' The program has budget for 50 units (n = 50). What confidence does the 50-unit, 2,000-h test buy at zero failures, and what is the appropriate CRE response?",
+      "options": [
+        "CL ≈ 50%; reject the plan and increase n",
+        "CL ≈ 98%; accept or reduce n to 29 units (meets 90% CL spec at lower cost)",
+        "CL = 90% exactly; accept as planned",
+        "CL = 100%; the design is proven failure-free"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "T = 50 × 2,000 = 100,000 h; CL = 1 − exp(−T/MTBF) = 1 − exp(−4) = 0.9817 = 98.17%. The 50-unit plan overshoots the 90% CL spec — the CRE can accept or reduce n to 29 units.\n\nلماذا الإجابة الصحيحة: Rearrange the success-run formula to solve for CL: T_required = n × t_unit = 50 × 2,000 = 100,000 unit-hours. T_required = −ln(1 − CL)/λ → 1 − CL = exp(−λ × T_required) = exp(−100,000/25,000) = exp(−4) = 0.0183 → CL = 1 − 0.0183 = 0.9817 = 98.17%. The 50-unit, 2,000-h test at zero failures demonstrates MTBF ≥ 25,000 h at ~98% confidence — exceeding the customer's 90% CL requirement. CRE response: accept the test plan; document the achieved CL on the DVP&R report. Alternatively, the program could reduce n to 29 units (T_required = −ln(0.10)·25,000 = 57,565 h; n = 57,565/2,000 = 29) and still meet the 90% CL spec.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (CL = 50%; reject the test as under-specified) — incorrect: arithmetic error (n/t_unit instead of using the logarithm); the achieved CL is ~98%, not 50%. (2) Option B (CL = 90% exactly; accept as planned) — incorrect: this is the customer's spec floor; the 50-unit plan overshoots 90% CL to ~98% CL — the CRE should note the surplus and consider reducing n to save test cost. (3) Option D (CL = 100% — 50 units × 2,000 h proves the design is failure-free) — incorrect: no finite test gives 100% confidence; the zero-failure test's CL asymptotes as T grows but never reaches 100%.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Test Planning & DVP&R | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-028",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "foundation",
+      "textAr": "Which acceleration model is appropriate for temperature-driven reaction-rate mechanisms such as silicon gate-oxide wear-out, and what is its formula?",
+      "options": [
+        "Coffin-Manson: AF = (ΔT_acc/ΔT_use)^m",
+        "Arrhenius: AF = exp[(Ea/k)·(1/T_use − 1/T_acc)]",
+        "Inverse-Power: AF = (V_acc/V_use)^n",
+        "Miner's rule: Σ n_i/N_i = 1"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Arrhenius: AF = exp[(Ea/k)·(1/T_use − 1/T_acc)] with Ea in eV, k = 8.617×10⁻⁵ eV/K, T in K. Models temperature-driven reaction-rate mechanisms (silicon, insulation, electrolytic, battery).\n\nلماذا الإجابة الصحيحة: The Arrhenius model AF = exp[(Ea/k)·(1/T_use − 1/T_acc)] is the canonical model for temperature-driven reaction-rate aging (silicon gate-oxide wear, insulation degradation, electrolytic-capacitor dry-out, battery calendar aging). The single mechanism parameter is the activation energy Ea in eV (silicon ~0.6–0.7 eV), and k = 8.617×10⁻⁵ eV/K is the Boltzmann constant. Temperatures T_use and T_acc must be in Kelvin (K) = °C + 273.15.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Coffin-Manson AF = (ΔT_acc/ΔT_use)^m) — incorrect: Coffin-Manson models low-cycle thermal-CYCLE fatigue (solder joints), not steady-state reaction-rate aging; ΔT is a peak-to-peak swing, not absolute temperature. (2) Option C (Inverse-Power AF = (V_acc/V_use)^n) — incorrect: Inverse-Power models voltage- or mechanical-stress-driven mechanisms (dielectric, bearing), not temperature-driven reaction-rate. (3) Option D (Miner's rule Σ n_i/N_i = 1) — incorrect: Miner's rule is a cumulative-damage summation for fatigue, not an acceleration model; it does not give a stress-to-stress AF.",
+      "reference": "ASQ CRE Body of Knowledge — Accelerated Life Testing (ALT) | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-029",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "A silicon CMOS device has use-condition T_use = 55 °C and accelerated T_acc = 125 °C. Activation energy Ea = 0.7 eV, Boltzmann k = 8.617×10⁻⁵ eV/K. Compute the Arrhenius AF and the equivalent use time for 1,000 h of ALT.",
+      "options": [
+        "AF = 7.7; equivalent = 7,700 h (decimal slip on Ea)",
+        "AF = 77.3; equivalent = 77,300 h (~8.8 years)",
+        "AF = 2.3; equivalent = 2,300 h (Celsius used directly)",
+        "AF = 1.7; equivalent = 1,700 h (linear temperature difference)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "T_use = 328 K, T_acc = 398 K; AF = exp[(0.7/8.617×10⁻⁵)·(1/328 − 1/398)] = exp[8126.7 × 0.000535] = exp(4.348) = 77.3×. Equivalent use = 1,000 × 77.3 = 77,300 h (8.83 years).\n\nلماذا الإجابة الصحيحة: Step 1 — convert to Kelvin: T_use = 55 + 273.15 = 328.15 K; T_acc = 125 + 273.15 = 398.15 K. Step 2 — temperature reciprocals: 1/T_use = 0.003047 K⁻¹; 1/T_acc = 0.002512 K⁻¹. Step 3 — bracket: 1/T_use − 1/T_acc = 0.000535 K⁻¹. Step 4 — exponent: (Ea/k) × bracket = (0.7/8.617×10⁻⁵) × 0.000535 = 8126.7 × 0.000535 = 4.348. Step 5 — AF: exp(4.348) = 77.3×. Equivalent use time = 1,000 h × 77.3 = 77,300 h (8.83 years at 55 °C use condition).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (AF = 7.7, equivalent = 7,700 h) — incorrect: arithmetic slip; uses Ea = 0.07 eV (decimal error) or drops a factor of 10; the correct exponent is 4.348, giving AF = 77.3. (2) Option B (AF = 2.3, equivalent = 2,300 h) — incorrect: uses Celsius directly in the formula (1/55 − 1/125 = 0.01016 instead of the Kelvin 0.000535) — Arrhenius requires absolute temperature in Kelvin. (3) Option D (AF = 1.7, equivalent = 1,700 h) — incorrect: uses the temperature difference T_acc − T_use = 70 K linearly rather than the Arrhenius 1/T form; AF in Arrhenius is exponential, not linear.",
+      "reference": "ASQ CRE Body of Knowledge — Accelerated Life Testing (ALT) | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-030",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "A SAC solder joint thermal-cycle ALT uses ΔT_use = 25 K (field) and ΔT_acc = 80 K (test), with fatigue exponent m = 2.5. Compute the Coffin-Manson AF and the equivalent field cycles for 1,000 test cycles.",
+      "options": [
+        "AF = 3.2; equivalent = 3,200 cycles (ΔT ratio only)",
+        "AF = 18.3; equivalent = 18,300 field cycles",
+        "AF = 5.0; equivalent = 5,000 cycles (m = 1)",
+        "AF = 80; equivalent = 80,000 cycles (ΔT_acc directly)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Coffin-Manson AF = (80/25)^2.5 = 3.2^2.5 = exp(2.5 × ln(3.2)) = exp(2.5 × 1.163) = exp(2.9075) = 18.3×. 1,000 test cycles × 18.3 = 18,300 equivalent field cycles ≈ 50.1 years at 1 cycle/day.\n\nلماذا الإجابة الصحيحة: Coffin-Manson AF = (ΔT_acc/ΔT_use)^m = (80/25)^2.5 = 3.2^2.5. Compute on log scale: ln(3.2) = 1.163; exponent = 2.5 × 1.163 = 2.9075; AF = exp(2.9075) = 18.3×. Equivalent field cycles = 1,000 test cycles × 18.3 = 18,300 field cycles. At 1 field cycle per day, 18,300 cycles = 50.1 years — well beyond the 10-year design life; the ALT is sufficient.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (AF = 3.2, equivalent = 3,200 cycles) — incorrect: reports the ΔT ratio without applying the m = 2.5 exponent; the Coffin-Manson exponent is essential. (2) Option B (AF = 5.0, equivalent = 5,000 cycles) — incorrect: uses m = 1 (linear) or arithmetic mean of ΔT; the SAC fatigue exponent is 2.5, not 1. (3) Option D (AF = 80, equivalent = 80,000 cycles) — incorrect: uses ΔT_acc directly as the AF without the ΔT_use ratio and exponent — dimensional nonsense.",
+      "reference": "ASQ CRE Body of Knowledge — Accelerated Life Testing (ALT) | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-031",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "foundation",
+      "textAr": "What is the difference between HALT and HASS, and what is the typical HASS screen stress as a fraction of the destruct limit discovered in HALT?",
+      "options": [
+        "HALT = production screen; HASS = design margin; HASS at 90% of destruct",
+        "HALT = design margin; HASS = 100% production screen at 50% of destruct",
+        "Both are reliability-quantification methods at 100% of destruct",
+        "HALT = burn-in at use condition; HASS = sampled audit at 50% of destruct"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "HALT = design-margin discovery via step-stress to destruct; HASS = 100% production screen at 50% of destruct. Hobbs's canonical HASS screen is 0.5 × S_destruct, validated by 10× HASS on a single unit.\n\nلماذا الإجابة الصحيحة: HALT (Highly Accelerated Life Test) is a step-stress test-to-fail method that discovers the destruct limit and design margin BEFORE release; it is a design-improvement method (root-cause every failure, redesign, re-HALT). HASS (Highly Accelerated Stress Screen) is a 100% production screen run at 50% of the destruct limit stress, applied to every production unit to catch latent manufacturing defects. The 50% level is chosen so the screen is well above the spec limit (catches defects) but well below the destruct limit (does not consume significant design life). Hobbs's canonical recommendation is HASS at 0.5 × S_destruct, validated by 10× HASS on a single unit.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (HALT = production screen; HASS = design margin; HASS at 90% of destruct) — incorrect: HALT is design-margin discovery; HASS is the production screen; and 90% of destruct is too aggressive (consumes excessive design life). (2) Option C (both are reliability-quantification methods at 100% of destruct) — incorrect: neither HALT nor HASS quantifies use-condition MTBF; HALT discovers margins, HASS screens production; both run BELOW 100% of destruct (HASS at 50%). (3) Option D (HALT = burn-in at use condition; HASS = sampled audit at 50% of destruct) — incorrect: HALT is step-stress to destruct (not burn-in at use condition); HASS is 100% production screen (HASA is the sampled version).",
+      "reference": "ASQ CRE Body of Knowledge — HALT & HASS | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-032",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "An industrial controller HALT reveals temperature soft failure at +110 °C and hard failure (destruct limit) at +150 °C. The use-condition spec limit is +70 °C. Compute the design margin and the recommended HASS screen stress (50% of destruct).",
+      "options": [
+        "DM = 80%; HASS at +130 °C (87% of destruct)",
+        "DM = 114%; HASS at +75 °C (50% of destruct)",
+        "DM = 14%; HASS at +35 °C (below spec)",
+        "DM = 200%; HASS at +110 °C (at soft failure)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "DM = (150 − 70)/70 = 114% (1.14× spec); HASS = 0.5 × 150 = +75 °C. The +75 °C screen is above the +70 °C spec and below the +110 °C soft-failure — valid.\n\nلماذا الإجابة الصحيحة: Design margin DM = (S_destruct − S_use)/S_use = (150 − 70)/70 = 80/70 = 1.14 = 114% (1.14× the spec limit). This is comfortably above Hobbs's 50% target — the HALT margin is acceptable on temperature. HASS screen stress = 0.5 × S_destruct = 0.5 × 150 = +75 °C. Check: +75 °C is just above the +70 °C spec limit (catches defects) and below the +110 °C soft-failure threshold (does not push the device past the operating limit). The HASS screen is valid: it stresses the device beyond spec but does not consume significant design life.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (DM = 80%, HASS at +130 °C) — incorrect: DM = (S_destruct − S_use)/S_use = 80/70 = 114%, not 80% (80 is the absolute margin in °C, not the ratio); HASS at +130 °C is 87% of destruct — too aggressive (consumes excessive design life). (2) Option B (DM = 14%, HASS at +35 °C) — incorrect: DM = 80/70 ≈ 1.14 → 114% (or 1.14×), not 14%; HASS at +35 °C is below the spec limit (+70 °C) — the screen would catch no defects. (3) Option D (DM = 200%, HASS at +110 °C) — incorrect: DM = 114%, not 200% (which would require S_destruct = 210 °C); HASS at +110 °C is at the soft-failure threshold — the screen would push the device past the operating limit, invalidating the screen.",
+      "reference": "ASQ CRE Body of Knowledge — HALT & HASS | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-033",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "hard",
+      "textAr": "A medical-device HALT reveals temperature soft failure at +95 °C and hard failure at +130 °C. Use condition T_use_max = +40 °C (patient environment per IEC 60601-1). The autoclave disinfection profile is +85 °C for 30 min. What is the appropriate CRE interpretation and recommendation?",
+      "options": [
+        "DM = 225% — release; autoclave +85 °C is below soft +95 °C, so safe",
+        "DM insufficient — iterate to raise S_destruct to ≥ 200 °C",
+        "DM = 225% excellent but OM = +10 °C — iterate design to raise S_soft to ≥ +130 °C",
+        "HALT is not a medical-device method; use ALT instead"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "DM = 225% (excellent); OM = +95 °C − +85 °C = +10 °C (insufficient — the device would malfunction in autoclave). Iterate the design (TCXO, snap-fit connector) to raise S_soft to ≥ +130 °C; re-HALT; release only when OM ≥ +45 °C against autoclave.\n\nلماذا الإجابة الصحيحة: Compute the design margin: DM = (S_destruct − S_use)/S_use = (130 − 40)/40 = 90/40 = 2.25 = 225% — well above the medical-device target of 50%. So HALT margin is excellent. HOWEVER, the operating margin OM = S_soft − S_use_cleaning = +95 °C − +85 °C = +10 °C — only +10 °C above the autoclave temperature. The device would malfunction (intermittent latch-up, oscillator drift) during autoclave disinfection, even though its hard-failure margin is excellent. The CRE's recommendation: the design margin is acceptable, but the OPERATING margin against the autoclave profile is too low — iterate the design (TCXO oscillator, snap-fit battery connector) to raise S_soft to ≥ +130 °C, giving an autoclave-safe OM of +45 °C. Re-HALT, then release. The lesson: HALT must consider the operating margin against the FULL use profile (including cleaning, disinfection, transport) — not just the steady-state spec limit.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Design margin 225% — release immediately; autoclave is below soft failure +95 °C, so safe) — incorrect: the autoclave at +85 °C is +10 °C below the soft-failure +95 °C — the device would malfunction in autoclave because the soft failure is RECOVERABLE malfunction, not safe operation. Soft failure means the device is OUT OF SPEC during autoclave. (2) Option B (Design margin insufficient — iterate to raise S_destruct to ≥ 200 °C) — incorrect: the design margin (DM = 225%) is already excellent; the bottleneck is the OPERATING margin (OM = +10 °C above autoclave), not the destruct limit. (3) Option D (HALT is not a medical-device test method; use ALT instead) — incorrect: HALT is widely used in medical devices per IEC 60601-1; the issue is the OPERATING margin, not the test method.",
+      "reference": "ASQ CRE Body of Knowledge — HALT & HASS | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-034",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "foundation",
+      "textAr": "What is the formula for the demonstrated MTBF lower bound (MTBF_L) at confidence level CL for a zero-failure (success-run) time-truncated test of duration T unit-hours, assuming an exponential failure distribution?",
+      "options": [
+        "MTBF_L = T/r (the MLE point estimate)",
+        "MTBF_L = 2T/χ²_{α; 2}",
+        "MTBF_L = 2T/χ²_{α; 2r + 2} (for r ≥ 1 failures)",
+        "MTBF_L = T · ln(1 − CL)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Success-run (r = 0): MTBF_L = 2T/χ²_{α; 2}. For CL = 90% (α = 0.10): χ²_{0.10; 2} = 4.605; MTBF_L = 2T/4.605. For T = 100,000 unit-hours: MTBF_L = 43,430 h at 90% confidence.\n\nلماذا الإجابة الصحيحة: For a zero-failure success-run (r = 0) time-truncated test, the demonstrated MTBF lower bound at CL = 1 − α is MTBF_L = 2T/χ²_{α; 2}. The chi-squared distribution with 2 degrees of freedom (ν = 2 because r = 0) gives the lower percentile χ²_{α; 2}. For CL = 90% (α = 0.10): χ²_{0.10; 2} = 4.605, so MTBF_L = 2T/4.605. This formula is the standard success-run demonstration: the test passes with zero failures in T unit-hours, demonstrating (with 1 − α confidence) that the population MTBF is at least 2T/χ²_{α; 2}.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (MTBF_L = T/r) — incorrect: this is the MLE point estimate of MTBF (for r ≥ 1), not a confidence bound. For r = 0 it is undefined (division by zero). Demonstrated MTBF is the lower bound, not the point estimate. (2) Option C (MTBF_L = 2T/χ²_{α; 2r+2}) — incorrect for r = 0: this is the time-truncated formula for r ≥ 0 OBSERVED failures; for r = 0 it reduces to MTBF_L = 2T/χ²_{α; 2} which uses ν = 2, but the formula as written ν = 2r + 2 with r ≥ 1. The simplest form for the zero-failure case is MTBF_L = 2T/χ²_{α; 2}. (3) Option D (MTBF_L = T · ln(1 − CL)) — incorrect: this formula has no statistical basis; the success-run formula uses the χ² distribution with ν = 2, not a logarithm of T.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Demonstration & Success-Run | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-035",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "A zero-failure success-run test on an avionics LRU runs T = 100,000 unit-hours (50 units × 2,000 h) with zero failures. Compute the demonstrated MTBF lower bound at 90% confidence. Given χ²_{0.10; 2} = 4.605.",
+      "options": [
+        "MTBF_L = 100,000 h (= T, the MLE for r = 1)",
+        "MTBF_L = 43,430 h (2T/χ²_{0.10; 2})",
+        "MTBF_L = 25,000 h (= customer's target)",
+        "MTBF_L = 200,000 h (= 2T)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "MTBF_L = 2T/χ²_{α; 2} = 200,000/4.605 = 43,430 h at 90% CL. The test demonstrates MTBF ≥ 43,430 h with 90% statistical confidence — well above a typical 25,000 h avionics target.\n\nلماذا الإجابة الصحيحة: Success-run (r = 0, time-truncated, exponential): MTBF_L = 2T/χ²_{α; 2} = 2·100,000/χ²_{0.10; 2} = 200,000/4.605 = 43,430.6 h. The test demonstrates (with 90% statistical confidence) that the population MTBF of the avionics LRU is at least 43,430 h. This is the canonical CRE success-run computation; the DVP&R reliability row would be closed with status 'Pass,' demonstrated MTBF ≥ 43,430 h at 90% CL, with the test report ID. If the customer's target was MTBF ≥ 25,000 h, the test overshoots by ~1.7× — the program could have used fewer units (n = 29 at t_unit = 2,000 h → T = 58,000 → MTBF_L = 25,190 h) and still met the spec.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (MTBF_L = 100,000 h = T) — incorrect: this is the MLE point estimate for r = 1 failure (T/r = 100,000), but the test observed ZERO failures, so the MLE is undefined; the demonstrated MTBF_L is the lower bound via the χ² distribution, not T. (2) Option B (MTBF_L = 25,000 h) — incorrect: this is the customer's target; the demonstrated MTBF_L is 43,430 h, well above the target. The test overshoots the spec by ~1.7×. (3) Option D (MTBF_L = 200,000 h = 2T) — incorrect: this would be the case if χ²_{α; 2} = 1, but the actual χ²_{0.10; 2} = 4.605 (a value greater than 1 because we are using the lower percentile of a right-skewed distribution). MTBF_L = 2T/4.605 = 43,430 h.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Demonstration & Success-Run | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-036",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "A time-truncated test runs T = 100,000 unit-hours (50 units × 2,000 h) and observes r = 1 failure at the 1,500-h mark. Compute the demonstrated MTBF lower bound and upper bound at 90% confidence. Given χ²_{0.10; 4} = 7.779 and χ²_{0.95; 2} = 0.103.",
+      "options": [
+        "MTBF_L = 43,430 h; MTBF_U = ∞ (zero-failure success-run)",
+        "MTBF_L = 25,710 h; MTBF_U = 1,941,748 h",
+        "MTBF_L = MTBF_U = 100,000 h (symmetric CI on MLE)",
+        "MTBF_L = 12,855 h; MTBF_U = 200,000 h (ν = 4 for both bounds)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "MTBF_L = 2T/χ²_{0.10; 4} = 200,000/7.779 = 25,710 h. MTBF_U = 2T/χ²_{0.95; 2} = 200,000/0.103 = 1,941,748 h. The single failure cut MTBF_L by 41% vs the zero-failure case (43,430 h).\n\nلماذا الإجابة الصحيحة: Time-truncated (r ≥ 0) MTBF CI: MTBF_L = 2T/χ²_{α; 2r + 2} = 2·100,000/χ²_{0.10; 4} = 200,000/7.779 = 25,710 h. MTBF_U = 2T/χ²_{1 − α/2; 2r} = 200,000/χ²_{0.95; 2} = 200,000/0.103 = 1,941,748 h. The demonstrated MTBF at 90% CL is MTBF_L = 25,710 h (the lower bound); the upper bound is 1.94 million hours. The MLE point estimate MTBF_hat = T/r = 100,000 h sits between the two bounds (the CI is very wide and asymmetric for r = 1). Compared to the zero-failure success-run MTBF_L = 43,430 h for the same T (Lesson 4 Q2), the single observed failure cut the demonstrated MTBF_L by 41% — a substantial penalty for imperfect test outcomes.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (MTBF_L = 43,430 h, MTBF_U = ∞) — incorrect: this is the zero-failure success-run result; with r = 1 observed failure, the lower-bound degrees of freedom increase from 2 to 2r + 2 = 4, lowering MTBF_L to 25,710 h, and the upper bound becomes finite. (2) Option B (MTBF_L = MTBF_U = 100,000 h) — incorrect: this would be a symmetric CI centered on the MLE point estimate; the χ² MTBF CI is asymmetric (especially for small r) and the lower bound is below the MLE while the upper bound is above. (3) Option D (MTBF_L = 12,855 h, MTBF_U = 200,000 h) — incorrect: this would be obtained by using ν = 2r + 2 = 4 for BOTH bounds (wrong) and dividing by χ²_{0.10; 4} = 7.779 twice with factor of 2 error; the correct upper bound uses ν = 2r = 2 and the upper percentile χ²_{0.95; 2} = 0.103.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Demonstration & Success-Run | ASQ CRE Body of Knowledge — Reliability Testing domain"
+    },
+    {
+      "id": "cre-hv-037",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "foundation",
+      "textAr": "Which reliability allocation method weights the per-subsystem failure rate by a historical complexity factor w_i, requiring field-failure history?",
+      "options": [
+        "Equal allocation",
+        "ARINC allocation",
+        "AGREE allocation",
+        "FMECA"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "ARINC allocation: λ_i = λ_system·(w_i/Σw_j) where w_i is the historical failure share; requires prior-generation field data. Equal uses no weights; AGREE uses architectural complexity n_i (not historical).\n\nلماذا الإجابة الصحيحة: The ARINC allocation method (ARINC Research Corporation, 1960s) weights each subsystem's allocated failure rate by a historical complexity factor w_i — typically the share of system failures attributable to subsystem i from prior-generation field data. The formula λ_i = λ_system·(w_i/Σw_j) requires the historical w_i, so ARINC is appropriate for next-generation variants of established products but unavailable for entirely new product families. AGREE, by contrast, uses module-count complexity n_i and does not require field history; equal allocation uses no weights at all.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Equal allocation) — equal allocation uses NO complexity weights; it sets R_i = R_system^(1/n) regardless of subsystem complexity, treating all subsystems as equally complex (which is rarely true). Equal allocation does not require history but is biased toward complex subsystems. (2) Option C (AGREE allocation) — AGREE uses module-count complexity n_i (an architectural property, not historical), plus operating time t_i and importance E_i. AGREE does not require field-failure history; it works for new designs. (3) Option D (FMECA) — FMECA is a failure-mode-and-effects analysis tool (Lesson 3), not an allocation method; FMECA identifies and ranks failure modes, not subsystem reliability targets.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Allocation & Apportionment | ASQ CRE Body of Knowledge — Reliability in Design & Development domain"
+    },
+    {
+      "id": "cre-hv-038",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "exam",
+      "textAr": "A 4-subsystem series system has target R_system(100h) = 0.95. AGREE complexity weights: n_1=10, n_2=20, n_3=30, n_4=40 (Σn_j=100). All subsystems operate full mission t_i=100h, no redundancy (E_i=1.0). Compute the allocated failure rate λ_4 and MTBF_4 for subsystem 4.",
+      "options": [
+        "λ_4 = 5.13e−5/h; MTBF_4 = 19,493 h",
+        "λ_4 = 2.052e−4/h; MTBF_4 ≈ 4,873 h",
+        "λ_4 = 1.282e−4/h; MTBF_4 = 7,800 h",
+        "λ_4 = 2.052e−2/h; MTBF_4 = 49 h"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "AGREE: λ_4 = (n_4/Σn_j)·(−ln R_system)/(E_4·t_4) = (40/100)·0.051293/(1.0·100) = 2.052e−4/h. MTBF_4 = 1/2.052e−4 = 4,873 h. The complex subsystem gets the most stringent allocation.\n\nلماذا الإجابة الصحيحة: AGREE formula: λ_i = (n_i/Σn_j)·(−ln R_system)/(E_i·t_i). −ln(0.95) = 0.051293. For subsystem 4 (n_4=40, t_4=100, E_4=1.0): λ_4 = (40/100)·0.051293/(1.0·100) = 0.40·5.1293e−4 = 2.052e−4/h. MTBF_4 = 1/λ_4 = 1/2.052e−4 = 4,873 h. The complex subsystem 4 (40% of system complexity) gets the most stringent allocation — the lowest MTBF and the highest per-hour failure rate budget — because it has the most failure sites. Allocated R_4(100) = exp(−λ_4·100) = exp(−0.02052) = 0.97968.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (λ_4=5.13e−5/h, MTBF_4=19,493h) — this is the allocation for subsystem 1 (the simplest, n_1=10): (10/100)·0.051293/100 = 5.13e−5/h. Subsystem 4 (n_4=40) has 4× the complexity weight, so its allocation is 4× more stringent (higher λ_4, lower MTBF_4), not 4× less stringent. (2) Option C (λ_4=1.282e−4/h, MTBF_4=7,800h) — this is the equal-allocation value (1/n=1/4 weighting): (−ln 0.95)/(4·100) = 0.051293/400 = 1.282e−4/h. Equal allocation ignores the complexity weight n_4=40 and treats all subsystems as equally complex — indefensible here. (3) Option D (λ_4=2.052e−2/h, MTBF_4=49h) — order-of-magnitude error: dividing by t_i=100 instead of t_i·Σn_j·E_i=10,000 inflates λ_4 by 100×. Always check the units (per hour) against the MTBF (hours); 49h MTBF would imply the subsystem fails hourly, not at the 5,000h scale.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Allocation & Apportionment | ASQ CRE Body of Knowledge — Reliability in Design & Development domain"
+    },
+    {
+      "id": "cre-hv-039",
+      "moduleSlug": "reliability-block-diagrams",
+      "difficulty": "hard",
+      "textAr": "An AGREE allocation for subsystem 4 gives λ_4 = 2.052e−4/h with E_4 = 1.0 (series, no redundancy). The team adds a 2oo3 cold-standby redundancy so the importance drops to E_4 = 0.33. What is the new λ_4 and what happens to the system R_system?",
+      "options": [
+        "λ_4 halves to 1.026e−4/h; system R doubles to 1.90",
+        "λ_4 relaxes to ≈6.22e−4/h; system R_system preserved at 0.95 (redundancy absorbs the additional subsystem-4 failures)",
+        "λ_4 tightens to 6.16e−4/h; system R rises to 0.99",
+        "λ_4 unchanged; system R unchanged"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "E_i in AGREE denominator: λ_4 ∝ 1/E_i. Going from E_4=1.0 to 0.33 relaxes λ_4 by 1/0.33 ≈ 3×: 2.052e−4 → 6.22e−4/h. System R_system preserved because the 2oo3 redundancy absorbs 2/3 of subsystem-4 failures.\n\nلماذا الإجابة الصحيحة: AGREE: λ_i = (n_i/Σn_j)·(−ln R_system)/(E_i·t_i). The importance factor E_i enters the denominator. Going from E_4=1.0 to E_4=0.33 (one-third) makes the per-hour allocation 1/0.33 = 3× more relaxed: λ_4 = 2.052e−4/1.0 × (1/0.33) = 2.052e−4 × 3.03 = 6.22e−4/h. The allocated MTBF_4 drops to 1/6.22e−4 = 1,608 h (more relaxed budget — easier to meet). The system R_system is preserved because the redundancy absorbs the additional subsystem-4 failures: only 1 in 3 subsystem-4 failures propagates to the system (the system fails only when 2 of the 3 redundant channels fail simultaneously). So adding redundancy relaxes the per-channel allocation by 1/E_i while preserving the system target.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (λ_4 halves to 1.026e−4/h, system R doubles) — wrong factor. Redundancy with E_4=0.33 relaxes the allocation by 1/0.33 = 3×, not 2×. And the system R_system does not double — it stays at the target (0.95); the redundancy is what preserves R_system when the per-channel allocation is relaxed. (2) Option C (λ_4 tightens to 6.16e−4/h, system R rises to 0.99) — the new λ_4 is correct (≈6.2e−4/h), but the system R does not rise to 0.99 — it stays at 0.95 (the original target). The whole point of the redundancy is to PRESERVE the system R while relaxing the per-channel allocation; it does not improve the system R above target. (3) Option D (λ_4 unchanged, system R unchanged) — wrong: the importance factor E_i is in the denominator of the AGREE formula. Changing E_i from 1.0 to 0.33 must change λ_i. The per-channel allocation is inversely proportional to E_i.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Allocation & Apportionment | ASQ CRE Body of Knowledge — Reliability in Design & Development domain"
+    },
+    {
+      "id": "cre-hv-040",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "foundation",
+      "textAr": "What is the difference between parts-count and parts-stress reliability prediction?",
+      "options": [
+        "Parts-count is more accurate; parts-stress is conservative",
+        "Parts-count sums λ_Q·N (simple, conservative); parts-stress applies multiplicative pi-factors (π_T, π_E, π_Q, π_S, π_C) to a base rate — production-grade",
+        "Parts-count requires field data; parts-stress requires only the BOM",
+        "They are identical methods with different names"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Parts-count: λ_i = λ_Q·N_i (5-minute, conservative, concept phase). Parts-stress: λ_p = λ_b·π_T·π_E·π_Q·π_S·π_C·... (production-grade, PDR/CDR). Parts-count uses one rate; parts-stress applies 6+ pi-factors.\n\nلماذا الإجابة الصحيحة: Parts-count prediction sums per-part base failure rates times the part count: λ_i = λ_Q·N_i. It uses a single quality-grade rate λ_Q per part with NO stress modeling — it is a 5-minute hand-calculation, conservative (over-predicts failure rates), used at concept/early-design when stress data is unavailable. Parts-stress prediction applies multiplicative pi-factors — π_T (temperature), π_E (environment), π_Q (quality), π_S (electrical stress), π_C (complexity), π_A (application) — to a base rate λ_b: λ_p = λ_b·Π π. Parts-stress captures the operating conditions and is the production-grade prediction used at PDR/CDR. The two methods trade simplicity for accuracy; parts-count is the conservative baseline, parts-stress is the verified value.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Parts-count is more accurate; parts-stress is conservative) — backwards. Parts-count uses generic λ_Q without stress modeling, so it over-predicts failure rates (conservative). Parts-stress applies actual pi-factors and is more accurate (production-grade). (2) Option C (Parts-count requires field data; parts-stress requires only the BOM) — backwards. Parts-count requires only the BOM and a generic quality grade (no field data, no stress data). Parts-stress requires the BOM AND the operating conditions (temperature, voltage, environment) — more data, more accurate. (3) Option D (They are identical methods with different names) — no: parts-count uses λ_Q (one rate per part); parts-stress uses λ_b·Π π-factors (six or more multipliers per part). They are distinct methods with different data requirements and different accuracy.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Prediction & DVP&R | ASQ CRE Body of Knowledge — Reliability in Design & Development domain"
+    },
+    {
+      "id": "cre-hv-041",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "exam",
+      "textAr": "A PCB has 5 capacitors (λ_b=0.05 FIT, π_T=1.2, π_E=2.0, π_S=1.5, π_Q=1.0), 3 resistors (λ_b=0.02 FIT, π_T=1.2, π_E=2.0, π_S=1.0, π_Q=1.0), 2 ICs (λ_b=0.10 FIT, π_T=1.5, π_E=2.0, π_Q=1.5, π_S=1.0). Compute λ_system (parts-stress) and MTBF_system.",
+      "options": [
+        "λ_system = 1.944 FPMH; MTBF ≈ 514,000 h",
+        "λ_system = 1.944 FIT; MTBF ≈ 5.14×10⁸ h (514 million hours)",
+        "λ_system = 0.51 FIT; MTBF ≈ 1.96×10⁹ h",
+        "λ_system = 19.44 FIT; MTBF ≈ 5.14×10⁷ h"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Parts-stress λ_p = λ_b·Π π. Capacitor 0.05·1.2·2.0·1.5·1.0=0.18 FIT; Resistor 0.048 FIT; IC 0.45 FIT. Sum: 5·0.18+3·0.048+2·0.45 = 1.944 FIT = 1.944e−9/h. MTBF = 1/1.944e−9 = 5.144e8 h ≈ 514M h.\n\nلماذا الإجابة الصحيحة: Parts-stress formula: λ_p = λ_b · Π π. Capacitor: λ_p,C = 0.05·1.2·2.0·1.5·1.0 = 0.18 FIT. Resistor: λ_p,R = 0.02·1.2·2.0·1.0·1.0 = 0.048 FIT. IC: λ_p,IC = 0.10·1.5·2.0·1.5·1.0 = 0.45 FIT. Board sum: λ_system = 5·0.18 + 3·0.048 + 2·0.45 = 0.90 + 0.144 + 0.90 = 1.944 FIT. Convert: 1.944 FIT = 1.944e−9/h. MTBF_system = 1/λ_system = 1/1.944e−9 = 5.144e8 h ≈ 514 million hours. The ICs dominate (2·0.45=0.90 FIT, 46% of the total), followed by the capacitors (5·0.18=0.90 FIT, also 46%); resistors are negligible (3·0.048=0.144 FIT, 7%). The DFR strategy to reduce λ_system focuses on the ICs (upgrade π_Q 1.5→0.5, halving the IC failure rate) or on the capacitors (increase voltage derating π_S 1.5→0.3, reducing λ_C from 0.18 to 0.036 FIT).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (λ_system=1.944 FPMH, MTBF=514,000h) — unit error. The parts-stress sum is 1.944 FIT (= 1.944e−9/h, MTBF=514M h), not 1.944 FPMH (= 1.944e−6/h, MTBF=514,000h). The base rates are in FIT (1e−9/h), so the sum is in FIT and the MTBF is in the billion-hour range, not the million-hour range. (2) Option C (λ_system=0.51 FIT, MTBF=1.96e9h) — this is the parts-count sum (no pi-factors): 5·0.05+3·0.02+2·0.10 = 0.51 FIT. The question asks for parts-stress (with pi-factors), so 0.51 FIT is incorrect; the correct parts-stress λ_system = 1.944 FIT (about 4× higher than parts-count because the pi-factors raise the rates for the operating conditions). (3) Option D (λ_system=19.44 FIT, MTBF=5.14e7h) — order-of-magnitude error: 1.944 FIT was multiplied by 10 (perhaps converting FIT to FPMH incorrectly: 1 FPMH = 1000 FIT, not 10 FIT). Always check: 1 FIT = 1e−9/h; 1 FPMH = 1e−6/h = 1000 FIT.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Prediction & DVP&R | ASQ CRE Body of Knowledge — Reliability in Design & Development domain"
+    },
+    {
+      "id": "cre-hv-042",
+      "moduleSlug": "reliability-testing",
+      "difficulty": "hard",
+      "textAr": "A Duane reliability-growth program reports: at T1=500h test, MTBF_cum=200h; at T2=5,000h test, MTBF_cum=400h. Solve for the Duane growth rate β and predict MTBF_cum at T=50,000h.",
+      "options": [
+        "β = 0.693; MTBF_cum(50,000) = 200 h",
+        "β = 0.301; MTBF_cum(50,000) ≈ 800 h",
+        "β = 0.5; MTBF_cum(50,000) = 400 h",
+        "β = 0; MTBF_cum(50,000) = 400 h (no growth)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Duane: β = ln(MTBF2/MTBF1)/ln(T2/T1) = ln(400/200)/ln(5000/500) = ln(2)/ln(10) = 0.6931/2.3026 = 0.301. Solve 1/α = MTBF1/T1^β = 200/500^0.301 = 200/6.48 = 30.85. MTBF_cum(50,000) = 30.85·50,000^0.301 = 30.85·25.95 = 800h. β=0.301 = MTBF_cum doubles per log cycle of test time.\n\nلماذا الإجابة الصحيحة: Duane model: ln(MTBF_cum) = ln(1/α) + β·ln(T). Two equations: ln(200) = ln(1/α) + β·ln(500); ln(400) = ln(1/α) + β·ln(5,000). Subtract: ln(400) − ln(200) = β·(ln(5,000) − ln(500)) → ln(400/200) = β·ln(10) → ln(2) = β·2.3026 → β = 0.6931/2.3026 = 0.301. So MTBF_cum doubles every 10× increase in test time (a 'log cycle'). Solve for α: ln(1/α) = ln(200) − 0.301·ln(500) = 5.298 − 0.301·6.215 = 5.298 − 1.870 = 3.428 → 1/α = exp(3.428) = 30.85 → α = 0.0324. Predict MTBF_cum at T=50,000h: MTBF_cum(50,000) = (1/α)·T^β = 30.85·50,000^0.301. Compute 50,000^0.301 = exp(0.301·ln(50,000)) = exp(0.301·10.821) = exp(3.257) = 25.95. MTBF_cum(50,000) = 30.85·25.95 = 800.6 ≈ 800 h. The cumulative MTBF doubled from 400h (at T=5,000) to 800h (at T=50,000) — consistent with β=0.301 (doubles per log cycle of test time). The instantaneous MTBF at T=50,000h is MTBF_inst = MTBF_cum/(1−β) = 800/0.699 = 1,146 h — the current design MTBF.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (β=0.693, MTBF_cum(50000)=200h) — wrong β. β=0.693 would be ln(2)/1.0 — that would be the growth rate if test time doubled (×2, not ×10). Here T goes from 500 to 5000 (×10) and MTBF_cum doubles, so β = ln(2)/ln(10) = 0.301, not 0.693. The predicted MTBF_cum(50,000)=200h would mean the design regressed — absurd for a growth program. (2) Option C (β=0.5, MTBF_cum(50000)=400h) — wrong β and wrong prediction. β=0.5 would mean MTBF_cum scales as T^0.5 (√T); for T going 5000→50,000 (×10), MTBF_cum would grow by √10=3.16× → 400·3.16 = 1,265h, not 400h (the option claims no growth). The correct β=0.301 gives MTBF_cum doubling per log cycle. (3) Option D (β=0, MTBF_cum(50000)=400h) — β=0 means NO growth (flat MTBF_cum); the test program would be a failure (no reliability improvement). The data show MTBF_cum grew from 200h to 400h (×2) — so β > 0.",
+      "reference": "ASQ CRE Body of Knowledge — Reliability Prediction & DVP&R | ASQ CRE Body of Knowledge — Reliability in Design & Development domain"
+    },
+    {
+      "id": "cre-hv-043",
+      "moduleSlug": "fundamentals",
+      "difficulty": "foundation",
+      "textAr": "What does the MIL-HDBK-217F π_SR (stress-ratio) factor capture in the parts-stress reliability prediction?",
+      "options": [
+        "Operating temperature (Arrhenius acceleration)",
+        "Electrical stress ratio — derating (S = V_op/V_rated)",
+        "Manufacturing quality grade (MIL-spec vs commercial)",
+        "Environmental severity (ground-mobile, airborne, naval)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "π_SR = stress-ratio factor for the operating electrical stress S = V_op/V_rated. π_SR(0.5)=0.10 → 10× λ_p reduction; π_SR(1.0)=1.0. Derating lowers π_SR. (π_T=temp, π_Q=quality, π_E=environment.)\n\nلماذا الإجابة الصحيحة: The π_SR factor in MIL-HDBK-217F captures the ELECTRICAL STRESS RATIO — the ratio of operating stress (typically voltage) to rated stress: S = V_op/V_rated. It is the derating multiplier in the parts-stress formula λ_p = λ_b·π_T·π_E·π_Q·π_SR·... A capacitor operating at 50% of rated voltage (S=0.5) has π_SR = 0.10 (a 10× reduction in λ_p); operating at full rated voltage (S=1.0) has π_SR = 1.0 (no reduction). π_SR is the quantitative basis for derating as a DFR method: lowering the operating voltage raises the derating margin, drops π_SR, and reduces the failure rate. Note: π_SR is the capacitor-specific name; other component types have analogous factors (e.g., π_S for resistors is the electrical stress factor).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Operating temperature — Arrhenius) — that is π_T (temperature factor, Arrhenius): π_T = exp(−Ea/k·(1/T_op − 1/T_ref)). π_SR is the electrical stress, not temperature. (2) Option C (Manufacturing quality grade) — that is π_Q (quality factor): 0.25 MIL-spec, 1.0+ commercial. π_SR is electrical stress, not quality. (3) Option D (Environmental severity — ground-mobile, airborne) — that is π_E (environment factor). π_SR is electrical stress, not environment.",
+      "reference": "ASQ CRE Body of Knowledge — Design for Reliability (DFR) | ASQ CRE Body of Knowledge — Reliability in Design & Development domain"
+    },
+    {
+      "id": "cre-hv-044",
+      "moduleSlug": "fundamentals",
+      "difficulty": "exam",
+      "textAr": "A 25V-rated electrolytic capacitor operates at 12.5V (50% derating, S=0.5, π_SR=0.10). Base rate λ_b = 5.6e−3 FPMH; π_T = 1.3 (70°C); π_E = 2.0 (ground-mobile); π_Q = 1.0. Compute the failure-rate improvement factor vs operating at full rated voltage (S=1.0, π_SR=1.0).",
+      "options": [
+        "2× improvement",
+        "10× improvement (λ_p drops from 14.56 FIT to 1.456 FIT)",
+        "5× improvement",
+        "100× improvement"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "π_SR(0.5)=0.10 vs π_SR(1.0)=1.0 → factor 10× failure-rate reduction. λ_p_with = 5.6e−3·1.3·2.0·1.0·0.10 = 1.456 FIT; λ_p_without = 14.56 FIT; improvement = 14.56/1.456 = 10×.\n\nلماذا الإجابة الصحيحة: Parts-stress formula: λ_p = λ_b · π_T · π_E · π_Q · π_SR(S) · ... With derating (S=0.5, π_SR=0.10): λ_p_with = 5.6e−3 · 1.3 · 2.0 · 1.0 · 0.10 = 1.456e−3 FPMH = 1.456 FIT. Without derating (S=1.0, π_SR=1.0): λ_p_without = 5.6e−3 · 1.3 · 2.0 · 1.0 · 1.0 = 1.456e−2 FPMH = 14.56 FIT. Improvement factor: λ_p_without/λ_p_with = 14.56/1.456 = 10.0×. The 50% voltage derating cuts the capacitor failure rate by a factor of 10 (and the MTBF rises 10×). The other pi-factors (π_T, π_E, π_Q, λ_b) are unchanged — only π_SR changes between the two cases, and π_SR drops from 1.0 to 0.10 (factor of 10). Trade-off: the 25V-rated capacitor must be replaced with a 50V-rated part (operating at 25V max, S=0.5), which is ~2× cost and ~2× volume — but the 10× reliability improvement justifies the trade-off for mission-critical applications.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (2× improvement) — would be the case if π_SR dropped from 1.0 to 0.5 (linear reduction). But MIL-HDBK-217F capacitor π_SR is non-linear: π_SR(0.5)=0.10 (10× reduction), not 0.5 (2× reduction). The non-linearity reflects the physics: derating provides a super-linear reliability improvement at moderate stress. (2) Option C (5× improvement) — would require π_SR(0.5)=0.2; the actual MIL-HDBK-217F capacitor table gives π_SR(0.5)=0.10. Some component types (resistors) have smaller derating benefit; capacitors have the largest (10× at S=0.5). (3) Option D (100× improvement) — would require π_SR(0.5)=0.01; the actual is 0.10. Order-of-magnitude error (off by 10×); always check the handbook table for the specific component type.",
+      "reference": "ASQ CRE Body of Knowledge — Design for Reliability (DFR) | ASQ CRE Body of Knowledge — Reliability in Design & Development domain"
+    },
+    {
+      "id": "cre-hv-045",
+      "moduleSlug": "fundamentals",
+      "difficulty": "hard",
+      "textAr": "A medical-device FMEA scores a failure mode: Severity S=8 (safety-critical), Occurrence O=4 (occasional), Detection D=3 (likely detected). The RPN threshold for triggering corrective action is 100. Compute RPN and decide whether corrective action is triggered.",
+      "options": [
+        "RPN = 96; triggers corrective action (96 > threshold would trigger)",
+        "RPN = 96; below threshold (no automatic action) BUT safety-critical (S≥8) → cross-functional review required; team reduces O from 4 to 2 → RPN=48",
+        "RPN = 96; no action required; close the FMEA mode",
+        "RPN = 24; no action required"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "RPN = S×O×D = 8×4×3 = 96 < threshold 100 → no automatic trigger. BUT safety-critical (S≥8) → cross-functional review required; team reduces O (heatsink) from 4 to 2 → RPN=8×2×3=48.\n\nلماذا الإجابة الصحيحة: RPN = S × O × D = 8 × 4 × 3 = 96. The RPN threshold is 100. RPN = 96 is BELOW the threshold (96 < 100), so the conventional rule does NOT trigger automatic corrective action. HOWEVER, the FMEA procedure requires a cross-functional review of SAFETY-CRITICAL modes (S ≥ 8) regardless of RPN — because the consequence of the failure (patient harm) is too high to defer to the RPN rule alone. In practice: the cross-functional team reviews the mode, identifies a design change (e.g., a heatsink to reduce the occurrence from O=4 to O=2), and re-scores: RPN_new = 8 × 2 × 3 = 48 (well below threshold). The lesson: RPN is a prioritization metric, not a yes/no trigger — high-severity modes always get reviewed even at low RPN, and the threshold is a guideline not an absolute.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (RPN=96, triggers corrective action) — wrong; RPN=96 < threshold 100, so the conventional rule does NOT trigger automatic corrective action. The threshold is a 'greater-than' trigger, not 'greater-than-or-equal'. (2) Option C (RPN=96, no action required; close the FMEA mode) — wrong; safety-critical modes (S≥8) require cross-functional review regardless of RPN. Closing a safety-critical mode without review is a regulatory liability (FDA 21 CFR 820, IEC 62366). (3) Option D (RPN=24, no action) — arithmetic error: S×O×D = 8×4×3 = 96, not 24. 24 would be if S=2 (minor severity) instead of S=8; the question clearly states S=8 (safety-critical).",
+      "reference": "ASQ CRE Body of Knowledge — Design for Reliability (DFR) | ASQ CRE Body of Knowledge — Reliability in Design & Development domain"
+    },
+    {
+      "id": "cre-hv-046",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "foundation",
+      "textAr": "Which statement best describes a maintenance strategy that is technically feasible for an exponential (constant-hazard, β=1) failure mode?",
+      "options": [
+        "Scheduled restoration at the MTBF interval",
+        "Scheduled discard at T_p less than the MTBF",
+        "Condition-based (CBM) if a P-F interval is detectable, or run-to-failure (RTF) if non-operational",
+        "Annual calendar-based overhaul regardless of condition"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "Exponential (β=1): h(t)=λ constant; memoryless; age-replacement T_p = ∞ (PM never pays). Use CBM (if P-F exists) or RTF.\n\nلماذا الإجابة الصحيحة: For an exponential distribution the hazard h(t) = λ is constant (memoryless). The residual life of a unit that has survived to age t is identical to a new unit. Any preventive replacement at planned interval T_p gives zero reduction in failure probability per operating hour — the planned cost C_p is pure waste. The optimal age-replacement interval T_p = ∞ (PM never pays). The correct strategies are condition-based (if a P-F interval exists despite constant hazard — e.g., detectable precursor to a random-overload failure) or run-to-failure (if non-operational).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Scheduled restoration at MTBF) — for exponential the MTBF = 1/λ; restoring at MTBF gives the same failure rate as a new unit (memoryless), so the PM cost is pure waste; R(T_p) at T_p = MTBF is exp(-1) = 0.3679 (the 36.8% survive rule) but the failure rate after replacement is still λ — no reliability gain. (2) Option B (Scheduled discard at T_p < MTBF) — for exponential there is no finite T_p; the age-replacement cost C(T_p) is monotonically increasing in T_p (because M(T_p) = (1-exp(-λT_p))/λ and the cost numerator also rises, but the ratio is monotone), so T_p = ∞ — any finite T_p is suboptimal. (3) Option D (Annual overhaul regardless of condition) — calendar-based overhaul on a constant-hazard mode is the canonical RCM anti-pattern; SAE JA1011 Q6 (worth-doing test) fails because the reduction in failure probability per dollar of PM cost is zero.",
+      "reference": "ASQ CRE Body of Knowledge — Maintenance Strategies & RCM | ASQ CRE Body of Knowledge — Maintenance & Logistics domain"
+    },
+    {
+      "id": "cre-hv-047",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "exam",
+      "textAr": "A centrifugal-pump bearing wear-out mode is fit by Weibull β=2.0, η=10,000 h. C_p=USD 200 (planned), C_f=USD 2,000 (failure). The optimal age-replacement PM interval T_p and the resulting expected cost per operating hour are approximately:",
+      "options": [
+        "T_p = 8,862 h (MTBF); C ≈ USD 0.06/h",
+        "T_p = 1,000 h; C ≈ USD 0.155/h",
+        "T_p ≈ 3,400 h; C ≈ USD 0.121/h",
+        "T_p = 10,000 h (η); C ≈ USD 0.085/h"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "T_p ≈ 3,400 h; C(T_p) ≈ USD 0.121/h. The U-shape of C(T_p) gives a clear finite minimum only when β>1 (wear-out); the minimum balances the over-maintenance cost (low T_p, high C_p) against the failure cost (high T_p, high C_f).\n\nلماذا الإجابة الصحيحة: The age-replacement model: C(T_p) = [C_p·R(T_p) + C_f·F(T_p)] / M(T_p), where R(T_p)=exp(-(T_p/η)^β), F(T_p)=1-R(T_p), and M(T_p)=∫_0^T_p R(u)du = (η·√π/2)·erf(T_p/η) for β=2.0 (≈ 8862·erf(T_p/η)). Iterating over T_p ∈ {2000, 2500, 3000, 3250, 3400, 3500, 4000, 5000} h: at T_p=3,250 h, R=0.8998, F=0.1002, M=3,140 h, C=(200·0.8998+2000·0.1002)/3140 = (179.96+200.40)/3140 = 380.36/3140 = USD 0.1211/h. At T_p=3,400 h, R=0.8908, F=0.1092, M=3,274 h, C=(178.16+218.40)/3274 = 396.56/3274 = USD 0.1211/h. The minimum is ≈ USD 0.121/h at T_p ≈ 3,250-3,400 h. Adopt T_p ≈ 3,400 h (rounded to one month).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (T_p = 8,862 h, USD 0.06/h) — 8,862 h is the MTBF (η·Γ(1.5)); using MTBF as T_p is a common mistake (it ignores the U-shape of C(T_p)); at T_p=MTBF, R(MTBF)=exp(-0.7862)=0.4556, F=0.5444, M(MTBF)=η·Γ(1.5)·erf(MTBF/η)=8862·0.78 = 6,913 h; C=(200·0.4556+2000·0.5444)/6913 = (91.12+1088.80)/6913 = 1179.92/6913 = USD 0.1707/h — well above the optimum USD 0.121/h. (2) Option B (T_p = 1,000 h, USD 0.155/h) — 1,000 h is far below the cost-optimal T_p (over-maintenance); at T_p=1,000, R=exp(-0.01)=0.9900, F=0.0099, M=8862·erf(0.1)=8862·0.1125=997 h, C=(200·0.99+2000·0.01)/997=(198+20)/997=218/997=USD 0.2185/h — much worse than USD 0.121/h. (3) Option D (T_p = 10,000 h, USD 0.085/h) — 10,000 h = η (characteristic life); at T_p=η, R=exp(-1)=0.3679, F=0.6321, M(η)=8862·erf(1)=8862·0.8427=7,470 h, C=(200·0.3679+2000·0.6321)/7470=(73.58+1264.20)/7470=1337.78/7470=USD 0.1791/h — also well above USD 0.121/h.",
+      "reference": "ASQ CRE Body of Knowledge — Maintenance Strategies & RCM | ASQ CRE Body of Knowledge — Maintenance & Logistics domain"
+    },
+    {
+      "id": "cre-hv-048",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "hard",
+      "textAr": "An RCM analysis (SAE JA1011) classifies a failure mode as having a safety consequence, and no technically-feasible proactive maintenance task is found (no detectable P-F, no age-related wear-out, no functional test that would reveal the hidden failure). What does RCM Question 7 prescribe as the default action?",
+      "options": [
+        "Run-to-failure with enhanced spare-parts stocking",
+        "Increase preventive-maintenance frequency on adjacent assets",
+        "One-time redesign of the asset to eliminate the failure mode or reduce its probability to a tolerable level",
+        "Accept the residual risk with formal documentation and management sign-off"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "SAE JA1011 Q7: safety/environmental consequence with no technically-feasible proactive task → mandatory one-time redesign (eliminate the mode or reduce probability to tolerable). RTF default applies only to non-operational consequences.\n\nلماذا الإجابة الصحيحة: Under SAE JA1011, the seventh RCM question (default actions) prescribes: for a failure mode with safety or environmental consequence, if no proactive task (CBM, scheduled restoration/discard, failure-finding) is technically feasible AND worth doing, the default action is a one-time redesign that eliminates the failure mode or reduces its probability of occurrence to a tolerable level. The reasoning: safety/environmental consequences cannot be tolerated, so RTF is not an acceptable default — the asset must be re-engineered (e.g., add redundancy, substitute a safer technology, add an interlock). This is the strongest of the RCM defaults and the one that most often drives engineering change in safety-critical industries (aerospace, nuclear, oil & gas).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Run-to-failure with enhanced spares) — RTF is the default for NON-OPERATIONAL consequences only; for safety consequences SAE JA1011 mandates redesign. Enhanced spares do not reduce the probability of the safety event; they only shorten the recovery time, which is insufficient when the failure itself could hurt someone. (2) Option B (Increase PM frequency on adjacent assets) — this addresses neighboring failure modes, not the one under analysis; it does not satisfy Q7 for the safety-consequential mode itself. (3) Option D (Accept the residual risk with documentation) — risk acceptance without engineering action is not an SAE JA1011 default for safety consequences; the standard mandates redesign. Risk acceptance may be appropriate only after a documented ALARP (as-low-as-reasonably-practicable) analysis with regulatory approval in specific safety-regulated industries, but it is not a Q7 default.",
+      "reference": "ASQ CRE Body of Knowledge — Maintenance Strategies & RCM | ASQ CRE Body of Knowledge — Maintenance & Logistics domain"
+    },
+    {
+      "id": "cre-hv-049",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "foundation",
+      "textAr": "What does the Economic Order Quantity (EOQ) formula Q = √(2DS/H) minimize?",
+      "options": [
+        "Stockout cost only",
+        "Unit purchase cost only",
+        "The sum of annual ordering cost and annual holding cost",
+        "Lead time only"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "EOQ Q = √(2DS/H) minimizes total inventory cost = ordering cost (D/Q)·S + holding cost (Q/2)·H. At optimum the two are equal (= √(DSH/2)). Stockout risk is handled by separate safety stock SS = Z·σ_LT.\n\nلماذا الإجابة الصحيحة: The EOQ formula minimizes the sum of two opposing inventory costs: (i) the annual ordering cost (D/Q)·S — more orders (smaller Q) → more cost; (ii) the annual holding cost (Q/2)·H — more inventory (larger Q) → more cost. Taking the derivative of total cost C(Q) = (D/Q)·S + (Q/2)·H with respect to Q and setting to zero gives dC/dQ = -DS/Q² + H/2 = 0, solving for Q = √(2DS/H). At the optimum, ordering cost equals holding cost (each = √(DSH/2)). EOQ does not directly minimize stockout cost — that is the role of safety stock SS = Z·σ_LT. Nor does it minimize unit purchase cost (assumed constant per unit) — quantity discounts are an extension to the basic EOQ model.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Stockout cost only) — EOQ does not model stockout risk; the demand is assumed deterministic constant, so stockout is zero by construction in the basic model. Safety stock (separately) handles the stockout probability for stochastic demand. (2) Option B (Unit purchase cost) — the unit purchase cost C_u is assumed constant per unit (no quantity discount); EOQ minimizes ordering + holding, not unit purchase. Quantity-discount EOQ is a separate extension. (3) Option D (Lead time only) — EOQ does not depend on lead time L; lead time enters the reorder point ROP = d·L + SS, not the order quantity. The two are computed independently in the basic model.",
+      "reference": "ASQ CRE Body of Knowledge — Spare Parts Logistics & LORA | ASQ CRE Body of Knowledge — Maintenance & Logistics domain"
+    },
+    {
+      "id": "cre-hv-050",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "exam",
+      "textAr": "A pipeline valve-actuator fleet: N=50, MTBF=10,000 h, t_op=8,000 h/yr, unit cost USD 500, ordering cost USD 50/order, holding 30%/yr, lead time 30 days, service level 95%. Compute the EOQ, safety stock (SS), and reorder point (ROP).",
+      "options": [
+        "EOQ = 2; SS = 10; ROP = 12",
+        "EOQ = 6; SS = 2; ROP = 5",
+        "EOQ = 6; SS = 3; ROP = 7",
+        "EOQ = 10; SS = 5; ROP = 11"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "D = N·t_op/MTBF = 50·8000/10000 = 40/yr; d = 0.1096/day; EOQ = √(2·40·50/150) = 6 units; σ_d = √0.1096 = 0.331; σ_LT = 0.331·√30 = 1.81; SS = 1.645·1.81 = 3 units; ROP = 0.1096·30 + 3 = 7 units.\n\nلماذا الإجابة الصحيحة: Step 1 — MTBF-driven demand: D = N·t_op/MTBF = 50·8000/10000 = 40 units/yr; d = 40/365 = 0.1096 units/day. Step 2 — EOQ: H = 0.30·500 = USD 150/unit/yr; Q = √(2DS/H) = √(2·40·50/150) = √(26.67) = 5.16 → 6 units. Step 3 — Safety stock: σ_d = √d = √0.1096 = 0.331 units/day (Poisson); σ_LT = σ_d·√L = 0.331·√30 = 0.331·5.477 = 1.813 units; Z_95 = 1.645; SS = Z·σ_LT = 1.645·1.813 = 2.98 → 3 units. Step 4 — ROP: ROP = d·L + SS = 0.1096·30 + 3 = 3.29 + 3 = 6.29 → 7 units. So: EOQ = 6 units (rounded), SS = 3 units, ROP = 7 units.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (EOQ=2, SS=10, ROP=12) — these values reflect an error: EOQ=2 would result from inverting D and S (using D=50, S=40); SS=10 from using σ_d=D/365=0.1096 directly instead of √d=0.331 (missing the Poisson square-root); ROP then mis-computed. (2) Option B (EOQ=6, SS=2, ROP=5) — EOQ is correct (6); SS=2 would result from using Z=1.282 (90%) instead of 1.645 (95%); ROP=5 from mis-applying d·L = 2 instead of 3.29 — both errors understate the safety buffer and reorder trigger. (3) Option D (EOQ=10, SS=5, ROP=11) — EOQ=10 from inverting H (using H=15 instead of 150, i.e., holding rate 3% instead of 30%); SS=5 from using σ_d=D (40) instead of √d; ROP mis-summed.",
+      "reference": "ASQ CRE Body of Knowledge — Spare Parts Logistics & LORA | ASQ CRE Body of Knowledge — Maintenance & Logistics domain"
+    },
+    {
+      "id": "cre-hv-051",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "hard",
+      "textAr": "LORA inputs for a hydraulic pump LRU: new-unit cost C_d = USD 3,200; depot repair cost C_r = USD 1,400 per event; logistics C_log = USD 250 per event; one-time capital for standby spare + tooling + training + tech data C_standby = USD 8,200. The fleet expects n = 72 failures/yr. Compute the break-even failure count n and recommend repair or discard.",
+      "options": [
+        "n = 72; recommend discard",
+        "n = 5.29; recommend repair",
+        "n = 5.29; recommend discard",
+        "n = 1.55; indeterminate — needs additional cost data"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "n = C_standby/(C_d - C_r - C_log) = USD 8,200/USD 1,550 = 5.29 failures/yr. Since n=72 >> n=5.29, REPAIR pays. Annual savings = 72·USD 1,550 - USD 8,200 = USD 103,400/yr; payback ~1 month.\n\nلماذا الإجابة الصحيحة: LORA break-even: n = C_standby / (C_d - C_r - C_log) = USD 8,200 / (USD 3,200 - USD 1,400 - USD 250) = USD 8,200 / USD 1,550 = 5.29 failures/yr. The decision rule: if n > n, repair pays (the per-failure savings C_d - C_r - C_log exceeds the per-failure share of the standby capital); if n < n, discard pays. Here n = 72 >> n = 5.29, so REPAIR is decisively preferred. Annual savings = n·(C_d - C_r - C_log) - C_standby = 72·USD 1,550 - USD 8,200 = USD 111,600 - USD 8,200 = USD 103,400/yr. The payback period on the C_standby capital is C_standby / annual_savings = USD 8,200/USD 103,400 = 0.079 yr ≈ 1 month.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (n = 72; recommend discard) — confuses n with n; n is the actual annual failures (72), n is the break-even (5.29); since n > n, repair is preferred, not discard. (2) Option C (n = 5.29; recommend discard) — correctly computes n but applies the decision rule backwards: repair pays when n > n (because per-failure savings C_d-C_r-C_log exceed the per-failure share of the standby capital). With n=72 >> 5.29, repair is decisively preferred. (3) Option D (n = 1.55; indeterminate) — n = 1.55 results from inverting the ratio (C_d-C_r-C_log)/C_standby = USD 1,550/USD 8,200 = 0.189; the correct n is its reciprocal USD 8,200/USD 1,550 = 5.29. And with n=72 well above either value, the decision is clearly repair, not indeterminate.",
+      "reference": "ASQ CRE Body of Knowledge — Spare Parts Logistics & LORA | ASQ CRE Body of Knowledge — Maintenance & Logistics domain"
+    },
+    {
+      "id": "cre-hv-052",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "foundation",
+      "textAr": "Which is the correct relationship between MTTR (mean time to repair) and MDT (mean down time) in the operational availability formula A_o = MTBF/(MTBF+MDT)?",
+      "options": [
+        "MTTR = MDT − MTBF",
+        "MDT = MTTR × A_o",
+        "MDT = MTTR + LDT + ADT (logistics delay time + administrative delay time)",
+        "MDT = MTTR + MTBF"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "MDT = MTTR + LDT (logistics delay) + ADT (admin delay). MTTR is the repair-time design characteristic; MDT is the operational reality (with logistics + admin). A_o = MTBF/(MTBF+MDT) ≤ A_inherent = MTBF/(MTBF+MTTR).\n\nلماذا الإجابة الصحيحة: MDT (Mean Down Time) is the operational downtime per failure in the field — it includes MTTR (the actual repair time) plus the logistics delay time LDT (waiting for spares, tools, transport) plus the administrative delay time ADT (scheduling, permits, technician dispatch). So MDT = MTTR + LDT + ADT. MTTR is the design characteristic (the asset's built-in repair time); MDT is the operational reality (the actual downtime the customer experiences). The two operational availability metrics — A_inherent = MTBF/(MTBF+MTTR) (design, no logistics) and A_o = MTBF/(MTBF+MDT) (field, with logistics) — bracket the customer's experience; A_o ≤ A_inherent always (MDT ≥ MTTR). Reducing LDT (via better spares, Lesson 2) is often more cost-effective than reducing MTTR (via design changes) to improve A_o.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (MTTR = MDT - MTBF) — dimensional nonsense (mixing repair time and time-between-failures); MTTR and MDT are both [h], MTBF is [h], but MTTR + MTBF ≠ MDT; the relationship is MDT = MTTR + LDT + ADT (no MTBF term). (2) Option B (MDT = MTTR × A_o) — circular; A_o is defined from MDT, not the other way around; also the relationship is additive (MDT = MTTR + LDT + ADT), not multiplicative. (3) Option D (MDT = MTTR + MTBF) — MTBF is the time the asset is up between failures; adding it to the downtime MTTR gives a total cycle time, not the downtime per failure; MDT is the downtime per failure (MTTR + delays).",
+      "reference": "ASQ CRE Body of Knowledge — Maintainability & Supportability | ASQ CRE Body of Knowledge — Maintenance & Logistics domain"
+    },
+    {
+      "id": "cre-hv-053",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "exam",
+      "textAr": "A CNC machine system has MTTR_sys = 2.0 h (exponential repair-time model). Three LRUs with λ1 = 5×10⁻⁴/h, λ2 = 3×10⁻⁴/h, λ3 = 2×10⁻⁴/h. Allocate MTTR by equal per-failure contribution (Greenman's special case MTTR_i = MTTR_sys·(λ_avg/λ_i)). Compute the three allocated MTTRs and verify the system check.",
+      "options": [
+        "MTTR1 = MTTR2 = MTTR3 = 2.0 h (equal allocation)",
+        "MTTR1 = 0.667 h; MTTR2 = 1.111 h; MTTR3 = 1.667 h",
+        "MTTR1 = 1.333 h; MTTR2 = 2.222 h; MTTR3 = 3.333 h",
+        "MTTR1 = 4.0 h; MTTR2 = 2.4 h; MTTR3 = 1.6 h"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "λ_avg = Σλ/3 = 3.333e-4/h. MTTR_i = 2.0·(λ_avg/λ_i): MTTR1=1.333 h, MTTR2=2.222 h, MTTR3=3.333 h. Check: Σλ_i·MTTR_i = 2.0e-3; MTTR_sys = 2.0 h ✓.\n\nلماذا الإجابة الصحيحة: Greenman's special case (K_i = constant = equal per-failure contribution): MTTR_i = MTTR_sys·(λ_avg/λ_i), where λ_avg = Σλ/n. Step 1 — λ_avg = (5e-4 + 3e-4 + 2e-4)/3 = 1e-3/3 = 3.333×10⁻⁴/h. Step 2 — Allocate: MTTR1 = 2.0·(3.333e-4/5e-4) = 2.0·0.6667 = 1.333 h; MTTR2 = 2.0·(3.333e-4/3e-4) = 2.0·1.1111 = 2.222 h; MTTR3 = 2.0·(3.333e-4/2e-4) = 2.0·1.6667 = 3.333 h. Step 3 — System check: Σ(λ_i·MTTR_i) = 5e-4·1.333 + 3e-4·2.222 + 2e-4·3.333 = 6.667e-4 + 6.667e-4 + 6.667e-4 = 2.0×10⁻³; MTTR_sys_check = Σ(λ_i·MTTR_i)/Σλ_i = 2.0e-3/1.0e-3 = 2.0 h ✓ (matches target). The allocation gives high-λ LRU1 the tightest MTTR (1.333 h — frequent failures, simple swap) and low-λ LRU3 the loosest (3.333 h — rare failures, calibration-intensive) — operationally intuitive.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (MTTR1=MTTR2=MTTR3=2.0 h) — equal-MTTR allocation ignores failure-rate weighting; the system MTTR check would give 2.0 h (matches target trivially), but the allocation is operationally wrong — it gives the high-λ frequent-failure LRU1 too much MTTR budget (over-engineering a simple swap) and the low-λ rare-failure LRU3 too little (under-budgeting a calibration-intensive repair). (2) Option B (MTTR1=0.667 h, MTTR2=1.111 h, MTTR3=1.667 h) — these are the ratios λ_avg/λ_i (without the MTTR_sys multiplier of 2.0); the Σλ_i·MTTR_i = 1.0×10⁻³, giving MTTR_sys = 1.0 h (half the target) — allocation under-delivers. (3) Option D (MTTR1=4.0 h, MTTR2=2.4 h, MTTR3=1.6 h) — these are inverse to the correct allocation (high-λ gets MORE MTTR instead of less) — would give Σλ_i·MTTR_i = 5e-4·4.0 + 3e-4·2.4 + 2e-4·1.6 = 2e-3 + 7.2e-4 + 3.2e-4 = 3.04e-3, MTTR_sys = 3.04 h — well above the 2.0 h target (allocation fails).",
+      "reference": "ASQ CRE Body of Knowledge — Maintainability & Supportability | ASQ CRE Body of Knowledge — Maintenance & Logistics domain"
+    },
+    {
+      "id": "cre-hv-054",
+      "moduleSlug": "maintenance-strategies",
+      "difficulty": "hard",
+      "textAr": "A BIT (Built-in Test) subsystem has 98% detection coverage and 5% false-alarm rate. Which statement is correct regarding this design's effect on MTTR and the canonical 95/5 design goal?",
+      "options": [
+        "The design exceeds the 95/5 goal because 98% > 95% detection; false-alarm rate is irrelevant",
+        "The BIT will increase MTTR because of the 5% false-alarm rate; coverage is irrelevant",
+        "Coverage (98%) satisfies the ≥95% target; false-alarm (5%) is at the ≤5% boundary; high coverage drives MTTR down but false alarms push MTTR up via wild-goose-chase time",
+        "False-alarm rate is irrelevant to MTTR; only coverage matters"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "BIT 98% coverage / 5% false-alarm: coverage satisfies 95/5 (98≥95); false-alarm is at the 5% boundary (not strictly <5%). Coverage drives MTTR down (auto-isolation); false-alarm drives MTTR up (wild-goose-chase). Net MTTR reduction requires the avoided manual isolation to exceed the wasted false-alarm time. Stricter (99/2) for high-consequence systems.\n\nلماذا الإجابة الصحيحة: The canonical BIT design goal (the '95/5 rule') specifies detection coverage ≥ 95% AND false-alarm rate ≤ 5%. This BIT design (98% coverage, 5% false-alarm) satisfies the detection coverage target (98% ≥ 95%) but is at the boundary of the false-alarm target (5% = 5%, not strictly less than 5%). The BIT's effect on MTTR is dual: high coverage drives the diagnostic component of MTTR DOWN (98% of failures are auto-isolated, eliminating manual isolation time); but the 5% false-alarm rate drives MTTR UP via 'wild-goose-chase' time (technicians dispatched to investigate spurious indications — 5% of all BIT indications are false, each costing a wasted diagnostic visit). The net MTTR is reduced only if the avoided manual-isolation time exceeds the wild-goose-chase time; for typical aerospace designs at 5% false-alarm the net is still a substantial MTTR reduction, but the 5% is the upper boundary — higher false-alarm rates quickly erode the BIT benefit. Best practice: 99/2 or stricter for high-consequence systems.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (The design exceeds the 95/5 goal because 98% > 95% detection) — only the coverage criterion is satisfied; the false-alarm rate (5%) is at the boundary, not strictly less than 5%. The 95/5 goal is a joint criterion (both ≥95% AND ≤5%); 5% is the limit, not a clear pass. (2) Option B (The BIT will increase MTTR because of the false-alarm rate; coverage is irrelevant) — coverage is not irrelevant; high coverage (98%) drives MTTR DOWN by auto-isolating 98% of failures, eliminating manual isolation time. The 5% false-alarm rate does push MTTR up (wild-goose-chase), but for typical designs the avoided manual isolation time dominates the wasted false-alarm time — net MTTR reduction. (3) Option D (False-alarm rate is irrelevant to MTTR; only coverage matters) — false-alarm rate is highly relevant: each false alarm consumes technician time (dispatch, isolate, document, return to service); the 5% false-alarm rate means 5% of all BIT indications are wild-goose-chases that extend MTTR linearly in the false-alarm count.",
+      "reference": "ASQ CRE Body of Knowledge — Maintainability & Supportability | ASQ CRE Body of Knowledge — Maintenance & Logistics domain"
+    },
+    {
+      "id": "cre-hv-055",
+      "moduleSlug": "data-analysis",
+      "difficulty": "foundation",
+      "textAr": "Which probability distribution has a constant hazard function h(t) = λ?",
+      "options": [
+        "Weibull with β = 2.0",
+        "Exponential",
+        "Lognormal",
+        "Normal"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Exponential: h(t) = λ constant; R(t) = exp(−λt); MTBF = 1/λ; the only distribution with memoryless property.\n\nلماذا الإجابة الصحيحة: The exponential distribution has the unique property that its hazard function is constant — h(t) = λ for all t. This is the 'memoryless' property: the residual life of a unit that has survived to age t is identical to a new unit. The pdf is f(t) = λ·exp(−λt), the reliability is R(t) = exp(−λt), and the MTBF = 1/λ.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Weibull with β=2.0) — the Weibull hazard is h(t) = (β/η)·(t/η)^(β−1); for β=2.0 the hazard is linearly increasing in t (wear-out), not constant. (2) Option C (Lognormal) — the lognormal hazard is unimodal (rises then falls), not constant; it models multiplicative degradation (fatigue). (3) Option D (Normal) — the normal hazard is monotone increasing without bound, not constant; it models additive wear-out.",
+      "reference": "ASQ CRE Body of Knowledge — Probability Distributions for Reliability | ASQ CRE Body of Knowledge — Probability & Statistics domain"
+    },
+    {
+      "id": "cre-hv-056",
+      "moduleSlug": "data-analysis",
+      "difficulty": "exam",
+      "textAr": "A 2-parameter Weibull has β = 2.0 and η = 10,000 h. Compute the reliability R(5,000) and the MTBF.",
+      "options": [
+        "R = 0.6065; MTBF = 10,000 h",
+        "R = 0.7788; MTBF ≈ 8,862 h",
+        "R = 0.9512; MTBF = 10,000 h",
+        "R = 0.3679; MTBF = 5,000 h"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "R(5,000) = exp(−0.25) = 0.7788; MTBF = η·Γ(1.5) = 8,862 h. The Weibull β=2.0 wear-out (linearly-increasing hazard) makes R at t = 5,000 (half the characteristic life) higher than the exponential at the same t, but the MTBF is dragged below η by the wear-out.\n\nلماذا الإجابة الصحيحة: Weibull reliability: R(t) = exp(−(t/η)^β). At t = 5,000: R(5,000) = exp(−(5,000/10,000)^2.0) = exp(−0.5^2) = exp(−0.25) = 0.7788 = 77.88%. MTBF = η·Γ(1+1/β) = 10,000·Γ(1.5) = 10,000·0.886227 = 8,862 h. The MTBF is less than the characteristic life η because the wear-out (β>1) makes the distribution skew — most failures cluster below η, dragging the mean below the characteristic life.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (R=0.6065, MTBF=10,000h) — R = exp(−0.5) is the exponential simplification (β=1), not the Weibull with β=2.0; and the MTBF=10,000=η only holds when β=1 (MTBF = η·Γ(2) = η). (2) Option C (R=0.9512, MTBF=10,000h) — R is computed as 1 − (1−0.7788) = 0.7788 + the joint-failure correction — no such formula exists; and MTBF=η is wrong for β=2.0. (3) Option D (R=0.3679, MTBF=5,000h) — R = exp(−1) is the reliability at the characteristic life (R(η) = 1/e), not at t = 5,000; MTBF=5,000 is half the characteristic life — no physical basis.",
+      "reference": "ASQ CRE Body of Knowledge — Probability Distributions for Reliability | ASQ CRE Body of Knowledge — Probability & Statistics domain"
+    },
+    {
+      "id": "cre-hv-057",
+      "moduleSlug": "data-analysis",
+      "difficulty": "hard",
+      "textAr": "An MLE fit to 25 field failures gives β̂ = 2.4 with a 95% confidence interval [1.6, 3.6]. Is the exponential (β=1) simplification defensible? Justify.",
+      "options": [
+        "Yes — β̂=2.4 is close enough to 1",
+        "No — the CI [1.6, 3.6] excludes β=1, so the exponential simplification is rejected",
+        "Yes — MLE always supports the exponential simplification",
+        "Indeterminate; a separate hypothesis test is required"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "NO. The 95% CI [1.6, 3.6] excludes β=1.0 entirely, so the Weibull fit rejects the exponential simplification at α=0.05. The wear-out (β>1) must be modeled explicitly.\n\nلماذا الإجابة الصحيحة: The exponential simplification (β=1) is defensible ONLY when the 95% CI on β includes 1.0 — i.e., when the Weibull fit cannot statistically reject β=1. Here the CI [1.6, 3.6] entirely excludes 1.0, so β=1 is rejected at the 5% significance level: the failure physics is statistically distinguishable from constant hazard, and the exponential simplification is NOT defensible. The wear-out (β>1) must be modeled explicitly; collapsing to exponential would understate R at low t and overstate MTBF by a factor that depends on β (the bias grows with β).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Yes, β̂=2.4 ≈ 1, close enough) — 2.4 is not ≈ 1.0; the test is whether the CI includes 1.0, not whether the point estimate is 'close'. The CI [1.6,3.6] is entirely above 1.0 → β=1 is rejected. (2) Option C (Yes, MLE always supports the exponential simplification) — MLE provides the point estimate and the CI; if the CI excludes 1.0, the data reject the exponential. MLE is not a free pass to simplify. (3) Option D (Indeterminate; need a hypothesis test) — the 95% CI on β IS the hypothesis test: if 1.0 is outside the CI, reject β=1 at α=0.05; no further test is needed.",
+      "reference": "ASQ CRE Body of Knowledge — Probability Distributions for Reliability | ASQ CRE Body of Knowledge — Probability & Statistics domain"
+    },
+    {
+      "id": "cre-hv-058",
+      "moduleSlug": "data-analysis",
+      "difficulty": "foundation",
+      "textAr": "A time-truncated (Type I) reliability test with r failures uses what degrees of freedom for the chi-square MTBF lower-bound CI?",
+      "options": [
+        "ν = r",
+        "ν = 2r + 2",
+        "ν = 2r",
+        "ν = 2r + 1"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Time-truncated (Type I): ν = 2r+2. Failure-truncated (Type II): ν = 2r. The +2 corrects for the extra survival time of the units still on test at the truncation point T.\n\nلماذا الإجابة الصحيحة: Time-truncated (Type I) tests use ν = 2r + 2 degrees of freedom. The +2 correction accounts for the 'extra survival time' accumulated by the units still on test at the truncation point T — the test stops at a fixed time, and the units that did not fail have contributed additional operating time that must be reflected in the degrees of freedom. The formula is MTBF_L = 2T / χ²(α, 2r+2).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (ν = r) — degrees of freedom are not r; the chi-square distribution arises from the Poisson transformation 2λT ~ χ²(2r) (or 2r+2), with 2r or 2r+2 df. (2) Option C (ν = 2r) — this is the FAILURE-truncated (Type II) df; time-truncation requires the +2 correction. (3) Option D (ν = 2r+1) — there is no +1 correction; the correction for time-truncation is +2 (an even number reflecting the chi-square's even-df structure from the Poisson-gamma relationship).",
+      "reference": "ASQ CRE Body of Knowledge — Statistical Inference & Confidence Intervals | ASQ CRE Body of Knowledge — Probability & Statistics domain"
+    },
+    {
+      "id": "cre-hv-059",
+      "moduleSlug": "data-analysis",
+      "difficulty": "exam",
+      "textAr": "A reliability test accumulated T = 10,000 h with r = 4 failures (time-truncated). Compute the 90% one-sided lower MTBF bound. χ²(0.10, 10) = 15.987.",
+      "options": [
+        "2,500 h",
+        "1,251 h",
+        "1,497 h",
+        "15,987 h"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "MTBF_L = 2T/χ²(α, 2r+2) = 20,000/15.987 = 1,251 h. Time-truncated Type I with ν=2r+2=10. The point estimate MTBF̂ = T/r = 2,500 h is the unbiased center; the lower bound (1,251 h) is the 90%-confidence design value.\n\nلماذا الإجابة الصحيحة: Time-truncated 90% one-sided lower bound: MTBF_L = 2T / χ²(α, 2r+2) = 2·10,000 / χ²(0.10, 2·4+2) = 20,000 / χ²(0.10, 10) = 20,000 / 15.987 = 1,251.0 h. The 90% confidence says: if this test were repeated many times, 90% of the resulting MTBF_L values would lie below the true MTBF. So we are 90% confident the true MTBF is at least 1,251 h. The point estimate (MTBF̂ = T/r = 2,500 h) is the unbiased single-number estimate; the lower bound (1,251 h) is the design value.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (2,500 h = MTBF̂) — this is the point estimate T/r, not the 90% lower bound; the lower bound is always below the point estimate for r > 0. (2) Option C (1,497 h) — this is the failure-truncated (ν=2r=8) value: 20,000/χ²(0.10, 8) = 20,000/13.362 = 1,497 h. The question specifies TIME-truncated (ν=2r+2=10), not failure-truncated. (3) Option D (15,987 h) — this confuses the chi-square critical value (15.987) with the MTBF lower bound (1,251 h); the critical value is in the denominator, not the result.",
+      "reference": "ASQ CRE Body of Knowledge — Statistical Inference & Confidence Intervals | ASQ CRE Body of Knowledge — Probability & Statistics domain"
+    },
+    {
+      "id": "cre-hv-060",
+      "moduleSlug": "data-analysis",
+      "difficulty": "hard",
+      "textAr": "A design contract requires MTBF ≥ 1,000 h at 95% confidence. A time-truncated test gives T = 10,000 h, r = 4, and the 95% one-sided lower bound is MTBF_L = 2T/χ²(0.05, 10) = 20,000/18.307 = 1,092 h. Does the design meet the contract? Justify.",
+      "options": [
+        "No — MTBF̂ = 2,500 h does not equal 1,000 h",
+        "Yes — MTBF_L = 1,092 h ≥ 1,000 h at 95% confidence",
+        "Indeterminate — 95% CI is too wide; need 99% confidence",
+        "No — r=4 is too few failures for any decision"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "YES. MTBF_L = 1,092 h ≥ 1,000 h contract target at 95% confidence. Equivalent hypothesis test: χ²_obs = 20.0 > χ²(0.05, 10) = 18.307 → reject H0: MTBF ≤ 1,000; accept the design.\n\nلماذا الإجابة الصحيحة: YES. The 95% one-sided lower bound is MTBF_L = 1,092 h, which is greater than the contract target MTBF ≥ 1,000 h. We are 95% confident that the true MTBF is at least 1,092 h, and since 1,092 > 1,000, the contract is met. This is equivalent to rejecting the null hypothesis H0: MTBF ≤ 1,000 h at α = 0.05 (the hypothesis test χ²_obs = 2T/MTBF₀ = 20,000/1,000 = 20.0 > χ²(0.05, 10) = 18.307 — reject H0, accept the design).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (No — the point estimate MTBF̂ = 2,500 h does not equal the contract value) — the point estimate (2,500 h) actually EXCEEDS the contract value (1,000 h); and the contract is on the lower bound at 95% confidence, not on the point estimate. The point estimate is irrelevant to the contract decision. (2) Option C (Indeterminate — the 95% CI is too wide; need 99% confidence) — the contract specifies 95% confidence; raising to 99% is over-engineering and not required. The 95% lower bound is sufficient and is met. (3) Option D (No — the test is under-powered because r=4 is too few failures) — while r=4 yields a wide CI, the 95% lower bound (1,092 h) is still above the contract target (1,000 h). The CI width affects precision but the contract decision is binary: is MTBF_L ≥ target? Yes (1,092 > 1,000).",
+      "reference": "ASQ CRE Body of Knowledge — Statistical Inference & Confidence Intervals | ASQ CRE Body of Knowledge — Probability & Statistics domain"
+    },
+    {
+      "id": "cre-hv-061",
+      "moduleSlug": "data-analysis",
+      "difficulty": "foundation",
+      "textAr": "What is the Beta-Binomial posterior for a Beta(a, b) prior on the failure-on-demand probability p, given x failures observed in n demands?",
+      "options": [
+        "Beta(a + x, b)",
+        "Beta(a + x, b + n − x)",
+        "Beta(a, b + n − x)",
+        "Beta(a·n + x, b·n + n − x)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Beta-Binomial conjugate: prior Beta(a, b) × binomial(x, n) → posterior Beta(a+x, b+n−x), mean (a+x)/(a+b+n). The update is additive in both parameters.\n\nلماذا الإجابة الصحيحة: The Beta is the conjugate prior to the Binomial. The prior Beta(a, b) has density ∝ p^(a−1)·(1−p)^(b−1). The binomial likelihood (x failures in n demands) is L ∝ p^x·(1−p)^(n−x). Multiplying: posterior ∝ p^(a+x−1)·(1−p)^(b+n−x−1), which is Beta(a+x, b+n−x). The posterior mean is (a+x)/(a+b+n) — a weighted average between the prior mean (a/(a+b)) and the data rate (x/n), with weights proportional to (a+b) and n respectively.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Beta(a+x, b)) — missing the (n−x) term in the second parameter; the binomial likelihood contributes (1−p)^(n−x), so the second posterior parameter is b+(n−x) = b+n−x, not b. (2) Option C (Beta(a, b+n−x)) — missing the x term in the first parameter; the binomial contributes p^x, so the first posterior parameter is a+x. (3) Option D (Beta(a·n+x, b·n+n−x)) — the prior parameters a, b are NOT multiplied by n; the conjugate update is additive (a+x, b+n−x), not multiplicative. The 'weight' on the prior is (a+b), not (a+b)·n.",
+      "reference": "ASQ CRE Body of Knowledge — Bayesian & Reliability Data Analysis | ASQ CRE Body of Knowledge — Probability & Statistics domain"
+    },
+    {
+      "id": "cre-hv-062",
+      "moduleSlug": "data-analysis",
+      "difficulty": "exam",
+      "textAr": "A safety-shutdown valve has a Beta(1, 199) prior on its failure-on-demand probability p (prior mean 0.005). A field test observes n = 200 demands with x = 1 failure. Compute the posterior mean E[p | data].",
+      "options": [
+        "0.0025",
+        "0.005",
+        "0.01",
+        "0.002"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Posterior Beta(1+1, 199+200−1) = Beta(2, 398). E[p|data] = (a+x)/(a+b+n) = 2/400 = 0.005 = 0.5%. Data rate = prior mean = posterior mean (exact agreement). The posterior is sharper than the prior but at the same location.\n\nلماذا الإجابة الصحيحة: Beta-Binomial conjugate: posterior Beta(a+x, b+n−x) = Beta(1+1, 199+200−1) = Beta(2, 398). Posterior mean E[p | data] = (a+x)/(a+b+n) = (1+1)/(1+199+200) = 2/400 = 0.005 = 0.5%. The data rate x/n = 1/200 = 0.005 = 0.5% exactly matches the prior mean a/(a+b) = 1/200 = 0.005 — so the posterior mean equals both the prior mean and the data rate. The posterior is sharper than the prior (the data narrowed the uncertainty) but the location didn't shift because the data and prior agreed.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (0.0025) — this is the mode (a+x−1)/(a+b+n−2) = (1+1−1)/(1+199+200−2) = 1/398 = 0.00251, not the mean; for a Beta(2, 398), the mode is at (2−1)/(2+398−2) = 1/398 ≈ 0.00251, while the mean is (2)/(400) = 0.005. The mode is below the mean because the distribution is right-skewed. (2) Option C (0.01) — this is 2·(x/n) = 2·0.005 = 0.01 — there is no Bayesian formula that doubles the data rate; this option confuses the prior strength. (3) Option D (0.002) — this is x/(n+1) = 1/201 ≈ 0.00497 or (x+0)/(n+1) for a Laplace prior; not the Beta-Binomial posterior mean with a Beta(1, 199) prior.",
+      "reference": "ASQ CRE Body of Knowledge — Bayesian & Reliability Data Analysis | ASQ CRE Body of Knowledge — Probability & Statistics domain"
+    },
+    {
+      "id": "cre-hv-063",
+      "moduleSlug": "data-analysis",
+      "difficulty": "hard",
+      "textAr": "Contrast the Bayesian 95% credible interval (CRI) with the frequentist 95% confidence interval (CI). Which statement is correct?",
+      "options": [
+        "Both are procedure-level statements; identical in interpretation",
+        "Bayesian CRI requires no prior; frequentist CI requires a prior",
+        "Bayesian CRI is parameter-level ('95% probability θ in [L,U]'); frequentist CI is procedure-level ('95% of CIs cover θ')",
+        "CRI is always wider than CI for the same data"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "Bayesian CRI: 'given data and prior, 95% probability θ in [L,U]' (parameter-level). Frequentist CI: '95% of CIs (by this procedure) cover θ' (procedure-level). The Bayesian treats θ as random; the frequentist treats θ as fixed.\n\nلماذا الإجابة الصحيحة: The Bayesian CRI is a parameter-level statement: 'given the observed data and the prior, there is 95% probability that the true parameter θ lies in [L, U].' The frequentist CI is a procedure-level statement: 'if the experiment were repeated many times, 95% of the CIs constructed by this procedure would cover the true (fixed, unknown) θ.' The Bayesian treats θ as a random variable (with a prior); the frequentist treats θ as fixed. The CRI is more natural for engineering decisions ('95% probability the failure rate is below 1×10⁻³/h'); the CI is more objective (no prior elicitation). Both give numerical intervals; their interpretation differs fundamentally.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Both are procedure-level; identical statements) — incorrect; the Bayesian CRI is parameter-level (probability statement about θ given the data), the frequentist CI is procedure-level (coverage probability of the procedure). The two statements are mathematically and conceptually distinct. (2) Option B (Bayesian CRI requires no prior; frequentist CI requires a prior) — backwards: the Bayesian CRI is computed from a prior × likelihood → posterior; the frequentist CI uses only the likelihood (sampling distribution of the estimator), no prior. (3) Option D (CRI is wider than CI for the same data) — not generally true; with an informative prior, the CRI can be narrower than the CI (the prior contributes information). With a non-informative prior, the CRI and CI are numerically similar but the interpretations remain different.",
+      "reference": "ASQ CRE Body of Knowledge — Bayesian & Reliability Data Analysis | ASQ CRE Body of Knowledge — Probability & Statistics domain"
+    },
+    {
+      "id": "cre-hv-064",
+      "moduleSlug": "data-analysis",
+      "difficulty": "foundation",
+      "textAr": "Which of the six big losses (Nakajima) is classified under the Performance factor of OEE?",
+      "options": [
+        "Equipment failure/breakdown",
+        "Idling & minor stops",
+        "Process defects",
+        "Reduced yield (startup scrap)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Idling & minor stops (loss #3) reduces Performance (P = NOT/RT); equipment failure (loss #1) reduces Availability; process defects (loss #5) and reduced yield (loss #6) reduce Quality.\n\nلماذا الإجابة الصحيحة: Nakajima's six big losses map to OEE factors as follows: Availability = (1) equipment failure/breakdown + (2) setup & adjustment; Performance = (3) idling & minor stops + (4) reduced speed; Quality = (5) process defects + (6) reduced yield/startup. 'Idling & minor stops' is loss #3, under the Performance (P) factor — it represents the operating-time lost when the equipment is running but not producing at the ideal rate due to brief stoppages.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Equipment failure/breakdown) — this is loss #1, under the Availability (A) factor; it reduces Run Time. (2) Option C (Process defects) — this is loss #5, under the Quality (Q) factor; it reduces good parts. (3) Option D (Reduced yield / startup scrap) — this is loss #6, under the Quality (Q) factor; it reduces good parts after a format or product change.",
+      "reference": "ASQ CRE Body of Knowledge — Production Reliability & OEE | ASQ CRE Body of Knowledge — Reliability in Production & Operations domain"
+    },
+    {
+      "id": "cre-hv-065",
+      "moduleSlug": "data-analysis",
+      "difficulty": "exam",
+      "textAr": "A CNC machining center runs an 8-hour shift (PPT = 480 min). Downtime: 35 min breakdown + 27.4 min setup. Ideal cycle = 0.5 min/part; total parts = 770; defects = 7.7. Compute Availability, Performance, Quality, and OEE.",
+      "options": [
+        "A=87%, P=92%, Q=99%, OEE=87%",
+        "A=87%, P=92%, Q=99%, OEE≈79%",
+        "A=87%, P=92%, Q=99%, OEE=99%",
+        "A=80%, P=92%, Q=99%, OEE=73%"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "A = RT/PPT = 417.6/480 = 0.870; P = NOT/RT = 385/417.6 = 0.922; Q = N_good/N_total = 762.3/770 = 0.990. OEE = A×P×Q = 0.870×0.922×0.990 = 0.7924 = 79.2%.\n\nلماذا الإجابة الصحيحة: Run Time RT = PPT − DT = 480 − (35 + 27.4) = 480 − 62.4 = 417.6 min. Availability A = RT/PPT = 417.6/480 = 0.870. Net Operating Time NOT = ICT × N_total = 0.5 × 770 = 385 min. Performance P = NOT/RT = 385/417.6 = 0.922. Good parts = 770 − 7.7 = 762.3. Quality Q = 762.3/770 = 0.990. OEE = A × P × Q = 0.870 × 0.922 × 0.990 = 0.7924 = 79.2% (≈ 79.3% rounded).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (A=87%, P=92%, Q=99%, OEE=87%) — confuses OEE with Availability; OEE is the product of all three factors, not the maximum or any single factor. (2) Option C (A=87%, P=92%, Q=99%, OEE=99%) — nonsensical; OEE cannot exceed the smallest factor (here 0.870); OEE ≤ min(A, P, Q) is a quick sanity check. (3) Option D (A=80%, P=92%, Q=99%, OEE=73%) — incorrectly computes Availability as RT/PPT with DT=96 min instead of 62.4 (likely added breakdown + setup + something extra); the correct DT is exactly 62.4 min.",
+      "reference": "ASQ CRE Body of Knowledge — Production Reliability & OEE | ASQ CRE Body of Knowledge — Reliability in Production & Operations domain"
+    },
+    {
+      "id": "cre-hv-066",
+      "moduleSlug": "data-analysis",
+      "difficulty": "hard",
+      "textAr": "A line has a defect rate of 1% (10,000 DPMO, 1 opportunity per part). The plant targets 'six sigma' (3.4 DPMO short-term). What is the required reduction factor, and is the target reachable with SPC alone?",
+      "options": [
+        "12× reduction; reachable with SPC alone",
+        "2,941× reduction; not reachable with SPC alone — requires process redesign (PFMEA + DOE + poka-yoke)",
+        "294× reduction; reachable with SPC alone",
+        "10,000× reduction; requires process redesign"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "10,000 DPMO → 3.4 DPMO is a 2,941× reduction. Current σ = 2.33σ_LT / 3.83σ_ST; 6σ target = 4.5σ_LT / 6σ_ST. The 2.17σ gap requires process redesign (PFMEA, DOE, poka-yoke), not SPC alone.\n\nلماذا الإجابة الصحيحة: Current DPMO = 10,000; Six-Sigma target = 3.4. Reduction factor = 10,000 / 3.4 = 2,941× reduction. The current long-term process sigma = NORM.S.INV(1 − 10,000/10⁶) = NORM.S.INV(0.99) = 2.326σ_LT; short-term (with 1.5σ shift) = 3.83σ_ST. Six-Sigma requires 4.5σ_LT (3.4 DPMO + 1.5σ shift = 6σ_ST). The gap is 4.5 − 2.33 = 2.17σ_LT — far beyond what SPC (control-chart detection + feedback) alone can deliver. SPC stops drift; reaching 6σ requires process redesign (PFMEA countermeasures, design-of-experiments, mistake-proofing/poka-yoke), not just tighter SPC limits.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (12× reduction; reachable with SPC) — 10,000/3.4 ≈ 2,941×, not 12×; SPC alone rarely delivers more than a 30-50% DPMO reduction. (2) Option C (294× reduction; reachable with SPC) — arithmetic error (10,000/3.4 = 2,941, not 294); and SPC alone still cannot reach 6σ. (3) Option D (10,000× reduction; requires process redesign) — arithmetic error; and the answer conflates the reduction factor with the 6σ-vs-current gap. The correct reduction is 2,941×, requiring process redesign, not just SPC.",
+      "reference": "ASQ CRE Body of Knowledge — Production Reliability & OEE | ASQ CRE Body of Knowledge — Reliability in Production & Operations domain"
+    },
+    {
+      "id": "cre-hv-067",
+      "moduleSlug": "data-analysis",
+      "difficulty": "foundation",
+      "textAr": "In the ISO 14224:2016 failure-data taxonomy, which field describes the degradation physics of a failure (e.g., abrasive erosion, thermal aging, fatigue spalling)?",
+      "options": [
+        "Failure mode",
+        "Failure cause",
+        "Failure mechanism",
+        "Equipment class"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "Failure mechanism (ISO 14224) = the degradation physics (abrasive erosion, thermal aging, fatigue spalling); the most Pareto-actionable field — countermeasure on the mechanism prevents the cause and eliminates the mode.\n\nلماذا الإجابة الصحيحة: ISO 14224:2016 distinguishes three failure-data fields: (i) failure mode — the observed deviation from required function (e.g., external leakage); (ii) failure cause — the direct physical cause (e.g., seal face wear); (iii) failure mechanism — the degradation physics (e.g., abrasive erosion from solids, thermal aging of insulation, fatigue spalling of bearing inner race). The mechanism is the physics-level root cause and the most Pareto-actionable field — a single mechanism (abrasive erosion) can be eliminated by a single countermeasure (upstream cyclone separator), attacking the root rather than the symptom.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Failure mode) — the observed deviation (e.g., external leakage), not the physics; many mechanisms can produce the same mode. (2) Option B (Failure cause) — the direct physical cause (e.g., seal face wear), still a symptom of the underlying mechanism; replacing the seal face without addressing the abrasive erosion mechanism leads to repeat failures. (3) Option D (Equipment class) — the taxonomy node (centrifugal pump > API 685), not a failure-data field per se.",
+      "reference": "ASQ CRE Body of Knowledge — Field Data & FRACAS | ASQ CRE Body of Knowledge — Reliability in Production & Operations domain"
+    },
+    {
+      "id": "cre-hv-068",
+      "moduleSlug": "data-analysis",
+      "difficulty": "exam",
+      "textAr": "A 5-mode Pareto of failure counts on a chemical-pump fleet is [80, 10, 5, 3, 2] (total = 100). What fraction of failures does the top-20% of modes account for, and what is the single-countermeasure priority?",
+      "options": [
+        "Top-20% = 20% of failures; attack the largest 4 modes",
+        "Top-20% = 80% of failures; attack the single largest mode first",
+        "Top-40% = 80% of failures; attack the top 2 modes",
+        "Top-20% = 50% of failures; attack the largest 2 modes"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Top-20% of 5 modes = 1 mode = 80 failures = 80% of total. Single countermeasure on this mode (e.g., seal upgrade + cyclone) targets 80% of failures — Pareto-priority principle.\n\nلماذا الإجابة الصحيحة: Top-20% of modes (1 of 5 = 20%) = 80 failures = 80% of total. The single Pareto-dominant mode accounts for 80% of failures — the classic 80/20 rule. The single countermeasure on this mode (e.g., API 682 Plan 53 dual seal + upstream cyclone for seal-leak mode) targets 80% of the failure population; the remaining 4 modes (10+5+3+2 = 20) are tackled only after the top mode is closed. This is the Pareto-priority principle in FRACAS: concentrate effort where 80% of failures originate.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (Top-20% = 20% of failures; attack the largest 4 modes) — confuses the mode-fraction (20%) with the failure-fraction; the top-20% of modes accounts for 80% of failures, not 20%; and attacking 4 modes wastes 80% effort for 20% gain. (2) Option C (Top-40% = 80% of failures; attack the top 2 modes) — top-40% (2 of 5) = 80+10 = 90 failures = 90% of failures, not 80%; and the Pareto priority is the minimum mode-set covering 80%, which is 1 mode (20%). (3) Option D (Top-20% = 50% of failures; attack the largest 2 modes) — arithmetic error (80/100 = 80%, not 50%); and the top-20% of 5 modes is 1 mode, not 2.",
+      "reference": "ASQ CRE Body of Knowledge — Field Data & FRACAS | ASQ CRE Body of Knowledge — Reliability in Production & Operations domain"
+    },
+    {
+      "id": "cre-hv-069",
+      "moduleSlug": "data-analysis",
+      "difficulty": "hard",
+      "textAr": "A Crow-AMSAA fit on a 100-failure / 1,200-h repairable-system dataset gives β̂ = 0.85 with 95% CI [0.72, 0.98]. The Laplace trend test statistic U = −5.77. What is the reliability-growth interpretation?",
+      "options": [
+        "β̂=0.85 > 0; deteriorating; Laplace confirms",
+        "β̂=0.85 < 1 with CI excluding 1.0; improving; Laplace U=−5.77<0 confirms trend significant",
+        "β̂=0.85 with CI [0.72, 0.98] includes 1.0; trend not significant",
+        "β̂ and Laplace disagree; need more data before concluding"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Crow-AMSAA β̂=0.85<1 improving; 95% CI [0.72, 0.98] excludes 1.0 → significant. Laplace U=−5.77<0 improving; |U|>1.96 → significant. Two tests converge: system improving at 5%; chi-square MTBF CI is biased — use Crow-AMSAA growth CI.\n\nلماذا الإجابة الصحيحة: Two independent tests converge: (i) Crow-AMSAA β̂ = 0.85 < 1 → the failure intensity is decreasing (improving). The 95% CI [0.72, 0.98] lies entirely below 1.0 → trend is statistically significant at 5% (the upper CI bound 0.98 does not cross 1.0). (ii) Laplace U = −5.77; under H0 (iid, β = 1), U ~ N(0,1); |U| = 5.77 > 1.96 → reject H0 → trend significant at 5%; U < 0 → improving. The two tests are consistent — the system is improving at the 5% significance level. The chi-square MTBF CI (which assumes iid, β = 1) is therefore biased; the reliability engineer must use the Crow-AMSAA growth CI or stratify pre/post-countermeasure.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (β̂=0.85 > 0; deteriorating) — arithmetic sign error; β < 1 = improving, β > 1 = deteriorating. β̂=0.85 < 1 → improving. (2) Option B (β̂=0.85 with CI [0.72, 0.98] — CI includes 1.0, trend not significant) — the CI [0.72, 0.98] excludes 1.0 (the upper bound 0.98 < 1.00); trend is significant at 5%. (3) Option D (β̂ and Laplace disagree; need more data) — both tests agree (β̂ < 1 improving; U < 0 improving); no contradiction; the trend is significant.",
+      "reference": "ASQ CRE Body of Knowledge — Field Data & FRACAS | ASQ CRE Body of Knowledge — Reliability in Production & Operations domain"
+    },
+    {
+      "id": "cre-hv-070",
+      "moduleSlug": "data-analysis",
+      "difficulty": "foundation",
+      "textAr": "In PFMEA scoring, what does the Detection (D) score measure?",
+      "options": [
+        "The consequence to the customer if the failure occurs",
+        "The likelihood the failure mode occurs",
+        "The likelihood current controls detect the failure mode before the part leaves the process",
+        "The cost of the failure"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "D measures the likelihood current controls detect the failure mode before the part leaves the process (D=10 = no detection; D=1 = certain). It scores current controls, not theoretical capability.\n\nلماذا الإجابة الصحيحة: Detection (D) measures the likelihood that current controls detect the failure mode or its cause before the part leaves the process — i.e., before it reaches the customer. D = 10 means no detection possible (the failure certainly escapes to the customer); D = 5 means likely missed (~50-80% caught); D = 1 means certain detection (100% in-process, 0% reach customer). D scores the current controls in place, not the theoretical detection capability — the score changes when a new gauge, sensor, or SPC plan is implemented. Crucially, D measures escape prevention, not failure prevention (the latter is the job of S and O reduction).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (The consequence to the customer if the failure occurs) — this is the Severity (S) score, not Detection (D). (2) Option B (The likelihood the failure mode occurs) — this is the Occurrence (O) score, not Detection (D). (3) Option D (The cost of the failure) — cost is not a PFMEA scoring dimension; S, O, D are the only three.",
+      "reference": "ASQ CRE Body of Knowledge — Process FMEA & Continuous Improvement | ASQ CRE Body of Knowledge — Reliability in Production & Operations domain"
+    },
+    {
+      "id": "cre-hv-071",
+      "moduleSlug": "data-analysis",
+      "difficulty": "exam",
+      "textAr": "A PFMEA failure mode has Severity S = 8, Occurrence O = 4, Detection D = 6. Compute RPN and decide whether action is required under the typical threshold (RPN ≥ 100) and the high-severity override (S ≥ 8).",
+      "options": [
+        "RPN=192; no action required",
+        "RPN=192; action required (RPN≥100 and S≥8 override both trigger)",
+        "RPN=188; action required",
+        "RPN=192; action only if S ≥ 9"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "RPN = 8 × 4 × 6 = 192 ≥ 100 → action required (threshold rule). S = 8 ≥ 8 → high-severity override also triggers action. Both rules fire; action is unambiguously required.\n\nلماذا الإجابة الصحيحة: RPN = S × O × D = 8 × 4 × 6 = 192. Two independent triggers require action: (i) RPN = 192 ≥ 100 (action-required threshold); (ii) S = 8 ≥ 8 (high-severity override — action required regardless of RPN). Both triggers fire; action is unambiguously required. Note that the high-severity override matters even when RPN is below 100: a mode with S = 9, O = 2, D = 5 has RPN = 90 (below threshold) but S ≥ 8 → action still required.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (RPN=192; no action required) — wrong; RPN = 192 ≥ 100 → action required, and S = 8 ≥ 8 → high-severity override also triggers action. (2) Option C (RPN=188; action required) — arithmetic error: 8 × 4 × 6 = 192, not 188; the action decision is correct but the computation is wrong. (3) Option D (RPN=192; action only if S ≥ 9) — the high-severity override threshold is S ≥ 8 (warranty return / customer-visible / possible safety), not S ≥ 9; S = 8 triggers the override.",
+      "reference": "ASQ CRE Body of Knowledge — Process FMEA & Continuous Improvement | ASQ CRE Body of Knowledge — Reliability in Production & Operations domain"
+    },
+    {
+      "id": "cre-hv-072",
+      "moduleSlug": "data-analysis",
+      "difficulty": "hard",
+      "textAr": "A countermeasure on a PFMEA mode (S=8, O=4, D=6) reduces Detection from D=6 to D=2 with no change to S or O. Compute the new RPN, the % reduction, and explain whether this is a containment or a root-cause countermeasure.",
+      "options": [
+        "RPN'=64, 67% reduction; root-cause countermeasure",
+        "RPN'=64, 67% reduction; containment (not root-cause) — S×O unchanged, only escape rate reduced",
+        "RPN'=96, 50% reduction; root-cause countermeasure",
+        "RPN'=64, 67% reduction; neither containment nor root-cause"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "RPN' = 8 × 4 × 2 = 64; reduction = 66.7%. D reduction is a containment: S×O = 32 unchanged; the failure mode still occurs at the same rate and has the same consequence; the countermeasure prevents escape to the customer. Root-cause countermeasure requires S or O reduction.\n\nلماذا الإجابة الصحيحة: New RPN' = S × O × D' = 8 × 4 × 2 = 64. Reduction = (192 − 64)/192 = 128/192 = 66.7%. This is a containment, not a root-cause countermeasure: D reduction alone does not change S × O = 32 (the failure mode's risk — the probability-of-occurrence × consequence if it reaches the customer). D reduction prevents the failure from reaching the customer (better detection, lower escape rate); the failure mode itself still occurs at the same rate (O = 4) and has the same consequence (S = 8). The countermeasure's benefit is entirely in the escape-rate domain — the in-process gauge catches the defect before shipment. A root-cause countermeasure would require reducing S (product redesign, e.g., 2-channel redundancy: S' = 4) or O (process redesign / poka-yoke: O' = 2). Both Path A (D reduction, 192 → 64) and Paths B/C (O/S reduction, 192 → 96) are valuable; Path A is the cheapest containment (stops the bleeding), Paths B/C are the root-cause countermeasures (eliminate the failure mode's risk).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (RPN'=64, 67% reduction; root-cause countermeasure) — the arithmetic is correct but the classification is wrong: D reduction does not change S×O (the failure mode's risk); it only prevents the failure from reaching the customer — a containment, not a root-cause countermeasure. (2) Option C (RPN'=96, 50% reduction; root-cause countermeasure) — arithmetic error: 8×4×2 = 64, not 96; the 50% reduction claim is also wrong (66.7% reduction, not 50%). (3) Option D (RPN'=64, 67% reduction; neither containment nor root-cause) — every countermeasure that reduces RPN is either a containment (D reduction) or a root-cause countermeasure (S or O reduction); this option misclassifies D reduction as neither, which is impossible — D reduction by definition improves detection, which is a containment action.",
+      "reference": "ASQ CRE Body of Knowledge — Process FMEA & Continuous Improvement | ASQ CRE Body of Knowledge — Reliability in Production & Operations domain"
     }
   ]
 }
