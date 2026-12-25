@@ -2,9 +2,9 @@
 
 > ملف الذاكرة الدائمة للمنسق المعماري (Coordinator/Architect). يُحدَّث بعد كل Wave أو قرار معماري لضمان عدم نسيان أي تفصيلة مهما كبر السياق.
 
-**آخر تحديث:** 2026-12-25  
+**آخر تحديث:** 2026-12-26  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** بعد اكتمال **جميع موجات الكنوز** (`SCHOOL-SIMS-ARMY` + `ENG-PIPELINES-AND-ACADEMY`) — **42 ملف اختبار**
+**آخر Commit على `main`:** `b0d4c9c` — **43 ملف اختبار / 741 اختباراً ناجحاً + 91 مساراً ناجحاً (0 أخطاء، 0 تحذيرات)**
 
 ---
 
@@ -37,8 +37,13 @@
 | **SIM-PLC-ARMY** | دمج جيش المحاكيات الصناعية من `staging-sources/sim-plc-ref/` (PLC + Ladder Logic + I/O + راسم الإشارة + كتالوج القواطع والمحركات 131 KB + دروس الهيدروليك التفاعلية) | ✅ مدمج على `main` | `8a9fb3b` | 24 ملفاً (+3,308 سطراً)، `/engineering/simulators/plc` و`/engineering/simulators/training` |
 | **SCHOOL-SIMS-ARMY** | دمج جيش محاكيات وإنفوجرافيك الثانوية من `staging-sources/school-sims-ref/` (`/school/labs/simulations` + حلّال المصفوفات والمحددات `/school/labs/matrix-solver`) | ✅ مدمج على `main` | `6978ee0` | 18 ملفاً (+2,735 سطراً)، محاكيات فيزياء ورياضيات وإنفوجرافيك ومصفوفات |
 | **ENG-PIPELINES-AND-ACADEMY** | دمج خطوط الحساب الهندسية (`/engineering/pipelines`) + جداول IEC/NEC للكابلات والمحركات + المقررات الهندسية الـ 5 (`/engineering/academy/[slug]`) | ✅ مدمج على `main` | `cc7de57` | 29 ملفاً (+8,209 سطراً)، 5 مقررات هندسية كاملة + Pipelines متسلسلة |
-| **W9 Final SEO/AI/Ads & Cleanup (Architect)** | `public/llms.txt`, `public/llms-full.txt`, `public/ads.txt`, ترقية `robots.ts` (Googlebot + AI Bots), ترقية `sitemap.ts` (كل الشهادات الـ 7 + الحاسبات الـ 20 + Pipelines + Academy + PLC + مختبرات الثانوية), `JSON-LD` (`schema.org`), ربط `AdSense`/`GA4`/`Search Console` عبر env vars، حذف `staging-sources/` | ✅ مدمج على `main` | — | جاهز 100% للإطلاق على `smarteducation.sbs` |
-| **W9 Launch + `m2y_home` (`m2y.net`)** | الإطلاق على `smarteducation.sbs` (مع حماية الـ VPS `72.61.137.86` لـ `invist.m2y.net` + 301 من `engisuite.m2y.net`)، ثم ترقية مستودع الواجهة الرئيسية **`https://github.com/enmohsen20111975/m2y_home`** (`m2y.net`) ليكون بوابة الهبوط المركزية لكل قطاعات ومشاريع M2Y | ⏳ المرحلة القادمة بقرار المالك | `m2y_home` | لا نلمس Hostinger أو الـ VPS إلا بإذن صريح |
+| **W9 Final SEO/AI/Ads** | `public/llms.txt`, `public/llms-full.txt`, `public/ads.txt`, ترقية `robots.ts` (Googlebot + AI Bots), ترقية `sitemap.ts`, `JSON-LD` (`schema.org`), ربط `AdSense`/`GA4`/`Search Console` عبر env vars، شعار M2Y الرسمي (`m2y.jpg`) | ✅ مدمج على `main` | `24246f5`, `18258cf` | 0 أخطاء و0 تحذيرات (بما فيها `metadataBase`) |
+| **P2-ACADEMY-22** | استخراج كل الـ 17 مقرراً هندسياً المتبقية من `EngiSuite-Analytics/src/ref-content/` → **22 مقرراً جامعياً كاملاً** في `/engineering/academy` مع بحث وتصنيف بالتخصص | ✅ مدمج على `main` | `c4e33a0` | 29 ملفاً (+13,547 سطراً)، كل الـ 46 ملفاً في `ref-content` أصبحت حيّة الآن |
+| **P2-EQUATIONS-SCIENTIFIC** | **298 معادلة هندسية تفاعلية** (`/engineering/equations`) بمحرك حساب آمن (صفر `eval()`) + منصة الحاسبة العلمية ومحول الوحدات والثوابت ومختبر الكيمياء (`/engineering/scientific`) | ✅ مدمج على `main` | `5b38a7f` | 26 ملفاً (+17,198 سطراً)، `npm run verify` ناجح (**43 ملف اختبار / 741 اختباراً + 91 مساراً**) |
+| **P2-PRO-TOOLS-AND-LOGIC** | محاكي البوابات الرقمية (`/engineering/simulators/logic`) + محرر PDF (علامة مائية/ختم/ترقيم) + مكتبة أشكال وقوالب `diagram-studio` + منشئ تقارير BI (`/free-tools/report-builder`) | 🔄 قيد التنفيذ (مبرمج #1) | `wave/p2-pro-tools-and-logic` | يقرأ من `staging-sources/p2-pro-tools/` |
+| **P2-SCHOOL-VIDEOS-AND-GRADES** | مكتبة الفيديوهات التعليمية (400 فيديو YouTube `youtube-nocookie`) + خريطة مناهج أولى وثانية ثانوي (43 كتاباً / 511 وحدة) + اختبارات `PDF-extractor` تحت `/school/videos` | 🔄 قيد التنفيذ (مبرمج #2) | `wave/p2-school-videos-and-grades` | يقرأ من `staging-sources/p2-school-video-catalog/` |
+| **خطة الغد (5 مبرمجين بالتوازي)** | 1) ترقية `Diagram Studio` بـ `@excalidraw/excalidraw` أو `mermaid` + 2) ترقية `Data Analyzer` بـ `echarts` ومنحنيات Pump/Weibull/Oscilloscope + 3) دمج الجبر الرمزي `Algebrite` + 4) استكمال تعميق محتوى أولى وثانية ثانوي + `SINAMICS MasterClass` + 5) ترقية محرر الإدارة `/admin` بـ `@tiptap/react` + مراجعة UX الحية لكل مسار | ⏳ خطة جلسة الغد (5 مبرمجين) | — | بعد دمج فرعَي `P2-B` |
+| **W9 Launch + `m2y_home` (`m2y.net`)** | تنظيف `staging-sources/` (و`_sources/` بإذن المالك)، تحديث `sitemap.ts` و`llms.txt` للمسارات النهائية، الإطلاق على `smarteducation.sbs` (حماية الـ VPS `72.61.137.86` لـ `invist.m2y.net` + 301 من `engisuite.m2y.net`)، ثم ترقية مستودع **`https://github.com/enmohsen20111975/m2y_home`** (`m2y.net`) كبوابة الهبوط المركزية لكل قطاعات M2Y | ⏳ المرحلة الأخيرة بقرار المالك | `m2y_home` | لا نلمس Hostinger أو الـ VPS إلا بإذن صريح |
 
 ---
 
