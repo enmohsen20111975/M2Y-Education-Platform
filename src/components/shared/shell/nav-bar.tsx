@@ -17,6 +17,7 @@ const NAV_LINKS = [
   { key: "certifications", href: "/certifications" },
   { key: "engineering", href: "/engineering" },
   { key: "school", href: "/school" },
+  { key: "freeTools", href: "/free-tools" },
   { key: "dashboard", href: "/dashboard" },
   { key: "admin", href: "/admin" },
 ] as const;
