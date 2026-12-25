@@ -332,6 +332,1771 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "er-equipment-reliability",
+      "titleAr": "هندسة موثوقية المعدات",
+      "titleEn": "Equipment Reliability Engineering",
+      "estimatedMinutes": 32,
+      "summaryAr": "يؤسس هندسة موثوقية المعدات من أنماط الأعطال ومنحنى حوض الاستحمام إلى الصيانة المركزة على الموثوقية وتحليل الأنماط والتأثيرات مع معادلات ومثال محلول.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "هندسة موثوقية المعدات",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Equipment Reliability engineering converts failure-time data into predictions and priorities. Where Work Management runs the work cycle day-to-day, Equipment Reliability asks: \"Which asset fails how often, by what mechanism, and what does that cost — and what should we do about it?\" The four levers are MTBF/MTTR (point estimates of life and repair), the Weibull fit (β diagnoses the failure pattern), the Pareto bad-actor analysis (prioritize by cost), and the RAM model (system-level availability from series/parallel blocks). ISO 14224:2016 supplies the failure-code taxonomy that ties it all together."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish failure mode, failure mechanism, and failure cause per ISO 14224 §3.",
+            "Compute MTBF, MTTR, and intrinsic availability from a CMMS failure-time extract.",
+            "Fit a 2-parameter Weibull distribution to failure times; interpret β (shape) and η (characteristic life) and choose the maintenance strategy accordingly.",
+            "Identify bad actors using a cost-Pareto and apply the 80/20 prioritization rule.",
+            "Construct a RAM (Reliability, Availability, Maintainability) model for a simple series/parallel system and quantify system availability.",
+            "Translate reliability analytics into work-zone / improvement priorities (links forward to the next ER competency)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "The CMRP BOK 5-pillar structure and the place of Equipment Reliability within it.",
+            "Basic probability: distribution, mean, variance, cumulative distribution function.",
+            "CMMS basics: work-order lifecycle, asset hierarchy, failure-code capture (ISO 14224 §6 minimum dataset).",
+            "Differential/integral calculus at the level of differentiating/integrating polynomials and exponentials.",
+            "Awareness of ISO 55000 asset-management vocabulary (asset, asset management, asset management system)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Equipment Reliability is the engineering pillar that translates raw failure data into predictions and priorities. Where Work Management runs the work cycle day-to-day, Equipment Reliability asks: \"Which asset fails how often, by what mechanism, and what does that cost — and what should we do about it?\" The pillar's four competencies — Equipment Reliability engineering, Condition Monitoring & Diagnostics, Work Zone Analysis, and Equipment History — together constitute the engineering backbone of an asset-management program."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55000:2014 frames asset management as the coordinated activity of an organization to realize value from its assets; reliability engineering is the discipline that quantifies how much of that value is at risk from failure. ISO 14224:2016 provides the data-collection and taxonomic backbone for this pillar: it defines equipment classes, failure modes, failure causes, and failure mechanisms in a structured hierarchy that allows cross-plant and cross-industry benchmarking (OREDA in Oil & Gas is the canonical population database built on this taxonomy)."
+        },
+        {
+          "type": "paragraph",
+          "text": "This lesson focuses on the first ER competency: the mathematics and engineering of equipment reliability — failure-mode analysis, MTBF/MTTR, the Weibull failure-time distribution, the cost-Pareto bad-actor analysis, and the RAM model that combines reliability (probability of survival) with maintainability (probability of restoration) into availability (probability of being in service when needed). The CMRP BOK tests the candidate's ability to apply ISO 14224 concepts to real CMMS extracts — turning raw WO history into MTBF trends, Weibull fits, and Pareto-ranked bad-actor lists."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "The Equipment Reliability competency is fundamentally about converting failure-time data into decisions. The CMRP candidate must master three data views:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(1) Time-between-failures view (MTBF and Weibull). Failure data, when chronologically ordered, can be analyzed two ways. The first is the parametric mean: MTBF = Σtᵢ/n, where tᵢ is the operating time between failure i and i+1, and n is the number of failures. The second is the distributional view: the same data, plotted on Weibull probability paper or fit by maximum likelihood, yields a 2-parameter Weibull R(t) = exp(-(t/η)^β). The shape parameter β diagnoses the failure pattern: β<1 indicates early-life failures (infant mortality, manufacturing defects, commissioning errors); β≈1 indicates random failures (constant hazard — the exponential distribution is a special case of Weibull with β=1); β>1 indicates wear-out (the failure rate increases with time, as in fatigue, corrosion, bearing end-of-life). Mobley's Handbook and Ebeling's reliability text both emphasize that the β value changes the maintenance strategy: β<1 ⇒ burn-in/buy-quality; β≈1 ⇒ condition-based monitoring; β>1 ⇒ time-based PM at a fraction of η."
+        },
+        {
+          "type": "paragraph",
+          "text": "(2) Repair-time view (MTTR and MDT). MTTR = Στᵢ/n, where τᵢ is the active repair time. MDT (Mean Down Time) is MTTR + logistic delay (parts-finding, permit-waiting, travel). The distinction matters because the operational availability A_op = MTBF/(MTBF+MDT) is what the process sees, while the intrinsic A = MTBF/(MTBF+MTTR) is what the engineering/maintenance function controls. A 4-h MTTR with 8-h logistic delay means half of the downtime is the maintenance function's problem to solve (planning, scheduling, parts)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(3) Bad-actor view (Pareto). Failure cost and downtime are not uniformly distributed. The Pareto principle applied to maintenance: the top 20% of assets typically account for ~80% of failure cost. A bad-actor analysis ranks assets by total downtime-hour × cost-per-hour plus parts/labor/collateral, identifies the top 10 (or 20), and triggers root-cause analysis (RCA). The CMRP BOK treats this as the bridge between Equipment Reliability (this lesson) and Work Zone Analysis (the next lesson)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Weibull fit is the single most diagnostic tool in the reliability engineer's kit. Consider a centrifugal pump with failure times: 1200, 1800, 2400, 3600, 5000 h. MTBF = 14,000/5 = 2,800 h. A 2-parameter Weibull fit (median-rank regression on X) yields β≈2.0, η≈3,150 h. The β=2.0 indicates a wear-out pattern (hazard increasing linearly with time — the Rayleigh distribution is the special case of Weibull with β=2); the optimal PM interval falls around 0.30–0.40·η ≈ 950–1,260 h. Setting the PM at MTBF (2,800 h) would be wrong — by then R(2,800) = exp(-(2800/3150)^2) = exp(-0.789) = 0.454, so 54.6% of the population would have already failed. The Weibull fit re-prioritizes the PM interval relative to the naive MTBF rule."
+        },
+        {
+          "type": "paragraph",
+          "text": "The RAM model extends reliability to systems: a series system of N components each with R_i has system reliability R_sys(t) = ∏R_i(t). A parallel (redundant) system of k-out-of-n components has higher reliability via the binomial. Availability has the same series/parallel algebra: A_sys (series) = ∏A_i; A_sys (parallel) = 1 - ∏(1-A_i). This is why a single-point-of-failure in a series system dominates availability — and why redundancy (parallel) is the lever when an asset's MTBF cannot be raised."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Reliability R(t): probability that an item performs its required function under given conditions for a given time interval (IEC 60050-191; ISO 14224).",
+            "Failure: termination of the ability of an item to perform a required function (ISO 14224 §3.5).",
+            "Failure mode: the observable manner in which a failure occurs (e.g., \"external leakage\", \"no output\", \"vibration high\").",
+            "Failure mechanism: the physical process that leads to a failure (e.g., fatigue, corrosion, wear, erosion).",
+            "Failure cause: the operational, design, or maintenance reason that triggered the mechanism (e.g., misalignment, contamination, under-sizing).",
+            "MTBF (Mean Time Between Failures): expected time between consecutive failures of a repairable system, Σt/n.",
+            "MTTR (Mean Time To Repair): expected active repair time across N failures.",
+            "MDT (Mean Down Time): MTTR + logistic + administrative + scheduling delay; what the operator actually experiences.",
+            "Intrinsic Availability: A = MTBF/(MTBF + MTTR); excludes planned downtime.",
+            "Operational Availability: A_op = MTBF/(MTBF + MDT); includes logistic and scheduling delay.",
+            "Weibull distribution: R(t) = exp(-(t/η)^β); β is the shape parameter, η is the characteristic life (scale).",
+            "Hazard rate (instantaneous failure rate): h(t) = f(t)/R(t); the conditional failure rate given survival to t.",
+            "Bathtub curve: early-failure (β<1), useful-life (β≈1), wear-out (β>1).",
+            "Bad actor: equipment that contributes disproportionately to downtime or cost (top 20% ⇒ ~80% cost — Pareto).",
+            "RAM: Reliability, Availability, Maintainability — the engineering triplet that quantifies asset performance.",
+            "Reliability Block Diagram (RBD): a graphical representation of series/parallel system architecture used for RAM modeling."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Failure mode ≠ failure mechanism ≠ failure cause (ISO 14224); each is a different question, and conflating them collapses the taxonomy's analytical power.",
+            "MTBF is the mean; the Weibull fit reveals the failure pattern (infant, random, wear-out).",
+            "The shape parameter β drives the maintenance strategy: burn-in/buy-quality (β<1), CBM (β≈1), time-based PM (β>1).",
+            "PM interval for β>1 wear-out is set at 0.30–0.50·η where R(t) is still 0.85–0.95 — not at MTBF.",
+            "Operational A_op = MTBF/(MTBF+MDT); intrinsic A = MTBF/(MTBF+MTTR). Know which you are computing and report both.",
+            "The Pareto principle: top 20% of assets ⇒ ~80% of failure cost. Bad-actor RCA is the highest-ROI reliability work.",
+            "Series systems multiply unreliability (single-point-of-failure dominates); parallel systems reduce it (redundancy helps). Know which your asset is.",
+            "The maintenance function controls MTTR; logistics, planning, and scheduling control MDT–MTTR. Each has its own lever."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Failure-data set: timestamped failure events on a tagged asset (CMMS extract; ISO 14224 §6 minimum dataset).",
+            "ISO 14224 failure-code taxonomy: Equipment unit → Equipment class → Failure mode → Failure cause → Failure mechanism (4-level drill-down).",
+            "Reliability Block Diagram (RBD): series/parallel blocks each with their own R_i(t) or A_i.",
+            "MTBF trend chart: rolling 12-month MTBF by asset class and by failure mode.",
+            "Pareto (cost) chart: assets ranked by total downtime cost; top 20% highlighted; cumulative-% line.",
+            "Weibull probability plot: ln(-ln(1-F)) vs ln(t); the slope is β, the x-intercept gives ln(η).",
+            "Bad-actor list: top 10 (or 20) assets by downtime cost; each with an assigned RCA owner.",
+            "RAM model: reliability × maintainability → availability; series/parallel algebra."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Extract CMMS WO history for the asset (or class) of interest — 24+ months for stability.",
+            "Apply the ISO 14224 failure-code filter; reject WOs without a valid failure-mode code.",
+            "Compute MTBF = Σt/n; compute MTTR = Στ/n; compute intrinsic A = MTBF/(MTBF+MTTR).",
+            "Plot the failure times on Weibull paper; fit β and η by median-rank regression or maximum likelihood estimation (MLE).",
+            "Interpret β: infant mortality (β<1), random/constant (β≈1), wear-out (β>1).",
+            "Set the maintenance strategy from β: burn-in (β<1), CBM (β≈1), time-based PM at 0.30–0.50·η (β>1).",
+            "Build a Pareto by failure cost = (downtime hours) × (cost per hour) + (parts + labor + collateral).",
+            "Identify the top 20% bad actors; assign an RCA to each.",
+            "Construct the RBD: identify single-point-of-failure blocks; quantify system A = ∏A_i (series) or 1−∏(1−A_i) (parallel).",
+            "Recommend: redesign for redundancy, design-out maintenance, or strategy shift; track the post-action MTBF trend for confirmation."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{R(t)} = \\text{exp(-(t/η)\\textasciicircum β) [Weibull 2-parameter; β shape, η characteristic life]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{MTBF} = \\frac{\\text{Σti}}{\\text{n [h, point estimate]}}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{MTTR} = \\frac{\\text{Στi}}{\\text{n [h, point estimate]}}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Intrinsic A} = \\text{MTBF / (MTBF + MTTR) — excludes planned downtime}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Operational A\\_op} = \\text{MTBF / (MTBF + MDT) where MDT = MTTR + logistic + admin + scheduling delay}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Mean life E[T]} = \\text{η·Γ(1 + 1/β)}"
+        },
+        {
+          "type": "worked-example",
+          "title": "هندسة موثوقية المعدات",
+          "given": [
+            "A centrifugal pump (P-301, acid-transfer service, Chemical plant) has 5 failures in the past 24 months at operating times (hours): 1200, 1800, 2400, 3600, 5000 (cumulative operating time on the pump since commissioning). The associated active repair times (hours) were: 4.5, 3.8, 5.2, 4.1, 6.4. Plant cost of downtime = USD 2,800/h. You are the reliability engineer. Compute MTBF, MTTR, intrinsic availability",
+            "given a 2-parameter Weibull fit β≈2.0, η≈3,150 h, compute R(5,000 h) and R(1,500 h)",
+            "recommend the maintenance strategy and quantify the addressable cost of a bearing upgrade that lifts MTBF to 8,000 h."
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — MTBF.",
+              "detail": "MTBF = Σtᵢ/n = (1200+1800+2400+3600+5000)/5 = 14,000/5 ="
+            },
+            {
+              "label": "Step 2 — MTTR.",
+              "detail": "MTTR = Στᵢ/n = (4.5+3.8+5.2+4.1+6.4)/5 = 24.0/5 ="
+            },
+            {
+              "label": "Step 3 — Intrinsic availability.",
+              "detail": "A = MTBF/(MTBF+MTTR) = 2800/(2800+4.8) = 2800/2804.8 = 0.99829 ="
+            },
+            {
+              "label": "Step 4 — Weibull fit.",
+              "detail": "Using median-rank regression on the 5 failure times, the fitted parameters are β=2.0 (wear-out pattern — Rayleigh special case) and η≈3,150 h."
+            },
+            {
+              "label": "Step 5 — Reliability at 5,000 h (current operating time).",
+              "detail": "R(5000) = exp(-(5000/3150)^2) = exp(-(1.587)^2) = exp(-2.52) = 0.0804 ≈"
+            },
+            {
+              "label": "Step 6 — Reliability at 1,500 h (PM interval candidate).",
+              "detail": "R(1500) = exp(-(1500/3150)^2) = exp(-(0.476)^2) = exp(-0.227) = 0.797 ≈"
+            },
+            {
+              "label": "Step 7 — Strategy recommendation.",
+              "detail": "β=2.0 ⇒ wear-out pattern. Recommendation: time-based PM at ~1,500 operating hours (calendar ≈ 7 months at a 50% duty cycle). Replace bearings and lip seals at the PM (failure code = bearing wear-out); keep condition monitoring (vibration ISO 10816 Class II) as a backstop. P-301 enters the bad-actor list (top 5% by failure cost)."
+            },
+            {
+              "label": "Step 8 — Pareto / bad-actor check.",
+              "detail": "5 failures in 24 months × (USD 2,800/h downtime × ~5 h downtime + ~USD 1,200 parts+labor) ≈ USD 20,000/event × 5 ="
+            },
+            {
+              "label": "Step 9 — Addressable cost.",
+              "detail": "With a bearing upgrade (capex ~USD 30k for duplex-grade SiC faces + better-clearance bearings + flushing plan 53A), target MTBF = 8,000 h. AC = USD 100,000 × (1 − 2800/8000) = USD 100,000 × 0.65 ="
+            }
+          ],
+          "result": "MTBF = 2,800 h; MTTR = 4.8 h; intrinsic A = 99.83%; Weibull β=2.0, η=3,150 h; R(5,000)=8%; PM interval ≈1,500 h (R≈80%); bad-actor RCA triggered; bearing-upgrade capex USD 30k yields AC USD 65k/year, payback 5.5 months."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Chemical — acid-transfer pump (P-301, above). β=2.0 wear-out, η=3,150 h; PM at ~1,500 h. Addressable cost USD 65k/year from a USD 30k bearing upgrade."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — multi-stage centrifugal gas-compressor seal-gas system. Failure times (h): 5000, 6000, 7000, 8500, 9500. MTBF = 35,000/5 = 7,000 h. Weibull β=1.1 (near-random — the constant-hazard regime). Strategy: CBM (vibration, gas-composition analysis); no fixed-interval PM because the failure pattern is essentially random — a PM at any interval would catch only ~1 − exp(−t/7000) of the population, and the parts/labor waste outweighs the marginal reliability gain. This is the canonical case where CBM dominates PM."
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — boiler feedwater pump (3×50% redundant). Each pump has MTBF=8,000 h, MTTR=12 h. Single-pump intrinsic A = 8000/(8000+12) = 0.99850 = 99.85%. With 2-out-of-3 redundancy, system A = 1 − (1 − 0.99850)^3·C(3,2) (allowing for the failed pump + its repair-overlap). A more conservative approximation gives A_system ≈ 0.99998 = 99.998%. The RAM model explains why power plants specify 3×50% on critical services: the system availability dwarfs the single-pump availability by ~2 orders of magnitude."
+        },
+        {
+          "type": "paragraph",
+          "text": "Manufacturing — robotic weld-cell servo drive. Failure times: 4500, 4700, 4900, 5100, 5300 h. MTBF = 4,900 h. Weibull β≈4.5 (concentrated wear-out — hazard rises sharply near η). With η≈5,000 h: R(4000) = exp(-(0.8)^4.5) = exp(-0.410) = 0.664 (too low — 33% have failed); R(3500) = exp(-(0.7)^4.5) = exp(-0.240) = 0.787 (still too low); R(3000) = exp(-(0.6)^4.5) = exp(-0.123) = 0.884 (acceptable). PM at 3,000 h (~88% survive) — the high β means the population fails in a narrow band, so the PM interval must be tighter than for a low-β wear-out."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A Power plant with 6×350-MW coal-fired units. The reliability engineer built an MTBF-trend dashboard from the CMMS, ranking the top-50 bad actors by annualized failure cost. The top 20% (10 assets) accounted for 78% of the USD 14M annual unplanned-maintenance spend — close to the Pareto prediction. Three of the top-10 were boiler feedwater pumps (BFP) of the same OEM model.\n\nA Weibull analysis of the 18 BFP failure events across all 6 units (β=2.4, η=9,000 h) confirmed a wear-out pattern (bearing failure, surface fatigue). The plant shifted from CBM-only to a 4,000-h PM interval (R(4,000) = exp(-(4000/9000)^2.4) = exp(-0.142) ≈ 0.87 — ~87% survive). Post-implementation MTBF rose from 5,400 h to 9,800 h over 18 months — the PM interval caught the bearings before failure. The bad-actor share of total spend fell from 78% to 51% as the BFP cluster dropped out of the top-10. The case demonstrates the closed loop: history → bad-actor Pareto → Weibull → strategy shift → trend confirmation. Without the Weibull fit, the plant would have set the PM at MTBF (5,400 h) — by which point R = exp(-(5400/9000)^2.4) = exp(-0.238) ≈ 0.79, so ~21% of bearings would have failed before the PM."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Bathtub curve: x-axis = age, y-axis = hazard rate h(t). Three regions: infant mortality (decreasing h, β<1), useful life (constant h, β≈1), wear-out (rising h, β>1).",
+            "Weibull probability plot: x = ln(t), y = ln(-ln(1-F(t))). Slope = β; the y=0 crossing at x = ln(η) gives the characteristic life.",
+            "Pareto (cost) chart: assets sorted by total failure cost descending; cumulative-% line crosses 80% at the ~20% mark.",
+            "Reliability block diagram (RBD): series blocks (chain) for single-point-of-failure; parallel blocks for redundancy. The system reliability is the product (series) or the unreliability-complement (parallel) of the blocks.",
+            "MTBF trend chart: monthly MTBF by failure mode over 24 months; trend line; re-baseline threshold (±15%)."
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "A reliability sim where the learner is given a CMMS extract (a CSV of 100 failure events across 10 assets over 24 months, with ISO-14224 failure codes). The learner must: (a) compute MTBF and MTTR by asset, (b) fit a Weibull to each asset (with confidence intervals on β and η), (c) build the cost-Pareto and identify the top 20%, (d) recommend a strategy per asset (CBM/PM/redesign/run-to-failure) based on β and criticality, and (e) defend the recommendation against the sim's hidden ground-truth model. The sim scores: correctness of MTBF/MTTR arithmetic, quality of Weibull fit (R² or Kolmogorov–Smirnov test), validity of Pareto ranking, and alignment of strategy with β."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Confusing MTBF with life (η). MTBF is the mean of the distribution; for β>1 the median and mode are well below the mean. Setting PM at MTBF is the canonical error.",
+            "Computing MTBF over the wrong denominator — counting WOs, not failures. (A WO with no failure — a PM, an inspection — must be excluded.)",
+            "Setting the PM interval at MTBF. For β>1, R(MTBF) is around 0.40–0.50 — half the population has failed before the PM.",
+            "Ignoring censored data (units that did not fail during the observation window). Excluding survivors biases MTBF low and β high.",
+            "Mixing failure modes in one Weibull fit. If half the failures are bearing wear-out and half are seal leakage (different mechanisms), the composite β is meaningless. Stratify by failure mode.",
+            "Treating β as a constant across the asset's life. β changes after a redesign or a strategy shift — re-fit periodically.",
+            "Reporting availability without specifying intrinsic vs. operational. The numbers differ by orders of magnitude in MDT-heavy plants.",
+            "Ignoring the series/parallel distinction when computing system A. A parallel system's A is bounded by the (1−A_i) product, not the A_i product.",
+            "Pooling assets with different operating contexts in one fit. Acid-service pumps and water-service pumps have different η; pool by service class."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Weibull assumes i.i.d. failures. Repairable systems with imperfect repair follow a non-homogeneous Poisson process (NHPP) — the Weibull is an approximation that masks trend (improving or deteriorating). For repairable systems, the Crow-AMSAA (power-law) model is more rigorous.",
+            "MTBF is a point estimate; small samples (n<5) have wide confidence intervals. A \"MTBF = 5,000 h\" from 3 failures is barely better than a guess.",
+            "The Pareto 80/20 is empirical, not a law — some plants see 70/30 or 90/10. Re-derive the cut-off for each plant.",
+            "RAM models assume independence between blocks. Common-cause failures (e.g., common power supply, common operator) violate independence and underestimate system failure probability.",
+            "Weibull cannot forecast a failure mode that has not yet occurred (rare-event / high-consequence failures — these need FMEA/HAZOP, not historical data).",
+            "The ISO 14224 failure-code taxonomy is only as good as the data entered; mis-coded WOs (e.g., \"other\" as a failure mode) corrupt every downstream analysis.",
+            "OREDA and other population benchmarks assume a representative operating context; a severe-duty plant will under-perform the benchmark without being unreliable."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "MTBF vs. Weibull η: MTBF is the mean of the data; η is the Weibull scale parameter. For β=1 they are equal; for β≠1 they diverge. Weibull η is richer because it carries the shape.",
+            "Intrinsic vs. operational availability: intrinsic A excludes planned downtime and logistic delay; operational A includes them. The maintenance function controls the gap (MTTR vs. MDT).",
+            "Failure mode vs. failure mechanism vs. failure cause: mode is what is observed (leakage); mechanism is the physics (fatigue, corrosion); cause is the operational/design reason (misalignment, contamination).",
+            "Series vs. parallel RBD: series multiplies reliabilities (single point of failure dominates); parallel multiplies unreliabilities (redundancy helps).",
+            "Time-based PM vs. CBM: β>1 ⇒ PM; β≈1 ⇒ CBM; β<1 ⇒ burn-in/buy-quality. The wrong choice wastes capex and produces no reliability gain."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Daily: review new failure events; assign ISO-14224 failure codes; update the bad-actor rolling 90-day Pareto.",
+            "Weekly: compute the rolling 12-month MTBF trend by asset class; flag any class whose 3-month rolling MTBF dropped >15%.",
+            "Monthly: review the Weibull fits for the top-10 bad actors; recommend strategy shifts (CBM→PM, PM→redesign).",
+            "Outage / turnaround: produce RAM models for the systems being touched; quantify the post-outage system-A uplift and feed into the capex business case.",
+            "Continuous: maintain the ISO-14224 failure-code taxonomy; train craft on code capture at WO closeout; audit WO closures for code completeness (target ≥95% mode, ≥85% cause, ≥70% mechanism)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the reliability engineer at a Chemical plant. The CMMS extract shows: 8 centrifugal pumps in HCl service, with a combined 32 failures over 12 months, total downtime cost USD 480,000. Three competing failure modes appear in the data: (a) mechanical seal leakage (18 events, average t-to-failure = 2,200 h); (b) bearing failure (10 events, average t-to-failure = 3,800 h); (c) impeller erosion (4 events, average t-to-failure = 6,500 h). You can fund ONE of three actions:\n (A) Upgrade all seals to dual-seal API 682 plan 53A (USD 150k capex, expected MTBF 5,000 h).\n (B) Install vibration CBM on all 8 pumps + bearing-PM at 3,000 h (USD 60k capex, USD 25k/year run cost).\n (C) Switch impeller material from 316L to CD4MCu (USD 80k capex, expected t-to-failure 12,000 h)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: prioritize by failure-mode cost. Seal leakage: 18 events × (USD 480k/32 events) ≈ USD 270k/year. Bearing: 10 events × USD 15k = USD 150k/year. Impeller: 4 events × USD 15k = USD 60k/year. (A) addresses the biggest cost (USD 270k/year ⇒ USD 150k capex has a 0.55-year payback). (B) addresses bearing cost but only partially — the bearing average t-to-failure of 3,800 h with β≈1 suggests random failure, where PM at 3,000 h catches ~55% of the population; AC ≈ USD 80k/year (payback ~1 year). (C) addresses only 4 events (AC USD 40k/year, payback 2 years). Sequence: (A) first; then re-assess (B) and (C) in 12 months once seal leakage is suppressed."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define failure mode, failure mechanism, and failure cause per ISO 14224; give one example of each.",
+            "Compute MTBF for failure times 1500, 2000, 2500, 3500, 5000 h. (Answer: 14,500/5 = 2,900 h.)",
+            "Given β=2.0, η=10,000 h, compute R(5,000 h). (Answer: exp(-(0.5)^2) = exp(-0.25) = 0.7788 = 77.88%.)",
+            "If MTBF = 2,000 h and MTTR = 8 h, compute intrinsic availability. (Answer: 2000/2008 = 0.9960 = 99.60%.)",
+            "A series system has 5 blocks each with R = 0.99. Compute R_sys. (Answer: 0.99^5 = 0.951 = 95.1%.)",
+            "Interpret a Weibull β=2.5 fit on bearing failures; recommend a maintenance strategy and justify a PM interval."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests the Equipment Reliability competency as the first ER pillar. SMRP-aligned sample prompts:\n\n(a) Given failure-time data, compute MTBF and MTTR; compute intrinsic availability.\n(b) Given β and η, compute R(t) at a specified operating time.\n(c) Recognize that β>1 implies wear-out and a time-based PM; β≈1 implies CBM; β<1 implies burn-in/buy-quality.\n(d) Identify the bad-actor top 20% by cost-Pareto and apply the 80/20 prioritization rule.\n(e) Distinguish intrinsic A (MTBF/(MTBF+MTTR)) from operational A (MTBF/(MTBF+MDT)).\n(f) Compute the addressable cost of an improvement action and the payback in years.\n\nThe questions in this lesson's question bank are aligned to these Equipment Reliability competencies.",
+          "commonMistake": "Confusing MTBF with life (η). MTBF is the mean of the distribution; for β>1 the median and mode are well below the mean. Setting PM at MTBF is the canonical error."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "MTBF = Σt/n; MTTR = Στ/n; intrinsic A = MTBF/(MTBF+MTTR).",
+            "Weibull R(t) = exp(-(t/η)^β); β<1 infant, β≈1 random, β>1 wear-out.",
+            "PM interval for β>1 wear-out is set at 0.30–0.50·η (where R is 0.85–0.95), never at MTBF.",
+            "Bad-actor Pareto: top 20% of assets ⇒ ~80% of failure cost; prioritize RCA there.",
+            "Series system: R_sys = ∏R_i (single-point-of-failure dominates); parallel: 1−∏(1−R_i).",
+            "Failure mode (what is observed) ≠ mechanism (physics) ≠ cause (operational reason) — ISO 14224.",
+            "Addressable cost = FC × (1 − MTBF_current/MTBF_target); payback = Capex/AC."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Equipment Reliability engineering converts failure-time data into decisions. The four levers are: MTBF/MTTR (point estimates of life and repair), the Weibull fit (β diagnoses the failure pattern: infant, random, wear-out), the Pareto bad-actor analysis (prioritize by cost), and the RAM model (system-level availability from series/parallel blocks). The ISO 14224 taxonomy ties it all together by ensuring the failure data has a consistent mode/cause/mechanism structure. The reliability engineer's deliverable is a strategy-per-asset: CBM, PM, redesign, or run-to-failure, with the choice driven by β, by criticality, and by cost. The PM interval for wear-out is set at 0.30–0.50·η (where R is still 0.85–0.95), never at MTBF — that is the canonical reliability-engineering error."
+        }
+      ]
+    },
+    {
+      "slug": "er-condition-monitoring-diagnostics",
+      "titleAr": "المراقبة والتشخيص",
+      "titleEn": "Condition Monitoring & Diagnostics",
+      "estimatedMinutes": 30,
+      "summaryAr": "يغطي تصميم برنامج المراقبة الشرطية والتشخيص: التحليل الاهتزازي والحرارة والزيوت والأمواج فوق الصوتية، وعتبات الإنذار ومعايير اتخاذ القرار.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "المراقبة والتشخيص",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Condition Monitoring & Diagnostics is the sensor layer of the Equipment Reliability pillar. The five core CBM technologies — vibration, oil analysis, thermography, ultrasonic, and motor current signature analysis (MCSA) — cover the canonical failure modes. ISO 10816 (vibration severity), ISO 4406 (oil cleanliness), and the P-F interval together set the alarm thresholds and route intervals. The discipline is operationalized at the alert-to-WO interface: a CBM alert that does not generate a CMMS WO has no reliability value. The CMRP candidate must master the technology-to-failure-mode mapping, the three threshold philosophies (absolute, statistical, trending), and the routing architecture."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Identify the five core CBM technologies (vibration, oil analysis, thermography, ultrasonic, MCSA) and the failure modes each detects earliest.",
+            "Apply ISO 10816 vibration severity zones (A/B/C/D) to set alarm and trip thresholds (e.g., 7.1 mm/s RMS for Class II rigid-mount machines).",
+            "Specify the three alarm-limit philosophies: absolute (ISO standard), statistical (baseline + 2σ), and trending (rate-of-change).",
+            "Design a CBM routing strategy: which assets, which technology, what interval, based on the P-F interval.",
+            "Distinguish condition monitoring (CM) from condition-based maintenance (CBM) and from predictive maintenance (PdM).",
+            "Integrate CBM findings into the work-management cycle (alert → CMMS WO → plan → schedule → execute → closeout with code)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Equipment Reliability competency (Lesson 1) — failure modes, MTBF, Weibull β.",
+            "Mechanical basics: bearing, gear, rotor, fluid-system operation.",
+            "Electrical basics: 3-phase motor, current signature, slip.",
+            "CMMS WO generation from a CBM alert.",
+            "Awareness of ISO 10816 (vibration), ISO 14224 (failure data), ISO 4406 (oil cleanliness)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Condition Monitoring & Diagnostics is the second ER competency. Where Equipment Reliability (Lesson 1) analyzes historical failure data to set the strategy, Condition Monitoring collects real-time signatures of asset health — vibration spectra, oil debris, thermal images, ultrasonic emissions, motor-current signatures — to detect incipient failures before they propagate to functional failure. The CMRP BOK treats condition monitoring as the bridge between the Weibull β≈1 random-failure regime (where time-based PM is useless) and the work-management cycle (where a CBM alert becomes a planned WO)."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 10816 (vibration severity) sets the absolute alarm thresholds that frame most vibration programs: zone A (new/repaired), zone B (acceptable long-term), zone C (unsatisfactory — action limited), zone D (unacceptable — immediate action). For a Class II machine (15–300 kW, rigid mount), the zone B/C boundary is at 2.8 mm/s RMS and the C/D boundary at 7.1 mm/s RMS — these are the canonical 7.1 mm/s alarm thresholds cited in the SMRP BOK."
+        },
+        {
+          "type": "paragraph",
+          "text": "The five CBM technologies differ in the failure modes they detect earliest:\n- Vibration: rotating-element wear (bearings, gears, couplings), unbalance, misalignment, looseness, resonance.\n- Oil analysis: lubricant degradation, contamination, wear-metal generation.\n- Thermography: electrical hot-spots (connections, breakers), bearing hot-spots, steam-trap leakage, insulation degradation.\n- Ultrasonic: compressed-gas/steam leakage, partial-discharge in switchgear, bearing friction (high-frequency stress-wave).\n- Motor current signature analysis (MCSA): broken rotor bars, stator winding faults, bearing wear (characteristic frequencies in the current spectrum)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The CMRP candidate must know which technology to apply to which failure mode — and how to set thresholds that minimize both false alarms (which destroy planner credibility) and missed detections (which destroy reliability)."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "A condition-monitoring program has three architectural layers:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(1) Technology selection. The engineer matches the failure mode to the technology. Mobley's Handbook offers the canonical cross-reference: bearing wear ⇒ vibration + oil debris; gear wear ⇒ vibration (gear-mesh frequency) + oil; electrical hot-spots ⇒ thermography; compressed-air leakage ⇒ ultrasonic; rotor-bar breaks ⇒ MCSA. The most expensive mistake in CBM is choosing the wrong technology for the failure mode — the second most expensive is choosing the right technology but setting the alarm limit wrong."
+        },
+        {
+          "type": "paragraph",
+          "text": "(2) Threshold philosophy. Three threshold philosophies coexist:\n - Absolute (ISO 10816): the threshold is set by an international standard validated across thousands of machines (e.g., 7.1 mm/s RMS for Class II). One-size-fits-most.\n - Statistical (baseline + N·σ): the threshold is set from the asset's own baseline + 2 or 3 standard deviations; sensitive to the specific machine and its operating context but requires a clean baseline.\n - Trending (rate-of-change): the threshold is set on the rate of change of the parameter (e.g., velocity doubling in 30 days ⇒ alert); catches incipient wear before the absolute threshold is crossed.\n The CMRP best practice is to combine all three: ISO 10816 as the absolute gate, baseline+2σ as the statistical alert, and trend rate as the leading indicator."
+        },
+        {
+          "type": "paragraph",
+          "text": "(3) Routing & interval. A CBM route is the set of assets measured, by a given technology, on a given interval. The interval is driven by the P-F interval — the time from the moment a failure becomes detectable (P, potential failure) to the moment of functional failure (F). The CBM interval should be ~1/4 to 1/2 of the P-F interval, so that the incipient failure is caught before propagating to functional failure. A bearing with a 90-day P-F interval should be on a 30-day (or shorter) vibration route."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 10816 (the vibration severity standard) divides machines by power class (Class I <15 kW, Class II 15–300 kW, Class III 300–1,500 kW, Class IV >1,500 kW) and mount type (rigid vs. flexible). The zone thresholds differ by class and mount. For Class II rigid-mount (the typical 15–300 kW pump or motor), the canonical thresholds are:\n - Zone A/B boundary: 1.4 mm/s RMS (new-repaired → acceptable).\n - Zone B/C boundary: 2.8 mm/s RMS (acceptable → unsatisfactory — long-term action required).\n - Zone C/D boundary: 7.1 mm/s RMS (unsatisfactory → unacceptable — immediate action required).\n The brief's 7.1 mm/s is the zone C/D boundary — the alarm (high-high) threshold beyond which the asset must be removed from service."
+        },
+        {
+          "type": "paragraph",
+          "text": "For oil analysis, ISO 4406 codes the cleanliness by particle count at 4 µm, 6 µm, and 14 µm (e.g., 19/16/13 means 2^19 ≈ 500k particles ≥ 4 µm, 2^16 ≈ 65k ≥ 6 µm, 2^13 ≈ 8k ≥ 14 µm per mL). A servo-hydraulic system typically targets 18/15/12 or cleaner; a journal-bearing lube-oil system typically targets 21/18/15. A trend from 18/15/12 to 22/19/16 indicates ingress or wear — alert."
+        },
+        {
+          "type": "paragraph",
+          "text": "For thermography, a 15°C rise above a similar component under similar load is the typical alert; a 40°C rise above ambient on an electrical connection indicates a high-resistance joint requiring re-torquing or replacement."
+        },
+        {
+          "type": "paragraph",
+          "text": "For ultrasonic, the threshold is often a doubling of the dBµV baseline; bearing-friction ultrasonic at >8 dB above baseline on the same point is an alert."
+        },
+        {
+          "type": "paragraph",
+          "text": "For MCSA, the broken-rotor-bar signature is a pair of sidebands at (1±2s)·f_line, where s is the motor slip; a sideband magnitude within 45 dB of the line frequency is a strong indicator."
+        },
+        {
+          "type": "paragraph",
+          "text": "The integration of CBM with the work cycle is critical: a CBM alert must generate a WO in the CMMS (not just a spreadsheet entry); the WO is then planned, scheduled, and executed like any other corrective WO. The alert-to-WO conversion ratio is a CMRP KPI (target ≥90%)."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Condition Monitoring (CM): continuous or periodic measurement of a parameter indicative of asset health.",
+            "Condition-Based Maintenance (CBM): maintenance triggered by a CM threshold crossing.",
+            "Predictive Maintenance (PdM): often used synonymously with CBM; technically the projection of CM trends to forecast failure time.",
+            "Vibration velocity (mm/s RMS): the ISO 10816 standard severity parameter for medium-speed rotating machinery.",
+            "Vibration acceleration (g peak): high-frequency parameter for bearing defect detection (≥1 kHz).",
+            "Vibration displacement (µm peak-to-peak): low-frequency parameter for sleeve-bearing clearance and slow-speed machinery.",
+            "FFT spectrum: Fast Fourier Transform of the time waveform; reveals frequency components (1×, 2×, bearing defect frequencies, gear mesh).",
+            "ISO 10816 zones: A (new/repaired), B (long-term acceptable), C (unsatisfactory), D (unacceptable).",
+            "BPFO / BPFI / BSF / FTF: bearing defect frequencies (outer race, inner race, ball spin, fundamental train).",
+            "Oil analysis parameters: viscosity, acid number (TAN), base number (TBN), water content, particle count (ISO 4406 cleanliness), wear metals (Fe, Cu, Sn, Pb, Cr).",
+            "Thermography: infrared imaging of surface temperatures; used for electrical and mechanical hot-spot detection.",
+            "Ultrasonic: detection of high-frequency (20–100 kHz) stress waves from gas leakage, partial discharge, or bearing friction.",
+            "Motor Current Signature Analysis (MCSA): spectral analysis of the stator current to detect rotor-bar, stator-winding, and bearing faults.",
+            "Alarm limit: threshold crossing which triggers a maintenance action.",
+            "Trip limit: threshold which trips the asset off (protection).",
+            "P-F interval: time from Potential failure (detectable) to Functional failure; sets the CBM route interval."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Match the technology to the failure mode: vibration for rotating wear, oil for lubricant wear, thermal for electrical, ultrasonic for leakage/discharge, MCSA for motor internals.",
+            "Use the P-F interval to set the CBM interval (~1/4 to 1/2 of P-F). A route interval longer than P-F will miss the failure.",
+            "Set three threshold tiers: absolute (ISO 10816), statistical (baseline+2σ), trending (rate-of-change).",
+            "A CBM alert is only useful if it generates a CMMS WO; the alert-to-WO conversion ratio is the KPI.",
+            "Reduce false alarms — they destroy planner/scheduler trust; require cross-technology validation before WO release for high-severity alerts.",
+            "The trip threshold (high-high) protects the asset; the alert threshold (high) starts the planning cycle.",
+            "Re-baseline after overhaul — a new bearing sits at zone A, not at the pre-failure trend."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Vibration analyzer (FFT, 4-channel, triaxial accelerometer).",
+            "Oil analysis lab (or in-house particle counter, viscometer, FTIR for TAN/TBN, ICP for wear metals).",
+            "Infrared camera (thermography) with calibrated radiometric output.",
+            "Ultrasonic detector (airborne or contact) with FFT option.",
+            "Current transducer + spectrum analyzer for MCSA.",
+            "CBM software (route manager, alarm manager, trend charts).",
+            "ISO 10816 zone chart (per machine class).",
+            "ISO 4406 cleanliness code reference.",
+            "Alert → CMMS WO interface (the operational hinge of the CBM program)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Build the asset CBM register: asset-tagged list of monitored assets with criticality.",
+            "Select the technology per asset by failure-mode analysis (FMEA or RCM).",
+            "Determine the P-F interval per failure mode per asset; set the CBM interval at 1/4 to 1/2 P-F.",
+            "Establish the baseline (10 measurements under normal operating conditions).",
+            "Set alarm thresholds (absolute ISO + statistical +2σ + trend rate).",
+            "Run the route (periodic), or stream continuously (online).",
+            "Cross-validate alerts: vibration + oil, or thermal + ultrasonic, before issuing the WO.",
+            "Generate a CMMS WO from validated alerts (alert-to-WO conversion ≥90%).",
+            "Plan, schedule, execute the corrective work.",
+            "Close the loop: confirm the failure mode in the closed WO failure code; re-baseline if needed."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{v\\_rms} = \\text{√(∫0\\textasciicircum f\\_max v2(t) dt) — ISO 10816 velocity RMS, 10–1000 Hz integration}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{BPFO} = \\text{(n/2)·(1 − (d/D)·cos α)·f\\_rpm/60 — bearing outer-race defect frequency}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{ISO 4406 cleanliness code} = \\text{log2(particles per mL ≥ size) at 4, 6, 14 μm — e.g., 18/15/12}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{P-F interval} = \\frac{\\text{t\\_F − t\\_P; CBM interval ≤ P-F}}{\\text{4 to P-F/2}}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Alert-to-WO conversion} = \\text{(alerts converted to WOs) / (total alerts) × 100 — target ≥90\\%}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{False-alarm rate} = \\text{(false alarms) / (total alarms issued) — target <5\\%}"
+        },
+        {
+          "type": "worked-example",
+          "title": "المراقبة والتشخيص",
+          "given": [
+            "A centrifugal pump (15 kW, 4-pole motor at 1480 rpm, vertical-pump with rigid mount, Class II per ISO 10816) on a Manufacturing site's cooling-tower circuit shows the following vibration trend:",
+            "- Month 1 baseline: 1.9 mm/s RMS at the drive-end (DE) bearing housing (zone B).",
+            "- Month 6: 2.7 mm/s RMS (zone B, top edge).",
+            "- Month 8: 4.5 mm/s RMS (zone C).",
+            "- Month 10: 7.8 mm/s RMS (zone D).",
+            "You are the condition-monitoring engineer. Identify the alarm thresholds, the cross-technology validation tests, the alert-to-WO action, and the failure-mode hypothesis."
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — Alarm thresholds (ISO 10816 Class II rigid).",
+              "detail": "- Zone A/B boundary: 1.4 mm/s RMS.\n - Zone B/C boundary: 2.8 mm/s RMS — Alert (high) threshold.\n - Zone C/D boundary: 7.1 mm/s RMS — Trip (high-high) threshold."
+            },
+            {
+              "label": "Step 2 — Trend interpretation.",
+              "detail": "- Month 1: 1.9 mm/s, zone B (acceptable).\n - Month 6: 2.7 mm/s, zone B top — trend rising; check baseline+2σ (1.9 + 2·0.4 = 2.7) ⇒ on the statistical alert edge.\n - Month 8: 4.5 mm/s, zone C — Alert threshold (2.8) crossed; high alarm issued.\n - Month 10: 7.8 mm/s, zone D — Trip threshold (7.1) crossed; high-high alarm."
+            },
+            {
+              "label": "Step 3 — Failure-mode hypothesis (FFT spectrum).",
+              "detail": "For a 6308 bearing (n=8 balls, d=12.7 mm, D=65 mm, α=0° contact angle), at 1480 rpm:\n BPFO = (8/2)·(1 − (12.7/65)·cos 0°)·(1480/60) = 4·(1 − 0.195)·24.67 = 4·0.805·24.67 ≈ 79.4 Hz.\n If the FFT shows a peak at ~79 Hz (with sidebands at ±1× running speed), the failure mode is an outer-race spall."
+            },
+            {
+              "label": "Step 4 — Cross-technology validation.",
+              "detail": "Take an oil sample: if Fe wear-metal > 100 ppm (target <20 ppm) and ISO 4406 cleanliness slipped from 18/15/12 to 22/19/16, the bearing failure is corroborated. Ultrasonic contact at the DE bearing: >8 dB above baseline at 38 kHz confirms friction."
+            },
+            {
+              "label": "Step 5 — Alert-to-WO conversion.",
+              "detail": "Generate a CMMS WO: \"P-CT-04 DE bearing R&R — vibration 7.8 mm/s zone D, FFT peak at BPFO ~79 Hz, oil Fe 110 ppm, ultrasonic +12 dB. ISO 10816 zone D — immediate action.\" Plan, schedule, execute within 7 days."
+            },
+            {
+              "label": "Step 6 — P-F interval confirmation.",
+              "detail": "P-F was ~3 months (from baseline rising to functional failure projected by trend extrapolation). The 30-day vibration route interval was correctly set at P-F/3."
+            },
+            {
+              "label": "Step 7 — Post-closeout.",
+              "detail": "Confirm the failure mode in the WO: \"FC = bearing outer-race spall, mechanism = rolling-contact fatigue, cause = inadequate lubrication (oil ISO 4406 slipped)\". Re-baseline: the new bearings should sit at zone A (≤ 1.4 mm/s RMS) at month 1."
+            }
+          ],
+          "result": "Alarm thresholds: 2.8 mm/s alert, 7.1 mm/s trip. Failure mode: bearing outer-race spall, validated by vibration FFT + oil + ultrasonic. WO generated; P-F ~3 months; CBM interval 30 days = P-F/3. Bad-actor trend: 4 alert-events in 12 months ⇒ P-CT-04 enters the bad-actor list."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Manufacturing — cooling-tower pump (above). The 7.1 mm/s trip threshold catches the bearing before functional failure."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — gas-turbine vibration. A 25-MW gas-turbine on a continuous-vibration monitoring system trips at 11.8 mm/s RMS (per ISO 10816 Class IV); the alert at 7.1 mm/s starts the planning cycle. Trend rising 10% in 24 h ⇒ high-high alert; turbine ramped down for inspection."
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — generator partial-discharge (PD). Online PD monitoring (ultrasonic + electrical) on a 200-MW generator stator winding; alert at 10 nC (baseline 2 nC + 5σ); trend rising 2 nC/month ⇒ planned outage for re-wedge."
+        },
+        {
+          "type": "paragraph",
+          "text": "Chemical — agitator gearbox oil analysis. A 75-kW agitator gearbox on a 90-day oil-analysis route. Sample at month 3: Cu 220 ppm (target <30 ppm) ⇒ bearing wear. Trend confirmed over 3 consecutive samples; WO to inspect bearings; bronze-cage bearing found cracked. The oil analysis caught the failure 6 weeks before functional failure (P-F = 90 days, route interval 90 days — borderline; should be 30 days)."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A Chemical plant with 320 rotating assets on a vibration CBM program. Baseline (before): 18 routes/year per asset, 95% alert-to-WO conversion, but 12% false-alarm rate (planners distrusted the alerts and let WOs age in the backlog). The reliability engineer introduced cross-technology validation: every vibration alert above 4.5 mm/s (zone C) had to be corroborated by oil (Cu or Fe trend) or ultrasonic (+6 dB at the same point) before WO release. False-alarm rate dropped to 3% in 6 months; alert-to-WO conversion rose to 96%; planner trust was restored. The plant also re-balanced route intervals from a uniform 30 days to a tiered 7-day (critical), 30-day (essential), 90-day (run-tolerant) interval based on P-F analysis. The number of catastrophic failures (functional failure with no warning) fell from 9/year to 2/year in 12 months. The case demonstrates that CBM is not just a technology program — it is a threshold-and-routing program, and the alert-to-WO interface is the operational hinge."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "ISO 10816 zone chart: x-axis = power class, y-axis = vibration velocity RMS (mm/s); zones A (green), B (yellow), C (orange), D (red).",
+            "P-F curve: x-axis = time, y-axis = asset condition. Curve drops from baseline (good) to P (potential failure — detectable) to F (functional failure). The CBM interval must be short enough to catch between P and F.",
+            "FFT spectrum: x-axis = frequency (Hz), y-axis = amplitude (mm/s). Peaks at 1× (unbalance), 2× (misalignment), BPFO/BPFI (bearing), GMF (gear mesh).",
+            "Oil analysis trend chart: x-axis = sample date, y-axis = wear-metal ppm; alert at +2σ over baseline.",
+            "Thermographic image: temperature gradient overlaid on a photo of an electrical connection; hot-spot > 40°C above similar = red."
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "A CBM simulator where the learner is the condition-monitoring technician at a Manufacturing plant. The sim injects a stream of measurement events (vibration FFT, oil-sample lab reports, thermography images) on 20 assets over 6 months. The learner must: (a) classify each measurement against ISO 10816 / ISO 4406 zones, (b) issue an alert when zones cross B/C or C/D, (c) cross-validate using a second technology, (d) generate a CMMS WO, (e) avoid false alarms. The sim scores: alert-issuance accuracy (sensitivity/specificity), false-alarm rate, alert-to-WO conversion, and missed-detection rate (functional failures that occurred without prior alert)."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Setting a single alarm threshold (no statistical or trending overlay) — false alarms or missed detections.",
+            "Setting the CBM interval longer than the P-F interval — functional failure occurs before the next measurement.",
+            "Issuing alerts without cross-validation — destroys planner trust.",
+            "Confusing vibration acceleration (g) with velocity (mm/s) — the ISO 10816 severity is in velocity for medium-speed; acceleration is for high-speed bearing-specific work.",
+            "Using absolute thresholds on a machine that needs statistical baselines (a 1960s rigid-frame machine will sit at zone C baseline — the absolute ISO threshold would generate a perpetual false alarm).",
+            "Not converting alerts to CMMS WOs — the CBM software becomes an orphan system.",
+            "Letting route intervals grow stale — the P-F interval can change after a redesign; the route interval must follow.",
+            "Forgetting to re-baseline after a bearing/seal replacement — the new component sits at zone A, not at the pre-failure trend."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "CBM catches failure modes with detectable precursors (P-F). It does not catch sudden failures (electronic-component failure, brittle fracture, lightning strike).",
+            "ISO 10816 thresholds are statistical — they work for ~95% of machines in the class; a specific machine may legitimately sit in zone C with no defect.",
+            "The P-F interval must be measured empirically per asset class; textbooks give ballparks but not absolutes.",
+            "CBM generates large data volumes; without a data-management strategy, alerts drown the planner.",
+            "Online (continuous) monitoring is expensive; route-based CBM trades immediacy for cost.",
+            "Oil analysis has a multi-week lag (lab turnaround); the failure may propagate before the result returns.",
+            "MCSA requires a trained analyst to interpret the spectra — it is not a \"buy a box and switch on\" technology."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Vibration vs. oil analysis: vibration is rotating-element (bearing, gear, rotor); oil is lubricant-and-wear (the lubricant itself and the wear-metal content). Use both.",
+            "Thermography vs. ultrasonic: thermal detects surface-temperature anomalies (electrical, bearing); ultrasonic detects high-frequency stress waves (leakage, partial discharge, friction). Use both.",
+            "CBM vs. time-based PM: CBM catches the random-failure regime (β≈1); PM catches the wear-out regime (β>1). They are complementary.",
+            "Absolute vs. statistical thresholds: absolute (ISO 10816) is one-size-fits-most; statistical (baseline+2σ) is asset-specific. Use both.",
+            "Route-based vs. online CBM: route-based is periodic and cheap; online is continuous and expensive. Online only on the highest-criticality assets."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Daily: review online CBM alerts; convert to WOs or trend-watch.",
+            "Weekly: run route-based CBM (vibration, ultrasonic); review oil-sample lab results; issue alerts.",
+            "Monthly: review the false-alarm and missed-detection rates; re-baseline where assets have been overhauled.",
+            "Quarterly: review the P-F intervals against actual failure events; re-tier route intervals (7/30/90 day).",
+            "Annually: re-evaluate technology-to-failure-mode matching; add new technologies (e.g., ultrasonic on switchgear) where gaps appear."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the reliability engineer at a Container Terminal with 14 rubber-tired gantry (RTG) cranes. Each RTG has 4 key rotating systems: hoist, trolley, gantry, and steering. Today's CBM data shows:\n(A) RTG-07 hoist gearbox oil analysis: Fe 380 ppm (target <50 ppm); no vibration route on the hoist gearbox.\n(B) RTG-11 trolley motor vibration: 6.8 mm/s RMS (zone C, just below the 7.1 mm/s trip).\n(C) RTG-09 gantry thermography: gearbox case 78°C (baseline 55°C, ΔT 23°C).\n(D) RTG-03 hoist motor MCSA: sidebands at (1±2s)·f_line within 38 dB of line frequency."
+        },
+        {
+          "type": "paragraph",
+          "text": "You can fund ONE urgent action (the others wait for next week). Which has the highest immediate risk?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: (D) RTG-03. The MCSA sidebands at 38 dB (within 45 dB) indicate a broken rotor bar — a catastrophic failure mode (rotor disintegration can take the stator with it). (A) is high but the trend can be confirmed next sample (no need to act today). (B) is at zone C but the 7.1 mm/s trip has not crossed. (C) is +23°C above baseline — alert but the 40°C high-high has not crossed. (D) has the highest immediate catastrophic-failure risk. Sequence: (D) today; (B) within 48 h; (C) within 7 days; (A) at the next route."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Name the five core CBM technologies and the failure mode each detects earliest.",
+            "Give the ISO 10816 Class II rigid-mount zone boundaries (B/C and C/D) in mm/s RMS.",
+            "Define the P-F interval; explain why the CBM interval should be ~1/4 to 1/2 of P-F.",
+            "A bearing has a 90-day P-F interval. Recommend the CBM route interval.",
+            "Compute the alert-to-WO conversion ratio: 36 alerts issued, 33 converted to WOs. (Answer: 33/36 = 91.7%.)",
+            "Explain why a single absolute ISO 10816 alarm threshold is insufficient (false alarms and missed detections)."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Condition Monitoring & Diagnostics as the second ER competency. SMRP-aligned sample prompts:\n\n(a) Given a vibration measurement, classify the ISO 10816 zone.\n(b) Identify the technology most appropriate for a given failure mode (vibration for bearings, oil for lubricant, thermal for electrical, ultrasonic for leakage/PD, MCSA for rotor-bar).\n(c) Recommend a CBM interval given the P-F interval.\n(d) Recognize the three threshold philosophies (absolute, statistical, trending).\n(e) Identify the alert-to-WO conversion ratio as a CMRP KPI (target ≥90%; false-alarm rate <5%).\n\nThe questions in this lesson's question bank are aligned to these Condition Monitoring & Diagnostics competencies.",
+          "commonMistake": "Setting a single alarm threshold (no statistical or trending overlay) — false alarms or missed detections."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Five CBM technologies: vibration (rotating wear), oil (lubricant wear), thermography (electrical/thermal), ultrasonic (leakage/PD/friction), MCSA (motor internals).",
+            "ISO 10816 Class II rigid-mount zones: A/B 1.4, B/C 2.8, C/D 7.1 mm/s RMS.",
+            "Three threshold philosophies: absolute (ISO), statistical (baseline+2σ), trending (rate-of-change).",
+            "CBM interval = 1/4 to 1/2 of P-F interval; route longer than P-F misses failures.",
+            "Alert-to-WO conversion ≥90% is the CBM-program KPI; false-alarm rate <5%.",
+            "CBM targets the β≈1 (random-failure) regime; time-based PM targets the β>1 (wear-out) regime — they are complementary."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Condition Monitoring & Diagnostics is the sensor layer of the Equipment Reliability pillar. The five core technologies — vibration, oil analysis, thermography, ultrasonic, MCSA — cover the canonical failure modes. ISO 10816 (vibration severity), ISO 4406 (oil cleanliness), and the P-F interval together set the alarm thresholds and route intervals. The discipline is operationalized at the alert-to-WO interface: a CBM alert that does not generate a CMMS WO has no reliability value. The CMRP candidate must master the technology-to-failure-mode mapping, the three threshold philosophies (absolute, statistical, trending), and the routing architecture."
+        }
+      ]
+    },
+    {
+      "slug": "er-work-zone-analysis",
+      "titleAr": "تحليل منطقة العمل",
+      "titleEn": "Work Zone Analysis",
+      "estimatedMinutes": 28,
+      "summaryAr": "يشرح تحليل منطقة العمل وتحسين بيئة التنفيذ وزمن المفتاح ومصادر الفاقد من الانتظار والبحث والتنقل وكيفية قياسها وتحسينها ميدانياً.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "تحليل منطقة العمل",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Work Zone Analysis prioritizes the reliability-engineering effort by intersecting a design-view criticality matrix (what would happen if this asset failed?) with a data-view bad-actor Pareto (what is failing and costing?). The priority-1 work zone is the high-criticality + high-failure-cost intersection; it commands the RCA, redesign, and capex effort. The Pareto is empirical (re-derive per plant; ~80/20 is the textbook, real plants see 80/8 to 80/30) and refreshed quarterly; criticality is re-validated annually. The addressable-cost calculation (FC × (1 − FR_target/FR_current)) converts the Pareto into a business case. ISO 55001 Clauses 6.2.2 (asset-management plan) and 9.3 (management review) operationalize the work zone."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define asset criticality; produce a criticality matrix (likelihood × consequence) ranked by H/M/L.",
+            "Build a Pareto of failure cost by asset (top 20% bad actors ≈ 80% of cost).",
+            "Distinguish bad-actor identification (data-driven) from criticality analysis (design-driven).",
+            "Apply the criticality-Pareto intersection to prioritize RCA, CBM deployment, and redesign effort.",
+            "Construct a work-zone criticality register that feeds planning, scheduling, and reliability engineering.",
+            "Quantify the improvement opportunity (addressable cost in /year; payback in years)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Equipment Reliability (Lesson 1) — MTBF, Weibull β, RAM.",
+            "Condition Monitoring & Diagnostics (Lesson 2) — failure-mode detection.",
+            "CMMS asset hierarchy and failure-code capture (ISO 14224).",
+            "Cost-of-ownership basics: maintenance cost, downtime cost, RAV.",
+            "ISO 55000 asset-management plan structure."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Work Zone Analysis is the third ER competency. Where Equipment Reliability (Lesson 1) and Condition Monitoring (Lesson 2) analyze individual assets, Work Zone Analysis ranks the entire asset population by criticality and by failure cost to prioritize the reliability-engineering effort. The CMRP BOK tests the candidate's ability to intersect a criticality matrix (design view — what would happen if this asset failed?) with a bad-actor Pareto (data view — what is failing and costing?)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The fundamental theorem of work-zone analysis is the Pareto intersection: the top 20% of assets by failure cost account for ~80% of total reliability spend. The reliability engineer's job is to identify that 20% — the bad actors — and to attack them with RCA, redesign, or strategy shifts. The 80/20 is empirical; some plants see 70/30 or 90/10. The cut-off is re-derived per plant."
+        },
+        {
+          "type": "paragraph",
+          "text": "Criticality analysis is the design complement to bad-actor Pareto. An asset is critical when its failure has unacceptable consequences: safety, environmental, production-loss, quality, or regulatory. A criticality matrix plots likelihood (L: 1-5) against consequence (C: 1-5) and ranks assets by L×C. A high-consequence low-failure-rate asset (e.g., a turbine overspeed trip) is critical even if it has not failed in the past 5 years. The intersection of high-criticality with high-failure-cost is the priority-1 work zone."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55001:2014 (Clause 6.2.2) requires the asset-management plan to prioritize assets by criticality and risk; work-zone analysis is the operational manifestation of that requirement. Campbell & Jardine (2001) develop the asset-criticality → maintenance-strategy → work-priority linkage that the CMRP BOK tests."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Work Zone Analysis has four steps:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(1) Criticality analysis (design view). For each asset, score consequence on each of: safety (1=no injury, 5=fatality), environment (1=no release, 5=reportable release), production (1=no impact, 5=plant shutdown), quality (1=no impact, 5=total loss), regulatory (1=none, 5=criminal). The asset's criticality is the maximum across categories (the dominant consequence). An asset with a 5 in safety is \"Critical\" regardless of its other scores. An asset with a 4 in production and 2 in safety is \"Essential\" (H/M). An asset with all 1s is \"Run-tolerant\" (L)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The likelihood is typically scored from the asset's own failure history (e.g., MTBF class). For new assets, likelihood is scored by reference to similar assets or by OEM data."
+        },
+        {
+          "type": "paragraph",
+          "text": "(2) Bad-actor Pareto (data view). Extract 12-24 months of CMMS data. Compute failure cost per asset = (downtime hours × production loss /h) + (parts cost) + (labor cost) + (collateral damage cost) + (secondary loss cost). Rank descending. The cumulative-% line typically crosses 80% at the 15-25% asset count — that's the bad-actor cut-off. Re-derive per plant."
+        },
+        {
+          "type": "paragraph",
+          "text": "(3) Intersection (the work zone). The priority-1 work zone is the intersection of \"Critical\" or \"Essential\" criticality AND bad-actor top-20%. These assets get the RCA, the strategy shift, the redesign — they are where the reliability-engineering effort has the highest ROI. Priority-2 is critical-but-low-failure-cost (where the strategy is \"preserve the design — keep the failure rate low\"). Priority-3 is non-critical but bad-actor (where the strategy may be \"run-to-failure with spares staged\"). Priority-4 is everything else."
+        },
+        {
+          "type": "paragraph",
+          "text": "(4) Improvement-opportunity sizing. For each priority-1 bad actor, size the addressable cost. E.g., if P-301 is a bad actor with USD 100k/year failure cost, and a bearing upgrade would lift MTBF from 2,800 h to 8,000 h (so the failure rate falls by 65%), the addressable cost is ~USD 65k/year. The capex is USD 15k. Payback = 0.23 years ⇒ fund it."
+        },
+        {
+          "type": "paragraph",
+          "text": "The criticality matrix and the Pareto are updated on different cadences: criticality is re-validated annually (it changes only when the asset's role, the regulatory environment, or the safety context changes); the Pareto is updated quarterly (it changes as failures occur and as improvement actions bite)."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Criticality: the consequence-of-failure ranking of an asset (H/M/L).",
+            "Criticality matrix: 5×5 grid, x = likelihood (1-5), y = consequence (1-5); cells color-coded H/M/L.",
+            "Consequence categories: safety, environment, production, quality, regulatory, community.",
+            "Bad actor: asset in the top 20% (or other cut-off) by failure cost or downtime.",
+            "Pareto: cost-ranked bar chart with cumulative-% line; the 80% crossing identifies the bad-actor cut-off.",
+            "RCA (Root Cause Analysis): structured method to identify the underlying cause of a failure (5-Whys, Fishbone, Apollo, RCFA).",
+            "Failure-cost categories: downtime cost (= downtime hours × production loss /h), parts, labor, collateral, secondary loss.",
+            "Work zone: a population of assets grouped by criticality × failure-cost for prioritized treatment.",
+            "Risk Priority Number (RPN) (FMEA): RPN = S × O × D (Severity × Occurrence × Detection); 1-1000 scale.",
+            "Addressable cost: the portion of total failure cost that an improvement action could realistically remove.",
+            "P1/P2/P3/P4: priority zones — P1 (H-critical + Pareto top-20%), P2 (H-critical + low-failure-cost), P3 (L-critical + Pareto top-20%), P4 (everything else)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Criticality is design-driven (what would happen if this failed?); bad-actor is data-driven (what is failing?).",
+            "The Pareto 80/20 is empirical, not a law — re-derive per plant.",
+            "The priority-1 work zone is the intersection of criticality H + Pareto top-20%.",
+            "RCA is the highest-ROI reliability work when applied to the priority-1 zone.",
+            "Addressable cost = total cost × (1 − achievable failure-rate ratio).",
+            "Criticality changes slowly; the Pareto changes quarterly.",
+            "Each priority zone has a different strategy: P1 ⇒ RCA/redesign; P2 ⇒ preserve; P3 ⇒ run-to-failure with spares; P4 ⇒ routine CBM/PM."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Asset register (CMMS extract with asset tag, name, class, parent system).",
+            "Criticality matrix template (5×5 H/M/L by consequence category).",
+            "Production-loss /h table (by plant area).",
+            "CMMS extract of WO history (12-24 months) with failure codes (ISO 14224).",
+            "Pareto chart (cost ranked, with cumulative-% line).",
+            "RCA register (open RCAs with assigned owners, due dates).",
+            "Improvement-opportunity sizing worksheet (AC = FC × (1 − FR_target/FR_current)).",
+            "Priority-zone register (P1/P2/P3/P4 per asset)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Extract CMMS asset register; rank by criticality score (design view).",
+            "Compute failure cost per asset (downtime × /h + parts + labor + collateral).",
+            "Build the Pareto chart; identify the 80% crossing (the bad-actor cut-off).",
+            "Intersect criticality H + bad-actor top-20% → priority-1 work zone.",
+            "For each P1 asset, assign an RCA owner and due date.",
+            "Size the addressable cost: failure cost × (1 − target failure-rate ratio).",
+            "Recommend action per asset: redesign, strategy shift, spares staging, run-to-failure.",
+            "Track the bad-actor exit rate (P1 assets removed from the top-20% by their improvement action).",
+            "Re-validate criticality annually; refresh the Pareto quarterly.",
+            "Report to the asset-management steering committee (ISO 55001 Cl. 9.3 management review)."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Criticality score C\\_asset} = \\text{max(C\\_safety, C\\_environment, C\\_production, C\\_quality, C\\_regulatory) on a 1-5 scale}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Risk Priority Number (RPN, FMEA)} = \\text{S × O × D — Severity × Occurrence × Detection}",
+          "note": "1-1000"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Failure cost (per asset per year) FC} = \\text{(Σ downtime-h × \\$/h) + (Σ parts) + (Σ labor) + collateral + secondary loss}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Pareto cumulative \\% Cum\\%\\_n} = \\text{(Σ\\_\\{i=1..n\\} FC\\_i) / (Σ\\_\\{i=1..N\\} FC\\_i) × 100}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Bad-actor cut-off} = \\text{the n where Cum\\%\\_n first ≥ 80\\%}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Addressable cost AC} = \\text{FC × (1 − FR\\_target / FR\\_current) = FC ×}",
+          "note": "1 − MTBF_current / MTBF_target"
+        },
+        {
+          "type": "worked-example",
+          "title": "تحليل منطقة العمل",
+          "given": [
+            "A Chemical plant has 120 rotating assets (pumps, agitators, compressors, fans). CMMS extract over 12 months shows total failure cost USD 1.4M. The top-10 assets by failure cost are:",
+            "| Rank | Asset | FC (k) | Cum (k) | Cum% |",
+            "|------|-------|---------|----------|------|",
+            "| 1 | P-301 (acid pump) | 240 | 240 | 17.1 |",
+            "| 2 | C-201 (compressor) | 180 | 420 | 30.0 |",
+            "| 3 | A-101 (agitator) | 145 | 565 | 40.4 |",
+            "| 4 | P-402 (acid pump) | 110 | 675 | 48.2 |",
+            "| 5 | F-501 (ID fan) | 95 | 770 | 55.0 |"
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — Pareto cut-off.",
+              "detail": "The cumulative-% crosses 80% at rank 10 (P-406). So the top-10 assets (8.3% of the population) account for 80.7% of failure cost — an 80/8 rule (a sharper Pareto than 80/20, common in mature plants where the broad population has been cleaned up)."
+            },
+            {
+              "label": "Step 2 — Criticality (design view).",
+              "detail": "P-301 (acid service, single feed to reactor R-1) is H-critical (production loss USD 4,800/h). C-201 (instrument-air to DCS, single source) is H-critical (production loss entire plant = USD 24,000/h). A-101 (reactor agitator, single) is H-critical. P-402 (acid service, but with installed spare B) is M-critical. F-501 (ID fan, no spare, boiler trips on loss) is H-critical. P-103 (cooling-water pump, 3×50% redundant) is L-critical. A-202 (storage tank agitator, no immediate production loss) is L-critical. C-202 (air compressor, redundant) is M-critical. P-405 (acid service with spare) is M-critical. P-406 (acid service with spare) is M-critical."
+            },
+            {
+              "label": "Step 3 — Work zone intersection (P1).",
+              "detail": "Priority-1 = H-critical AND top-10 Pareto:\n - P-301 (H, rank 1)\n - C-201 (H, rank 2)\n - A-101 (H, rank 3)\n - F-501 (H, rank 5)\n Four assets in P1."
+            },
+            {
+              "label": "Step 4 — Addressable cost.",
+              "detail": "For P-301: current MTBF=2,800 h, target MTBF=8,000 h (after bearing upgrade + PM at 1500 h). AC = USD 240k × (1 − 2800/8000) = USD 240k × 0.65 ="
+            },
+            {
+              "label": "Step 5 — Priority-2 zone.",
+              "detail": "P-402, C-202, P-405, P-406 are M-critical bad actors — apply RCA where the addressable cost justifies (P-402 = USD 110k, with target MTBF 8,000 ⇒ AC=USD 71.5k; payback depends on capex). These are sequenced after P1."
+            },
+            {
+              "label": "Step 6 — Priority-3 zone.",
+              "detail": "P-103 (L-critical, rank 6, but USD 90k/year) — the recommendation is run-to-failure with a staged spare (already 3×50% redundant; current failures are due to bearing wear — implement CBM, no capex)."
+            },
+            {
+              "label": "Step 7 — Result.",
+              "detail": "Four P1 RCAs funded, total capex USD 175k, total AC USD 396k/year, blended payback 0.44 years (~5 months). The remaining 110 assets (92% of population) account for only 19% of failure cost and are scheduled for routine CBM/PM."
+            }
+          ],
+          "result": "Four P1 RCAs funded, total capex USD 175k, total AC USD 396k/year, blended payback 0.44 years (~5 months). The remaining 110 assets (92% of population) account for only 19% of failure cost and are scheduled for routine CBM/PM."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Chemical — acid-transfer pump cluster (above). P-301 leads the Pareto at USD 240k/year. Weibull β=2.0 wear-out. Funded action: bearing upgrade + PM at 1,500 h. Payback ~2.3 months."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — gas-compressor train. A two-train compressor station; train A is the bad actor (12 events × USD 40k = USD 480k/year). Criticality H (export gas flaring at USD 250k/day). The P1 RCA finds the failure mode is seal-gas contamination. Redesign: dual-buffer seal-gas system. Capex USD 1.2M, AC USD 320k/year (residual 33% remains). Payback 3.75 years — borderline; deferred to next turnaround."
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — boiler feedwater (BFP) cluster. 3×50% redundant (each H-critical due to plant trip on full-loss). Pareto: 3 BFPs in top-10 (P1). Weibull β=2.4 wear-out. Funded action: PM at 4,000 h + CBM. Blended AC: USD 480k/year. Capex USD 90k. Payback 0.19 years."
+        },
+        {
+          "type": "paragraph",
+          "text": "Manufacturing — robotic weld cell. 80 robots; Pareto top-16 (20%) = 81% of USD 1.0M failure cost. Most are servo-drive failures (β=4.5). P1: upgrade servos with a higher IPM-rating model; AC ~USD 530k/year. Capex USD 200k. Payback 0.38 years."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A Container Terminal with 14 RTG cranes. Annual failure cost: USD 1.8M (crane downtime at USD 1,200/h). The reliability engineer built the Pareto: top-3 cranes (RTG-03, -07, -11) accounted for 64% of failure cost; top-6 (43% of population) accounted for 85% — a sharper Pareto than 80/20. The criticality intersection: all 14 RTGs were H-critical (vessel-loading stops on crane failure), so the Pareto itself was the priority-1 zone. The top-3 cranes were RCA'd: RTG-03 had a recurring hydraulic leak (seal wear); RTG-07 had a recurring hoist-gearbox bearing failure (lubrication); RTG-11 had a recurring spreader-twistlock fault (electrical intermittent). Each P1 asset had a different failure mode ⇒ each needed its own RCA. After 18 months: RTG-03 AC=USD 120k/year (seal upgrade), RTG-07 AC=USD 85k/year (lube PM), RTG-11 AC=USD 95k/year (rewire). Total capex USD 60k, total AC USD 300k/year, blended payback 0.20 years. The bad-actor share of total cost fell from 85% (top-6) to 51% (top-6) as the broad population's failures became relatively larger. The case demonstrates that work-zone analysis is a continuous balancing act: the Pareto changes as improvement actions bite."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Criticality matrix: 5×5 grid; x = likelihood (1-5), y = consequence (1-5); color H (red, top-right), M (yellow, diagonal), L (green, bottom-left).",
+            "Pareto chart: bar chart of FC per asset (descending) + cumulative-% line; the 80% crossing marked.",
+            "Work-zone scatter: x = criticality (H/M/L), y = failure cost; quadrants P1 (top-right H/high cost), P2 (top-left H/low cost), P3 (bottom-right L/high cost), P4 (bottom-left L/low cost).",
+            "Addressable-cost waterfall: total failure cost → minus AC(P1) → minus AC(P2) → residual.",
+            "RCA register Gantt: open RCAs by owner, due date, asset; closure rate tracked."
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "A work-zone sim where the learner is the reliability engineer at a Power plant with 200 assets. The sim injects: (a) a CMMS extract of 24 months of WO data with ISO-14224 failure codes, (b) a criticality matrix to populate, (c) a /h production-loss table. The learner must: (a) compute FC per asset, (b) build the Pareto and identify the 80% crossing, (c) populate the criticality matrix, (d) intersect for the P1 work zone, (e) size addressable costs, (f) sequence capex. The sim scores: correctness of FC arithmetic, validity of Pareto cut-off, accuracy of criticality scoring, plausibility of AC sizing, and quality of capex sequencing."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Treating criticality as static (re-validate annually; it changes when production rate, regulations, or technology changes).",
+            "Setting the Pareto cut-off at exactly 20% — re-derive per plant (some plants see 80/8, others 80/30).",
+            "Skipping the criticality intersection — chasing the bad-actor top-20% by cost alone can lead to RCA on L-critical assets where run-to-failure is the right answer.",
+            "Pooling failure modes in one RCA (a P1 asset with 5 distinct failure modes needs 5 RCAs, not 1).",
+            "Forgetting the addressable cost step — sizing the capex without the AC produces a budget, not a business case.",
+            "Treating the Pareto as a one-off (it must be refreshed quarterly).",
+            "Reporting RPN=FMEA without an action threshold (RPN > 100, > 200, etc. — set the threshold before ranking).",
+            "Confusing consequence scoring across categories (a 5 in safety ≠ a 5 in production — take the maximum across categories)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "The Pareto 80/20 is empirical; some plants see 70/30 or 90/10 — re-derive per plant.",
+            "Criticality is subjective — different stakeholders score differently; the scoring framework must be agreed cross-function.",
+            "The addressable cost is an estimate — the actual post-action failure rate may differ (better or worse).",
+            "Work-zone analysis assumes the CMMS data is clean; mis-coded or un-coded WOs corrupt the FC arithmetic.",
+            "The P1 cut-off can be gamed by misclassifying assets as L-critical to escape RCA.",
+            "The 5×5 matrix granularity (1-5) is coarse; some plants use 1-10."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Criticality (design view) vs. Pareto (data view): criticality is \"what would happen if this failed?\"; Pareto is \"what is failing?\". The intersection is the work zone.",
+            "RCA (depth-first) vs. Pareto (breadth-first): RCA is the depth-first method on a single asset/failure; Pareto is the breadth-first prioritization across the population.",
+            "FMEA RPN vs. Pareto FC: RPN is a per-asset scoring (S×O×D); FC is a per-asset dollar cost. Both rank; FMEA is forward-looking, Pareto is backward-looking.",
+            "Criticality vs. RAV: criticality is consequence-of-failure; RAV is replacement cost. An asset can have low RAV but high criticality (e.g., a USD 5k instrument that trips a USD 1B plant).",
+            "Work-zone P1 (high-critical + high-cost) vs. P2 (high-critical + low-cost): P1 needs improvement; P2 needs preservation (keep the failure rate low)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Daily: maintain the WO closeout discipline (no closure without ISO-14224 code); the Pareto is built downstream.",
+            "Weekly: review open RCAs (P1 zone); assign new ones; close completed ones.",
+            "Monthly: refresh the Pareto; review the bad-actor entry/exit rate.",
+            "Quarterly: review the criticality matrix; re-evaluate H/M/L assignments; refresh the P1 work zone.",
+            "Annually: re-validate criticality with operations, engineering, safety; re-publish the priority register."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the reliability manager at a Power plant. The CMMS extract shows:\n(A) Boiler feedwater pump P-BFP-01: 8 failures/year, USD 480k/year FC, H-critical, β=2.4 (bearing wear-out), MTBF 2,000 h, target 12,000 h. Capex USD 60k.\n(B) Condensate pump P-CD-03: 12 failures/year, USD 240k/year FC, L-critical (3×50% redundant), β=1.1 (random). Capex USD 0 (run-to-failure with spares).\n(C) Induced-draft fan F-ID-01: 3 failures/year, USD 300k/year FC, H-critical, β=3.2 (blade-erosion wear-out), MTBF 3,500 h, target 14,000 h. Capex USD 80k.\n(D) Soot-blower SB-09: 6 failures/year, USD 80k/year FC, M-critical, β=1.5 (slight wear-out). Capex USD 40k."
+        },
+        {
+          "type": "paragraph",
+          "text": "You have USD 150k capex and one reliability-engineer FTE for 12 months. Rank the actions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: rank by priority-zone + ROI.\n 1. (A) P-BFP-01: P1 (H+Pareto), AC = USD 480k × (1 − 2000/12000) = USD 400k/year. Capex USD 60k. Payback 0.15 years. Fund first.\n 2. (C) F-ID-01: P1 (H+Pareto), AC = USD 300k × (1 − 3500/14000) = USD 225k/year. Capex USD 80k. Payback 0.36 years. Fund second.\n 3. (B) P-CD-03: P3 (L+Pareto). Run-to-failure with spares. The β=1.1 means PM won't help. Capex USD 0; CBM on the redundant pumps. Defer.\n 4. (D) SB-09: P2 (M+Pareto). AC = USD 80k × (1 − 3500/9000) = USD 49k/year. Capex USD 40k. Payback 0.82 years. Fund if capex remains after P1."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sequence: (A) → (C) → (D) if remaining capex ≥ USD 40k; (B) deferred. Total capex = USD 60k + USD 80k + USD 40k = USD 180k — over budget. Cut (D) to stay at USD 140k. Total AC = USD 625k/year for USD 140k ⇒ blended payback 0.22 years."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish asset criticality (design view) from bad-actor Pareto (data view).",
+            "A 100-asset plant has USD 1.0M total failure cost; the top-10 assets account for USD 820k. Compute the Pareto cut-off (% of population, % of cost). (Answer: 10% of population = 82% of cost; an 82/10 rule.)",
+            "A critical asset has FC=USD 300k/year, current MTBF=2,000 h, target MTBF=8,000 h. Compute the addressable cost. (Answer: USD 300k × (1 − 2000/8000) = USD 300k × 0.75 = USD 225k/year.)",
+            "Give the five consequence categories typically scored in a criticality matrix.",
+            "Compute RPN for S=8, O=4, D=3 (FMEA). (Answer: 8 × 4 × 3 = 96 — below the typical action threshold of 100.)",
+            "Explain why a Pareto-driven RCA on an L-critical asset is sometimes the wrong answer."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Work Zone Analysis as the third ER competency. SMRP-aligned sample prompts:\n\n(a) Build a criticality matrix for a given asset population.\n(b) Compute failure cost per asset from CMMS data.\n(c) Identify the bad-actor top-20% by Pareto; the 80% crossing sets the cut-off.\n(d) Intersect criticality H + Pareto top-20% → priority-1 work zone.\n(e) Size the addressable cost for an improvement action; compute payback and rank capex options.\n(f) Recognize that the 80/20 is empirical (re-derive per plant).\n\nThe questions in this lesson's question bank are aligned to these Work Zone Analysis competencies.",
+          "commonMistake": "Treating criticality as static (re-validate annually; it changes when production rate, regulations, or technology changes)."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Criticality = design view (consequence of failure); Pareto = data view (failure cost).",
+            "Priority-1 = H-critical AND Pareto top-20%; the highest-ROI work zone.",
+            "Failure cost = downtime-h × /h + parts + labor + collateral.",
+            "Addressable cost = FC × (1 − MTBF_current / MTBF_target).",
+            "Payback = Capex / AC; fund actions with payback ≤ 2 years (typical).",
+            "Pareto refreshed quarterly; criticality re-validated annually.",
+            "RPN (FMEA) = S × O × D on a 1-1000 scale; set the action threshold before ranking."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Work Zone Analysis prioritizes the reliability-engineering effort by intersecting a design-view criticality matrix with a data-view bad-actor Pareto. The priority-1 zone is the high-criticality + high-failure-cost intersection; it commands the RCA, redesign, and capex effort. The Pareto is empirical (re-derive per plant; 80/8 to 80/30 is typical) and refreshed quarterly; criticality is re-validated annually. The addressable-cost calculation (FC × (1 − FR_target/FR_current)) converts the Pareto into a business case. Work-zone analysis is the bridge between the per-asset reliability engineering of Lessons 1-2 and the asset-management steering-committee decision-making of ISO 55001 Clause 9.3."
+        }
+      ]
+    },
+    {
+      "slug": "er-equipment-history",
+      "titleAr": "تاريخ المعدات وتحليلات الموثوقية",
+      "titleEn": "Equipment History & Reliability Analytics",
+      "estimatedMinutes": 30,
+      "summaryAr": "يغطي بناء سجل تاريخ المعدات وتحليلات الموثوقية من بيانات نظام إدارة الصيانة: اتجاهات الأعطال، الأصول سيئة السمعة، وتحليل باريتو لدعم القرار.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "تاريخ المعدات وتحليلات الموثوقية",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Equipment History is the data foundation of the Equipment Reliability pillar. The CMMS WO closeout record, coded to ISO 14224, is the raw material for every reliability analytic in Lessons 1-3 — MTBF, Weibull, Pareto, and the asset-management plan update. Code-completeness is the KPI of equipment history: ≥95% failure mode, ≥85% cause, ≥70% mechanism. The closed-loop reliability cycle (alert → WO → closeout with code → analytics → strategy shift → CMMS update) is the operational expression of the asset-management system required by ISO 55001 Clauses 7.2 and 9.3. Equipment history is an engineered data product, not a passive record."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Identify the minimum data set the CMMS must capture at WO closeout to support reliability analytics (failure mode, mechanism, cause, downtime, parts, labor) per ISO 14224 §6.",
+            "Apply the ISO 14224 failure-code taxonomy to a real WO (equipment class → failure mode → failure cause → failure mechanism).",
+            "Compute MTBF trends (rolling 3-month, 12-month) by asset and by failure mode; interpret trend direction.",
+            "Audit a CMMS extract for failure-code completeness; quantify the % of WOs with valid codes against the SMRP targets (≥95% mode, ≥85% cause, ≥70% mechanism).",
+            "Build a \"closed-loop\" reliability history: alert → WO → closeout with code → analytics → strategy shift → CMMS update.",
+            "Translate equipment history into the asset-management plan (ISO 55001 Clauses 7.2 and 9.3)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Equipment Reliability (Lesson 1) — MTBF, Weibull, RAM.",
+            "Condition Monitoring & Diagnostics (Lesson 2) — alert-to-WO interface.",
+            "Work Zone Analysis (Lesson 3) — Pareto, bad-actor.",
+            "CMMS basics: WO lifecycle, asset hierarchy, failure-code fields.",
+            "Basic data hygiene: missing data, code-standardization, deduplication."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Equipment History is the fourth ER competency. Where Lessons 1-3 analyze equipment reliability, condition monitoring, and work-zone prioritization, Equipment History is the data foundation under all of them: the CMMS WO closeout record that captures the failure mode, mechanism, cause, downtime, parts, and labor for every failure event. The CMRP BOK tests the candidate's ability to extract, clean, code, and analyze this history to drive reliability analytics — MTBF trends, Weibull fits, bad-actor Paretos — and to feed them back into the asset-management plan."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 14224:2016 is the canonical taxonomy for equipment history: it standardizes equipment classes (centrifugal pump, reciprocating compressor, motor, heat exchanger, valve), failure modes (external leakage, no output, vibration high, parameter deviating), failure causes (corrosion, fatigue, misalignment, contamination), and failure mechanisms (erosion, corrosion, wear, fatigue). A plant that follows ISO 14224 can benchmark its MTBF by equipment class against the OREDA database (Offshore & Onshore Reliability Data, used widely in Oil & Gas)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The CMRP candidate must understand that equipment history is not just a record — it is an engineered data product. A WO closed without a valid ISO-14224 failure code is, for reliability analytics purposes, a closed WO with no analytical value. The plant's reliability-analytics maturity is measured by the % of closed failure-WOs that carry a valid ISO-14224 code; world-class plants exceed 95%."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Equipment history has three layers:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(1) The WO closeout record (data layer). At WO closure, the technician captures: failure mode (ISO 14224 code), failure cause (ISO 14224 code), failure mechanism (ISO 14224 code), downtime start/stop timestamps, parts consumed (with part numbers and quantities), labor hours (by trade), WO narrative (free text), and the corrective action taken. ISO 14224 §6 specifies the minimum dataset and the structured fields."
+        },
+        {
+          "type": "paragraph",
+          "text": "(2) The reliability analytics (analysis layer). From the closed WOs, the reliability engineer computes MTBF (per asset, per class, per failure mode), MTTR, availability, Weibull fits, Pareto of failure cost, and trend charts. These are the products of Lessons 1-3."
+        },
+        {
+          "type": "paragraph",
+          "text": "(3) The asset-management interface (decision layer). The analytics feed the asset-management plan (ISO 55001 Cl. 7.2) and the management review (Cl. 9.3). Trend deteriorations trigger RCA; trend improvements confirm capex; the closed loop is what ISO 55001 calls \"the asset-management system in operation.\""
+        },
+        {
+          "type": "paragraph",
+          "text": "The CMRP candidate must be able to audit a CMMS extract for code-completeness. The audit:\n - % of failure-WOs (WOs with status = \"closed\" and type = \"corrective\" or \"breakdown\") with a valid ISO-14224 failure mode code. Target ≥95%; world-class ≥99%.\n - % with a valid failure cause code (deeper than mode). Target ≥85%.\n - % with a valid failure mechanism code. Target ≥70% (mechanism is the deepest level; harder to populate accurately).\n - % with downtime timestamps (failure-detection time, return-to-service time). Target ≥95%.\n - % with parts and labor actuals. Target ≥95%."
+        },
+        {
+          "type": "paragraph",
+          "text": "A plant with 60% code-completeness cannot compute a credible MTBF trend — the missing 40% of WOs are analytical \"dark matter\" that biases the trend. The reliability-engineering intervention is to close the data-quality gap first: train craft on code capture at closeout, audit weekly, and refuse to close WOs without the required codes."
+        },
+        {
+          "type": "paragraph",
+          "text": "The MTBF trend chart is the canonical product. A 24-month trend by asset class shows whether the class is improving (capex/strategy shifts working) or deteriorating (an emerging issue). A trend by failure mode shows whether the bad-actor RCAs are working: if \"bearing — lubrication\" failures are falling but \"bearing — installation\" are rising, the lubrication RCAs are succeeding but a new installation-quality issue is emerging."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 14224 equipment-class taxonomy (excerpt):\n - Pumps: P-CE (centrifugal), P-RE (reciprocating), P-RO (rotary).\n - Compressors: C-CE (centrifugal), C-RE (reciprocating), C-RO (screw).\n - Motors: M-AC (AC induction), M-DC (DC), M-SY (synchronous).\n - Heat exchangers: E-HE (shell-tube), E-PL (plate).\n - Valves: V-CO (control), V-CH (check), V-GA (gate)."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 14224 failure modes (excerpt):\n - B1: no function (no output at all).\n - B2: erratic output (parameter deviating).\n - B3: external leakage.\n - B4: vibration high.\n - B5: high temperature.\n - B6: spurious trip.\n - B7: noisy."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 14224 failure causes (excerpt):\n - C1: corrosion (general).\n - C2: fatigue.\n - C3: wear (abrasive, adhesive).\n - C4: erosion/corrosion.\n - C5: misalignment.\n - C6: contamination.\n - C7: under-design (capacity insufficient)."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 14224 failure mechanisms (excerpt):\n - M1: stress rupture.\n - M2: surface fatigue.\n - M3: pitting.\n - M4: scoring.\n - M5: brittle fracture.\n - M6: ductile fracture."
+        },
+        {
+          "type": "paragraph",
+          "text": "A worked example: a WO closes on P-301 acid pump. Failure mode = B3 (external leakage). Failure cause = C4 (erosion/corrosion). Failure mechanism = M3 (pitting). The narrative: \"acid weep from mechanical seal; seal faces found pitted; replaced with duplex-grade SiC faces; flushing plan 53A installed.\" The codes capture the structure; the narrative captures the engineering."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Equipment history: the structured CMMS record of failure events on an asset (or class) over time.",
+            "Failure code: a structured entry (per ISO 14224) identifying the failure mode, cause, and mechanism.",
+            "Equipment class (ISO 14224): the standardized category (e.g., \"centrifugal pump — single stage — overhung\").",
+            "Failure mode (ISO 14224): observable manner of failure (e.g., \"external leakage\", \"no output\").",
+            "Failure cause (ISO 14224): operational/design reason (e.g., \"corrosion (general)\", \"misalignment\").",
+            "Failure mechanism (ISO 14224): physical process (e.g., \"erosion/corrosion\", \"fatigue\", \"wear\").",
+            "Downtime (WO): time from failure-detection to asset-returned-to-service (MTTR + logistic delay).",
+            "Parts/labor (WO): the actuals captured at closeout.",
+            "WO narrative: free-text field; the structured codes are the analytical layer over the narrative.",
+            "Closed-loop reliability: alert → WO → closeout with code → analytics (MTBF/Weibull/Pareto) → strategy shift → CMMS update.",
+            "Trend chart: rolling-period MTBF (or other metric) over time; the slope is the trend.",
+            "MTBF trend: rolling 3-month or 12-month MTBF, by asset or by failure mode.",
+            "OREDA: Offshore & Onshore Reliability Data — population failure-rate database using the ISO 14224 taxonomy.",
+            "Dark matter (analytical): failure-WOs without valid ISO-14224 codes; bias the MTBF/Weibull/Pareto if included naively."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Equipment history is an engineered data product, not a passive record.",
+            "ISO 14224 codes are the analytical layer; the WO narrative is the engineering layer. Both must be present.",
+            "Code-completeness is the KPI of equipment history (target ≥95% mode, ≥85% cause, ≥70% mechanism).",
+            "The closed-loop reliability cycle: alert → WO → closeout with code → analytics → strategy shift → CMMS update.",
+            "Trend by failure mode is more diagnostic than trend by asset (it isolates the RCA effect).",
+            "Refuse to close WOs without required codes — the discipline lives at the closeout step.",
+            "OREDA and population benchmarks are population medians, not plant-specific targets."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "CMMS WO closeout form (with ISO-14224 code fields).",
+            "ISO 14224 equipment-class taxonomy.",
+            "ISO 14224 failure-mode / cause / mechanism code list.",
+            "WO history extract (CSV or API).",
+            "MTBF trend chart (by asset, by class, by failure mode).",
+            "Weibull fit tool (per asset, per class).",
+            "Pareto chart (by failure cost).",
+            "Audit report (% code-completeness).",
+            "Asset-management plan (ISO 55001 Cl. 7.2) — the consumer of the analytics."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Audit the CMMS extract for code-completeness; identify the gap.",
+            "Train craft on ISO-14224 code capture at WO closeout (workshop + job aids).",
+            "Enforce code-completeness at closeout (CMMS rule: refuse closure without required codes).",
+            "Extract closed-WO history (24+ months for stable analytics).",
+            "Compute MTBF, MTTR, availability per asset, per class, per failure mode.",
+            "Build the Weibull fits and the Pareto of failure cost.",
+            "Build the trend charts (rolling 3-month, 12-month by failure mode).",
+            "Identify deteriorating trends; trigger RCA.",
+            "Identify improving trends; confirm capex/strategy effectiveness.",
+            "Feed the analytics into the asset-management plan (ISO 55001 Cl. 7.2) and management review (Cl. 9.3)."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{MTBF} = \\text{(Σ T\\_operating) / (Σ N\\_failures) [h] — point estimate from WO history}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{MTTR} = \\text{(Σ T\\_repair) / (Σ N\\_failures) [h] — active repair time only}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Intrinsic A} = \\text{MTBF /}",
+          "note": "MTBF + MTTR"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{MTBF trend slope} = \\text{(MTBF(t) − MTBF(t−12)) / 12 [h/month]; positive = improving}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Failure rate FR(t)} = \\text{N\\_failures(t) / T\\_operating(t) [1/h]; rising FR = deteriorating}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{MTBF} = \\text{(Σ T\\_operating) / (Σ N\\_failures) [h]}"
+        },
+        {
+          "type": "worked-example",
+          "title": "تاريخ المعدات وتحليلات الموثوقية",
+          "given": [
+            "A Chemical plant centrifugal pump (P-301, acid service). The CMMS extract over 24 months shows 12 failure-WOs on P-301. Audit shows: 11 of 12 WOs have a valid ISO-14224 failure mode code",
+            "9 of 12 have a valid failure cause code",
+            "6 of 12 have a valid failure mechanism code."
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — Code-completeness audit.",
+              "detail": "- Mode: 11/12 = 91.7% (below the 95% target — one WO is missing the code; reject closure next time).\n - Cause: 9/12 = 75.0% (below the 85% target).\n - Mechanism: 6/12 = 50.0% (below the 70% target).\n Action: re-train craft on cause/mechanism coding; the 1 missing mode code is \"dark matter\" — exclude the WO from the MTBF computation."
+            },
+            {
+              "label": "Step 2 — MTBF (24-month).",
+              "detail": "Operating time on P-301 in 24 months = 17,520 h (continuous, with ~10% outages ⇒ ~15,768 h actual operating). Failures with valid mode codes = 11. MTBF = 15,768/11 ="
+            },
+            {
+              "label": "Step 3 — MTTR.",
+              "detail": "Sum of repair times from the 11 WOs = 53.2 h. MTTR = 53.2/11 ="
+            },
+            {
+              "label": "Step 4 — Intrinsic availability.",
+              "detail": "A = 1433/(1433+4.84) = 0.99663 ="
+            },
+            {
+              "label": "Step 5 — MTBF trend (rolling 12-month).",
+              "detail": "- Months 1-12: 7 failures, operating 8,000 h ⇒ MTBF = 1,143 h.\n - Months 13-24: 5 failures (one of which is uncoded), operating 8,000 h ⇒ MTBF = 8,000/4 (coded) = 2,000 h (excluding the uncoded WO).\n Trend slope = (2,000 − 1,143)/12 = +71.4 h/month —"
+            },
+            {
+              "label": "Step 6 — Failure-mode Pareto (from the 11 coded WOs).",
+              "detail": "- Mode B3 (external leakage): 4 events.\n - Mode B4 (vibration high): 4 events.\n - Mode B2 (parameter deviating — flow): 2 events.\n - Mode B6 (spurious trip): 1 event.\n The Pareto by event-count: leakage + vibration = 73% of failures — focus RCA there."
+            },
+            {
+              "label": "Step 7 — Failure-mechanism code audit (deeper).",
+              "detail": "Of the 6 WOs with valid mechanism codes:\n - M3 (pitting): 4 (all on the leakage-WOs — confirms seal-face erosion as the leakage mechanism).\n - M2 (surface fatigue): 2 (on the vibration-WOs — confirms bearing wear-out).\n The deeper codes confirm: leakage = seal-face pitting (erosion/corrosion), vibration = bearing surface fatigue (wear-out). Two distinct mechanisms, two distinct RCAs."
+            },
+            {
+              "label": "Step 8 — Closed-loop.",
+              "detail": "Bearing upgrade (Month 13) and seal upgrade (Month 16) are reflected in the post-upgrade MTBF trend; the equipment history confirms the effectiveness of the capex. ISO 55001 Cl. 7.2 (asset-management plan) is updated to reflect the new strategy (PM at 1,500 h on bearings; CBM + 53A flushing on seals)."
+            },
+            {
+              "label": "Step 9 — OREDA benchmark.",
+              "detail": "The plant's MTBF (1,433 h overall; 2,000 h post-upgrade) is benchmarked against OREDA's acid-service centrifugal-pump failure-rate (median ~1.5×10⁻⁵ 1/h ⇒ MTBF = 67,000 h). The plant is far below the OREDA benchmark — the acid-service duty is more severe than the population OREDA aggregates; the benchmark is informational, not a target."
+            }
+          ],
+          "result": "The plant's MTBF (1,433 h overall; 2,000 h post-upgrade) is benchmarked against OREDA's acid-service centrifugal-pump failure-rate (median ~1.5×10⁻⁵ 1/h ⇒ MTBF = 67,000 h). The plant is far below the OREDA benchmark — the acid-service duty is more severe than the population OREDA aggregates; the benchmark is informational, not a target."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Chemical — acid-transfer pump (above). ISO-14224 coded history → MTBF trend → capex confirmation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — offshore platform gas-compressor. CMMS with OREDA-aligned failure-code taxonomy. 24-month MTBF trend on the Kollsnes compressor train: MTBF improved from 5,400 h to 9,800 h after the seal-gas redesign. The OREDA benchmark for offshore gas-compressors is ~6,000 h MTBF (median) — the plant is now above the population benchmark."
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — boiler feedwater pump (3×50% redundant). Equipment history on the 6 BFPs across 4 units: pooled Weibull fit (n=18) → β=2.4, η=9,000 h (bearing wear-out). Trend by failure mode: bearing-failure events fell from 12 to 4 in 18 months after the PM-at-4,000-h strategy. Equipment history is the input to Lessons 1 and 3."
+        },
+        {
+          "type": "paragraph",
+          "text": "Manufacturing — robotic weld cell. 80 robots; CMMS coded to ISO 14224. Trend by failure mode: \"drive failure\" events fell from 28 to 11 in 12 months after the servo-upgrade capex. Code-completeness: 92% mode, 78% cause, 55% mechanism — the plant is in the data-quality-improvement phase."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A Container Terminal with 14 RTG cranes. Baseline (12 months ago): CMMS code-completeness was 48% mode, 31% cause, 12% mechanism — MTBF trends were not credible. The reliability engineer commissioned a 90-day data-quality program: (a) ISO-14224 training for all craft and supervisors (one 4-h workshop), (b) CMMS rule changes: refusal to close a failure-WO without a valid mode code; cause and mechanism required for failures tagged \"critical\", (c) weekly audit of the past week's WO closures, with a non-conformance log. After 90 days: code-completeness rose to 89% mode, 71% cause, 41% mechanism. After 12 months: 96% mode, 84% cause, 65% mechanism. The MTBF trend became credible — and it showed that the apparent \"stable\" MTBF was hiding a deterioration in the hoist-gearbox failure mode (from 9,800 h to 5,400 h over 18 months) masked by improvements in the trolley-motor mode. The case demonstrates that equipment history is not a passive record — it is a data product whose quality must be engineered and audited."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "CMMS WO closeout form: labeled fields for failure mode, cause, mechanism, downtime start/stop, parts, labor, narrative.",
+            "ISO 14224 taxonomy tree: Equipment unit → Equipment class → Failure mode → Failure cause → Failure mechanism (4-level drill-down).",
+            "MTBF trend chart: x-axis = month, y-axis = MTBF (rolling 12-month); trend line; re-baseline markers; ISO-14224 failure-mode filter.",
+            "Code-completeness audit dashboard: three bars (mode/cause/mechanism), each with target line; red/yellow/green.",
+            "Closed-loop reliability diagram: alert → WO → closeout (code) → analytics → strategy shift → CMMS update → next alert."
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "An equipment-history sim where the learner is the reliability engineer at a Power plant. The sim injects: (a) a CMMS extract of 100 closed WOs over 12 months with various code-completeness, (b) an audit template. The learner must: (a) audit code-completeness, (b) compute MTBF/MTTR/A by asset, (c) build the MTBF trend by failure mode, (d) identify the deteriorating trend, (e) trigger an RCA, (f) simulate the post-RCA strategy shift and predict the post-shift MTBF. The sim scores: correctness of the audit arithmetic, validity of the trend interpretation, plausibility of the RCA trigger, and accuracy of the post-shift prediction."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Closing WOs without ISO-14224 codes — the WO has zero analytical value.",
+            "Pooling all failures into one MTBF (no breakdown by failure mode) — the trend is meaningless because different mechanisms dominate different periods.",
+            "Computing MTBF over the wrong denominator (counting WOs, not failures; counting non-failure WOs like PMs).",
+            "Using MTBF as a single number without confidence intervals — the small-sample CI is wide.",
+            "Ignoring the data-quality step — reporting MTBF from a 48%-complete extract is worse than reporting nothing.",
+            "Confusing operating time with calendar time — for low-duty-cycle assets the difference is large.",
+            "Treating OREDA or other benchmarks as targets — they are population medians, not plant-specific goals.",
+            "Forgetting to update the asset-management plan after a strategy shift — the analytics are wasted if the plan does not change."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Equipment history is only as good as the closeout discipline — 48% completeness cannot be statistically repaired post-hoc.",
+            "ISO 14224 codes are categorical; they do not capture severity (a \"minor weep\" and a \"total seal blowout\" both code as B3 external leakage).",
+            "MTBF trend assumes a stationary failure process; after a strategy shift the trend must be re-baselined.",
+            "OREDA and population benchmarks assume a representative operating context; a severe-duty plant will under-perform the benchmark without being unreliable.",
+            "The narrative field is free-text — natural-language processing is required for narrative analytics.",
+            "Equipment history cannot, by itself, predict a never-yet-occurred failure mode (the high-consequence low-likelihood events)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "ISO 14224 mode vs. cause vs. mechanism: mode is what is observed; cause is the operational/design reason; mechanism is the physical process. Each is a different question; all three are needed.",
+            "CMMS closeout form vs. reliability analytics: the closeout form is the data-collection layer; the analytics are the analysis layer. Both must be present.",
+            "MTBF overall vs. MTBF by failure mode: overall hides the mode-level trend; by-failure-mode exposes the bad-actor mode.",
+            "Rolling 12-month MTBF vs. point MTBF: rolling smooths the noise; point shows the latest value.",
+            "ISO 14224 vs. OREDA: ISO is the taxonomy; OREDA is a population failure-rate database that uses ISO 14224 (or similar) taxonomy."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Daily: enforce code-completeness at WO closeout; audit the previous day's closures; log non-conformances.",
+            "Weekly: compute the rolling 12-month MTBF by asset and by failure mode; flag deteriorations >15%.",
+            "Monthly: review the code-completeness audit; refresh training where the metric is below target.",
+            "Quarterly: re-fit Weibull for the top-10 bad-actor assets; recommend strategy shifts.",
+            "Annually: update the asset-management plan (ISO 55001 Cl. 7.2) with the analytics; report to the management review (Cl. 9.3)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the reliability engineer at a Chemical plant. The CMMS audit shows: code-completeness = 67% mode, 41% cause, 18% mechanism. You can fund ONE of three actions:\n(A) Buy a USD 50k reliability-analytics dashboard that auto-computes MTBF, Weibull, and Pareto.\n(B) Run a USD 20k 90-day data-quality program (ISO-14224 training + CMMS rule changes + weekly audit).\n(C) Hire a USD 90k reliability-engineer FTE for 12 months to manually code the historical WOs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: (B) first. Without code-completeness, (A) is garbage-in/garbage-out — the dashboard will compute MTBF from a 67%-complete extract that is not credible. (C) is more expensive than (B) and produces a one-time fix, not a sustainable discipline — the discipline lives at closeout, not in historical re-coding. Sequence: (B) first (90 days), then re-audit; if code-completeness reaches 90%+, then (A) to automate the analytics; (C) is unnecessary if (B) succeeds."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Give the four levels of the ISO 14224 failure-code taxonomy.",
+            "A CMMS extract has 200 failure-WOs; 184 have valid ISO-14224 mode codes. Compute code-completeness and assess against target. (Answer: 184/200 = 92.0% — below the 95% target; corrective training required.)",
+            "A pump has 8 failures in 12 months, with operating time 7,000 h. Compute MTBF. (Answer: 7000/8 = 875 h.)",
+            "State why MTBF by failure mode is more diagnostic than overall MTBF.",
+            "A rolling 12-month MTBF rose from 1,143 h to 2,000 h over 12 months. Compute the trend slope. (Answer: (2000 − 1143)/12 = +71.4 h/month — improving.)",
+            "Identify three ISO-14224 failure causes for a bearing failure (e.g., C2 fatigue, C3 wear, C5 misalignment) and the mechanism (M2 surface fatigue)."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Equipment History as the fourth ER competency. SMRP-aligned sample prompts:\n\n(a) Identify the minimum dataset required at WO closeout per ISO 14224 §6.\n(b) Audit a CMMS extract for code-completeness; report against targets (95% mode, 85% cause, 70% mechanism).\n(c) Compute MTBF/MTTR/availability from a CMMS extract.\n(d) Recognize the closed-loop reliability cycle: alert → WO → closeout → analytics → strategy shift.\n(e) Distinguish ISO 14224 failure mode, cause, and mechanism.\n\nThe questions in this lesson's question bank are aligned to these Equipment History competencies.",
+          "commonMistake": "Closing WOs without ISO-14224 codes — the WO has zero analytical value."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "ISO 14224 taxonomy: equipment unit → class → failure mode → cause → mechanism (4-level drill-down).",
+            "Code-completeness targets: ≥95% mode, ≥85% cause, ≥70% mechanism.",
+            "MTBF trend by failure mode is more diagnostic than trend by asset (isolates the RCA effect).",
+            "Refuse to close WOs without required codes — the discipline lives at closeout.",
+            "The closed-loop reliability cycle: alert → WO → closeout → analytics → strategy shift → CMMS update.",
+            "OREDA and population benchmarks are population medians, not plant-specific targets.",
+            "Excluding uncoded \"dark matter\" WOs from MTBF arithmetic is essential to avoid bias."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Equipment History is the data foundation of the Equipment Reliability pillar. The CMMS WO closeout record, coded to ISO 14224, is the raw material for every reliability analytic in Lessons 1-3 — MTBF, Weibull, Pareto, and the asset-management plan update. Code-completeness is the KPI of equipment history: ≥95% failure mode, ≥85% cause, ≥70% mechanism. The closed-loop reliability cycle (alert → WO → closeout with code → analytics → strategy shift → CMMS update) is the operational expression of the asset-management system required by ISO 55001. Equipment history is an engineered data product, not a passive record."
+        }
+      ]
     }
   ],
   "questions": [
@@ -694,6 +2459,210 @@
       "correctIndex": 1,
       "explanationAr": "من أكبر مفارقات التشحيم أن الزائد يضر بقدر الناقص: الضغط الزائد على الأختام والحرارة الناتجة عن الاضطراب تقصر عمر المحامل بسرعة. القاعدة الخماسية في التشحيم تشمل الكمية المناسبة بقدر المواصفة، وأي انحراف منها — ناقص أو زائد — يُعد نمط فشل تشغيلي قابل للتصحيح بإجراء موثق.",
       "reference": "SMRP Body of Knowledge — Pillar 3: Equipment Reliability"
+    },
+    {
+      "textAr": "Which of the following correctly distinguishes failure mode, failure mechanism, and failure cause per ISO 14224?",
+      "options": [
+        "Failure mode = physical process; failure mechanism = observable effect; failure cause = maintenance reason",
+        "Failure mode = observable manner of failure (e.g., external leakage); failure mechanism = physical process (e.g., corrosion); failure cause = operational/design reason (e.g., contamination)",
+        "All three terms are synonymous; ISO 14224 uses them interchangeably",
+        "Failure cause = physical process; failure mode = operational reason; failure mechanism = observable effect"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "ISO 14224 defines a 4-level drill-down: equipment unit → equipment class → failure mode (observable) → failure cause (operational/design) → failure mechanism (physical). Conflating any two layers corrupts the Pareto and Weibull analyses that depend on the structure.\n\nلماذا الإجابة الصحيحة: ISO 14224 defines failure mode as the observable effect on the equipment function (e.g., 'external leakage'), failure mechanism as the physical process (e.g., 'corrosion', 'fatigue'), and failure cause as the operational, design, or maintenance reason (e.g., 'contamination', 'misalignment', 'under-sizing'). These are deliberately distinct analytical layers — each is a different question.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A is reversed — it swaps the definitions of mode/cause/mechanism. Under ISO 14224, mode is the observable effect, not the physical process. (2) Option C is wrong — ISO 14224 deliberately distinguishes the three layers as a 4-level drill-down; conflating them collapses the taxonomy's analytical power and prevents benchmarking. (3) Option D is reversed — it reorders the definitions. Failure cause is the operational/design reason; mode is the observable effect; mechanism is the physical process.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Equipment Reliability | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "A robotic weld-cell servo drive has 5 failures at operating times 1500, 2000, 2500, 3500, and 5000 hours. Compute the MTBF (point estimate).",
+      "options": [
+        "2,900 h",
+        "2,500 h",
+        "5,000 h",
+        "1,500 h"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "MTBF = Σtᵢ/n [h]. For small samples (n<5) the point estimate has wide confidence intervals — report alongside a confidence interval (e.g., 2-parameter Weibull MLE with 90% CI on β and η).\n\nلماذا الإجابة الصحيحة: MTBF = Σtᵢ/n = (1500+2000+2500+3500+5000)/5 = 14,500/5 = 2,900 h. This is the arithmetic mean of the failure times — the canonical point estimate of MTBF for a repairable system under the perfect-repair assumption.\n\nلماذا الخيارات الأخرى خاطئة: (1) 2,500 h is the median (the middle value of the sorted failure times), not the mean. MTBF is defined as the arithmetic mean, not the median. (2) 5,000 h is the maximum of the data, not the mean. Reporting the maximum as MTBF would overstate reliability by ~72%. (3) 1,500 h is the minimum of the data, not the mean. Reporting the minimum as MTBF would understate reliability by ~48%.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Equipment Reliability | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "Given a 2-parameter Weibull distribution with β=2.0 and η=10,000 h, compute the reliability R(t) at t=5,000 h.",
+      "options": [
+        "60.65% (this is β=1, exponential)",
+        "77.88% (β=2.0, R(5000)=exp(-0.25))",
+        "50.00% (frequent intuitive guess)",
+        "36.80% (this is R(η)=exp(-1) at t=η=10,000)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "R(t) = exp(-(t/η)^β). The shape parameter β changes the survival curve sharply: β=1 (exponential), β=2 (Rayleigh, linearly increasing hazard), β>3 (concentrated wear-out near η). Always compute with the actual β — never assume β=1.\n\nلماذا الإجابة الصحيحة: R(t) = exp(-(t/η)^β) = exp(-(5000/10000)^2) = exp(-(0.5)^2) = exp(-0.25) = 0.7788 ≈ 77.88%. With β=2 (wear-out, Rayleigh), 22% of the population has failed by 5,000 h — the survival curve is steeper than the exponential (β=1) case.\n\nلماذا الخيارات الأخرى خاطئة: (1) 60.65% is what you would get if β=1 (random/exponential): R(t)=exp(-t/η)=exp(-0.5)=0.6065. The question has β=2, so the squared term (t/η)^2 changes the result. (2) 50.00% is a frequent intuitive guess but has no mathematical basis for any standard reliability distribution at t=0.5·η. (3) 36.80% is R(η=10,000) = exp(-1) = 0.368 — the reliability at the characteristic life, not at t=5,000. At t=η, exactly 1−1/e ≈ 63.2% of the population has failed.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Equipment Reliability | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "You are the reliability engineer at a Chemical plant. Weibull analysis of pump-bearing failures yields β=2.4 and η=9,000 h. Which maintenance strategy and PM interval are most aligned with the failure pattern?",
+      "options": [
+        "Run-to-failure — β>1 means rare events",
+        "CBM-only — β>1 means constant hazard",
+        "Time-based PM at ~0.30–0.50·η (≈2,700–4,500 h) — β>1 wear-out pattern",
+        "Burn-in testing at the OEM — β>1 means infant mortality"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "β drives strategy: β<1 ⇒ burn-in/buy-quality; β≈1 ⇒ CBM; β>1 ⇒ time-based PM at 0.30–0.50·η. With β=2.4 and η=9,000 h, a PM at 4,000 h (R≈87%) is appropriate. Setting PM at MTBF (the canonical error) would have ~21% of bearings failed before the PM.\n\nلماذا الإجابة الصحيحة: β>1 indicates wear-out (rising hazard rate). The optimal strategy is time-based PM at the operating time where R(t) is still 0.85–0.95 — typically 0.30–0.50·η. A PM at 4,000 h (≈0.44·η) gives R(4,000) = exp(-(0.444)^2.4) = exp(-0.142) ≈ 0.87 — 87% survive. This is the canonical β>1 wear-out strategy.\n\nلماذا الخيارات الأخرى خاطئة: (1) Run-to-failure — β>1 means rare events is wrong; β>1 means wear-out (predictable, rising hazard), not 'rare events'. Run-to-failure is appropriate for run-tolerant (low-criticality) assets, not for wear-out failure modes. (2) CBM-only — β>1 means constant hazard is wrong; that is the β≈1 regime (random/constant hazard), where CBM dominates because PM at any interval catches only a fraction of the population. (3) Burn-in testing — β>1 means infant mortality is wrong; β<1 (decreasing hazard, infant mortality) is the regime for burn-in/buy-quality. β=2.4 is firmly in the wear-out regime.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Equipment Reliability | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "A power-plant boiler feedwater pump has MTBF = 8,000 h and MTTR = 12 h. Compute the intrinsic availability A (excluding planned downtime and logistic delay).",
+      "options": [
+        "99.85% (8000/8012)",
+        "99.99% (would require MTTR = 0.8 h)",
+        "95.00% (confuses intrinsic with operational A)",
+        "99.50% (would require MTTR = 40 h)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Intrinsic A = MTBF/(MTBF+MTTR). Operational A_op = MTBF/(MTBF+MDT) where MDT = MTTR + logistic + admin + scheduling delay. In a plant with poor planning/scheduling, MDT can be 4–10× MTTR — operational A then lags intrinsic A by orders of magnitude.\n\nلماذا الإجابة الصحيحة: Intrinsic A = MTBF/(MTBF+MTTR) = 8000/(8000+12) = 8000/8012 = 0.99850 ≈ 99.85%. The intrinsic availability excludes planned downtime and logistic delay — it is the reliability-engineering view of the asset. The operational availability (with MDT) would be lower.\n\nلماذا الخيارات الأخرى خاطئة: (1) 99.99% would require MTTR = 0.8 h (not 12); the math 8000/(8000+0.8) = 0.9999. The MTTR in the question is 12 h. (2) 95.00% is far below the intrinsic A and approximates what an operational A might look like if MDT were 421 h (8000/8421 = 0.950) — but intrinsic A excludes MDT. (3) 99.50% would require MTTR = 40 h (8000/8040 = 0.995); the MTTR in the question is 12, not 40.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Equipment Reliability | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "Which CBM technology is the canonical earliest-detection method for partial discharge (PD) in a 13.8 kV switchgear?",
+      "options": [
+        "Vibration analysis",
+        "Ultrasonic detection",
+        "Oil analysis",
+        "Thermography (alone, as the earliest)"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Mobley's Handbook cross-reference: PD ⇒ ultrasonic (earliest); electrical hot-spots (later stage) ⇒ thermography. The CMRP candidate must know which technology detects which failure mode earliest.\n\nلماذا الإجابة الصحيحة: Ultrasonic detection is the canonical earliest-detection technology for partial discharge. PD emits high-frequency stress waves (typically 40–100 kHz) detectable by airborne or contact ultrasonic sensors before any thermal rise or visible damage occurs. Thermography can also catch PD-induced hot-spots, but ultrasonic catches PD earlier because the stress-wave emission precedes the thermal rise.\n\nلماذا الخيارات الأخرى خاطئة: (1) Vibration analysis detects rotating-element wear (bearings, gears, rotors) — PD is not a mechanical-vibration phenomenon and produces no detectable signature on a standard vibration analyzer. (2) Oil analysis detects lubricant degradation and wear metals — switchgear is not oil-filled (except some transformers, which use dissolved-gas analysis (DGA), not standard oil analysis). (3) Thermography can catch PD-induced hot-spots, but the thermal rise lags the stress-wave emission by days to weeks; ultrasonic catches PD earlier.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Condition Monitoring & Diagnostics | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "A 15-kW centrifugal pump (ISO 10816 Class II, rigid mount) shows a vibration velocity of 7.8 mm/s RMS at the drive-end bearing housing. Per ISO 10816, which zone applies and what action is required?",
+      "options": [
+        "Zone A — new/repaired, no action",
+        "Zone B — acceptable long-term, continue running",
+        "Zone C — unsatisfactory, plan corrective action within a limited window",
+        "Zone D — unacceptable, immediate action (shut down or urgent corrective)"
+      ],
+      "correctIndex": 3,
+      "explanationAr": "ISO 10816 Class II rigid-mount zones: A/B 1.4, B/C 2.8, C/D 7.1 mm/s RMS. The 7.1 mm/s threshold is the canonical alarm (high-high) cited in the SMRP BOK.\n\nلماذا الإجابة الصحيحة: For ISO 10816 Class II rigid-mount, the zone C/D boundary is at 7.1 mm/s RMS. A reading of 7.8 mm/s is above 7.1 ⇒ zone D — unacceptable, immediate action required (typically shut down or take urgent corrective action within hours). The 2.8 mm/s B/C boundary was crossed earlier in the trend; the 7.1 mm/s C/D boundary is the trip threshold.\n\nلماذا الخيارات الأخرى خاطئة: (1) Zone A (new/repaired) is for typical readings ≤ 1.4 mm/s RMS; 7.8 is far above — not a new-machine reading. (2) Zone B (acceptable long-term) is up to 2.8 mm/s RMS for Class II rigid; 7.8 is well above the B/C boundary. (3) Zone C (unsatisfactory — long-term action) is between 2.8 and 7.1 mm/s RMS; the reading 7.8 is above the 7.1 C/D boundary, putting it in zone D (immediate action), not zone C (long-term action).",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Condition Monitoring & Diagnostics | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "A bearing has a P-F interval of 90 days (the time from when a defect becomes detectable to functional failure). What is the recommended CBM route interval?",
+      "options": [
+        "180 days (P-F × 2)",
+        "90 days (exactly P-F)",
+        "30 days (~P-F/3, within the 1/4 to 1/2 range)",
+        "7 days (P-F/13, over-monitoring)"
+      ],
+      "correctIndex": 2,
+      "explanationAr": "P-F interval = t_F − t_P. CBM interval ≤ P-F/4 (recommended) to P-F/2 (acceptable). A 90-day P-F ⇒ 22–45 day route; 30 days is the canonical choice.\n\nلماذا الإجابة الصحيحة: The recommended CBM route interval is 1/4 to 1/2 of the P-F interval, so for a 90-day P-F, the interval should be 22–45 days. 30 days is in the middle of that range and is the correct answer — short enough to catch the detectable window before functional failure, long enough to be cost-effective.\n\nلماذا الخيارات الأخرى خاطئة: (1) 180 days (= 2× P-F) is too long — most defects would propagate to functional failure before the next measurement, defeating the purpose of CBM. (2) 90 days (= exactly P-F) is risky — the measurement timing might land just after the detectable window opens, or the failure may propagate faster than expected. The recommended factor is 1/4 to 1/2, not 1. (3) 7 days (= P-F/13) is over-monitoring; the cost of route-based CBM scales with frequency, and the additional safety margin is not worth ~4× the route cost. The 1/4 to 1/2 range balances detection probability with cost.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Condition Monitoring & Diagnostics | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "You are the condition-monitoring engineer at a Container Terminal with 14 RTG cranes. Today's CBM data: (A) RTG-07 hoist gearbox oil Fe 380 ppm (target <50) with no vibration route on the hoist gearbox; (B) RTG-11 trolley motor vibration 6.8 mm/s RMS (zone C, just below the 7.1 trip); (C) RTG-09 gantry thermography ΔT +23°C above baseline; (D) RTG-03 hoist motor MCSA sidebands at (1±2s)·f_line within 38 dB of line frequency. Which requires immediate action today?",
+      "options": [
+        "(A) RTG-07 hoist gearbox oil Fe 380 ppm",
+        "(B) RTG-11 trolley motor vibration 6.8 mm/s (zone C)",
+        "(C) RTG-09 gantry thermography ΔT +23°C",
+        "(D) RTG-03 hoist motor MCSA sidebands at 38 dB (broken rotor bar)"
+      ],
+      "correctIndex": 3,
+      "explanationAr": "MCSA broken-rotor-bar signature: sidebands at (1±2s)·f_line. Sideband magnitude within 45 dB of line frequency ⇒ strong indicator. 38 dB is well within that. The catastrophic-failure potential (rotor disintegration damaging the stator) escalates this above the other three alerts.\n\nلماذا الإجابة الصحيحة: (D) — the MCSA sidebands at 38 dB (within the 45 dB threshold) indicate a broken rotor bar. A broken rotor bar is a catastrophic failure mode: rotor disintegration can take the stator with it, causing a multi-week unplanned outage and a multi-hundred-thousand-dollar repair. The other three (A, B, C) are alert-level but below their respective trip thresholds and can be addressed within 7 days.\n\nلماذا الخيارات الأخرى خاطئة: (1) (A) oil Fe 380 ppm is high and indicates bearing wear, but a single sample is not enough — trend-confirmation requires 2–3 consecutive samples; the bearing can be inspected at the next planned outage without immediate action. (2) (B) vibration 6.8 mm/s is at zone C (between 2.8 and 7.1 mm/s) — alert but the 7.1 trip has not been crossed, so action is required but not necessarily today; investigate within 48 h. (3) (C) thermography ΔT +23°C is above the 15°C alert but below the 40°C high-high trip — investigate within 7 days, not today.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Condition Monitoring & Diagnostics | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "Which of the following correctly distinguishes asset criticality from bad-actor Pareto analysis?",
+      "options": [
+        "They are synonymous terms for the same analysis",
+        "Criticality is design-driven (consequence of failure); bad-actor Pareto is data-driven (failure cost)",
+        "Criticality is data-driven (failure cost); bad-actor Pareto is design-driven (consequence)",
+        "Criticality applies only to safety systems; bad-actor Pareto applies to all assets"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Criticality = design view (consequence of failure). Pareto = data view (failure cost). The intersection (H-critical + top-20% by cost) is the priority-1 work zone — the highest-ROI reliability-engineering target.\n\nلماذا الإجابة الصحيحة: Criticality is a design-view analysis — 'what would happen if this asset failed?' — scored on safety, environment, production, quality, and regulatory consequences. Bad-actor Pareto is a data-view analysis — 'what is failing and costing?' — computed from the CMMS extract. The intersection of the two is the priority-1 work zone: H-critical assets in the Pareto top-20%.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A is wrong — they are deliberately different analyses serving different questions (design view vs. data view); conflating them collapses the work-zone framework. (2) Option C is wrong — it reverses the definitions (criticality is the design view; Pareto is the data view). (3) Option D is wrong — both criticality and Pareto apply to all assets; neither is restricted to a subset like safety systems.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Work Zone Analysis | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "A Chemical plant has 120 rotating assets with USD 1.4M total annual failure cost. The top-10 assets (8.3% of population) account for USD 1,130k (80.7%) of cost. What is the Pareto cut-off, and what is the implication?",
+      "options": [
+        "80/20 — the standard cut-off; 24 assets are bad actors",
+        "80/8 — 10 assets (8.3%) are bad actors; sharper than 80/20, common in mature plants",
+        "50/50 — half the assets are bad actors",
+        "100/0 — one asset is the entire problem"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Cum%_n = (Σ_{i=1..n} FC_i) / (Σ_{i=1..N} FC_i) × 100. The bad-actor cut-off = the n where Cum%_n first ≥ 80%. Here, Cum%_10 = 80.7% — so 10 assets (8.3% of population) are the bad actors.\n\nلماذا الإجابة الصحيحة: The cumulative-% crosses 80% at the 10th asset (8.3% of the 120-asset population) — this is an 80/8 Pareto, sharper than the textbook 80/20. The implication is that 10 assets should command the RCA/capex effort; the remaining 110 assets (92% of population) receive routine CBM/PM only. Real plants often see sharper Paretos (80/8 to 80/15) once the broad population has been cleaned up.\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A (80/20) is the textbook Pareto, but the data shows 80/8 (80.7% of cost concentrated in 8.3% of assets, not 20%). The 80/20 is empirical, not a law — re-derive per plant. (2) Option C (50/50) is mathematically wrong — the data shows a sharp concentration, not a uniform distribution. (3) Option D (100/0) is mathematically wrong — no single asset accounts for 100% of cost; the top asset (P-301) is USD 240k/USD 1,400k = 17.1%.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Work Zone Analysis | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "A critical boiler feedwater pump has current MTBF = 2,800 h, target MTBF = 8,000 h after a bearing upgrade. Current failure cost is USD 240k/year. Compute the addressable cost.",
+      "options": [
+        "USD 156k/year (FC × (1 − 2800/8000) = USD 240k × 0.65)",
+        "USD 240k/year (the full failure cost)",
+        "USD 560k/year (FC × (target/MTBF ratio reversed))",
+        "USD 84k/year (FC × (2800/8000) — the residual cost)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "AC = FC × (1 − FR_target/FR_current) = FC × (1 − MTBF_current/MTBF_target). With USD 240k × (1 − 2800/8000) = USD 240k × 0.65 = USD 156k/year. Capex USD 30k ⇒ payback 0.19 years (~2.3 months) ⇒ fund.\n\nلماذا الإجابة الصحيحة: Addressable cost = FC × (1 − MTBF_current/MTBF_target) = USD 240k × (1 − 2800/8000) = USD 240k × 0.65 = USD 156k/year. This is the failure cost the bearing upgrade could realistically remove; the residual USD 84k/year remains even after the upgrade (residual failures, non-bearing failure modes).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option B (USD 240k) is the full failure cost, not the addressable portion; even after the upgrade, residual failures will remain, so the addressable cost is less than FC. (2) Option C (USD 560k) reverses the MTBF ratio; addressable cost must be ≤ FC, not greater. AC > FC would imply the improvement creates new failures, which is contradictory. (3) Option D (USD 84k) is the residual cost (FC × MTBF_current/MTBF_target = USD 240k × 0.35), not the addressable cost — it represents what would remain after the upgrade.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Work Zone Analysis | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "You are the reliability manager at a Power plant with USD 150k capex and one reliability-engineer FTE for 12 months. Candidates: (A) BFP P-BFP-01: H-critical, USD 480k/year FC, MTBF 2,000 h, target 12,000 h, capex USD 60k. (B) Condensate pump P-CD-03: L-critical (3×50% redundant), USD 240k/year FC, β=1.1 random, capex USD 0. (C) ID fan F-ID-01: H-critical, USD 300k/year FC, MTBF 3,500 h, target 14,000 h, capex USD 80k. Rank the actions.",
+      "options": [
+        "(B) first — highest ROI from the redundancy; defer (A) and (C)",
+        "(A) first — P1, payback 0.15 yrs; then (C) — P1, payback 0.36 yrs; (B) deferred (L-critical + random — run-to-failure with spares)",
+        "(C) first — lowest current MTBF; defer (A) and (B)",
+        "(A), (B), and (C) in parallel, equally split capex"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Rank by priority-zone (P1 = H+Pareto) then by ROI (payback). (A): P1, payback 0.15 years. (C): P1, payback 0.36 years. (B): P3 (L+Pareto), β=1.1 random ⇒ run-to-failure with spares. Sequence: (A) → (C); (B) deferred. Total capex USD 140k ≤ budget USD 150k; total AC USD 625k/year.\n\nلماذا الإجابة الصحيحة: (A) first: P1 (H-critical + Pareto). AC = USD 480k × (1 − 2000/12000) = USD 400k/year. Capex USD 60k. Payback 0.15 years — fund first. Then (C): P1 (H-critical + Pareto). AC = USD 300k × (1 − 3500/14000) = USD 225k/year. Capex USD 80k. Payback 0.36 years — fund second (total capex now USD 140k). (B) is L-critical with β=1.1 random — the right strategy is run-to-failure with spares (already 3×50% redundant), so capex USD 0. The 80/20/80/30 ranking by payback: (A) 0.15 → (C) 0.36 → defer (B).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option A ('(B) first — highest ROI from the redundancy; defer (A) and (C)') is wrong — (B) is L-critical with β=1.1 (random failures); the right strategy is run-to-failure with spares, not capex investment. The redundancy already provides protection. (2) Option C ('(C) first — lowest current MTBF; defer (A) and (B)') is wrong — the lowest current MTBF is not the only criterion; the intersection with criticality (H-critical + Pareto) drives the ranking, and (A) has a higher AC (USD 400k vs USD 225k) and lower capex (USD 60k vs USD 80k). (3) Option D ('(A), (B), and (C) in parallel, equally split capex') is wrong — equal-split capex is not a strategy; the capex should be allocated by ROI (payback), not equally. (B) is also L-critical where run-to-failure is the right answer, so capex there is wasted.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Work Zone Analysis | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "Which of the following is the correct 4-level drill-down of the ISO 14224 failure-code taxonomy?",
+      "options": [
+        "Equipment unit → Equipment class → Failure mode → Failure cause → Failure mechanism",
+        "Equipment unit → Failure mode → Failure mechanism → Failure cause (mechanism as separate field)",
+        "Failure mode → Failure cause → Failure mechanism → Equipment class",
+        "Equipment class → Failure mechanism → Failure cause → Failure mode"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "ISO 14224 drill-down: Equipment unit → Equipment class → Failure mode → Failure cause → Failure mechanism. The structure enables cross-plant benchmarking (OREDA aggregates by equipment class).\n\nلماذا الإجابة الصحيحة: ISO 14224 structures the failure-code taxonomy as a 4-level drill-down: Equipment unit (the asset) → Equipment class (the standardized category, e.g., centrifugal pump) → Failure mode (observable, e.g., external leakage) → Failure cause (operational/design reason, e.g., contamination) → Failure mechanism (physical process, e.g., erosion/corrosion). The 4 levels answer four distinct questions (which asset? what category? what is observed? why? how?).\n\nلماذا الخيارات الأخرى خاطئة: (1) Option B is wrong — it reverses the cause/mechanism order (mechanism is the physical process; cause is the operational/design reason) and omits the equipment-class layer that allows benchmarking against OREDA. (2) Option C is wrong — equipment class is at the top of the drill-down (just below equipment unit), not at the bottom; the failure-mode/cause/mechanism sequence is the deeper layer. (3) Option D is wrong — equipment class is at the top, and the order is mode → cause → mechanism (not mechanism → cause → mode).",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Equipment History | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "A CMMS extract has 200 failure-WOs in 12 months. Of these, 184 have a valid ISO-14224 failure mode code. Compute the failure-mode code-completeness and assess against the SMRP target.",
+      "options": [
+        "92.0% — below the 95% target; corrective training required",
+        "95.0% — at target",
+        "84.0% — well below target",
+        "99.0% — above target"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "CC_mode = (# with valid mode code) / (total) × 100. Target ≥95%; world-class ≥99%. 92.0% is below target — corrective training required. The 16 uncoded WOs are analytical 'dark matter' that must be excluded from MTBF arithmetic.\n\nلماذا الإجابة الصحيحة: Code-completeness (mode) = (WOs with valid mode code) / (total failure-WOs) × 100 = 184/200 × 100 = 92.0%. The SMRP best-practice target is ≥95%; 92.0% is below target — corrective action (training, CMMS rule enforcement, weekly audit) is required to lift the metric. Reporting MTBF from this extract would be biased by the 16 uncoded 'dark matter' WOs.\n\nلماذا الخيارات الأخرى خاطئة: (1) 95.0% would require 190 valid codes (not 184); the question states 184. The 95% is the SMRP target, not the actual measurement. (2) 84.0% would require 168 valid codes (not 184); the question states 184. 84.0% is below the cause-code target (85%), not the mode-code measurement. (3) 99.0% would require 198 valid codes (not 184); the question states 184. 99.0% is world-class, not the actual measurement.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Equipment History | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "A power-plant boiler feedwater pump has 8 failures in 12 months, with operating time 7,000 h. Compute the MTBF (point estimate) and the failure rate.",
+      "options": [
+        "MTBF = 875 h, FR = 1.143×10⁻³ 1/h",
+        "MTBF = 1,400 h, FR = 7.14×10⁻⁴ 1/h",
+        "MTBF = 700 h, FR = 1.43×10⁻³ 1/h",
+        "MTBF = 8,000 h, FR = 1.25×10⁻⁴ 1/h"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "MTBF = (Σ T_operating) / (Σ N_failures) = 7,000/8 = 875 h. FR = 1/MTBF = 1.143×10⁻³ 1/h. Exclude uncoded 'dark matter' from the denominator — if any of the 8 WOs lack a valid ISO-14224 mode code, the MTBF arithmetic is biased.\n\nلماذا الإجابة الصحيحة: MTBF = operating time / number of failures = 7,000/8 = 875 h. Failure rate FR = 1/MTBF = 1/875 = 1.143×10⁻³ 1/h. Both are point estimates; for small samples (n=8) report alongside a confidence interval.\n\nلماذا الخيارات الأخرى خاطئة: (1) MTBF = 1,400 h would require 7,000/5 (only 5 failures, not 8); the question states 8 failures. (2) MTBF = 700 h would require 7,000/10 (10 failures, not 8); the question states 8 failures. (3) MTBF = 8,000 h would require 7,000/0.875 — not a valid calculation; the math does not match the question (8 failures, 7,000 h operating).",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Equipment History | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
+    },
+    {
+      "textAr": "You are the reliability engineer at a Chemical plant. The CMMS audit shows: code-completeness = 67% mode, 41% cause, 18% mechanism. You can fund ONE of three actions: (A) USD 50k reliability-analytics dashboard that auto-computes MTBF/Weibull/Pareto; (B) USD 20k 90-day data-quality program (ISO-14224 training + CMMS rule changes + weekly audit); (C) USD 90k reliability-engineer FTE for 12 months to manually re-code history. Which is the best first action?",
+      "options": [
+        "(A) — the dashboard will compute MTBF/Weibull/Pareto automatically",
+        "(B) — code-completeness must be fixed first; without it, (A) is garbage-in/garbage-out",
+        "(C) — manual re-coding is the only way to recover historical data",
+        "(A) and (C) in parallel — buy the dashboard and hire the FTE simultaneously"
+      ],
+      "correctIndex": 1,
+      "explanationAr": "Sequence: (B) first (90 days), then re-audit; if code-completeness reaches 90%+, then (A) to automate the analytics. (C) is unnecessary if (B) succeeds — the discipline lives at closeout, not in historical re-coding.\n\nلماذا الإجابة الصحيحة: (B) first. Without code-completeness, (A) is garbage-in/garbage-out — the dashboard will compute MTBF from a 67%-complete extract that is not credible; the resulting trends will be biased and the capex decisions made from them will be wrong. (C) is more expensive than (B) and produces a one-time fix, not a sustainable discipline — the discipline lives at closeout, not in historical re-coding. (B) is the upstream fix that makes (A) valuable later.\n\nلماذا الخيارات الأخرى خاطئة: (1) (A) alone is wrong — the dashboard's MTBF, Weibull, and Pareto outputs are only as good as the underlying code-completeness; 67% produces unreliable trends. Buying the dashboard before fixing the data quality is the most common CMMS-investment mistake. (2) (C) alone is wrong — historical re-coding is a one-time fix; without changing the closeout discipline, new WOs continue to be uncoded, and the historical effort is wasted within months. (C) is also more expensive than (B). (3) (A) and (C) in parallel is wrong — without (B), both (A) and (C) are downstream of a broken process; the parallel investment produces no durable value because new WOs continue to be uncoded.",
+      "reference": "SMRP Body of Knowledge — Equipment Reliability pillar: Equipment History | SMRP CMRP Body of Knowledge — Equipment Reliability pillar"
     }
   ]
 }

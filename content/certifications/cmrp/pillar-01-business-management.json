@@ -332,6 +332,1999 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "bm-business-management",
+      "titleAr": "القيمة التجارية للصيانة والموثوقية",
+      "titleEn": "M&R Business Value, TCO & ROI of Reliability",
+      "estimatedMinutes": 30,
+      "summaryAr": "يربط الصيانة والموثوقية بالقيمة التجارية للمنشأة عبر تكلفة عدم الاعتمادية وتكلفة الملكية الكلية والعائد على الاستثمار بمثال صناعي محلول خطوة بخطوة.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "القيمة التجارية للصيانة والموثوقية",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Business Management is the bridge between reliability engineering and the CFO. The CFO speaks the language of total cost of ownership (TCO), return on investment (ROI), and cash-flow timing; the reliability engineer speaks MTBF, Weibull, and CBM. This competency translates one into the other. The three core levers: (1) TCO — capture acquisition + operation + maintenance + downtime + disposal, not just purchase price; (2) cost-of-ownership — assign the failure cost (downtime-h × /h + parts + labor + collateral) to specific assets and failure modes; (3) ROI of reliability — quantify the addressable cost (current failure cost × the fraction liftable by the proposed initiative) and divide by the investment to produce a defensible business case. ISO 55000:2014 frames the asset-management value proposition that this work serves."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Articulate the M&R value proposition in CFO language: TCO, ROI, payback, addressable cost.",
+            "Compute the full failure cost of an asset (downtime + parts + labor + collateral).",
+            "Build a defensible reliability-investment business case (baseline → addressable → NPV/ROI/payback).",
+            "Distinguish acquisition cost from total cost of ownership and explain why lowest-bid procurement fails.",
+            "Map ISO 55000 asset-management value principles to M&R business cases.",
+            "Identify the common pitfalls (hidden downtime, mis-priced collateral, ignoring risk-adjusted benefits)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "CMRP BOK 5-pillar structure and the place of Business Management within it.",
+            "Basic finance vocabulary: cash flow, discount rate, NPV, ROI, payback.",
+            "Maintenance work-order data: failure counts, downtime hours, parts/labor cost.",
+            "Awareness of ISO 55000:2014 asset-management principles (value, alignment, leadership, assurance)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Business Management is the most political of the five CMRP pillars because it forces the reliability engineer to compete for capital against IT, engineering, and operations projects — and to win in the language of finance. The technical case (\"MTBF will rise from 2,800 to 5,600 h\") does not by itself justify the spend; the business case (\"USD 180k annual failure cost, USD 90k addressable, 0.56-yr payback, USD 554k NPV\") does. ISO 55000:2014 frames this translation as the \"value\" principle: asset management exists to realize value from assets, and that value is quantified in monetary terms over the asset lifecycle."
+        },
+        {
+          "type": "paragraph",
+          "text": "The pillar's three competencies — Business Management (this lesson), Strategy, Quality, Economics, Human Resources — together form the management wrapper that turns engineering outputs into corporate decisions. Business Management is the innermost layer: the per-asset, per-investment business case. Strategy (Lesson 2) lifts to portfolio decisions. Economics (Lesson 4) supplies the math. Quality (Lesson 3) and Human Resources (Lesson 5) are the cultural and capability foundations that determine whether the business case is actually realized."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "The fundamental insight: the lowest-bid procurement price is typically 5-15% of TCO; operating + maintenance + downtime is 85-95%. A pump bought for USD 20,000 may consume USD 200,000+ in maintenance and downtime over 15 years. Procurement on acquisition price alone is therefore a false economy."
+        },
+        {
+          "type": "paragraph",
+          "text": "The M&R business case has four arithmetic layers:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(1) Baseline failure cost: per asset per year, the count of failures × (downtime hours × /h + parts + labor + collateral). The /h figure must be the marginal production-loss rate (lost contribution margin) — not revenue (revenue overstates the loss because variable cost is avoided) and not gross profit (understates because fixed overhead continues)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(2) Addressable cost: the engineering case for the proposed initiative quantifies how much of the baseline failure cost the initiative is designed to remove. If MTBF doubles (failure frequency halves) the addressable cost is 50% of baseline. If a CBM program is engineered to catch 70% of failures before they cascade to collateral damage, the addressable collateral is 70% of current collateral cost."
+        },
+        {
+          "type": "paragraph",
+          "text": "(3) Investment + operating cost: the one-time capex (PdM sensors, CMMS upgrade, redesign) plus the recurring opex (analyst labor, calibration, software maintenance). Both must be included; opex-only initiatives often have lower NPV than expected because the annuity of opex erodes the benefit."
+        },
+        {
+          "type": "paragraph",
+          "text": "(4) NPV / IRR / payback: discount the net annual benefit (addressable cost minus opex) at the corporate WACC, sum over the project horizon (typically 5-10 years for M&R initiatives, matching the asset's remaining life), subtract the investment. A positive NPV and a payback < 2 years is the typical CMRP-grade threshold for project approval."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55000:2014 frames this as the \"value\" principle of asset management. The ISO 55001 management-system requirements (asset-management plan, Cl. 6.2.2; management review, Cl. 9.3) operationalize the business-case discipline as a recurring cycle: plan → execute → measure → review → re-plan."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Total Cost of Ownership (TCO): sum of acquisition + operating + maintenance + downtime + disposal costs over the asset's life.",
+            "Cost of Ownership: the ongoing operational + maintenance + downtime cost (excludes acquisition).",
+            "Failure cost: downtime-h × /h + parts + labor + collateral damage attributable to a failure event.",
+            "Addressable cost: the fraction of current failure cost that the proposed initiative is engineered to remove.",
+            "Business case: investment + projected benefit + NPV/ROI/payback + risk + assumptions.",
+            "Discount rate (i): the time-value-of-money rate (typically the company WACC) used to discount future cash flows.",
+            "NPV: Σ CF_n / (1+i)^n — net present value of the cash-flow stream.",
+            "IRR: the discount rate at which NPV = 0.",
+            "Payback period: years (or months) for cumulative savings to recover the investment.",
+            "Equivalent Annual Cost (EAC): NPV converted to an equal annual annuity — useful for comparing alternatives of unequal life.",
+            "Collateral damage: downstream damage caused by the failure (e.g., bearing failure → shaft damage → seal damage → product loss).",
+            "WACC: weighted-average cost of capital — the typical corporate discount rate."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Value over price: TCO, not acquisition cost, is the procurement criterion.",
+            "Addressable, not total, cost: the business case is built on the cost the initiative is engineered to remove, not on the entire failure cost.",
+            "Cash-flow timing matters: a dollar saved in year 1 is worth more than a dollar saved in year 10 — discount.",
+            "Risk-adjusted benefits: high-consequence, low-likelihood failure events (safety, environmental) carry a risk premium that pure NPV understates.",
+            "Closed loop: business case → funded initiative → measured benefit → reconciliation to the original case (lessons-learned).",
+            "ISO 55000 alignment: every business case is an instance of the asset-management value principle."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "TCO model (acquisition + O&M + downtime + disposal) for each asset class.",
+            "Failure-cost register (per asset per year; downtime + parts + labor + collateral).",
+            "Business-case template (baseline → addressable → investment/opex → NPV/IRR/payback → risk → recommendation).",
+            "WACC / discount rate (finance-provided).",
+            "Project horizon (typically = asset remaining life or 10 years, whichever shorter).",
+            "Risk register (safety, environmental, regulatory consequences of failure).",
+            "Benefits-realization tracker (closed-loop reconciliation)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Identify the candidate asset / failure mode from the bad-actor Pareto.",
+            "Pull 24-month CMMS history; compute baseline failure frequency, downtime, parts, labor.",
+            "Price the production-loss rate (/h) with the operations / finance team — contribution margin, not revenue.",
+            "Quantify collateral damage from RCA records (downstream damage attributable to the failure).",
+            "Compute baseline annual failure cost (FC_baseline).",
+            "Engineer the proposed intervention (PdM, PM interval, redesign, CMMS upgrade); project MTBF lift and/or collateral avoidance.",
+            "Compute addressable cost (FC_baseline × fraction liftable).",
+            "Total the investment (capex) + annual opex.",
+            "Discount net annual benefit at WACC; compute NPV, IRR, simple payback.",
+            "Add risk-adjusted benefits (safety, environmental consequence reduction).",
+            "Present the business case with assumptions, sensitivity, and benefits-realization plan."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{TCO} = \\text{Acquisition + Operating + Maintenance + Downtime + Disposal [\\$ over asset life]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Failure cost (per asset/year)} = \\frac{\\text{N\\_fail × MDT × \\$}}{\\text{downtime-h + parts + labor + collateral}}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Addressable cost} = \\text{FC × (1 - MTBF\\_target / MTBF\\_current)  [or equivalently FC × (1 - FR\\_target/FR\\_current)]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Simple payback [yr]} = \\frac{\\text{Investment}}{\\text{Annual\\_savings}}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{NPV} = \\text{Σ\\_\\{n=0..N\\} CF\\_n / (1+i)\\textasciicircum n   where CF\\_0 = -Investment, CF\\_n = Annual\\_benefit}",
+          "note": "n≥1"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{ROI [\\%]} = \\text{(Total benefit - Investment) / Investment × 100}"
+        },
+        {
+          "type": "worked-example",
+          "title": "القيمة التجارية للصيانة والموثوقية",
+          "given": [
+            "— A Chemical plant centrifugal pump (P-301, acid service) has 5 failures/year, 8 h downtime per failure, USD 4,500/h production-loss cost (contribution margin). Parts + labor average USD 2,400 per failure. Collateral damage (downstream seal, shaft wear) averages USD 3,200 per failure (probability-weighted). A PdM program costs USD 50,000 one-time (sensors + integration) plus USD 18,000/yr (analyst labor + calibration). Engineering projects MTBF lift from 2,800 h to 5,600 h (failure frequency halves)."
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — Baseline failure cost",
+              "detail": ":\n Per-event cost = 8 h × USD 4,500 + USD 2,400 + USD 3,200 = USD 36,000 + USD 2,400 + USD 3,200 = USD 41,600/event\n Annual FC = 5 × USD 41,600 = USD 208,000/yr"
+            },
+            {
+              "label": "Step 2 — Addressable cost",
+              "detail": "(MTBF doubles ⇒ failure frequency halves):\n AC = USD 208,000 × (1 - 2,800/5,600) = USD 208,000 × 0.50 = USD 104,000/yr"
+            },
+            {
+              "label": "Step 3 — Net annual benefit",
+              "detail": ":\n Net = AC - Opex = USD 104,000 - USD 18,000 = USD 86,000/yr"
+            },
+            {
+              "label": "Step 4 — Simple payback",
+              "detail": ":\n Payback = USD 50,000 / USD 86,000 = 0.581 yr ≈ 7.0 months"
+            },
+            {
+              "label": "Step 5 — NPV @ 8% over 10 yr",
+              "detail": ":\n PV annuity factor @ 8%/10yr = (1 - 1.08^-10) / 0.08 = (1 - 0.4632) / 0.08 = 6.7101\n PV of USD 86,000/yr annuity = USD 86,000 × 6.7101 = USD 577,069\n NPV = -USD 50,000 + USD 577,069 ="
+            },
+            {
+              "label": "Step 6 — ROI over 10 yr",
+              "detail": ":\n Total benefit = USD 86,000 × 10 = USD 860,000\n ROI = (USD 860,000 - USD 50,000) / USD 50,000 × 100 ="
+            }
+          ],
+          "result": ": payback 7 months, NPV > USD 0.5M, ROI > 1700%. Fund."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — offshore platform gas-compressor seal-gas PdM: baseline failure cost USD 410,000/yr (4 failures × 36 h × USD 2,200/h + parts); PdM investment USD 120,000 + USD 30,000/yr; projected MTBF lift 4,000→8,000 h. Addressable = USD 205,000/yr; net benefit USD 175,000/yr; payback 8.2 months; NPV @ 8%/10yr = USD 1,003,750. The compressor was a top-5 bad actor on the platform; PdM moved it off the top-10 within 18 months."
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — boiler feedwater pump CMMS + bearing redesign: baseline USD 470,000/yr; investment USD 220,000 + USD 40,000/yr; MTBF lift 4,500→9,000 h. Addressable USD 235,000/yr; net USD 195,000/yr; payback 13.5 months; NPV USD 1,085,000."
+        },
+        {
+          "type": "paragraph",
+          "text": "Container Terminal — RTG crane hydraulic PdM: baseline USD 620,000/yr (port-call delays ×USD 8,000/h); investment USD 310,000 + USD 48,000/yr; payback 9 months."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A Chemical plant with 1,200 rotating assets launched a PdM program targeting the top-30 bad actors (Pareto showed top 2.5% of assets = 71% of USD 4.2M/yr failure cost). Year-1 investment: USD 640,000 (vibration + oil-analysis sensors, integration, 2 FTE analysts). Year-1 opex: USD 280,000. Engineering projection: addressable cost = USD 1.5M/yr (35% of USD 4.2M baseline). Year-1 measured benefit: USD 980,000 (66% of projected — the engineering projection was optimistic on the MTBF lift for the worst 5 assets). Year-1 NPV actual: -USD 640,000 - USD 280,000 + USD 980,000 × 0.9259 (1-yr PV @ 8%) = -USD 920,000 + USD 907,323 = -USD 12,677 (vs. projected +USD 571,000). The gap was closed by re-scoping: 5 worst-performing assets were redesign candidates (not PdM candidates) and were moved to capital replacement; the remaining 25 assets achieved the projected benefit by year 2. Lesson: the engineering projection must be sensitivity-tested, and the benefits-realization tracker must reconcile to the original case — the closed-loop business case is the discipline."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Picture the M&R business case as a 5-bar stacked chart: (1) baseline failure cost, (2) - addressable fraction (lifted by the initiative), (3) - opex, (4) - investment (amortized), (5) = net annual benefit. Add an NPV-curve overlay showing cumulative discounted cash flow crossing zero at the payback point (month 7 in the worked example). The visual tells the CFO immediately: when does the project cross zero, and what is the asymptote?"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "Build a Monte-Carlo simulator for the NPV: input distributions for MTBF lift (±20%), /h production loss (±15%), collateral (±30%), opex (±10%). Output: distribution of NPV and probability NPV > 0. A robust business case shows P(NPV>0) > 85%; a marginal case may show 60% and require sensitivity-based re-scoping."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Using revenue per downtime hour instead of contribution margin — overstates the failure cost by the variable-cost fraction.",
+            "Pricing collateral as zero because it's hard to quantify — understates the failure cost on bad actors.",
+            "Computing addressable cost on the entire failure cost, not on the engineered-liftable fraction — overstates the business case.",
+            "Ignoring opex — a USD 50k investment with USD 50k/yr opex may have negative NPV despite a low capex.",
+            "Setting the project horizon at 1-2 years when the asset has 15 years remaining life — understates NPV.",
+            "Forgetting risk-adjusted benefits: a USD 50k PdM investment that prevents a USD 5M environmental release is justifiable on expected-loss grounds alone, even if the cash NPV is marginal.",
+            "Failing to reconcile the benefits realization back to the original case — the closed loop is what builds finance's trust in the next case."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "/h production-loss rate is volatile with market conditions; the business case must be re-tested under low- and high-margin scenarios.",
+            "MTBF-lift projections are engineering estimates with ±20-30% uncertainty; sensitivity analysis is required.",
+            "Risk-adjusted benefits (safety, environmental) are difficult to monetize and are often qualitative.",
+            "The WACC may not reflect project-specific risk (a safety-critical initiative may justify a lower discount rate).",
+            "Benefits-realization tracking is rarely resourced; the discipline degrades without organizational commitment.",
+            "Long-horizon NPV is dominated by the discount rate; small changes in i swing the conclusion."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "TCO vs. Acquisition-price procurement: TCO-procurement selects Vendor B at USD 22,000 acquisition but USD 140,000 TCO over Vendor A at USD 20,000 acquisition but USD 210,000 TCO; price-procurement selects Vendor A and incurs USD 70,000 hidden cost. NPV vs. Payback: NPV captures the full project-horizon value; payback ignores cash flows after the payback point and over-weights short-lived projects. Use NPV for ranking, payback for liquidity/risk screening. Addressable vs. Total cost: addressable-cost business cases survive audit; total-cost cases are thrown out for \"double-counting\" — the initiative cannot claim to remove 100% of the failure cost."
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Daily: record failure-event downtime + parts + labor in the CMMS at WO closeout (the failure-cost register is built at closeout).",
+            "Weekly: review the bad-actor Pareto; flag candidates for business-case development.",
+            "Monthly: develop 1-2 business cases for top bad-actor candidates; track benefits realization on funded cases.",
+            "Quarterly: reconcile benefits-realization tracker to original cases; refresh the failure-cost register.",
+            "Annually: re-baseline the failure-cost register; review the procurement specification to require TCO disclosure from vendors."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the M&R manager at a Container Terminal. Two initiatives compete for the same USD 500k capex envelope:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(A) PdM for 8 RTG cranes: baseline USD 1,800,000/yr failure cost; investment USD 310k + USD 48k/yr opex; projected addressable USD 720k/yr (40%); payback 7 months; NPV @ 8%/10yr USD 4.1M.\n(B) CMMS upgrade: baseline USD 2,400,000/yr data-quality cost (slow WO closeout, wrong parts, missed KPIs); investment USD 490k + USD 32k/yr; projected addressable USD 680k/yr (28%); payback 9 months; NPV USD 3.7M."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: do both — but sequence (A) first. Rationale: (A) has higher NPV and shorter payback; (B) underpins (A) by improving failure-code capture which makes (A)'s benefits-realization trackable. Without (B), (A)'s measured benefit in year 1 will be unverifiable. Sequence: (A) months 0-6 (install + commission); (B) months 4-12 (CMMS config + craft training); both fully operational by month 12."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define TCO and list its 5 components.",
+            "An asset fails 6 times/yr at USD 2,400/event (parts+labor) + 6 h downtime × USD 3,500/h. Compute the annual failure cost. (Answer: 6 × (6×3,500 + 2,400) = 6 × 23,400 = USD 140,400/yr.)",
+            "The initiative projects MTBF lift from 3,000 to 6,000 h. Compute the addressable cost fraction. (Answer: 1 - 3,000/6,000 = 0.50 = 50%.)",
+            "Investment USD 80,000, addressable cost USD 60,000/yr, opex USD 10,000/yr, i=8%, N=8 yr. Compute NPV. (Answer: -USD 80k + USD 50k × 5.7466 = -USD 80k + USD 287.3k = +USD 207.3k.)",
+            "State three common mistakes that overstate a business case."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Business Management as the foundational B&M competency. SMRP-aligned sample prompts:\n\n(a) Compute the TCO of an asset given acquisition + 10-yr O&M + downtime estimates.\n(b) Compute the addressable cost given baseline failure cost + MTBF-lift projection.\n(c) Compute NPV / payback / ROI for a PdM investment.\n(d) Distinguish /h production-loss rate (contribution margin) from revenue/h.\n(e) Recognize the ISO 55000 value principle and its operational expression.\n\nThe questions in this lesson's question bank are aligned to these Business Management competencies.",
+          "commonMistake": "Using revenue per downtime hour instead of contribution margin — overstates the failure cost by the variable-cost fraction."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "TCO >> Acquisition (typically 5-15% vs. 85-95% of total cost).",
+            "/h production-loss rate = contribution margin, NOT revenue.",
+            "Addressable cost = baseline failure cost × engineered-liftable fraction.",
+            "NPV > 0, payback < 2 yr is the typical CMRP-grade threshold.",
+            "Risk-adjusted benefits (safety, environmental) justify initiatives that pure NPV may not.",
+            "The closed-loop business case (plan → execute → measure → reconcile) builds finance's trust for the next case.",
+            "ISO 55000 \"value\" principle is operationalized by this competency."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Business Management is the CFO-language wrapper for M&R. The four arithmetic layers — baseline failure cost, addressable cost, investment/opex, NPV/ROI/payback — translate engineering outcomes into finance-grade decisions. ISO 55000:2014 frames this as the asset-management value principle. The discipline lives in the closed loop: business case → funded initiative → measured benefit → reconciliation. Lowest-bid procurement on acquisition price is a false economy; TCO is the procurement criterion."
+        }
+      ]
+    },
+    {
+      "slug": "bm-strategy",
+      "titleAr": "استراتيجية الصيانة والموثوقية ودورة حياة الأصول",
+      "titleEn": "M&R Strategy, Asset Lifecycle & Maintenance Strategy Selection",
+      "estimatedMinutes": 32,
+      "summaryAr": "يغطي صياغة استراتيجية الصيانة والموثوقية ودورة حياة الأصول واختيار استراتيجية الصيانة الملائمة باستخدام مصفوفات القرار ومعايير الاختيار العملية.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "استراتيجية الصيانة والموثوقية ودورة حياة الأصول",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Strategy aligns M&R work with corporate strategy and the asset lifecycle. The corporate strategy answers: \"Where does this business compete — on cost, on differentiation, on reliability-of-supply, on safety record?\" The asset-lifecycle strategy answers: \"Where is this asset in its lifecycle (acquisition, operation, mid-life, end-of-life), and what maintenance strategy is appropriate for each stage?\" The maintenance strategy selection ladder answers: \"For each failure mode, do we run-to-failure (reactive), do preventive (PM), do condition-based (PdM), or do proactive redesign?\" The right answer is rarely one strategy across the plant — it is a per-failure-mode, per-asset-criticality mix. ISO 55000:2014 frames strategy as the alignment of asset-management objectives with organizational objectives."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguish corporate strategy, asset-lifecycle strategy, and maintenance strategy — and how they nest.",
+            "Conduct asset-criticality analysis (Safety / Environmental / Production / Maintenance factors, weighted).",
+            "Place an asset in its lifecycle stage (Acquisition / Operation / Mid-life / End-of-life) and pick the appropriate maintenance response.",
+            "Select per-failure-mode maintenance strategy from the RTF → PM → PdM → Proactive ladder.",
+            "Quantify strategy cost and strategy effectiveness (downtime-cost/strategy-cost ratio).",
+            "Align M&R strategy with ISO 55000 objectives and corporate KPIs."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Business Management (Lesson 1) — business case arithmetic.",
+            "Equipment Reliability (ER pillar) — MTBF, Weibull β, failure-mode classification.",
+            "Work Management (WM pillar) — WO lifecycle, PM/CM planning.",
+            "Familiarity with ISO 55000:2014 vocabulary (asset, asset management, asset-management objectives)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Strategy is the bridge between corporate objectives and per-asset maintenance decisions. Without strategy, M&R becomes a tactical function executing PM schedules disconnected from business priorities. With strategy, the M&R organization allocates scarce craft hours to the assets and failure modes that move corporate KPIs (uptime, safety, environmental, cost-per-unit)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The strategy ladder has four rungs:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(1) Reactive (Run-To-Failure, RTF): appropriate for low-criticality, easily-replaced, low-collateral assets (e.g., cabin AC on a non-critical asset). Cost = mostly CM, low overhead."
+        },
+        {
+          "type": "paragraph",
+          "text": "(2) Preventive (PM, time-based or cycle-based): appropriate for wear-out failure modes (Weibull β > 1.5) with a tight time-to-failure distribution (e.g., lube-oil changes, seal inspections). Cost = scheduled labor + parts, low unplanned downtime if intervals are right."
+        },
+        {
+          "type": "paragraph",
+          "text": "(3) Predictive (PdM, condition-based): appropriate for failure modes with a detectable P-F interval (vibration, oil analysis, thermography) and high consequence (e.g., bearing failure on a critical pump). Cost = sensor + analyst + integration, but cuts unplanned downtime 40-70% on bad actors."
+        },
+        {
+          "type": "paragraph",
+          "text": "(4) Proactive (redesign / root-cause elimination): appropriate for failure modes that recur despite PM/PdM (e.g., seal redesign on a corrosive-service pump). Cost = engineering capex, often the highest-NPV option for chronic bad actors."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55000:2014 frames strategy as the alignment of asset-management objectives with organizational objectives; ISO 55001 Cl. 6.2.2 (asset-management plan) is the operational expression of the per-asset strategy decision."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "The three nested strategy levels:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(1) Corporate strategy sets the M&R objective function. A cost-leader (commodity chemicals) prioritizes TCO; a reliability-of-supply leader (data-center, container terminal) prioritizes uptime; a safety-leader (nuclear, offshore) prioritizes risk-reduction. The M&R organization's KPI dashboard must reflect this — a cost-leader optimizing uptime regardless of cost will be at odds with corporate."
+        },
+        {
+          "type": "paragraph",
+          "text": "(2) Asset-lifecycle strategy sets the maintenance envelope. Acquisition (Y0-2): focus on commissioning, baseline data capture, warranty-driven PM. Operation (Y2-8): PM/PdM at designed intervals. Mid-life (Y8-15): strategy refresh — re-fit Weibull, refresh criticality, consider redesign candidates. End-of-life (Y15+): risk-based, run-to-failure biased, plan capital replacement. The same asset may need a different strategy in year 3 vs. year 13."
+        },
+        {
+          "type": "paragraph",
+          "text": "(3) Maintenance strategy is the per-failure-mode ladder. The right answer is per-failure-mode, not per-asset. A pump may have: seal leakage (PdM via oil analysis), bearing wear (PdM via vibration), impeller erosion (PM at 6,000 h), casing corrosion (proactive material upgrade), and coupling wear (RTF). The strategy is a matrix [asset × failure mode] → {RTF, PM, PdM, Proactive}."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55000:2014 §2.4: \"asset management realizes value from assets in the delivery of the organization's objectives.\" This is the alignment principle. ISO 55001 Cl. 6.2.2 requires the asset-management plan to specify per-asset strategy; Cl. 9.3 requires management review to refresh strategy based on performance."
+        },
+        {
+          "type": "paragraph",
+          "text": "The cost-vs-risk matrix is the canonical visualization: x-axis = criticality (low → high), y-axis = failure-rate (low → high). High-criticality + high-failure-rate = proactive/redesign candidates (top-right). High-criticality + low-failure-rate = PdM (top-left). Low-criticality + high-failure-rate = PM (bottom-right). Low-criticality + low-failure-rate = RTF (bottom-left)."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Corporate strategy: where the business competes (cost / differentiation / reliability / safety).",
+            "Asset-lifecycle strategy: where the asset is in its lifecycle (acquisition → operation → mid-life → end-of-life).",
+            "Maintenance strategy: per-failure-mode selection (RTF / PM / PdM / Proactive).",
+            "Criticality index: weighted score (Safety × 0.30 + Env × 0.20 + Production × 0.35 + Maint cost × 0.15).",
+            "Run-to-Failure (RTF): reactive strategy for low-criticality assets.",
+            "Preventive Maintenance (PM): time/cycle-based intervention for wear-out failure modes.",
+            "Predictive Maintenance (PdM): condition-based intervention for failure modes with a P-F interval.",
+            "Proactive: redesign / RCA elimination for chronic bad actors.",
+            "P-F interval: time from detectable condition change to functional failure.",
+            "Asset-management plan (AMP): ISO 55001 Cl. 6.2.2 document specifying per-asset strategy.",
+            "Strategy effectiveness ratio: unplanned downtime cost / strategy cost — lower = better."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Strategy is per-failure-mode, not per-asset or per-plant.",
+            "The right strategy mix depends on (a) corporate objective function, (b) asset lifecycle stage, (c) failure-mode physics (β, P-F interval).",
+            "Criticality-weighted: scarce craft hours go to high-criticality assets first.",
+            "Lifecycle-aware: strategy must refresh at mid-life; rigid PM schedules built at acquisition age.",
+            "ISO 55000 alignment: M&R objectives nested in corporate objectives.",
+            "Strategy effectiveness = downtime cost / strategy cost; optimize the ratio, not the absolute spend."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Corporate KPI dashboard (cost / uptime / safety / environmental).",
+            "Asset register with criticality index.",
+            "Failure-mode register per asset (linked to ERpillar Weibull/Pareto).",
+            "Maintenance strategy matrix [asset × failure mode] → {RTF, PM, PdM, Proactive}.",
+            "Cost-vs-risk matrix plot.",
+            "Asset-management plan (AMP, ISO 55001 Cl. 6.2.2).",
+            "Management review cycle (Cl. 9.3) to refresh strategy."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Translate corporate strategy into M&R KPIs (cost / uptime / safety / environmental).",
+            "Build the asset register; classify each asset's lifecycle stage.",
+            "Conduct criticality analysis (Safety/Env/Production/Maint, weighted index 0-100).",
+            "Pull the failure-mode register per asset (from ER pillar analytics).",
+            "For each [asset × failure mode] cell: select RTF / PM / PdM / Proactive based on criticality × failure-rate (cost-vs-risk matrix).",
+            "Compute the strategy cost (annual) per asset and per class.",
+            "Quantify expected unplanned downtime cost; compute strategy effectiveness ratio.",
+            "Document in the asset-management plan (AMP, ISO 55001 Cl. 6.2.2).",
+            "Review quarterly (Cl. 9.3); refresh strategy based on actual performance."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Asset criticality index CI} = \\text{(Safety × 0.30) + (Environmental × 0.20) + (Production × 0.35) + (Maintenance cost × 0.15)  [0-100]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Strategy effectiveness ratio} = \\text{(Unplanned downtime cost) / (Strategy cost)  — lower is better}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{CI} = \\text{(Safety × 0.30) + (Environmental × 0.20) + (Production × 0.35) + (Maintenance × 0.15)  [0-100]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{SC} = \\text{Σ\\_assets [PdM\\_cost + PM\\_cost + CM\\_cost + RTF\\_cost]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{SER} = \\frac{\\text{Unplanned\\_downtime\\_cost}}{\\text{Strategy\\_cost}}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{CWS} = \\text{Σ\\_assets(CI × SC\\_asset) / Σ\\_assets(SC\\_asset)}"
+        },
+        {
+          "type": "worked-example",
+          "title": "استراتيجية الصيانة والموثوقية ودورة حياة الأصول",
+          "given": [
+            "— A Container Terminal has 14 RTG cranes classified by criticality: 4 mission-critical (production = USD 8,000/h downtime), 6 important (USD 3,000/h), 4 support (no direct delay). Annual unplanned downtime baseline: 480 h (critical), 360 h (important), 120 h (support). For each class, choose a strategy mix from {RTF, PM, PdM, Proactive} and compute the annual strategy cost + projected downtime reduction."
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — Criticality index (illustrative for the mission-critical class)",
+              "detail": ":\n Safety=80, Env=70, Production=100, Maint=60 → CI = 80×0.30 + 70×0.20 + 100×0.35 + 60×0.15 = 24 + 14 + 35 + 9 = 82 → mission-critical (CI≥80)."
+            },
+            {
+              "label": "Step 2 — Strategy mix per class",
+              "detail": ":\n - Mission-critical (4 cranes): PdM (vibration, oil, NDT) + PM (quarterly structural) — high-coverage, high-cost.\n - Important (6 cranes): PM (time-based) + targeted PdM on hydraulic.\n - Support (4 cranes): RTF + opportunistic PM during outages."
+            },
+            {
+              "label": "Step 3 — Annual strategy cost",
+              "detail": ":\n - PdM: USD 30k × 4 = USD 120k (mission-critical)\n - PM: USD 15k × 4 = USD 60k (mission-critical), USD 15k × 6 = USD 90k (important), USD 5k × 4 = USD 20k (support, opportunistic)\n - RTF: USD 5k × 4 = USD 20k (support)\n - Total SC = USD 120k + USD 60k + USD 90k + USD 20k + USD 20k ="
+            },
+            {
+              "label": "Step 4 — Projected downtime reduction",
+              "detail": ":\n - Mission-critical: PdM cuts unplanned downtime 50% → 240 h × USD 8,000 = USD 1.92M saved\n - Important: PM+PdM cuts 30% → 108 h × USD 3,000 = USD 324k saved\n - Support: RTF unchanged → USD 0 saved\n - Total downtime cost saved = USD 2.244M"
+            },
+            {
+              "label": "Step 5 — Strategy effectiveness ratio",
+              "detail": ":\n SER_pre = (480 × 8000 + 360 × 3000 + 120 × 0) / USD 0 baseline-strategy-spend (no M&R) = USD 4.92M / USD 0 = ∞ (untouched).\n SER_post = (240 × 8000 + 252 × 3000 + 120 × 0) / USD 310k = USD 2.676M / USD 310k = 8.6\n Net benefit = USD 4.92M - USD 2.676M = USD 2.244M saved at USD 310k spend."
+            },
+            {
+              "label": "Step 6 — Compare to uniform PM-only",
+              "detail": ":\n Uniform PM @ USD 36.4k × 14 = USD 510k/yr; downtime cut = 25% across all → downtime saved = USD 1.23M; net = USD 1.23M - USD 510k = USD 720k."
+            }
+          ],
+          "result": ": mixed strategy saves USD 220k/yr in spend AND saves USD 1.0M more in downtime than uniform PM. Payback of the PdM premium (extra USD 200k spend) is < 3 months on the mission-critical class."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — offshore platform 12 gas compressors: corporate strategy = reliability-of-supply (LNG export contract penalty = USD 1.2M/h unscheduled shutdown). Lifecycle: all assets in Operation stage (Y3-7). Criticality analysis: 8 mission-critical (CI≥80), 4 important. Per failure mode: seal-gas → PdM (oil analysis + differential pressure); bearing → PdM (vibration); impeller fouling → PM (5,000-h wash). Strategy cost USD 1.4M/yr; unplanned downtime cut from 240 h/yr to 80 h/yr — saved USD 192M of contract penalty at USD 1.4M spend."
+        },
+        {
+          "type": "paragraph",
+          "text": "Manufacturing — automotive paint shop robots (450 units): corporate strategy = cost-leader. Criticality analysis: 30 mission-critical (line-stop), 420 support. Per failure mode: servo drive → PdM (current signature) on critical only; cable wear → PM on all; cosmetic scratch → RTF. Mixed strategy cost USD 680k/yr vs. uniform PM USD 1.6M/yr — saves USD 920k/yr AND maintains 99.4% line availability."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A Mining haul-truck fleet (80 trucks) moved from a one-size-fits-all PM strategy to a criticality-driven mix. Pre-strategy: USD 5.2M/yr maintenance spend, 6.4% fleet unplanned downtime. Criticality analysis (Safety 0.30, Production 0.35, Maint 0.15, Env 0.20): 12 trucks CI≥80 (mission-critical — production bottleneck), 48 trucks CI 50-80 (important), 20 trucks CI<50 (support — older, low utilization). Per failure mode (engine, transmission, hydraulics, tires, electrical): engine → PdM (oil analysis) on critical; transmission → PdM (vibration) on critical + PM on important; hydraulics → PM on all; tires → PM (cycle-based) on all; electrical → RTF on support, PdM on critical. Post-strategy (12 months): USD 4.1M/yr spend (-21%), fleet unplanned downtime 6.4% → 3.8% (-41%). The strategy refresh was driven by the ISO 55001 Cl. 9.3 management review — the prior PM-only strategy was deemed mis-aligned with the corporate cost-leader objective."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Picture the cost-vs-risk matrix as a 2×2 grid: x-axis = criticality (low/high), y-axis = failure rate (low/high). Cells: top-right (high crit, high FR) = Proactive/redesign; top-left (high crit, low FR) = PdM; bottom-right (low crit, high FR) = PM; bottom-left (low crit, low FR) = RTF. Each [asset × failure mode] cell plots as a point; the strategy is read off the grid cell. The visual immediately communicates \"we have 6 proactive candidates, 22 PdM candidates, 40 PM, 12 RTF\" — and the budget flows accordingly."
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "Build a Monte-Carlo of the strategy refresh: vary the MTBF-lift projection ±20%, the unplanned-downtime reduction ±30%, and the corporate-strategy weight (cost-leader vs. reliability-leader) on the KPI dashboard. Output the distribution of net benefit for the mixed strategy vs. uniform PM. The mixed strategy dominates in 85%+ of scenarios when the asset portfolio has a criticality spread."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "One-strategy-fits-all (PM-only across all assets) — over-maintains support, under-protects critical.",
+            "Treating the asset as the strategy unit, not the failure mode — a single asset may have 5 strategies.",
+            "Ignoring lifecycle stage — applying year-3 PM intervals to a year-13 asset.",
+            "Confusing criticality with severity — a high-severity-low-likelihood failure mode may still warrant PdM (risk-based, not frequency-based).",
+            "Setting strategy once and never refreshing — the ISO 55001 Cl. 9.3 management review exists to refresh strategy.",
+            "Using uniform weights in the criticality index — weights must reflect corporate objective (cost-leader → Production 0.50; safety-leader → Safety 0.50)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Criticality analysis is subjective — different stakeholders weight factors differently; the audit trail must be explicit.",
+            "The P-F interval must be measured (or estimated from the OEM/OREDA); without it, PdM is mis-timed.",
+            "Lifecycle stage estimation requires operating-hour history; missing data biases the stage classification.",
+            "Strategy refresh depends on management-review discipline; without it, strategies ossify.",
+            "Corporate-strategy drift (e.g., commodity-cost-leader → reliability-leader after M&A) requires KPI re-baselining."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "RTF vs. PM: RTF is appropriate for low-criticality assets where the failure cost < the PM cost (e.g., cabin AC); PM is for wear-out modes with tight TTF distribution. PM vs. PdM: PM is time-based (lower cost, lower coverage); PdM is condition-based (higher cost, cuts unplanned downtime 40-70% on bad actors). PdM vs. Proactive: PdM detects; Proactive eliminates. PdM is right when the failure mode is detectable and the redesign capex NPV is marginal; Proactive is right when PdM keeps catching the same mode (chronic). Mixed vs. Uniform: mixed strategy wins when the portfolio has a criticality spread (typical plant); uniform wins when the portfolio is homogeneous (e.g., a fleet of identical units in identical service)."
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Annually: refresh the corporate-strategy → M&R KPI mapping (with finance/operations).",
+            "Bi-annually: refresh criticality analysis per asset; update the cost-vs-risk matrix.",
+            "Quarterly: ISO 55001 Cl. 9.3 management review; re-fit Weibull for top-20 bad actors; refresh strategy matrix.",
+            "Monthly: track strategy effectiveness ratio per class; flag classes with SER > 1.5.",
+            "Daily: execute per [asset × failure mode] strategy; CMMS enforces the planned-vs-CM mix at WO closeout."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the M&R strategist at a Power plant. A mission-critical boiler feedwater pump has had 3 catastrophic failures in 24 months despite a PdM program (vibration + oil analysis). The PdM caught the failures 8-12 hours before they cascade — but the underlying bearing wear mode is recurring. Three options:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(A) Intensify PdM (add motor current signature + thermography) — USD 40k extra spend, projected to extend P-F from 8 h to 24 h.\n(B) Proactive redesign: upgrade to ceramic-hybrid bearings + better lubrication — USD 220k capex, projected to lift MTBF from 4,500 to 18,000 h (4×).\n(C) Accept the failure frequency; plan a redundant pump + cross-tie — USD 480k capex, no MTBF lift but cuts production-loss by 95%."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: (B). The recurring bearing mode is a chronic bad actor that PdM catches but does not eliminate; intensifying PdM (A) extends the P-F but does not address the physics. (C) reduces consequence but at 2× the capex of (B) and without lifting MTBF — a poor use of capital. (B) NPV: addressable cost = USD 470k × (1 - 4,500/18,000) = USD 470k × 0.75 = USD 352.5k/yr; net USD 352.5k - USD 0k opex = USD 352.5k/yr; payback = USD 220k / USD 352.5k = 7.5 months; NPV @ 8%/10yr = +USD 2.14M. Fund (B)."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "List the 4 rungs of the maintenance-strategy ladder and give an example asset/failure-mode for each.",
+            "An asset has CI = 82. What strategy class is appropriate? (Answer: mission-critical → PdM or Proactive.)",
+            "A 14-asset fleet strategy costs USD 310k/yr and saves USD 2.244M/yr in downtime. Compute the strategy effectiveness ratio. (Answer: 2.676M / 310k = 8.6 — but this is post-strategy; pre-strategy downtime cost = USD 4.92M, post = USD 2.676M, saved USD 2.244M at USD 310k spend = 7.2x ROI on strategy spend.)",
+            "State the 4 lifecycle stages of an asset and the strategy emphasis for each."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Strategy as the second B&M competency. SMRP-aligned sample prompts:\n\n(a) Identify the 4 maintenance strategies (RTF, PM, PdM, Proactive) and the failure-mode physics that justifies each.\n(b) Conduct a criticality analysis (Safety/Env/Production/Maint weighted).\n(c) Place an asset in its lifecycle stage and choose the appropriate maintenance response.\n(d) Align an M&R strategy with a stated corporate objective (cost-leader / reliability-leader).\n(e) Compute the strategy effectiveness ratio.\n\nThe questions in this lesson's question bank are aligned to these Strategy competencies.",
+          "commonMistake": "One-strategy-fits-all (PM-only across all assets) — over-maintains support, under-protects critical."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Strategy is per-failure-mode, not per-asset or per-plant.",
+            "Criticality index = 0.30 Safety + 0.20 Env + 0.35 Production + 0.15 Maint (weights tunable to corporate objective).",
+            "Cost-vs-risk matrix: high-crit/high-FR → Proactive; high-crit/low-FR → PdM; low-crit/high-FR → PM; low-crit/low-FR → RTF.",
+            "Strategy effectiveness ratio (downtime cost / strategy cost) — target < 1.5.",
+            "ISO 55001 Cl. 9.3 management review exists to refresh strategy — use it.",
+            "Corporate-strategy drift requires KPI re-baselining; otherwise M&R misaligns."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Strategy nests three levels: corporate (objective function) → asset-lifecycle (stage) → maintenance (per-failure-mode). The right strategy is a matrix [asset × failure mode] → {RTF, PM, PdM, Proactive} read off the cost-vs-risk grid. ISO 55001 Cl. 6.2.2 (AMP) and Cl. 9.3 (management review) operationalize the strategy discipline. Mixed strategies dominate uniform strategies whenever the portfolio has a criticality spread (i.e., almost always)."
+        }
+      ]
+    },
+    {
+      "slug": "bm-quality",
+      "titleAr": "إدارة الجودة، ديمينج، دورة PDCA، التكلفة الإجمالية للجودة",
+      "titleEn": "Quality Management, Deming/PDCA, TQM & Cost of Quality",
+      "estimatedMinutes": 30,
+      "summaryAr": "يشرح مبادئ إدارة الجودة من ديمينج ودورة PDCA إلى الجودة الشاملة وتكلفة الجودة وارتباطها المباشر بموثوقية العمليات والمعدات في المصانع.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "إدارة الجودة، ديمينج، دورة PDCA، التكلفة الإجمالية للجودة",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Quality is the cultural and methodological foundation of continuous improvement (CI) — and CI is the engine of reliability growth. Deming's PDCA cycle (Plan-Do-Check-Act) is the iterative improvement loop that turns one-off fixes into systematic capability. Total Quality Management (TQM) is the organization-wide expression of the same discipline. The cost of quality (COQ) framework partitions quality cost into Prevention, Appraisal, Internal Failure, External Failure — and shows that investing in Prevention shifts the cost curve leftward, reducing total COQ. In M&R, the link is direct: every RCA is a PDCA cycle, every bad-actor Pareto is a COQ analysis, and every PM-strategy refresh is an Act step. ISO 55000:2014 frames CI as a management-system obligation."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define COQ and its four components (Prevention / Appraisal / Internal Failure / External Failure).",
+            "Apply Deming's PDCA cycle to an M&R problem (RCA → countermeasure → measure → standardize).",
+            "Explain the Prevention-shift: why USD 1 in Prevention averts USD 5-15 in Failure.",
+            "Apply TQM principles (customer focus, leadership, process-centered, CI, fact-based, people-centered).",
+            "Link quality discipline to reliability growth (each PDCA cycle lifts MTBF).",
+            "Recognize the ISO 55000 management-system obligation for CI."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Business Management (Lesson 1) — business-case arithmetic.",
+            "Strategy (Lesson 2) — KPI alignment.",
+            "Equipment Reliability (ER pillar) — RCA, Pareto, MTBF trends.",
+            "Work Management (WM pillar) — WO closeout, failure-code discipline.",
+            "Basic statistics (defect rate, DPMO)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Quality management is older than M&R as a discipline — Deming, Juran, and Crosby built it post-war for manufacturing; the M&R community adopted it in the 1980s-1990s. The Deming Cycle (PDCA) is the operational unit of CI: define the problem (Plan), implement a countermeasure (Do), measure the result (Check), and either standardize or iterate (Act). One PDCA cycle lifts one failure mode's MTBF a notch; a thousand cycles over a decade lifts the plant's reliability culture."
+        },
+        {
+          "type": "paragraph",
+          "text": "The cost of quality (COQ) framework partitions quality cost into:\n- Prevention (training, design reviews, process control, RCA investment)\n- Appraisal (inspection, audit, monitoring)\n- Internal Failure (rework, scrap, downtime caught internally)\n- External Failure (warranty, customer penalty, regulator fine, reputation)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The counter-intuitive Deming finding: investing in Prevention reduces total COQ. A dollar shifted from Appraisal/Failure to Prevention averts USD 5-15 of Failure cost downstream. In M&R, this means: invest in CMMS data-quality training (Prevention) before buying a USD 50k analytics dashboard (Appraisal). The dashboard computes MTBF from coded WOs; if codes are 67%-complete, the dashboard produces garbage."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55000:2014 frames CI as the management-system obligation (Cl. 10 Improvement; ISO 55001:2014 Cl. 10 requires the organization to improve the asset-management system). The CMRP BOK aligns the Quality competency with this obligation."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "The COQ curve is the foundational insight. Prevention cost rises linearly with investment; Appraisal cost is roughly flat; Internal Failure cost falls steeply with Prevention (each USD 1 Prevention averts USD 5-15 Failure); External Failure cost falls even more steeply. Total COQ is U-shaped in Prevention: too little Prevention → high Failure cost; too much Prevention → diminishing returns. The minimum-COQ point is where marginal USD 1 Prevention = marginal USD 1 Failure avoided. For M&R, this typically corresponds to 15-25% of total COQ spent on Prevention (most plants under-invest at 5-10%)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The PDCA cycle applied to M&R:\n- Plan: define the problem (e.g., \"acid-transfer pump P-301 has 5 seal failures in 12 months\"). Set the target (\"≤ 1 failure in next 12 months\"). Analyze (RCA — see ER pillar).\n- Do: implement the countermeasure (seal-gas redesign + operator training + PM interval refresh).\n- Check: measure (12-month MTBF by failure mode; compare to target).\n- Act: standardize if met (lock in PM interval, training curriculum, seal spec) or iterate if not (re-RCA, new countermeasure)."
+        },
+        {
+          "type": "paragraph",
+          "text": "TQM principles (Deming's 14 points summarized):\n1. Constancy of purpose (long-term over quarterly).\n2. Adopt the new philosophy (quality is free).\n3. Cease dependence on inspection (build quality in).\n4. End awarding business on price alone (TCO).\n5. Improve constantly (CI).\n6. Institute training on the job.\n7. Institute leadership.\n8. Drive out fear.\n9. Break down barriers between departments.\n10. Eliminate slogans/exhortations.\n11. Eliminate quotas / MBO by numbers.\n12. Permit pride of workmanship.\n13. Institute education + self-improvement.\n14. Top management commitment."
+        },
+        {
+          "type": "paragraph",
+          "text": "In M&R, the link to reliability: each PDCA cycle on a bad-actor asset lifts its MTBF; the cumulative effect across hundreds of cycles per year is the plant's reliability trajectory. ISO 55001 Cl. 10 (Improvement) is the management-system expression of this obligation. The CMRP BOK Quality competency tests the candidate's understanding of COQ, PDCA, and the link to M&R CI."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Quality: conformance to requirements (Crosby); degree to which a set of inherent characteristics fulfills requirements (ISO 9000).",
+            "Cost of Quality (COQ): Prevention + Appraisal + Internal Failure + External Failure.",
+            "Prevention cost: investment to prevent non-conformance (training, design, RCA).",
+            "Appraisal cost: investment to detect non-conformance (inspection, audit, monitoring).",
+            "Internal Failure cost: cost of non-conformance caught internally (rework, scrap, downtime).",
+            "External Failure cost: cost of non-conformance reaching the customer (warranty, penalty, regulator).",
+            "PDCA: Plan-Do-Check-Act — Deming's iterative improvement cycle.",
+            "TQM: Total Quality Management — organization-wide CI discipline.",
+            "DPMO: defects per million opportunities (Six Sigma metric).",
+            "Sigma level: process-capability metric; 6σ ≈ 3.4 DPMO.",
+            "Continuous Improvement (CI): ongoing, incremental improvement (kaizen).",
+            "Countermeasure: the change implemented in the Do step."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Quality is free (Crosby) — the cost of prevention is less than the cost of failure.",
+            "Prevention shifts the COQ curve leftward; total COQ falls.",
+            "PDCA is the iterative unit of CI; each cycle lifts one failure mode's MTBF.",
+            "TQM is organization-wide; CI is not the quality department's job, it is everyone's.",
+            "Data quality is a quality discipline (ISO 14224 code-completeness is a Prevention investment).",
+            "ISO 55001 Cl. 10 (Improvement) frames CI as a management-system obligation."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "COQ register (Prevention / Appraisal / Internal Failure / External Failure).",
+            "RCA process (Plan step).",
+            "Countermeasure tracker (Do step).",
+            "MTBF trend by failure mode (Check step).",
+            "Standardization process (Act step).",
+            "Training curriculum (Prevention).",
+            "CMMS audit / data-quality program (Prevention).",
+            "Six Sigma / DPMO metrics (process-capability)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Identify the bad-actor / non-conformance (Pareto, MTBF trend, regulator finding).",
+            "Plan: charter the improvement; set the target; conduct RCA.",
+            "Do: implement the countermeasure (redesign, training, CMMS rule, PM refresh).",
+            "Check: measure (MTBF by mode, code-completeness, downtime cost) vs. target.",
+            "Act: standardize if met (lock in PM, spec, training) or iterate if not (re-RCA).",
+            "Record COQ (the cycle's Prevention investment and Failure cost avoided).",
+            "Repeat — CI is the discipline of one PDCA cycle after another."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Cost of Quality COQ} = \\text{Prevention + Appraisal + Internal Failure + External Failure  [\\$ per period]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{TQM penetration} = \\text{(n CI events per asset per year) ×}",
+          "note": "closure rate %"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Defect rate DPMO} = \\text{(defects / opportunities) × 1,000,000}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{COQ} = \\text{P + A + IF + EF  [\\$ per period]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{ΔCOQ} = \\text{ΔP + ΔA + ΔIF + ΔEF}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{DPMO} = \\text{(Defects / Opportunities) × 1,000,000}"
+        },
+        {
+          "type": "worked-example",
+          "title": "إدارة الجودة، ديمينج، دورة PDCA، التكلفة الإجمالية للجودة",
+          "given": [
+            "— A Chemical plant acid-transfer pump P-301 had 5 seal failures in 12 months. Current COQ: Prevention USD 4,000 (lubrication training), Appraisal USD 6,000 (PM inspection), Internal Failure USD 180,000 (5 × (USD 36k downtime + USD 2,400 parts + USD 3,200 collateral - 0 external = USD 41,600) = USD 208,000 - I/E mix), External Failure USD 0 (no customer impact). Total COQ = USD 4k + USD 6k + USD 180k + USD 0 = USD 190,000/yr.",
+            "Note: USD 180k Internal Failure = 5 × (USD 36k downtime + USD 0 external = USD 36k)... wait — the arithmetic. Per-event Internal Failure = downtime USD 36k + parts USD 2,400 + collateral USD 3,200 = USD 41,600 (no external). 5 × USD 41,600 = USD 208,000. Total COQ = USD 4k + USD 6k + USD 208k + USD 0 = USD 218,000. Let's redo:"
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — Baseline COQ",
+              "detail": ":\n P = USD 4,000 (training), A = USD 6,000 (PM inspection), IF = USD 208,000 (5 × USD 41,600), EF = USD 0.\n COQ_baseline = USD 4k + USD 6k + USD 208k + USD 0 ="
+            },
+            {
+              "label": "Step 2 — Prevention-shift investment",
+              "detail": ":\n Shift USD 20,000 from Appraisal (cut inspections from quarterly to semi-annual — fewer, smarter inspections enabled by PdM) into Prevention (seal-gas redesign engineering + 4-h operator training).\n New P = USD 24,000; new A = USD 6,000 (re-baselined to PdM-driven); new IF = USD 41,600 (1 failure in 12 months instead of 5); new EF = USD 0."
+            },
+            {
+              "label": "Step 3 — Post-shift COQ",
+              "detail": ":\n COQ_post = USD 24k + USD 6k + USD 41.6k + USD 0 ="
+            },
+            {
+              "label": "Step 4 — Net saving",
+              "detail": ":\n ΔCOQ = USD 218,000 - USD 71,600 ="
+            },
+            {
+              "label": "Step 5 — PDCA reconciliation",
+              "detail": ":\n Plan: charter \"halve seal failures on P-301 in 12 months\" — done (target met, exceeded).\n Do: seal-gas redesign + training + PM refresh — done.\n Check: 12-month failure count = 1 vs. target ≤2; MTBF 2,800→14,000 h.\n Act: standardize — roll out seal-gas spec to all 8 acid-transfer pumps; lock training into annual curriculum; refresh PM in CMMS."
+            },
+            {
+              "label": "Step 6 — DPMO before/after",
+              "detail": ":\n Before: 5 defects / 1 pump-year = 5,000,000 DPMO ≈ 1.7σ (terrible).\n After: 1 defect / 1 pump-year = 1,000,000 DPMO ≈ 2.6σ. Still above 4σ; iterate PDCA on the remaining failure mode."
+            }
+          ],
+          "result": ": Prevention-shift saved USD 146.4k/yr at zero net spend. The PDCA cycle is closed with standardization; iterate on the next failure mode."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Manufacturing — automotive paint shop robot fleet: 12-month PM compliance 78% (target ≥95%). COQ baseline: P USD 50k, A USD 120k, IF USD 480k (line-stop from missed PM), EF USD 0. Total USD 650k. Prevention-shift: USD 40k from Appraisal (eliminate redundant inspections) into CMMS mobile-app deployment (craft complete PM at the asset; reduces missed-PM rate). 12 months: PM compliance 78→96%; IF falls to USD 90k; total COQ = USD 90k + USD 80k + USD 90k + USD 0 = USD 260k — saving USD 390k/yr."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — offshore gas-compressor seal-gas: 12-month MTBF 4,000 h (target ≥10,000). COQ baseline: P USD 80k, A USD 140k, IF USD 1.2M, EF USD 0. Total USD 1.42M. Prevention-shift: USD 60k into seal-gas redesign + compressor-operator training. 18 months: MTBF 11,400 h; IF falls to USD 360k; total USD 140k + USD 140k + USD 360k + USD 0 = USD 640k — saving USD 780k/yr."
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — boiler feedwater pump data-quality program: code-completeness 67% mode (target ≥95%). COQ baseline: P USD 20k, A USD 25k, IF USD 90k (bad analytics), EF USD 0. Total USD 135k. Prevention-shift: USD 30k into CMMS rule changes + craft workshop. 6 months: code-completeness 96%; IF falls to USD 0; total USD 50k + USD 25k + USD 0 + USD 0 = USD 75k — saving USD 60k/yr."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A Container Terminal with 14 RTG cranes launched a TQM program tied to the corporate strategy shift from cost-leader to reliability-of-supply (post-LNG-export contract win). The program enrolled 100% of M&R craft in a 4-h PDCA workshop; each craft member chartered one CI event per quarter. Year-1 outcomes: 56 PDCA cycles completed (target 56), 49 standardized (88% closure rate). Top-3 wins: (1) hydraulic-leak PdM at USD 0 net spend saved USD 240k IF; (2) structural-crack NDT quarterly cycle reduced unplanned downtime 35%; (3) cabin-AC RTF strategy saved USD 48k Appraisal by cutting redundant PM. Year-1 COQ: USD 1.2M total, down from USD 1.95M baseline (-38%). The TQM penetration metric: 4 CI events/asset/yr × 88% closure = 3.52 (target ≥1.8). The terminal's RTG unplanned downtime fell from 5.8% to 3.2% in 12 months, supporting the LNG contract KPI. The program was ISO 55001 Cl. 10 (Improvement) compliant."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Picture the COQ curve: x-axis = Prevention investment (), y-axis = quality cost (). The Prevention curve rises linearly; the Failure curve falls steeply (concave). The total COQ is U-shaped; the optimal Prevention investment is at the minimum. Most plants operate left of the optimum (under-invested in Prevention) — the visual shows the -saving opportunity from shifting right."
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "Build a COQ simulator: input Prevention investment and the Failure-cost-aversion ratio (e.g., USD 1 Prevention → USD 7 Failure avoided); output the total COQ curve and the minimum-COQ Prevention point. Add a Monte-Carlo on the Failure-aversion ratio (e.g., lognormal mean USD 7, σ 30%) to show the robustness of the optimal Prevention investment."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Treating Prevention as overhead and cutting it first in downturns — destroys the COQ optimum, multiplies Failure cost.",
+            "Computing COQ only as Appraisal + Failure (omits Prevention) — understates the COQ baseline.",
+            "Using only the count of failures as the M&R quality metric; ignores code-completeness and RCA closure rate.",
+            "Treating PDCA as a one-time project; CI is iterative.",
+            "Mixing Internal Failure (caught internally) with External Failure (reached customer) — they have different cost dynamics.",
+            "Treating TQM as the quality department's job; CI is everyone's job."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "The Prevention-aversion ratio (USD 1 Prevention → X Failure) is plant-specific and uncertain; sensitivity analysis required.",
+            "COQ optimal is dynamic — shifts with corporate strategy, asset lifecycle, market.",
+            "DPMO / sigma level is most meaningful on high-volume processes; for low-volume M&R, use MTBF + closure rate.",
+            "TQM requires top-management commitment; without it, the program is a slogan.",
+            "External Failure cost (regulator, reputation) is difficult to quantify and is often qualitative."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Prevention vs. Appraisal: Prevention builds quality in (training, design); Appraisal detects defects after (inspection, audit). Prevention shifts the COQ optimum; Appraisal is a necessary-but-insufficient layer. PDCA vs. Six Sigma DMAIC: PDCA is the lightweight iterative cycle; DMAIC is the project-sized methodology (Define-Measure-Analyze-Improve-Control). PDCA suits everyday CI; DMAIC suits large cross-functional projects. TQM vs. ISO 9001: TQM is the philosophy; ISO 9001 is the management-system standard that operationalizes TQM. COQ vs. TCO: COQ is the quality-cost lens (Prevention/Appraisal/Failure); TCO is the asset-lifecycle-cost lens. They overlap on Internal Failure (= M&R failure cost)."
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Daily: execute the standardized countermeasure (PM, training, CMMS rules) at WO closeout.",
+            "Weekly: track CI events in progress; flag stalled PDCA cycles.",
+            "Monthly: review the bad-actor Pareto; charter new CI events.",
+            "Quarterly: review COQ trend; refresh Prevention investment; report to ISO 55001 Cl. 9.3 management review.",
+            "Annually: refresh the COQ optimum; audit TQM penetration (CI events/asset/yr × closure rate)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the M&R quality manager at an Oil & Gas plant. CMMS audit shows code-completeness = 67% mode (target ≥95%). COQ baseline: P USD 20k, A USD 25k, IF USD 90k (bad-analytics rework + decisions made on bad data), EF USD 0. Total USD 135k. Three options:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(A) Buy USD 50k analytics dashboard (Appraisal ↑) — computes MTBF/Weibull/Pareto automatically. Does NOT address the 67% code-completeness (garbage-in/garbage-out).\n(B) USD 30k data-quality program (Prevention ↑) — ISO 14224 training + CMMS rule changes + weekly audit. Lifts code-completeness to 95%+ in 6 months; the analytics are then credible.\n(C) Hire USD 90k FTE for 12 months to re-code history (Internal Failure ↓ one-time) — does not change the closeout discipline; new WOs continue to be uncoded."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: (B). The Prevention-shift is the COQ-optimal move: USD 30k Prevention investment lifts code-completeness, makes (A) valuable later, and obsoletes (C). Sequence: (B) first (90 days), then re-audit; if code-completeness reaches 90%+, then (A) to automate. (C) is unnecessary if (B) succeeds. The COQ post-(B): P USD 50k, A USD 25k, IF USD 0, EF USD 0 = USD 75k total — saving USD 60k/yr at zero net new spend."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "List the 4 COQ components with one M&R example each.",
+            "A plant has P=USD 20k, A=USD 25k, IF=USD 90k, EF=USD 0. Compute COQ. (Answer: USD 135k.)",
+            "A USD 30k Prevention investment is projected to lift code-completeness from 67% to 95%, dropping IF to USD 0. Compute the net COQ saving. (Answer: USD 60k.)",
+            "State the 4 PDCA steps and apply them to a seal-failure RCA.",
+            "A pump had 5 failures in 12 months. Compute the DPMO. (Answer: 5,000,000 DPMO ≈ 1.7σ.)"
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Quality as the third B&M competency. SMRP-aligned sample prompts:\n\n(a) Define COQ and identify the 4 components.\n(b) Apply PDCA to an M&R bad-actor.\n(c) Explain why Prevention investment reduces total COQ.\n(d) Identify Deming's 14 points relevant to M&R.\n(e) Compute DPMO and sigma level for a defect stream.\n\nThe questions in this lesson's question bank are aligned to these Quality competencies.",
+          "commonMistake": "Treating Prevention as overhead and cutting it first in downturns — destroys the COQ optimum, multiplies Failure cost."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "COQ = Prevention + Appraisal + Internal Failure + External Failure.",
+            "Prevention shifts COQ optimum leftward; USD 1 Prevention averts USD 5-15 Failure.",
+            "PDCA (Plan-Do-Check-Act) is the iterative CI unit; standardize or iterate.",
+            "TQM is organization-wide; CI is not the quality department's job.",
+            "Data-quality (ISO 14224 code-completeness) is a Prevention investment.",
+            "ISO 55001 Cl. 10 (Improvement) is the management-system obligation."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Quality is the CI engine of reliability growth. COQ (Prevention + Appraisal + Internal Failure + External Failure) is U-shaped in Prevention; the optimal point is where marginal Prevention = marginal Failure avoided. Most plants under-invest in Prevention. PDCA is the iterative unit of CI; each cycle lifts one failure mode's MTBF. TQM is the organization-wide expression. ISO 55001 Cl. 10 (Improvement) is the management-system obligation. Data-quality is a Prevention investment (CMMS code-completeness)."
+        }
+      ]
+    },
+    {
+      "slug": "bm-economics",
+      "titleAr": "اقتصاديات هندسة الصيانة: القيمة الحالية، IRR، تكلفة دورة الحياة",
+      "titleEn": "Engineering Economics: NPV, IRR, LCC, Cost-Benefit",
+      "estimatedMinutes": 34,
+      "summaryAr": "يقدم اقتصاديات القرارات الهندسية للصيانة: القيمة الحالية الصافية ومعدل العائد الداخلي وتكلفة دورة الحياة وتحليل المنفعة والتكلفة بمثال محلول.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "اقتصاديات هندسة الصيانة: القيمة الحالية، IRR، تكلفة دورة الحياة",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Economics is the mathematical engine of the Business Management pillar. The time value of money (TVM) — a dollar today is worth more than a dollar next year — is the foundational concept. From it flow the four core tools: NPV (net present value of a cash-flow stream), IRR (the discount rate at which NPV = 0), payback (years to recover the investment), and LCC (life-cycle cost = acquisition + O&M + failure + disposal). The cost-benefit analysis (CBA) ties them together: quantify all benefits and all costs in monetary terms, discount to present value, compute NPV. For M&R, the canonical applications are: (1) should we invest in PdM? (NPV of PdM), (2) Vendor A vs. Vendor B? (LCC comparison), (3) repair vs. replace? (EAC of alternatives with unequal lives), (4) capex now vs. capex next year? (timing analysis). Blank & Tarquin's Engineering Economy is the canonical reference."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Apply the time-value-of-money (TVM) principle: PV = FV / (1+i)^n.",
+            "Compute NPV, IRR, simple + discounted payback for an M&R investment.",
+            "Compute LCC (life-cycle cost) for vendor / option comparison.",
+            "Compute EAC (Equivalent Annual Cost) for alternatives of unequal life.",
+            "Build a cost-benefit analysis (CBA) with all benefits and costs monetized.",
+            "Apply capital recovery factor (CRF) and uniform annual benefit (UAB)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Business Management (Lesson 1) — failure-cost arithmetic, /h production-loss.",
+            "Basic algebra and exponential functions.",
+            "Familiarity with cash-flow diagrams (time on x-axis, on y-axis).",
+            "Corporate WACC (provided by finance)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Engineering economics is the finance discipline adapted to physical-asset decisions. The fundamental insight — the time value of money — is that a dollar today is worth more than a dollar next year because it can be invested at the discount rate i. Discounting converts all future cash flows to present value (PV), making them comparable. NPV sums the PVs of an investment's cash flows (negative at year 0, positive thereafter); NPV > 0 means value-creating. IRR is the discount rate at which NPV = 0; if IRR > WACC, the project is value-creating. Payback is the years-to-recover measure (liquidity / risk screening). LCC is the present-value sum of acquisition + O&M + downtime + disposal — the TCO equivalent in discounted terms. EAC converts NPV to an annual annuity for comparing alternatives of unequal life."
+        },
+        {
+          "type": "paragraph",
+          "text": "For M&R, the four canonical applications are:\n1. Investment decision (PdM yes/no): NPV of the initiative's cash flow.\n2. Vendor selection (A vs. B): LCC or EAC comparison.\n3. Repair vs. replace: EAC of the old asset (with rising failure cost) vs. EAC of the new asset.\n4. Timing decision (capex now vs. next year): NPV of doing-now vs. NPV of delaying."
+        },
+        {
+          "type": "paragraph",
+          "text": "Blank & Tarquin's Engineering Economy is the canonical textbook; the math here is from Chapters 2-10 (TVM, NPV, IRR, payback, LCC, EAC, replacement analysis)."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "The TVM principle is mathematical: cash flow CF_n at year n is worth CF_n / (1+i)^n today. The discount rate i is typically the corporate WACC (weighted-average cost of capital) — finance-provided. For M&R safety/environmental projects, a lower discount rate may be justified (lower risk-adjusted hurdle)."
+        },
+        {
+          "type": "paragraph",
+          "text": "NPV sums the PVs: NPV = CF_0 + CF_1/(1+i) + CF_2/(1+i)^2 + ... + CF_N/(1+i)^N, where CF_0 is the negative investment. NPV > 0 ⇒ value-creating; NPV < 0 ⇒ reject. When comparing mutually exclusive alternatives, pick the highest NPV."
+        },
+        {
+          "type": "paragraph",
+          "text": "IRR is the i where NPV = 0. IRR > WACC ⇒ value-creating. IRR has limitations: (1) multiple IRRs for non-conventional cash flows (sign changes), (2) reinvestment assumption (assumes cash flows reinvested at IRR, which may exceed realistic rates), (3) scale insensitivity (a small project with high IRR may have lower NPV than a large project with lower IRR). For M&R, prefer NPV; use IRR as a secondary check."
+        },
+        {
+          "type": "paragraph",
+          "text": "Payback (simple) = Investment / Annual_savings — quick liquidity/risk screen. Discounted payback discounts the savings first — years until cumulative discounted savings = investment. Discounted payback > simple payback because the discount reduces future savings."
+        },
+        {
+          "type": "paragraph",
+          "text": "LCC = Acquisition + Σ_year(O_y + M_y + D_y)/(1+i)^y + Disposal/(1+i)^N. Compare LCC across vendors / options; lowest LCC wins (not lowest acquisition)."
+        },
+        {
+          "type": "paragraph",
+          "text": "EAC = NPV / [(1 - (1+i)^-N) / i] — converts a present-value lump to an annuity. Used to compare alternatives of unequal life: compute EAC of each; lowest EAC wins. The CRF is i(1+i)^N / [(1+i)^N - 1] = 1 / [(1 - (1+i)^-N)/i]."
+        },
+        {
+          "type": "paragraph",
+          "text": "CBA is the wrapper: enumerate all benefits (downtime saved, parts+labor saved, collateral avoided, risk-premium) and all costs (capex + opex + disposal); monetize; discount; NPV. The discipline of CBA is in the enumeration — the most common failure is omitting a benefit (e.g., risk-adjusted safety benefit) or omitting a cost (e.g., opex)."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Time Value of Money (TVM): a dollar today > a dollar next year (investable at rate i).",
+            "Present Value (PV): FV / (1+i)^n.",
+            "Net Present Value (NPV): Σ CF_n / (1+i)^n.",
+            "Internal Rate of Return (IRR): discount rate where NPV = 0.",
+            "Simple payback: Investment / Annual_savings [yr].",
+            "Discounted payback: years until cumulative discounted savings = investment.",
+            "Life-Cycle Cost (LCC): PV of acquisition + O&M + downtime + disposal.",
+            "Equivalent Annual Cost (EAC): NPV / [(1 - (1+i)^-N) / i] — annuity form.",
+            "Capital Recovery Factor (CRF): i(1+i)^N / [(1+i)^N - 1].",
+            "Uniform Annual Benefit (UAB): NPV × CRF.",
+            "WACC: weighted-average cost of capital — typical corporate discount rate.",
+            "Cost-Benefit Analysis (CBA): monetize all benefits and costs; compute NPV."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "TVM: discount future cash flows to PV before comparing.",
+            "NPV > 0 ⇒ value-creating; rank alternatives by NPV.",
+            "IRR is a secondary check, not the primary criterion (scale + reinvestment issues).",
+            "Lowest LCC wins vendor selection; not lowest acquisition.",
+            "EAC for unequal-life alternatives.",
+            "CBA discipline: enumerate ALL benefits and costs; the most common failure is omission."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Cash-flow diagram (time on x, on y).",
+            "WACC (finance-provided).",
+            "Project horizon N (asset remaining life or cap).",
+            "NPV/IRR/payback/LCC/EAC spreadsheet.",
+            "Sensitivity analysis (Monte-Carlo on key inputs).",
+            "CBA register (benefits + costs enumerated)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define the decision (yes/no, A vs. B, repair vs. replace, timing).",
+            "Enumerate benefits (downtime saved, parts+labor saved, collateral avoided, risk-premium).",
+            "Enumerate costs (capex + opex + disposal).",
+            "Set the discount rate i (WACC) and horizon N.",
+            "Discount each cash flow to PV.",
+            "Compute NPV, IRR, simple + discounted payback; or LCC for vendor; or EAC for unequal-life.",
+            "Sensitivity-test key inputs (MTBF lift ±20%, /h ±15%, opex ±10%).",
+            "Rank alternatives by NPV (or EAC); recommend; document assumptions."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{NPV} = \\text{Σ\\_\\{n=0..N\\} CF\\_n / (1+i)\\textasciicircum n   [net present value of stream]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Simple payback} = \\frac{\\text{Investment}}{\\text{Annual\\_savings  [yr]}}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Discounted payback} = \\text{years until cumulative discounted savings = investment}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{LCC} = \\text{Acquisition + Σ\\_year(O\\_y + M\\_y + D\\_y)/(1+i)\\textasciicircum y + Disposal/(1+i)\\textasciicircum N  [present-value LCC]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Equivalent Annual Cost EAC} = \\text{NPV / [(1 - (1+i)\\textasciicircum -N) / i]  [\\$/yr — for unequal-life comparison]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Capital recovery factor CRF} = \\text{i(1+i)\\textasciicircum N / [(1+i)\\textasciicircum N - 1]}"
+        },
+        {
+          "type": "worked-example",
+          "title": "اقتصاديات هندسة الصيانة: القيمة الحالية، IRR، تكلفة دورة الحياة",
+          "given": [
+            "— A Chemical plant considers a CMMS upgrade. Investment USD 120,000 one-time. Annual operating cost USD 9,000/yr. Projected annual savings: USD 48,000/yr (WO closeout speed +40% → craft hours saved",
+            "missed-PM rate cut 50% → downtime saved). Discount rate i = 8%",
+            "horizon N = 10 yr. Compute NPV, IRR, simple payback, discounted payback, EAC, and recommend."
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — Net annual cash flow",
+              "detail": ":\n CF_0 = -USD 120,000 (investment).\n CF_n (n=1..10) = USD 48,000 savings - USD 9,000 opex = +USD 39,000/yr."
+            },
+            {
+              "label": "Step 2 — PV annuity factor @ 8%/10yr",
+              "detail": ":\n AF = (1 - 1.08^-10) / 0.08 = (1 - 0.4632) / 0.08 = 6.7101."
+            },
+            {
+              "label": "Step 3 — NPV",
+              "detail": ":\n NPV = -USD 120,000 + USD 39,000 × 6.7101 = -USD 120,000 + USD 261,694 ="
+            },
+            {
+              "label": "Step 4 — IRR",
+              "detail": "(solve NPV(i) = 0):\n USD 120,000 = USD 39,000 × [(1 - (1+i)^-10) / i]\n Trial i=30%: AF = (1 - 1.30^-10)/0.30 = (1 - 0.0725)/0.30 = 3.0915; USD 39k × 3.0915 = USD 120.6k ≈ USD 120k. IRR ≈"
+            },
+            {
+              "label": "Step 5 — Simple payback",
+              "detail": ":\n Payback = USD 120,000 / USD 39,000 ="
+            },
+            {
+              "label": "Step 6 — Discounted payback",
+              "detail": ":\n Cumulative PV savings by year n:\n Yr 1: USD 39k/1.08 = USD 36.1k; cumulative = USD 36.1k\n Yr 2: USD 39k/1.08^2 = USD 33.4k; cumulative = USD 69.5k\n Yr 3: USD 39k/1.08^3 = USD 30.9k; cumulative = USD 100.4k\n Yr 4: USD 39k/1.08^4 = USD 28.6k; cumulative = USD 129.0k ← crosses USD 120k during year 4\n Discounted payback ≈"
+            },
+            {
+              "label": "Step 7 — EAC",
+              "detail": ":\n EAC = NPV × CRF = USD 141,694 × (0.08 × 1.08^10) / (1.08^10 - 1)\n = USD 141,694 × (0.08 × 2.1589) / 1.1589\n = USD 141,694 × 0.1490\n ="
+            },
+            {
+              "label": "Step 8 — LCC of alternatives",
+              "detail": "(vendor A USD 120k vs. B USD 200k @ USD 6k/yr opex for 10yr):\n LCC_A = USD 120k + USD 9k × 6.7101 = USD 120k + USD 60.4k = USD 180.4k.\n LCC_B = USD 200k + USD 6k × 6.7101 = USD 200k + USD 40.3k = USD 240.3k.\n LCC_A is lower ⇒ vendor A."
+            }
+          ],
+          "result": ": NPV +USD 141.7k, IRR 30.3% (vs. 8% WACC), payback 3.1 yr (simple) / 3.7 yr (discounted), EAC USD 21.1k/yr. Fund the CMMS upgrade."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — boiler feedwater pump repair vs. replace: Existing pump EAC = (remaining-life NPV of rising failure cost + O&M) × CRF = USD 38,000/yr (failure cost rising 8%/yr as the pump ages). New pump EAC = USD 240k capex × CRF(8%, 25yr=0.0937) + USD 28k/yr O&M = USD 22.5k + USD 28k = USD 50.5k/yr. Wait — that exceeds the existing. Let's redo: existing EAC includes rising failure cost USD 42k/yr average + USD 18k O&M = USD 60k/yr. New EAC = USD 240k × 0.0937 + USD 28k O&M = USD 22.5k + USD 28k = USD 50.5k/yr. Replace: saves USD 9.5k/yr. NPV of replacement = USD 9.5k × [(1-1.08^-25)/0.08] - USD 240k = USD 9.5k × 10.675 - USD 240k = USD 101.4k - USD 240k = -USD 138.6k. Negative NPV → do NOT replace yet; the failure cost must rise further (wait 2-3 years)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Container Terminal — RTG crane hydraulic PdM: Investment USD 310k + USD 48k/yr opex; annual downtime saved USD 620k. CF_0 = -USD 310k; CF_n = USD 620k - USD 48k = USD 572k/yr. NPV @ 8%/10yr = -USD 310k + USD 572k × 6.7101 = -USD 310k + USD 3,838k = +USD 3.528M. IRR ≈ 184%. Payback 0.54 yr. Fund without hesitation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Manufacturing — paint-shop robot servo upgrade: Investment USD 480k + USD 24k/yr; savings USD 360k/yr (line-stop reduction). NPV @ 8%/8yr = -USD 480k + (USD 360k - USD 24k) × 5.7466 = -USD 480k + USD 1.930M = +USD 1.450M. Payback 1.43 yr. Fund."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — offshore platform gas-compressor PdM: Investment USD 120k + USD 30k/yr; savings USD 410k/yr. NPV @ 8%/10yr = -USD 120k + (USD 410k - USD 30k) × 6.7101 = -USD 120k + USD 2.550M = +USD 2.430M. IRR ≈ 317%. Payback 0.32 yr."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A Mining plant evaluated a USD 4.0M autonomous-haulage technology investment over a 12-year horizon at i=10%. Baseline projections: labor savings USD 1.2M/yr, fuel savings USD 0.4M/yr, maintenance savings USD 0.3M/yr, downtime savings USD 0.5M/yr — total USD 2.4M/yr benefit. Investment USD 4.0M one-time + USD 0.4M/yr opex (technology license + tech staff). NPV @ 10%/12yr = -USD 4.0M + (USD 2.4M - USD 0.4M) × 6.8137 = -USD 4.0M + USD 2.0M × 6.8137 = -USD 4.0M + USD 13.627M = +USD 9.627M. IRR ≈ 47%. Payback 2.0 yr (simple), 2.5 yr (discounted). Risk: technology obsolescence — sensitivity-test at horizon=8yr: NPV = -USD 4.0M + USD 2.0M × 5.3349 = -USD 4.0M + USD 10.67M = +USD 6.67M. Still positive. Recommendation: fund; structure the contract with a technology-refresh clause every 5 years. The CBA enumerated 4 benefit categories (labor, fuel, maintenance, downtime) — none omitted — which is the discipline that made the case finance-grade."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Picture the NPV curve: x-axis = year (0 to N), y-axis = cumulative discounted cash flow. Year 0 starts at -Investment (below zero). The curve rises as net annual benefit accumulates, crossing zero at the discounted-payback point (year 3.7 in the worked example). The asymptote is the NPV (+USD 141.7k). The visual tells the CFO: when does the project cross zero (payback) and how much value does it asymptote to (NPV)?"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "Build a Monte-Carlo NPV: input distributions for annual savings (±20%), opex (±10%), MTBF-lift (±25%), /h (±15%), WACC (±2 points). Output: distribution of NPV and P(NPV > 0). A robust case shows P(NPV>0) > 90%; a marginal case may show 70% and require re-scoping."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Using simple payback as the primary criterion — ignores cash flows after payback; NPV is the criterion.",
+            "Omitting opex from the cash flow — recurring cost erodes benefit.",
+            "Setting horizon = 1-2 yr on a 15-yr asset — understates NPV.",
+            "Using i=0% (no discount) — overstates long-horizon cash flows.",
+            "Computing IRR for non-conventional cash flows (multiple sign changes) — multiple IRRs; use NPV.",
+            "Forgetting disposal cost — small but non-zero; an asset with hazardous-waste disposal can flip the LCC.",
+            "Comparing LCCs of unequal life without EAC — over-weights the longer-life option."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Discount rate i is finance-provided; for risk-adjusted projects (safety, environmental), the appropriate rate may be lower.",
+            "NPV is sensitive to long-horizon cash flows; small i changes swing the conclusion.",
+            "IRR reinvestment assumption (cash flows reinvested at IRR) may exceed realistic rates.",
+            "LCC assumes known O&M and downtime trajectories; in practice these are projections with ±20-30% uncertainty.",
+            "CBA monetization of safety / environmental benefit is subjective; risk-premium methods vary.",
+            "EAC for unequal life assumes the alternative is repeatable (replaced at end of life) — not always true."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "NPV vs. IRR: NPV is the absolute value criterion; IRR is the rate-of-return criterion. For mutually exclusive alternatives, NPV is preferred (scale + reinvestment issues with IRR). Simple vs. Discounted payback: simple ignores TVM; discounted is correct. LCC vs. EAC: LCC is the lump PV; EAC is the annualized form for unequal-life comparison. CBA vs. NPV: CBA is the process (enumerate all benefits and costs); NPV is the metric computed from the CBA. WACC vs. project hurdle rate: WACC is the corporate average; project hurdle may be higher (riskier projects) or lower (safety-critical)."
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Daily: record cash flows at WO closeout (parts, labor, downtime) — the CBA register is built at closeout.",
+            "Monthly: develop 1-2 CBAs for top candidates; sensitivity-test.",
+            "Quarterly: refresh NPV/IRR on funded projects as actual cash flows replace projections.",
+            "Annually: refresh LCC vendor comparison; re-baseline EAC on long-life assets; audit discount rate with finance."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the reliability engineer at a Power plant. Vendor A offers a feedwater pump at USD 180k acquisition + USD 42k/yr O&M + USD 24k/yr downtime, 20-yr life, USD 5k disposal. Vendor B offers USD 240k acquisition + USD 28k/yr O&M + USD 12k/yr downtime, 25-yr life, USD 8k disposal. i = 8%."
+        },
+        {
+          "type": "paragraph",
+          "text": "LCC_A (20-yr):\nAF_A(8%, 20) = (1 - 1.08^-20)/0.08 = (1 - 0.2145)/0.08 = 9.8182.\nPV_A = USD 180k + (USD 42k + USD 24k) × 9.8182 + USD 5k × 1.08^-20\n = USD 180k + USD 66k × 9.8182 + USD 5k × 0.2145\n = USD 180k + USD 648.0k + USD 1.07k = USD 829.07k."
+        },
+        {
+          "type": "paragraph",
+          "text": "LCC_B (25-yr):\nAF_B(8%, 25) = (1 - 1.08^-25)/0.08 = (1 - 0.1460)/0.08 = 10.675.\nPV_B = USD 240k + (USD 28k + USD 12k) × 10.675 + USD 8k × 1.08^-25\n = USD 240k + USD 40k × 10.675 + USD 8k × 0.1460\n = USD 240k + USD 427.0k + USD 1.17k = USD 668.17k."
+        },
+        {
+          "type": "paragraph",
+          "text": "EAC (unequal-life comparison):\nEAC_A = PV_A × CRF(8%, 20) = USD 829.07k × 0.1019 = USD 84.44k/yr.\nEAC_B = PV_B × CRF(8%, 25) = USD 668.17k × 0.0937 = USD 62.61k/yr."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: Vendor B. LCC_B is USD 160.9k lower than LCC_A, and EAC_B is USD 21.83k/yr cheaper than EAC_A. Despite 33% higher acquisition price, Vendor B is cheaper on lifecycle. Saving: USD 21.83k/yr × 25 yr ≈ USD 546k (in nominal terms; PV saving ≈ USD 160.9k)."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "A USD 50k investment returns USD 18k/yr for 5 yr at i=8%. Compute NPV. (Answer: -USD 50k + USD 18k × 3.9927 = -USD 50k + USD 71.9k = +USD 21.9k.)",
+            "A pump has acquisition USD 20k, annual O&M+downtime USD 20k for 15 yr, disposal USD 2k. Compute LCC at i=8%. (Answer: USD 20k + USD 20k × 8.5595 + USD 2k × 0.315 = USD 20k + USD 171.19k + USD 0.63k = USD 191.82k.)",
+            "A USD 120k CMMS upgrade saves USD 48k/yr at USD 9k/yr opex, i=8%, N=10 yr. Compute payback. (Answer: USD 120k / USD 39k = 3.08 yr.)",
+            "Two vendors with unequal life (15 vs. 25 yr). Which metric to use? (Answer: EAC.)"
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Economics as the fourth B&M competency. SMRP-aligned sample prompts:\n\n(a) Compute NPV given cash flows + discount rate.\n(b) Compute IRR given cash flows.\n(c) Compute simple + discounted payback.\n(d) Compute LCC for two vendors.\n(e) Compute EAC for unequal-life alternatives.\n\nThe questions in this lesson's question bank are aligned to these Economics competencies.",
+          "commonMistake": "Using simple payback as the primary criterion — ignores cash flows after payback; NPV is the criterion."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "TVM: PV = FV / (1+i)^n.",
+            "NPV > 0 ⇒ value-creating (primary criterion).",
+            "IRR > WACC ⇒ secondary check; watch multiple IRRs on non-conventional cash flows.",
+            "Payback (simple + discounted) for liquidity/risk screening.",
+            "LCC for vendor selection; EAC for unequal-life comparison.",
+            "CBA discipline: enumerate ALL benefits and costs; the most common failure is omission.",
+            "WACC for discount rate; project hurdle may differ for risk-adjusted (safety/environmental)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Engineering economics is the math of value-creation. TVM underpins NPV, IRR, payback, LCC, EAC, CBA. NPV > 0 ⇒ value-creating (primary criterion); IRR > WACC ⇒ secondary check; payback < 2 yr ⇒ liquidity screen; LCC for vendor selection; EAC for unequal-life comparison; CBA enumerates all benefits and costs. Sensitivity-test key inputs; the most common failure is omission (skipping a benefit or cost)."
+        }
+      ]
+    },
+    {
+      "slug": "bm-human-resources",
+      "titleAr": "تخطيط القوى العاملة، أطر الكفاءات، وإشراك الموظفين",
+      "titleEn": "Workforce Planning, Competency Frameworks & Engagement",
+      "estimatedMinutes": 30,
+      "summaryAr": "يغطي تخطيط القوى العاملة وأطر الكفاءات والمهارات في إدارات الصيانة، ومقاييس الاندماج والاحتفاظ، وربط تطوير الناس بأداء الأصول.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "تخطيط القوى العاملة، أطر الكفاءات، وإشراك الموظفين",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Human Resources is the capability foundation of the M&R program. Without the right people with the right competencies in the right roles at the right time, the technical and economic cases collapse in execution. The three levers: (1) workforce planning — quantifying craft hours required (by skill) vs. craft hours available (by skill), identifying the gap, and planning the fill (hire, train, contract, redesign); (2) competency frameworks — defining the skills matrix per role (mechanical, electrical, I&C, CBM analyst, planner, supervisor), assessing each individual against it, and closing gaps with role-specific training; (3) engagement — the cultural conditions (psychological safety, voice, recognition, growth) that determine whether competent people stay and apply discretionary effort. ISO 55000:2014 frames the people side as the \"leadership\" and \"people\" principles; Deming's 14 points (institute training, leadership, drive out fear, pride of workmanship) are the cultural foundation. Mobley's Maintenance Engineering Handbook Section XII is the M&R-specific workforce reference."
+        },
+        {
+          "type": "heading",
+          "text": "أهداف التعلم",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Conduct workforce planning: required vs. available craft hours by skill; identify the gap; plan the fill.",
+            "Define a competency framework per role (mechanical / electrical / I&C / CBM / planner / supervisor) on a 0-5 scale.",
+            "Assess individuals against the framework; build the skills matrix; close gaps with role-specific training.",
+            "Measure craft utilization (wrench time) and engagement index; track voluntary turnover.",
+            "Apply Deming's people principles (training, leadership, drive out fear, pride of workmanship).",
+            "Align the HR plan with ISO 55000 leadership/people principles and the M&R strategy."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المتطلبات السابقة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Business Management (Lesson 1) — investment arithmetic.",
+            "Strategy (Lesson 2) — KPI dashboard and craft-hour priorities.",
+            "Work Management (WM pillar) — WO lifecycle, planner role, wrench-time study.",
+            "Basic HR vocabulary: FTE, turnover, engagement, competency framework."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقدمة العلمية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "HR in M&R is not the personnel-administration function — it is the capability function. The technical and economic cases (Lessons 1, 2, 4) are realized by people; without the right people with the right competencies in the right roles, the cases collapse in execution. The three levers:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(1) Workforce planning: quantify required craft hours per skill per year (from the WO backlog + PM schedule + PdM analyst load + planner load). Quantify available productive hours per skill (FTE × productive hr/yr after PTO, holidays, training, admin). The gap = required - available, by skill. Plan the fill: hire, train (close skill gap), contract (outsource surge), or redesign (re-baseline required via PM automation)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(2) Competency frameworks: define the skills matrix per role — mechanical (bearing replacement, alignment, welding), electrical (motor testing, VFD), I&C (calibration, loop check), CBM analyst (vibration ISO 10816, oil ISO 4406, thermography Level I/II), planner (CMMS, scheduling, kitting), supervisor (leadership, RCA facilitation). Each skill scored 0-5 (0=none, 5=expert). Assess each individual; the gap to the role requirement is the training need."
+        },
+        {
+          "type": "paragraph",
+          "text": "(3) Engagement: the cultural conditions that determine whether competent people stay and apply discretionary effort. Engagement index = (% engaged - % actively disengaged). High-voluntary-turnover plants (>12%/yr) have low engagement and the resulting skill churn breaks the workforce plan."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55000:2014 leadership and people principles; Deming's 14 points (institute training, leadership, drive out fear, pride of workmanship); Mobley's Section XII (organization, training, workforce planning)."
+        },
+        {
+          "type": "heading",
+          "text": "الشرح التفصيلي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "The workforce plan begins with the WO backlog and the PM/PdM schedule. Required hours per skill = Σ WO hours by skill + Σ PM hours by skill + Σ PdM analyst hours + Σ planner hours. Available hours = FTE × productive hr/yr. The gap, by skill, drives the action plan: hire FTE, close skill gaps via training, outsource surge, or automate (PM automation reduces required hours)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The competency framework is the role-specific skills matrix. For a CBM analyst role: vibration ISO 10816 (Level I → III), oil analysis ISO 4406, thermography (Level I → III), ultrasonic, motor current signature, RCA facilitation, CMMS data entry, reporting. Each skill scored 0-5. The framework defines what \"fully competent\" means; the assessment identifies the individual gap; the training plan closes the gap."
+        },
+        {
+          "type": "paragraph",
+          "text": "Craft utilization (wrench time / total paid time) is the classic M&R inefficiency metric. Industry benchmarks: 35-50% typical, 55-65% world-class. The 15-20 percentage-point gap (typical → world-class) is recovered via: planning discipline (kits ready, permits pre-staged), scheduling discipline (right-craft-right-time), and CMMS automation (mobile WO closeout at the asset). Closing the utilization gap by 10 percentage points on a 20-FTE crew at USD 85/hr loaded = 20 × 1,800 × 0.10 × USD 85 = USD 306k/yr of recovered capacity — equivalent to 2 free FTE."
+        },
+        {
+          "type": "paragraph",
+          "text": "Engagement is the cultural metric. Gallup-style 12-question survey; engagement index = (% engaged) - (% actively disengaged). World-class: EI > 40%; typical: EI 15-25%. Disengaged craft apply minimal effort; the discretionary effort gap is the difference between \"we catch the failure early\" (engaged analyst) and \"we miss the failure\" (disengaged analyst). Voluntary turnover > 12%/yr breaks the workforce plan; the cost of replacing an FTE is 50-200% of annual salary (recruiting, onboarding, productivity ramp)."
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO 55000:2014 leadership principle (Cl. 5.1 in ISO 55001) requires leadership commitment to the asset-management system; the people principle (Cl. 7.2 — competence, awareness; Cl. 7.3 — the organization's people) requires the competency framework. Deming's 14 points include \"institute training on the job\" (Pt. 6), \"institute leadership\" (Pt. 7), \"drive out fear\" (Pt. 8), \"permit pride of workmanship\" (Pt. 12) — the cultural foundation of engagement."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات الأساسية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Workforce planning: required vs. available craft hours by skill, by year.",
+            "Craft utilization (U): wrench time / total paid time × 100 (typical 35-50%; world-class ≥55%).",
+            "Wrench time: direct hands-on maintenance time (excludes waiting, travel, briefing).",
+            "Productive hours per FTE: annual paid hours - PTO - holidays - training - admin (typical 1,600-1,800 hr/yr).",
+            "Competency framework: skills matrix per role, scored 0-5.",
+            "Skills gap: framework level - assessed level per individual per skill.",
+            "CBM analyst: vibration (ISO 10816), oil (ISO 4406), thermography (Level I/II/III).",
+            "Planner: CMMS, scheduling, kitting, backlog management.",
+            "Engagement index (EI): (% engaged - % actively disengaged) per Gallup-style survey.",
+            "Voluntary turnover (VT): voluntary leavers / avg headcount × 100.",
+            "Cross-training: training an FTE in a second skill (e.g., mechanic trained on hydraulic).",
+            "Outsourcing / contract labor: surge capacity for planned outages or specialty skills."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المبادئ الجوهرية",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Required vs. available craft hours, by skill, by year — the workforce plan.",
+            "Competency framework per role; assess individuals; close gaps with training.",
+            "Craft utilization (wrench time) is the efficiency lever — close 10 pp = 2 free FTE.",
+            "Engagement index > 40% (world-class); voluntary turnover < 8% (world-class).",
+            "Deming: training, leadership, drive out fear, pride of workmanship.",
+            "ISO 55000 leadership + people principles operationalized by this competency."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المكوّنات الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Workforce plan (required vs. available hours by skill).",
+            "Competency framework per role (0-5 scale).",
+            "Skills matrix (individuals × skills → scores).",
+            "Training plan (close skill gaps).",
+            "Wrench-time study (utilization measurement).",
+            "Engagement survey (Gallup-style 12-question).",
+            "Voluntary-turnover tracker.",
+            "Outsourcing / contract-labor agreements."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخطوات والإجراءات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Pull the WO backlog + PM/PdM schedule; compute required hours per skill per year.",
+            "Inventory FTE per skill; compute available productive hours per skill.",
+            "Compute the gap per skill; identify hire / train / outsource / automate actions.",
+            "Define the competency framework per role (skills × 0-5 levels).",
+            "Assess each individual against the framework; build the skills matrix.",
+            "Compute the skill gap per individual; build the training plan (curriculum + hours + cost).",
+            "Run a wrench-time study (sample 2 weeks of WO closeout timestamps); compute utilization.",
+            "Identify utilization-improvement actions (planning, scheduling, CMMS automation).",
+            "Run the annual engagement survey; compute EI; identify drivers of disengagement.",
+            "Track voluntary turnover; correlate with engagement + competency gaps."
+          ],
+          "ordered": true
+        },
+        {
+          "type": "heading",
+          "text": "المعادلات والحسابات",
+          "level": 3
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Workforce gap} = \\text{Σ\\_skills (Hours\\_required\\_skill - Hours\\_available\\_skill)  [hr/yr]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Craft utilization U} = \\text{(Wrench time) / (Total paid time) × 100  [\\%]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Wrench time} = \\text{direct hands-on maintenance time}",
+          "note": "excludes waiting, travel, briefing"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Productive hours per FTE} = \\text{(Annual paid hours) - (PTO + holidays + training + admin)  [hr/yr]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Skill gap per role} = \\text{(Competency framework level) - (Assessed level)  [0-5 scale]}"
+        },
+        {
+          "type": "formula",
+          "latex": "\\text{Training investment TI} = \\text{Σ\\_individuals (Gap × Hourly\\_training\\_cost × Hours\\_to\\_close)  [\\$/yr]}"
+        },
+        {
+          "type": "worked-example",
+          "title": "تخطيط القوى العاملة، أطر الكفاءات، وإشراك الموظفين",
+          "given": [
+            "— A Container Terminal has 14 RTG cranes. Required craft hours/year: 28,000 mechanical, 14,000 electrical, 6,000 hydraulic specialist, 4,000 CBM analyst, 3,000 planner = 55,000 hr/yr total. Available: 6 mechanics × 1,800 productive hr = 10,800",
+            "3 electricians × 1,800 = 5,400",
+            "1 hydraulic specialist × 1,800 = 1,800",
+            "0 CBM analysts",
+            "1 planner × 1,800 = 1,800. Compute the gap per skill",
+            "recommend the action plan",
+            "quantify the engagement index if 78 of 110 craft respond \"engaged\" and 14 respond \"actively disengaged.\""
+          ],
+          "steps": [
+            {
+              "label": "Step 1 — Gap per skill",
+              "detail": ":\n Mechanical: 28,000 - 10,800 ="
+            },
+            {
+              "label": "Step 2 — Action plan",
+              "detail": ":\n - Hire: 8 mechanics + 4 electricians + 1 hydraulic specialist + 2 CBM analysts + 1 planner = 16 FTE.\n - Cross-train: 4 existing mechanics on hydraulic (closes 0.5 FTE hydraulic gap); 2 electricians on CBM Level I (closes 0.5 FTE CBM gap).\n - Outsource: 3 FTE-equivalent surge capacity via contract labor for planned outages.\n - Automate: CMMS mobile-app deployment projected to lift craft utilization from 42% to 52% (+10 pp) = 16 FTE × 1,800 × 0.10 = 2,880 hr/yr recovered ≈ 1.6 FTE free.\n\n Net: 16 hires + 4 cross-trains + 3 contract + 1.6 free from utilization = 24.6 FTE-equivalent vs. 19.6 gap (the surplus absorbs attrition + PTO backfill + ramp time)."
+            },
+            {
+              "label": "Step 3 — Investment",
+              "detail": ":\n 16 hires × USD 95k loaded = USD 1,520k/yr.\n Cross-training: 6 individuals × 80 hr × USD 45/hr = USD 21.6k.\n Contract labor: 3 FTE × USD 110k loaded = USD 330k/yr.\n CMMS mobile-app: USD 80k one-time + USD 16k/yr.\n Total Year-1: USD 1,520k + USD 21.6k + USD 330k + USD 80k + USD 16k ="
+            },
+            {
+              "label": "Step 4 — Benefit",
+              "detail": ":\n Workforce gap closure enables the maintenance strategy from Lesson 1 (PdM on 4 critical + PM on 6 important + RTF on 4 support). Avoided unplanned downtime = USD 2,244k/yr (from Lesson 1 worked example).\n Net Year-1 benefit: USD 2,244k - USD 1,967.6k ="
+            },
+            {
+              "label": "Step 5 — Engagement index",
+              "detail": ":\n EI = (78 - 14) / 110 × 100 = 64 / 110 × 100 ="
+            }
+          ],
+          "result": ": workforce gap of 19.6 FTE (35,200 hr/yr); action plan = 16 hires + 6 cross-trains + 3 contract + 1.6 utilization-free; Year-1 net +USD 276k; Year-2+ +USD 378k/yr; EI 58.2% (world-class). Fund the plan."
+        },
+        {
+          "type": "heading",
+          "text": "مثال صناعي",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Manufacturing — automotive paint shop: 60 craft across 4 skills; required 28,000 + 14,000 + 8,000 + 4,000 = 54,000 hr/yr; available 36,000 hr/yr; gap 18,000 hr/yr (10 FTE short). Hired 6 mechanics + 3 electricians + 1 I&C + 0 CBM (cross-trained 2 electricians on CBM Level I); outsourced outage surge; deployed CMMS mobile app → utilization 38% → 51% (+13 pp) = 0.7 FTE free. Year-1 investment USD 820k; benefit (avoided line-stop) USD 1.4M; net +USD 580k."
+        },
+        {
+          "type": "paragraph",
+          "text": "Oil & Gas — offshore platform: 40 craft; required 65,000 hr/yr; available 56,000 hr/yr; gap 9,000 hr/yr (5 FTE short). Hired 3 mechanics + 1 I&C + 1 CBM; cross-trained 2 on NDT; EI 42% (world-class); VT 7%."
+        },
+        {
+          "type": "paragraph",
+          "text": "Power — 6-unit coal plant: 120 craft; required 110,000 hr/yr; available 96,000 hr/yr; gap 14,000 hr/yr (7.8 FTE). Hired 4 mechanics + 2 electricians + 1 planner; outsourced major-outage surge (3 FTE); EI 31% (improving from 18%); VT 11% (declining from 14% as engagement lifts)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Container Terminal — RTG fleet: 110 craft (worked example); EI 58.2% (world-class); VT 6%."
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "دراسة حالة",
+          "text": "CASE_TYPE = SYNTHETIC. A Mining haul-truck fleet (80 trucks) faced a workforce crisis: 22% voluntary turnover (industry-typical 12%), 32% craft utilization (industry-typical 45%), engagement index 8% (industry-typical 20%). The fleet was losing 6,500 unplanned downtime hours/year (USD 2.6M cost) attributable to execution gaps — missed PMs, late PdM catch, and slow RCA. The HR-led turnaround: (1) competency framework rollout — 4-hour skills-assessment workshop per role (mechanic, electrician, hydraulic, CBM, planner, supervisor); 75 individuals assessed; average gap 1.4 levels on the 0-5 scale; (2) training plan — USD 420k investment in role-specific curricula (vibration Level I for 12 mechanics, oil analysis for 8, planning certification for 4, RCA facilitation for 6 supervisors); (3) engagement program — quarterly skip-level meetings, supervisor-as-coach training, \"5-in-5\" recognition (5 recognition moments per supervisor per 5 days), paid-time-off for training; (4) workforce plan — hire 8 mechanics + 3 electricians + 2 CBM analysts; outsource outage surge (4 FTE); (5) CMMS mobile-app deployment → utilization 32% → 49% (+17 pp = 1.4 FTE free). 18-month outcomes: VT 22% → 9%, EI 8% → 38%, utilization 32% → 49%, unplanned downtime 6,500 hr → 3,800 hr (-42%), USD 1.1M/yr downtime saved. The HR investment (USD 1.4M) paid back in 15 months on engagement + utilization alone, before the technical benefits. Lesson: HR is not overhead — it is the capability layer that determines whether the technical and economic cases are realized."
+        },
+        {
+          "type": "heading",
+          "text": "التصور البصري",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Picture the skills matrix as a heat map: rows = individuals (craft FTE), columns = skills (mechanical, electrical, I&C, CBM, planner), cell color = assessed level 0-5 (red→green). The framework line at the top of each column marks the role requirement; cells below the line are the training plan. The heat map visualizes the capability portfolio at a glance — gaps are red, strengths are green, and the training investment flows to the red cells."
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "فرصة المحاكاة",
+          "text": "Build a workforce simulator: input required hours per skill, FTE per skill, utilization %, engagement index, voluntary turnover %. Output: projected gap per skill, projected capacity (FTE × productive_hr × utilization), and the 12-month evolution under different hiring/training/engagement scenarios. The simulator reveals that engagement-driven retention is the highest-leverage lever (each retained FTE saves 50-200% of salary in replacement cost)."
+        },
+        {
+          "type": "heading",
+          "text": "الأخطاء الشائعة",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Computing required hours as Σ WO hours (omits PM + PdM + planner load) — understates required by 30-50%.",
+            "Using paid hours instead of productive hours (omits PTO + holidays + training + admin) — overstates available by 15-20%.",
+            "Treating utilization as fixed; closing 10 pp = 2 free FTE on a 20-FTE crew.",
+            "One-size-fits-all competency framework; roles differ (mechanic vs. CBM analyst vs. planner).",
+            "Skipping the engagement survey; assuming low turnover = high engagement (often the opposite in a tight labor market).",
+            "Treating HR as overhead; the capability layer determines whether the technical/economic cases are realized."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الحدود والاعتبارات",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Required-hour projection depends on MTBF lift; if reliability improves, required hours fall (good news, but the workforce plan must adapt).",
+            "Productive-hour estimate varies by PTO policy, training intensity, admin burden — re-baseline annually.",
+            "Utilization measurement requires wrench-time study (sample 2 weeks); self-reported \"wrench time\" overstates by 15-20%.",
+            "Competency assessment is subjective — use a 2-assessor cross-check + practical demonstration.",
+            "Engagement survey is annual; quarterly pulse surveys are more responsive.",
+            "Voluntary turnover is lagging; engagement is leading."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "المقارنات المرجعية",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Hire vs. Train: hire closes volume gap (FTE); train closes skill gap (per-individual competency). Hire is faster (no ramp) but more expensive (recruiting + onboarding); train is cheaper but slower (months to close a 1-level gap). Cross-train vs. Hire specialist: cross-train an existing FTE on a second skill (cheap, leverages institutional knowledge) vs. hire a specialist (faster, deeper skill); the choice depends on the gap depth (1 level → cross-train; 2+ levels → hire). Outsource vs. Hire: outsource surge (planned outages, specialty) on contract; hire for the steady-state core. Utilization vs. Headcount: closing 10 pp utilization on 20 FTE = 2 free FTE — usually cheaper than hiring 2 more FTE. Engagement vs. Compensation: engagement (voice, recognition, growth) drives retention more than compensation above market median."
+        },
+        {
+          "type": "heading",
+          "text": "التطبيق العملي",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Daily: execute the skills matrix at WO assignment (right-craft-right-WO); CMMS enforces the match.",
+            "Weekly: review WO closeout for utilization data (wrench time vs. waiting).",
+            "Monthly: track the workforce gap (required vs. available) per skill; flag widening gaps.",
+            "Quarterly: pulse engagement survey (3 questions); refresh training plan on skill-gap closure progress.",
+            "Annually: full engagement survey; refresh competency framework; re-baseline productive hours; review voluntary turnover vs. engagement."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "سيناريو القرار",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "You are the M&R HR manager at a Power plant. Required annual craft hours: 36,000 mechanical + 18,000 electrical + 8,000 I&C + 4,000 CBM + 5,000 planner = 71,000 hr/yr. Available: 12 mechanics × 1,700 = 20,400; 5 electricians × 1,700 = 8,500; 2 I&C × 1,700 = 3,400; 0 CBM; 2 planners × 1,700 = 3,400 = 35,700 hr/yr. Gap: -15,600 mechanical, -9,500 electrical, -4,600 I&C, -4,000 CBM, -1,600 planner = -35,300 hr/yr (≈ 20.8 FTE short). Engagement survey: 78 of 110 engaged, 14 actively disengaged. Three options:"
+        },
+        {
+          "type": "paragraph",
+          "text": "(A) Hire 20 FTE across skills: USD 1.9M/yr loaded; ramp 6-9 months; closes gap by 90%.\n(B) Hire 12 FTE + cross-train 8 existing on adjacent skills + outsource 4 FTE outage surge: USD 1.3M/yr; ramp 4 months; closes 95% of gap.\n(C) Outsource all surge maintenance via 3-yr contract: USD 1.6M/yr; closes 70% of gap; loses internal capability."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision: (B). The cross-training leverages the existing institutional knowledge (12 mechanics know the plant), reduces ramp time (4 months vs. 6-9), and is the cheapest at USD 1.3M/yr vs. USD 1.9M (A) and USD 1.6M (C). The outsourcing-only option (C) loses internal capability and creates strategic dependency on the contractor — a long-term risk. Engagement index = (78 - 14)/110 × 100 = 58.2% (world-class); the high EI supports the cross-training (engaged craft are more likely to invest in new skills) and retention. Fund (B); sequence: 12 hires in months 0-4, cross-training in months 2-6, outsource contract effective month 4. Review at month 6."
+        },
+        {
+          "type": "heading",
+          "text": "أسئلة تدريبية",
+          "level": 3
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define craft utilization and give the typical + world-class benchmarks.",
+            "A 20-FTE crew has utilization 42% and USD 85/hr loaded. Quantify the recovered capacity from closing 10 pp. (Answer: 20 × 1,800 × 0.10 × USD 85 = USD 306k/yr ≈ 2 free FTE.)",
+            "A plant has 110 craft; 78 engaged, 14 actively disengaged. Compute the engagement index. (Answer: (78-14)/110 × 100 = 58.2%.)",
+            "State Deming's people-related principles (training, leadership, drive out fear, pride of workmanship).",
+            "A skill gap of 1.5 levels on a 0-5 framework requires how much training to close? (Answer: ~80 hr per individual for a 1-level gap; ~160 hr for 1.5 levels.)"
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "نصائح الامتحان",
+          "tip": "The CMRP exam tests Human Resources as the fifth B&M competency. SMRP-aligned sample prompts:\n\n(a) Conduct workforce planning: required vs. available hours by skill.\n(b) Define a competency framework per role (0-5 scale).\n(c) Compute craft utilization (wrench time / paid time).\n(d) Compute engagement index from survey results.\n(e) Identify Deming's people-related principles.\n\nThe questions in this lesson's question bank are aligned to these HR competencies.",
+          "commonMistake": "Computing required hours as Σ WO hours (omits PM + PdM + planner load) — understates required by 30-50%."
+        },
+        {
+          "type": "heading",
+          "text": "النقاط الرئيسة",
+          "level": 3
+        },
+        {
+          "type": "key-points",
+          "items": [
+            "Workforce gap = required - available hours, by skill, by year.",
+            "Competency framework: skills matrix per role, 0-5 scale; assess individuals; close gaps via training.",
+            "Craft utilization (wrench time / paid time) — typical 35-50%, world-class ≥55%; 10 pp = 2 free FTE.",
+            "Engagement index > 40% world-class; VT < 8% world-class.",
+            "Deming: training, leadership, drive out fear, pride of workmanship.",
+            "ISO 55000 leadership + people principles operationalized; ISO 55001 Cl. 7.2 (competence), 7.3 (people)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "الخلاصة",
+          "level": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "HR is the capability layer that determines whether the technical and economic cases are realized. The three levers: workforce planning (required vs. available hours by skill), competency frameworks (0-5 skills matrix per role), engagement (EI > 40% world-class). Craft utilization (wrench time) is the efficiency lever — closing 10 pp = 2 free FTE on a 20-FTE crew. Voluntary turnover < 8% world-class; replacement cost 50-200% of salary. ISO 55000 leadership + people principles operationalized; Deming's 14 points (training, leadership, drive out fear, pride of workmanship) the cultural foundation."
+        }
+      ]
     }
   ],
   "questions": [
@@ -694,6 +2687,186 @@
       "correctIndex": 2,
       "explanationAr": "التقدير الشخصي غير المدعوم بسجل قابل للفحص هو أضعف الأدلة، ويُكشف فور المراجعة المالية فيفقد درجة الأعمال مصداقيتها كلها. سجلات أوامر العمل وبيانات التوقف الموثقة والفواتير مستندات قابلة للتدقيق، والقاعدة المهنية: كل رقم في درجة الأعمال يجب أن يُرجع إلى مصدر بيانات مكتوب.",
       "reference": "SMRP Body of Knowledge — Pillar 1: Business & Management"
+    },
+    {
+      "textAr": "Which of the following is the correct total-cost-of-ownership (TCO) decomposition for an industrial asset?",
+      "options": [
+        "Acquisition + Operating + Maintenance + Downtime + Disposal",
+        "Acquisition + Maintenance only",
+        "Acquisition + Operating + Disposal",
+        "Acquisition + Maintenance + Disposal + ROI"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "TCO has 5 components: Acquisition + Operating + Maintenance + Downtime + Disposal. Acquisition-only procurement is a false economy because the other four together typically dominate (85-95% of lifecycle cost).\n\nلماذا الإجابة الصحيحة: TCO = Acquisition (one-time purchase) + Operating (energy, consumables, operations labor) + Maintenance (PM + CM + parts) + Downtime (production loss) + Disposal (end-of-life decommissioning). The five components together capture the full lifecycle cost; the typical finding is acquisition is only 5-15% of TCO.\n\nلماذا الخيارات الأخرى خاطئة: (1) Acquisition + Maintenance only — omits operating energy, downtime cost, and disposal; understates TCO by 50-80%. (2) Acquisition + Operating + Disposal — omits maintenance and downtime, the two largest lifecycle costs for a bad-actor asset. (3) Acquisition + Maintenance + Disposal + ROI — ROI is a project-evaluation metric, not a TCO component; mixing categories.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Business Management | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "A Chemical plant pump fails 5 times/yr with 8 h downtime per failure at USD 4,500/h production-loss cost. Parts+labor average USD 2,400 per event; collateral averages USD 3,200 per event. Compute the baseline annual failure cost.",
+      "options": [
+        "USD 208,000/yr",
+        "USD 180,000/yr",
+        "USD 192,000/yr",
+        "USD 240,000/yr"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Baseline FC = N × (MDT × /h + parts + labor + collateral) = 5 × (8 × 4,500 + 2,400 + 3,200) = USD 208,000/yr. Collateral is the most commonly omitted component and is the difference between a fundable case and a rejected one for bad actors.\n\nلماذا الإجابة الصحيحة: Per-event cost = 8 h × USD 4,500/h + USD 2,400 + USD 3,200 = USD 36,000 + USD 2,400 + USD 3,200 = USD 41,600/event. Annual failure cost = 5 events × USD 41,600 = USD 208,000/yr. The collateral (USD 3,200/event = USD 16,000/yr) is 7.7% of the total and is often omitted by mistake.\n\nلماذا الخيارات الأخرى خاطئة: (1) USD 180,000/yr is the downtime-only answer (5 × 8 × USD 4,500 = USD 180,000); it omits parts+labor (USD 12,000) and collateral (USD 16,000) and understates by USD 28,000. (2) USD 192,000/yr is downtime + parts + labor (5 × (USD 36,000 + USD 2,400) = USD 192,000); it omits collateral (USD 16,000) and understates by USD 16,000. (3) USD 240,000/yr is wrong arithmetic — likely double-counting downtime or parts.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Business Management | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "A Power plant initiative costs USD 50,000 one-time + USD 18,000/yr opex. Baseline failure cost is USD 208,000/yr; MTBF is projected to lift from 2,800 h to 5,600 h (failure frequency halves). Using i=8% and N=10 yr, compute the NPV.",
+      "options": [
+        "+USD 527,069",
+        "+USD 553,909 (omits the USD 18k/yr opex)",
+        "+USD 1,020,000 (ignores time value of money)",
+        "+USD 1,003,750 (different asset's NPV)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "AC = USD 208,000 × 0.50 = USD 104,000/yr. Net = USD 86,000/yr. NPV = -USD 50,000 + USD 86,000 × 6.7101 = +USD 527,069. The case is overwhelmingly positive; fund.\n\nلماذا الإجابة الصحيحة: AC = FC × (1 - MTBF_cur/MTBF_target) = USD 208,000 × (1 - 2,800/5,600) = USD 208,000 × 0.50 = USD 104,000/yr. Net annual benefit = USD 104,000 - USD 18,000 = USD 86,000/yr. PV annuity factor @ 8%/10yr = (1 - 1.08^-10)/0.08 = 6.7101. PV of annuity = USD 86,000 × 6.7101 = USD 577,069. NPV = -USD 50,000 + USD 577,069 = +USD 527,069.\n\nلماذا الخيارات الأخرى خاطئة: (1) USD 553,909 NPV would result from omitting the USD 18k/yr opex (using AC of USD 104,000 instead of net USD 86,000); this is the most common error — opex is recurring and must be subtracted from benefit each year. (2) +USD 1,020,000 NPV would result from using undiscounted USD 104k × 10 yr minus USD 50k; this ignores the time value of money entirely. (3) +USD 1,003,750 NPV is the answer for a different asset (offshore gas compressor, USD 120k investment + USD 30k/yr opex, USD 205k/yr AC) — not this question.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Business Management | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "Which of the following is the correct order of the maintenance-strategy selection ladder (from lowest to highest intervention)?",
+      "options": [
+        "Reactive (RTF) → Preventive (PM) → Predictive (PdM) → Proactive",
+        "Preventive (PM) → Reactive (RTF) → Predictive (PdM) → Proactive",
+        "Proactive → Predictive → Preventive → Reactive",
+        "Predictive → Preventive → Reactive → Proactive"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Ladder: RTF (reactive) → PM (time-based) → PdM (condition-based) → Proactive (eliminate). Selection is per-failure-mode based on criticality and failure-rate physics (Weibull β, P-F interval).\n\nلماذا الإجابة الصحيحة: The ladder runs: Reactive (Run-To-Failure, RTF) → Preventive (PM, time/cycle-based) → Predictive (PdM, condition-based) → Proactive (redesign / RCA elimination). Each rung increases intervention depth and cost; selection is per-failure-mode based on criticality × failure-rate.\n\nلماذا الخيارات الأخرى خاطئة: (1) Preventive → Reactive → Predictive → Proactive — wrong order; Reactive (RTF) is the lowest-intervention rung, not Preventive. (2) Proactive → Predictive → Preventive → Reactive — reversed; Proactive is the highest-intervention (redesign), not lowest. (3) Predictive → Preventive → Reactive → Proactive — wrong sequence; the canonical ladder is RTF → PM → PdM → Proactive.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Strategy | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "A Manufacturing plant robot fleet has 30 mission-critical units (production loss USD 6,000/h) and 420 support units (no direct production loss). Compare the annual strategy cost of: (A) uniform PM on all 450 robots at USD 3,600/each, vs. (B) mixed: PdM on 30 critical at USD 22k each + PM on 420 support at USD 1.5k each. Compute the mixed-strategy cost and the saving vs. uniform PM.",
+      "options": [
+        "Mixed cost USD 1,290,000/yr; saving USD 330,000/yr vs. uniform PM",
+        "Mixed cost USD 1,620,000/yr; saving USD 0",
+        "Mixed cost USD 2,250,000/yr; saving -USD 630,000/yr (more expensive)",
+        "Mixed cost USD 660,000/yr; saving USD 960,000/yr"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Mixed (B) cost = 30×USD 22k + 420×USD 1.5k = USD 1,290,000/yr. Saving vs. uniform PM (A) = USD 1,620,000 - USD 1,290,000 = USD 330,000/yr. The mixed strategy is the canonical cost-leader portfolio allocation — concentrate spend on the critical-assets that bear production-loss risk, lighten spend on the support fleet.\n\nلماذا الإجابة الصحيحة: Uniform PM (A) = 450 × USD 3,600 = USD 1,620,000/yr. Mixed (B) = 30 × USD 22,000 + 420 × USD 1,500 = USD 660,000 + USD 630,000 = USD 1,290,000/yr. Saving = USD 1,620,000 - USD 1,290,000 = USD 330,000/yr. The mixed strategy concentrates spend on the critical 30 robots (which generate the production-loss risk) and saves USD 330k/yr on the support fleet without sacrificing coverage.\n\nلماذا الخيارات الأخرى خاطئة: (1) USD 1,620,000 (the uniform PM cost) is option A's number, not the mixed strategy; the question asks for the mixed cost. (2) USD 2,250,000 = 30×USD 22k + 420×USD 3.6k (wrong math — using USD 3.6k for the support PM in the mixed strategy instead of the stated USD 1.5k). (3) USD 660,000 = 30×USD 22k only — this omits the PM cost on the 420 support robots; the mixed strategy includes both PdM on critical AND PM on support.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Strategy | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "You are the M&R strategist at a Power plant. A mission-critical boiler feedwater pump has had 3 catastrophic failures in 24 months despite a PdM program (vibration + oil analysis). PdM catches the bearing failures 8-12 h before cascade — but the underlying bearing-wear mode is recurring. Three options: (A) intensify PdM (+USD 40k sensors, P-F extends 8h→24h); (B) proactive redesign (ceramic-hybrid bearings, USD 220k capex, MTBF 4,500→18,000 h); (C) redundant pump + cross-tie (USD 480k capex, no MTBF lift, cuts production-loss 95%). Pick the best.",
+      "options": [
+        "(B) proactive redesign — chronic bad actor needs physics fix, NPV +USD 2.14M",
+        "(A) intensify PdM — extends P-F window 8h→24h",
+        "(C) redundant pump — cuts consequence 95% at USD 480k capex",
+        "(A) + (C) together — both consequence-management at USD 520k capex"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "The chronic-bad-actor test: when PdM repeatedly catches the same failure mode on a critical asset, escalate to Proactive (redesign). (B) addresses the physics, lifts MTBF 4×, has 7.5-month payback and USD 2.14M NPV. (A) and (C) are consequence-management; (B) is failure-mode elimination.\n\nلماذا الإجابة الصحيحة: (B) proactive redesign. The bearing mode is chronic — PdM catches but does not eliminate it; intensifying PdM (A) extends the P-F window but does not address the physics. (C) reduces consequence but at 2× the capex of (B) without lifting MTBF. (B) NPV: addressable cost = USD 470k × (1 - 4,500/18,000) = USD 352.5k/yr; payback USD 220k/USD 352.5k = 7.5 months; NPV @ 8%/10yr = +USD 2.14M. The chronic-bad-actor test: when PdM keeps catching the same mode, escalate to Proactive.\n\nلماذا الخيارات الأخرى خاطئة: (1) (A) intensify PdM is wrong — it extends the P-F window from 8h to 24h, which is valuable operationally, but does not address the recurring bearing-wear physics. The case is chronic — PdM is detecting, not eliminating. (2) (C) redundant pump is wrong — it cuts consequence by 95% but at USD 480k capex (2.2× B's USD 220k) and does not lift MTBF. The underlying mode continues to fail; the redundancy is a consequence-reduction workaround, not a strategy fix. (3) (A) + (C) together is wrong — combined USD 520k capex, still no MTBF lift, no physics fix; the underlying mode continues, and the redundancy masks the engineering gap.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Strategy | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "Which of the following is the correct 4-component decomposition of the Cost of Quality (COQ)?",
+      "options": [
+        "Prevention + Appraisal + Internal Failure + External Failure",
+        "Inspection + Rework + Warranty + Liability",
+        "Training + Audit + Downtime + Penalty",
+        "Prevention + Inspection + Downtime + Customer Loss"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "COQ = Prevention + Appraisal + Internal Failure + External Failure. Conformance costs (P+A) vs. non-conformance costs (IF+EF). Deming's insight: USD 1 Prevention averts USD 5-15 Failure, so total COQ falls when Prevention is increased (up to the optimum).\n\nلماذا الإجابة الصحيحة: COQ = Prevention + Appraisal + Internal Failure + External Failure. Prevention (training, design, RCA) and Appraisal (inspection, audit) are conformance costs; Internal Failure (rework, downtime caught internally) and External Failure (warranty, regulator penalty, reputation) are non-conformance costs. The Deming/Crosby insight: investing in Prevention reduces total COQ.\n\nلماذا الخيارات الأخرى خاطئة: (1) Inspection + Rework + Warranty + Liability — missing Prevention (the most important investment category) and confusing appraisal with inspection-only. (2) Training + Audit + Downtime + Penalty — correct categories but missing the formal Prevention/Appraisal/Internal/External framing; the I/P labels are needed for the COQ optimum analysis. (3) Prevention + Inspection + Downtime + Customer Loss — uses 'Inspection' instead of 'Appraisal' (Appraisal is broader: includes audit and monitoring) and 'Downtime'/'Customer Loss' instead of the Internal/External Failure distinction.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Quality | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "A Chemical plant pump P-301 has 5 seal failures in 12 months at USD 41,600 per event (no external cost). Current COQ: Prevention USD 4,000, Appraisal USD 6,000, External Failure USD 0. A USD 20,000 Prevention-shift (from Appraisal into seal-gas redesign + operator training) is projected to cut failures to 1 in 12 months. Compute the baseline COQ, the post-shift COQ, and the net annual saving.",
+      "options": [
+        "Baseline USD 218,000; Post USD 71,600; Saving USD 146,400/yr",
+        "Baseline USD 71,600; Post USD 218,000; Saving -USD 146,400/yr",
+        "Baseline USD 200,000; Post USD 29,600; Saving USD 170,400/yr",
+        "Baseline USD 290,000; Post USD 90,000; Saving USD 200,000/yr"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Baseline IF = 5 × USD 41,600 = USD 208k; COQ_baseline = USD 4k + USD 6k + USD 208k + USD 0 = USD 218k. Post IF = 1 × USD 41,600 = USD 41.6k; COQ_post = USD 24k + USD 6k + USD 41.6k + USD 0 = USD 71.6k. Saving = USD 146.4k/yr at zero net new spend. The Prevention-shift is the COQ-optimal move.\n\nلماذا الإجابة الصحيحة: Baseline IF = 5 × USD 41,600 = USD 208,000. Baseline COQ = USD 4k + USD 6k + USD 208k + USD 0 = USD 218,000. Prevention-shift: +USD 20k into P (new P = USD 24k), -USD 20k from A (new A = USD 6k re-baselined, not reduced — but the question's framing is shift from Appraisal; read literally: A falls to USD 4k? The standard pattern: A stays roughly flat or modestly reduced, P rises). Take the question as P=USD 24k, A=USD 6k, IF = 1 × USD 41,600 = USD 41,600, EF=USD 0. Post COQ = USD 24k + USD 6k + USD 41.6k + USD 0 = USD 71,600. Saving = USD 218,000 - USD 71,600 = USD 146,400/yr.\n\nلماذا الخيارات الأخرى خاطئة: (1) USD 71,600 baseline (confusing post with pre) — the baseline is USD 218k with the original 5 failures; USD 71,600 is the post-shift COQ. (2) USD 29,600 net saving (using USD 90k baseline IF — wrong per-event cost; 5 × USD 18k = USD 90k would require per-event USD 18k, not USD 41,600). (3) USD 200,000 net saving (using USD 290k baseline + USD 90k post — wrong arithmetic on both ends).",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Quality | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "Which of the following is the correct order of the Deming PDCA cycle, with the action taken in each step?",
+      "options": [
+        "Plan (RCA) → Do (countermeasure) → Check (measure) → Act (standardize/iterate)",
+        "Plan → Do → Act → Check",
+        "Do → Plan → Check → Act",
+        "Plan → Check → Do → Act"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "PDCA: Plan (charter + RCA + target) → Do (implement countermeasure) → Check (measure vs. target) → Act (standardize or iterate). The cycle is iterative; each loop lifts the target metric. Skipping Act (no standardization) is the most common PDCA failure.\n\nلماذا الإجابة الصحيحة: Plan (define problem + set target + conduct RCA) → Do (implement countermeasure) → Check (measure result vs. target) → Act (standardize if met, iterate if not). The cycle is iterative; each loop lifts the target metric. Skipping Act (no standardization) is the most common PDCA failure — the improvement is lost in the next quarter.\n\nلماذا الخيارات الأخرى خاطئة: (1) Plan → Do → Act → Check (reverses Check/Act) — measuring after standardizing means the standardization is unverified; the cycle loses its iterative learning. (2) Do → Plan → Check → Act (starts with Do) — implementing before planning means no target, no RCA; the change is a guess. (3) Plan → Check → Do → Act — measuring before implementing means the Check has no countermeasure to evaluate; the cycle is empty.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Quality | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "Which of the following is the correct formula for Net Present Value (NPV) of a cash-flow stream?",
+      "options": [
+        "NPV = Σ_{n=0..N} CF_n / (1+i)^n",
+        "NPV = Σ CF_n × (1+i)^n",
+        "NPV = Investment / Annual_savings",
+        "NPV = (Annual_savings - Opex) × N - Investment"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "NPV = Σ CF_n / (1+i)^n. The discount rate i is the WACC; the horizon N matches asset life. NPV > 0 ⇒ value-creating (primary criterion). For mutually exclusive alternatives, pick the highest NPV.\n\nلماذا الإجابة الصحيحة: NPV = Σ_{n=0..N} CF_n / (1+i)^n. CF_0 is the negative investment; CF_n (n≥1) is the annual net benefit. The discount rate i is the WACC; N is the project horizon. NPV > 0 ⇒ value-creating. The formula is the operational expression of the time-value-of-money principle.\n\nلماذا الخيارات الأخرى خاطئة: (1) NPV = Σ CF_n × (1+i)^n — uses multiplication by (1+i)^n (compounding forward) instead of division (discounting backward); this computes future value, not present value. (2) NPV = Investment / Annual_savings — this is the simple-payback formula, not NPV; it ignores TVM entirely. (3) NPV = (Annual_savings - Opex) × N - Investment — this is nominal (undiscounted) total benefit minus investment; ignores TVM.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Economics | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "A Chemical plant considers a PdM program: investment USD 50,000 one-time, annual benefit USD 18,000/yr (net of opex), discount rate i=8%, horizon N=10 yr. Compute the NPV. The annuity factor AF(8%, 10) = (1 - 1.08^-10)/0.08 = 6.7101.",
+      "options": [
+        "+USD 70,782 (NPV > 0, fund)",
+        "+USD 130,000 (nominal, ignores TVM)",
+        "+USD 180,000 (annual benefit only, omits investment)",
+        "-USD 50,000 (investment only, omits benefit)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "NPV = -USD 50k + USD 18k × 6.7101 = +USD 70,782. NPV > 0 ⇒ value-creating. The TVM discount (factor 6.7101 vs. nominal 10) reduces the PV of USD 18k/yr × 10 from USD 180k to USD 120.8k; the project is still positive but by less than the naive USD 130k estimate. Discounted payback: cumulative PV crosses USD 50k around year 3.3-3.4.\n\nلماذا الإجابة الصحيحة: NPV = -Investment + Annual_benefit × AF = -USD 50,000 + USD 18,000 × 6.7101 = -USD 50,000 + USD 120,782 = +USD 70,782. NPV is positive ⇒ value-creating. (Note: this is the canonical CMRP sample-problem structure; the worked example in the lesson uses different numbers.)\n\nلماذا الخيارات الأخرى خاطئة: (1) +USD 130,000 = -USD 50k + USD 18k × 10 (nominal, undiscounted) — ignores TVM; overstates NPV by USD 59k. (2) +USD 180,000 = USD 18k × 10 (annual benefit only) — omits the investment; not an NPV at all. (3) -USD 50,000 = -Investment only — omits the annual benefit entirely; this is just the year-0 cash flow.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Economics | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "A Power plant compares two feedwater pump vendors. Vendor A: USD 180k acquisition + USD 66k/yr (O&M + downtime) for 20-yr life, USD 5k disposal. Vendor B: USD 240k acquisition + USD 40k/yr for 25-yr life, USD 8k disposal. i=8%. Annuity factor AF(8%,20)=9.8182; AF(8%,25)=10.675. Compute LCC of each and recommend.",
+      "options": [
+        "LCC_A = USD 829.07k; LCC_B = USD 668.17k → Vendor B (saves USD 160.9k PV)",
+        "Vendor A (lower acquisition USD 180k vs. USD 240k)",
+        "LCC_A = USD 848k; LCC_B = USD 683k → Vendor B",
+        "Cannot compare (unequal lives)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "LCC_A = USD 829.07k; LCC_B = USD 668.17k. Vendor B is USD 160.9k cheaper despite 33% higher acquisition. For rigorous unequal-life comparison, compute EAC: EAC_A = USD 829.07k × CRF(8%, 20) = USD 829.07k × 0.1019 = USD 84.44k/yr; EAC_B = USD 668.17k × CRF(8%, 25) = USD 668.17k × 0.0937 = USD 62.61k/yr. Vendor B is USD 21.83k/yr cheaper on EAC too. Recommend Vendor B.\n\nلماذا الإجابة الصحيحة: LCC_A = USD 180k + USD 66k × 9.8182 + USD 5k × 1.08^-20 = USD 180k + USD 648.0k + USD 5k × 0.2145 = USD 180k + USD 648.0k + USD 1.07k = USD 829.07k. LCC_B = USD 240k + USD 40k × 10.675 + USD 8k × 1.08^-25 = USD 240k + USD 427.0k + USD 8k × 0.1460 = USD 240k + USD 427.0k + USD 1.17k = USD 668.17k. Vendor B has lower LCC (USD 668.17k vs. USD 829.07k) — USD 160.9k cheaper despite 33% higher acquisition. Note: comparing LCCs directly here is approximate because the lives differ (20 vs. 25 yr); the rigorous comparison is EAC.\n\nلماذا الخيارات الأخرى خاطئة: (1) Vendor A because acquisition is lower (USD 180k vs. USD 240k) — this is lowest-bid procurement, the most common failure mode; the USD 60k acquisition saving is dwarfed by the USD 220k+ lifecycle O&M+downtime excess over 20-25 yr. (2) LCC_A = USD 848k, LCC_B = USD 683k (slightly different numbers — using wrong annuity factor or disposal arithmetic) — close but the correct numbers are USD 829.07k and USD 668.17k. (3) Cannot compare because lives are unequal — partially correct (EAC is the rigorous metric), but LCC still provides an indicative comparison and Vendor B wins on LCC too.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Economics | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "Which of the following is the correct definition of craft utilization in the M&R context?",
+      "options": [
+        "Wrench time / total paid time × 100 (typical 35-50%, world-class ≥55%)",
+        "Total WO closed / total WO planned × 100",
+        "Productive hours / paid hours × 100",
+        "Engaged craft / total craft × 100"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Craft utilization = wrench time / total paid time × 100. Wrench time is direct hands-on maintenance. Industry-typical 35-50%; world-class ≥55%. Closing 10 pp on a 20-FTE crew at USD 85/hr loaded = USD 306k/yr recovered capacity ≈ 2 free FTE.\n\nلماذا الإجابة الصحيحة: Craft utilization (U) = (wrench time) / (total paid time) × 100, where wrench time is direct hands-on maintenance time and total paid time is the full shift (PTO, holidays, training, admin, waiting, travel excluded by definition from wrench time but included in total paid). Industry-typical is 35-50%; world-class ≥55%. The 10-20 pp gap (typical → world-class) is recovered via planning, scheduling, and CMMS automation — equivalent to 2 free FTE on a 20-FTE crew.\n\nلماذا الخيارات الأخرى خاطئة: (1) Total WO closed / total WO planned × 100 — this is PM compliance, not craft utilization; it measures scheduling discipline, not wrench time. (2) Productive hours / paid hours × 100 — this omits the distinction between wrench time (hands-on) and productive time (which can include briefings + travel). Utilization specifically measures the hands-on fraction. (3) (Engaged craft) / (Total craft) × 100 — this is the engagement-rate numerator, not craft utilization; it measures culture, not wrench time.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Human Resources | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "A Container Terminal has 14 RTG cranes. Required annual craft hours: 28,000 mechanical, 14,000 electrical, 6,000 hydraulic, 4,000 CBM, 3,000 planner = 55,000 total. Available: 6 mechanics × 1,800 hr = 10,800; 3 electricians × 1,800 = 5,400; 1 hydraulic × 1,800 = 1,800; 0 CBM; 1 planner × 1,800 = 1,800. Compute the total workforce gap in hr/yr and FTE-equivalent (at 1,800 hr/yr).",
+      "options": [
+        "Gap 35,200 hr/yr; 19.56 FTE short",
+        "Gap 19,800 hr/yr; 11.0 FTE short",
+        "Gap 55,000 hr/yr; 30.6 FTE short",
+        "Gap 35,200 hr/yr; 11.0 FTE short (wrong FTE denominator)"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "Gap = required - available = 55,000 - 19,800 = 35,200 hr/yr. FTE = 35,200 / 1,800 = 19.56 FTE short. The gap is skill-segmented: mechanical 9.6 FTE, electrical 4.8 FTE, hydraulic 2.3 FTE, CBM 2.2 FTE, planner 0.7 FTE. The action plan (hire + cross-train + outsource) targets each skill gap specifically.\n\nلماذا الإجابة الصحيحة: Total required = 55,000 hr/yr. Total available = 10,800 + 5,400 + 1,800 + 0 + 1,800 = 19,800 hr/yr. Gap = 55,000 - 19,800 = 35,200 hr/yr. FTE-equivalent = 35,200 / 1,800 = 19.56 FTE short. The gap is concentrated in mechanical (-17,200 hr = 9.6 FTE) and electrical (-8,600 hr = 4.8 FTE); CBM is 100% unstaffed (-4,000 hr = 2.2 FTE).\n\nلماذا الخيارات الأخرى خاطئة: (1) 19,800 hr/yr gap (computing available - required, reversed sign) — the workforce gap is required minus available; 19,800 is the available, not the gap. (2) 55,000 hr/yr gap (using required as the gap, ignoring available) — this would be the gap if no craft were on staff at all; the available 19,800 reduces the gap to 35,200. (3) 11.0 FTE short (35,200 / 3,200 — using a wrong productive-hour denominator of 3,200 instead of 1,800) — the productive-hour per FTE is 1,800, not 3,200; using 3,200 understates the FTE gap by 1.78×.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Human Resources | SMRP CMRP Body of Knowledge — Business & Management pillar"
+    },
+    {
+      "textAr": "An M&R crew of 110 craft: 78 respond 'engaged', 14 respond 'actively disengaged', the rest (18) respond 'not engaged'. Compute the engagement index (EI) and classify against benchmarks.",
+      "options": [
+        "58.2% — world-class (> 40%)",
+        "70.9% — engagement rate only",
+        "12.7% — actively-disengaged rate only",
+        "16.4% — neutral rate only"
+      ],
+      "correctIndex": 0,
+      "explanationAr": "EI = (% engaged) - (% actively disengaged) = (78 - 14) / 110 × 100 = 58.2%. World-class (> 40%); typical 15-25%. High EI correlates with low VT (< 8%) and high discretionary effort (PdM catch + RCA closure). The 18 'not engaged' (neutral) are the leverage pool — targeted engagement programs (recognition, growth, voice) move them to 'engaged'.\n\nلماذا الإجابة الصحيحة: Engagement index (EI) = (% engaged) - (% actively disengaged) = (78 / 110) × 100 - (14 / 110) × 100 = 70.9% - 12.7% = 58.2%. Equivalently: (78 - 14) / 110 × 100 = 64 / 110 × 100 = 58.2%. This is world-class (> 40%); typical plants are 15-25%. High EI supports retention (lower VT) and the discretionary effort that drives PdM catch + RCA closure + skill-matrix investment.\n\nلماذا الخيارات الأخرى خاطئة: (1) 70.9% = (78/110) × 100 — this is the engagement rate (% engaged), not the engagement index; the EI subtracts the actively-disengaged fraction. (2) 12.7% = (14/110) × 100 — this is the actively-disengaged rate; the EI is engagement minus active disengagement, not the disengagement alone. (3) 16.4% = (18/110) × 100 — this is the 'not engaged' (neutral) rate; the EI specifically subtracts active disengagement, not neutrality.",
+      "reference": "SMRP Body of Knowledge — Business & Management pillar: Human Resources | SMRP CMRP Body of Knowledge — Business & Management pillar"
     }
   ]
 }

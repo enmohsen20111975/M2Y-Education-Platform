@@ -42,13 +42,14 @@ import {
 
 const base = "http://localhost/api/v1";
 
-// Wave C1 commercial content scale (content/certifications/cmrp/**): the
-// canonical bank now ships 25 lessons and 150 questions (30 per pillar), so
-// the count expectations below mirror the canonical content scale. The seed
-// idempotency journey and every flow assertion are unchanged.
-const TOTAL_LESSONS = 25;
-const TOTAL_QUESTIONS = 150;
-const QUESTIONS_PER_PILLAR = 30;
+// Wave C1 commercial content scale (content/certifications/cmrp/**) plus the
+// HARVEST-CERT-DEEP enrichment: the canonical bank now ships 49 lessons and
+// 237 questions (45–54 per pillar), so the count expectations below mirror
+// the canonical content scale. The seed idempotency journey and every flow
+// assertion are unchanged.
+const TOTAL_LESSONS = 49;
+const TOTAL_QUESTIONS = 237;
+const PILLAR_QUESTION_COUNTS: Record<number, number> = { 1: 45, 2: 46, 3: 47, 4: 45, 5: 54 };
 
 let studentCookie = "";
 let studentEmail = "";
@@ -378,7 +379,7 @@ describe("unlocked learning journey", () => {
     expect(correctByQuestionId.size).toBe(TOTAL_QUESTIONS);
   });
 
-  it("grades server-side: perfect run scores 30/30 with 5 pillars at 100%", async () => {
+  it("grades server-side: perfect run scores 237/237 with 5 pillars at 100%", async () => {
     const answers: Record<string, number> = {};
     for (const [questionId, correctIndex] of correctByQuestionId) {
       answers[questionId] = correctIndex;
@@ -398,8 +399,8 @@ describe("unlocked learning journey", () => {
     const breakdown = body.breakdown as Array<{ pillarIndex: number; total: number; correct: number; percentage: number }>;
     expect(breakdown).toHaveLength(5);
     for (const pillar of breakdown) {
-      expect(pillar.total).toBe(QUESTIONS_PER_PILLAR);
-      expect(pillar.correct).toBe(QUESTIONS_PER_PILLAR);
+      expect(pillar.total, `pillar ${pillar.pillarIndex}`).toBe(PILLAR_QUESTION_COUNTS[pillar.pillarIndex]);
+      expect(pillar.correct, `pillar ${pillar.pillarIndex}`).toBe(PILLAR_QUESTION_COUNTS[pillar.pillarIndex]);
       expect(pillar.percentage).toBe(100);
     }
 
