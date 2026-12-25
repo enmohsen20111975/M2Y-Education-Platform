@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BarChart3, FileText, Workflow } from "lucide-react";
+import { BarChart3, ClipboardList, FileText, Workflow } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -9,8 +9,9 @@ import { useLocale } from "@/components/shared/shell/locale-provider";
 import { ConversionCta } from "./conversion-cta";
 
 /**
- * Free lead-magnet hub (Wave W7): links the three in-browser tools and ends
- * with the shared Conversion CTA. Static, SEO-friendly, zero data fetching.
+ * Free lead-magnet hub (Wave W7 + P2-Pro-Tools): links the four in-browser
+ * tools and ends with the shared Conversion CTA. Static, SEO-friendly, zero
+ * data fetching.
  */
 
 interface ToolCardSpec {
@@ -42,6 +43,12 @@ function useToolCards(): ToolCardSpec[] {
       name: diagram.title,
       description: diagram.subtitle,
     },
+    {
+      href: "/free-tools/report-builder",
+      icon: <ClipboardList className="h-6 w-6 text-primary" aria-hidden="true" />,
+      name: "منشئ التقارير التفاعلية (BI)",
+      description: "تقارير KPI ورسوم بيانية وجداول من بيانات CSV مع 3 قوالب جاهزة وتصدير JSON/HTML/طباعة — كل شيء داخل المتصفح.",
+    },
   ];
 }
 
@@ -62,7 +69,7 @@ export function FreeToolsView() {
 
       <section aria-label={hub.toolsHeading} className="space-y-4">
         <h2 className="text-lg font-semibold">{hub.toolsHeading}</h2>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {tools.map((tool) => (
             <Card key={tool.href} className="flex flex-col">
               <CardHeader className="space-y-3">

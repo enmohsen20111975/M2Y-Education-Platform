@@ -5,6 +5,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/components/shared/shell/locale-provider";
+import { PdfAnnotateCard } from "./pdf-annotate-card";
 import { PdfInspectCard } from "./pdf-inspect-card";
 import { PdfMergeCard } from "./pdf-merge-card";
 import { PdfPreviewCard } from "./pdf-preview-card";
@@ -12,8 +13,9 @@ import { PdfSplitCard } from "./pdf-split-card";
 import { ConversionCta } from "../conversion-cta";
 
 /**
- * Free PDF Studio view (Wave W7): inspect / merge / split, 100% client-side
- * via pdf-lib. Ends with the shared Conversion CTA (docs/04 §3.3).
+ * Free PDF Studio view (Wave W7 + P2-Pro-Tools): inspect / preview / merge /
+ * split / annotate (watermark, stamps, rotation), 100% client-side via
+ * pdf-lib. Ends with the shared Conversion CTA (docs/04 §3.3).
  */
 export function PdfStudioView() {
   const { copy } = useLocale();
@@ -42,6 +44,7 @@ export function PdfStudioView() {
       <PdfPreviewCard />
       <PdfMergeCard />
       <PdfSplitCard />
+      <PdfAnnotateCard />
 
       <ConversionCta />
     </div>

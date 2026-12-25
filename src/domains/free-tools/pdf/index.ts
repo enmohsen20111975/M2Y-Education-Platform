@@ -15,4 +15,7 @@ export {
 } from "./pdf-service";
 export type { PdfStudioErrorCode, PdfInspection, PdfPageInfo } from "./pdf-service";
 
+export { addStamps, addWatermark, PdfAnnotationError, rotatePages } from "./annotate-service";
+export type { PdfAnnotationErrorCode, RotateOptions, StampOptions, WatermarkOptions } from "./annotate-service";
+
 export { readPdfFileBytes, downloadBytes, baseName } from "./browser";
