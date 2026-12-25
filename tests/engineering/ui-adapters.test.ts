@@ -140,15 +140,19 @@ describe("formatPairs & formatRunStatus — history table cells", () => {
 });
 
 describe("discipline filters", () => {
-  it("exposes all + the four canonical disciplines with Arabic labels", () => {
+  it("exposes all + the six canonical disciplines with Arabic labels (Wave C3)", () => {
     expect(DISCIPLINE_FILTERS.map((entry) => entry.value)).toEqual([
       "all",
       "electrical",
       "mechanical",
       "hydraulic",
+      "civil",
+      "hvac",
       "reliability",
     ]);
     expect(DISCIPLINE_LABELS_AR.electrical).toBe("كهربائية");
+    expect(DISCIPLINE_LABELS_AR.civil).toBe("مدنية / إنشائية");
+    expect(DISCIPLINE_LABELS_AR.hvac).toBe("تكييف وتهوية");
     expect(DISCIPLINE_LABELS_AR.reliability).toBe("اعتمادية وصيانة");
   });
 

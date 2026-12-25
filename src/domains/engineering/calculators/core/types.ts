@@ -5,12 +5,20 @@
  * allowed anywhere else in the platform.
  */
 
-export type Discipline = "electrical" | "mechanical" | "hydraulic" | "reliability";
+export type Discipline =
+  | "electrical"
+  | "mechanical"
+  | "hydraulic"
+  | "civil"
+  | "hvac"
+  | "reliability";
 
 export const DISCIPLINES = [
   "electrical",
   "mechanical",
   "hydraulic",
+  "civil",
+  "hvac",
   "reliability",
 ] as const;
 

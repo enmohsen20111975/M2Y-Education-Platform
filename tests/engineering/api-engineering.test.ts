@@ -29,11 +29,11 @@ function routeParams(slug: string): { params: Promise<{ slug: string }> } {
 }
 
 describe("GET /api/v1/engineering/tools — canonical registry listing", () => {
-  it("lists all 8 calculators for guests", async () => {
+  it("lists all 20 calculators for guests (Wave C3)", async () => {
     const response = await toolsGET(jsonRequest(`${base}/tools`));
     expect(response.status).toBe(200);
     const body = await readJson(response);
-    expect(body.count).toBe(8);
+    expect(body.count).toBe(20);
     const tools = body.tools as Array<Record<string, unknown>>;
     expect(tools.every((tool) => typeof tool.slug === "string")).toBe(true);
     expect(tools.every((tool) => typeof tool.discipline === "string")).toBe(true);
@@ -44,7 +44,7 @@ describe("GET /api/v1/engineering/tools — canonical registry listing", () => {
     expect(response.status).toBe(200);
     const body = await readJson(response);
     const tools = body.tools as Array<Record<string, unknown>>;
-    expect(body.count).toBe(2);
+    expect(body.count).toBe(5);
     expect(tools.every((tool) => tool.discipline === "electrical")).toBe(true);
   });
 
