@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-25  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** `ef97568` (بعد دمج W5+W6 UI)
+**آخر Commit على `main`:** `7e9f89a` (بعد دمج W7 Free Tools Suite)
 
 ---
 
@@ -18,9 +18,11 @@
 | **W3+W4** | Shared Design System + Auth UI + Dashboard + منتج CMRP الربحي كامل + تفعيل الدفع الإداري | ✅ مدمج على `main` | `ce5c398` (`9d42d26`) | مراجعة أمنية ومعمارية ناجحة: صفر `PrismaClient` خارج DAL، تفعيل الدفع يدوي `SUPER_ADMIN` فقط، `seed-cmrp` idempotent، `CalculatorRunner` جاهز |
 | **W5+W6 Core** | محرك الحاسبات الهندسية الموحد (8 حاسبات مرجعية بدون wirerope/LCT) + نواة ومحتوى الثانوية (رياضيات/فيزياء) + محرك تحليل CSV المجاني | ✅ مدمج على `main` | `1692bb8` (`0bcca1e`) | صفر تداخل مع W3+W4، جميع اختبارات `npm run verify` ناجحة (**19 ملف اختبار / 233 اختبار** + Next.js build) |
 | **W5+W6 UI** | واجهات `/engineering/*` (ربط `CalculatorRunner` + حفظ وتشغيل وتصدير Pro) + واجهات `/school/*` (رياضيات وفيزياء بـ `LessonViewer` وحلّالات وتدريب) | ✅ مدمج على `main` | `ef97568` (`6632553`) | 21 ملفاً، كل UI ≤ 266 سطراً، `npm run verify` ناجح (**22 ملف اختبار / 274 اختباراً** + 33 مساراً) |
-| **W7** | Free Lead-Magnet Suite (`/free-tools/*`: Data Analyzer فوق المحرك المدمج + PDF بـ `pdf-lib` + Diagram Studio بـ `@xyflow/react`) | 🔄 قيد التنفيذ (مبرمج سحابي #2) | `wave/w7-free-tools-suite` | ننتظر الدفع للمراجعة والدمج |
-| **W8-A** | Admin Content Studio (إدارة الدورات والدروس وأسئلة الامتحانات داخل `/admin` + مسارات `/api/v1/admin/courses/**` محمية بـ `requireSuperAdmin`) | 🚀 جاهز للإسناد (مبرمج سحابي #1 بالتوازي مع W7) | `wave/w8-admin-content-studio` | معزول 100% عن W7 — لا يلمس `package.json` ولا `free-tools` ولا `nav-bar` |
-| **W8-B** | Simulators (`@xyflow/react`) + استخراج كنوز المعرفة من `_sources/` + Hardening & PostgreSQL Launch | ⏳ مجدول بعد W7 و W8-A | — | مراجعة أمنية + E2E + ترقية PostgreSQL + نشر واحد |
+| **W7** | Free Lead-Magnet Suite (`/free-tools/*`: Data Analyzer فوق المحرك المدمج + PDF بـ `pdf-lib` + Diagram Studio بـ `@xyflow/react`) | ✅ مدمج على `main` | `7e9f89a` (`ed255d8`) | 31 ملفاً، 100% داخل المتصفح، `pdf-lib` + `@xyflow/react` فقط في `package.json`، `npm run verify` ناجح (**24 ملف اختبار / 298 اختباراً** + 37 مساراً) |
+| **W8-A** | Admin Content Studio (إدارة الدورات والدروس وأسئلة الامتحانات داخل `/admin` + مسارات `/api/v1/admin/courses/**` محمية بـ `requireSuperAdmin`) | 🔄 قيد التنفيذ (مبرمج سحابي) | `wave/w8-admin-content-studio` | ننتظر الدفع للمراجعة والدمج |
+| **W8-B** | Commercial Landing Page (`/`) + SEO (`sitemap`/`robots`/`manifest`) + Security Headers & Rate Limiter + حزمة النشر الخفيفة على VPS (`deploy/`) | 🔄 قيد التنفيذ (مبرمج سحابي) | `wave/w8-landing-seo-deploy` | ننتظر الدفع للمراجعة والدمج |
+| **W8-C** | Engineering Simulators (`/engineering/simulators`: Electrical Circuit & Hydraulic Flow فوق `@xyflow/react` المدمج) + توسعة حاسبات/كنوز المعرفة | 🚀 جاهز للإسناد (غير محجوز الآن لأن `@xyflow/react` أصبح على `main`) | `wave/w8-engineering-simulators` | معزول 100% عن W8-A و W8-B |
+| **W9** | Hardening & Launch Gate (PostgreSQL الإنتاجي + مراجعة أمنية + النشر على VPS بجانب `GLMinvestment` + 301 Redirect من `EngiSuite-Analytics`) | ⏳ المرحلة الأخيرة | — | بعد دمج W8-A/B/C |
 
 ---
 
