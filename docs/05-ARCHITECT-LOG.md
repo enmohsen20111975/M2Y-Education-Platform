@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-25  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** بعد دمج HARVEST-CERT-DEEP (+39,947 سطراً / 4.7 MB شهادات) وTURBO-OSS (`mafs`, `matter-js`, `papaparse`, `pdfjs-dist`) — **39 ملف اختبار**
+**آخر Commit على `main`:** بعد دمج HARVEST-SCHOOL-MASTER (70 درساً / 281 سؤالاً) وSIM-PLC-ARMY (PLC + Ladder + Oscilloscope + كتالوج القواطع والمحركات + تدريب الهيدروليك) — **40 ملف اختبار**
 
 ---
 
@@ -32,9 +32,9 @@
 | **PRO-CERTIFICATES-AND-REPORTS** | شهادات إتمام PDF رسمية (`/api/v1/certifications/certificate`) + تقارير هندسية PDF Pro في `/engineering/[slug]` + ترقية `/dashboard` | ✅ مدمج على `main` | `a2f44f6` | 8 ملفات، يستخدم `pdf-lib` الموجود، صفر `PrismaClient` خارج DAL |
 | **W9-PERF-CACHE-AND-SRS** | كاش المحتوى `ContentCache` LRU + ترويسات `Cache-Control` للـ CDN + 6 شاشات `loading.tsx` + `error.tsx` + محرك التكرار المتباعد FSRS-4.5 | ✅ مدمج على `main` | `ed58fce` | 18 ملفاً، `npm run verify` ناجح (**38 ملف اختبار / 618 اختباراً**) |
 | **HARVEST-CERT-DEEP** | استخراج ودمج الـ 5 MB من `staging-sources/certifications-ref/` داخل الشهادات الـ 5 (`CMRP 1.3MB, CRE 1.2MB, CAMA 692KB, Six Sigma 676KB, PMP 604KB`) | ✅ مدمج على `main` | `7a68127` (`3f16ccd`) | +39,947 سطراً، إجمالي الشهادات الآن **4.7 MB**، `scripts/harvest-certifications.mjs` |
-| **HARVEST-SCHOOL-MASTER** | استخراج وتعميق منهج الثانوية العامة الكامل من `staging-sources/school-ref/` + الفروع الرسمية الناقصة (الاستاتيكا/الديناميكا/فصول الفيزياء الـ 8) | 🔄 قيد التنفيذ (مبرمج #2) | `wave/harvest-school-master` | يقرأ مباشرة من `staging-sources/` + أسلوب المدرس المحترف |
+| **HARVEST-SCHOOL-MASTER** | استخراج وتعميق منهج الثانوية العامة الكامل من `staging-sources/school-ref/` + الفروع الرسمية الناقصة (الاستاتيكا/الديناميكا/فصول الفيزياء الـ 8) | ✅ مدمج على `main` | `e91d363` | 16 ملفاً (+15,125 سطراً)، **70 درساً عميقاً / 281 سؤالاً** بـ `analogyAr` + `deepExplanationAr` + `KaTeX` |
 | **TURBO-OSS** | ترقية مختبرات الثانوية بـ `mafs` و`matter-js` + أدوات الـ SEO بـ `pdfjs-dist` و`papaparse` + تصفير تحذيرَي ESLint | ✅ مدمج على `main` | `17c7f0d` | 19 ملفاً، 0 أخطاء و0 تحذيرات ESLint، 100% في المتصفح (`ssr: false`) |
-| **SIM-PLC-ARMY** | دمج جيش المحاكيات الصناعية من `staging-sources/sim-plc-ref/` (PLC + Ladder Logic + I/O + راسم الإشارة + كتالوج القواطع والمحركات 131 KB + دروس الهيدروليك التفاعلية) | 🔄 قيد التنفيذ (مبرمج #1) | `wave/sim-plc-army` | تم تجهيز ملفاته في `staging-sources/sim-plc-ref/` |
+| **SIM-PLC-ARMY** | دمج جيش المحاكيات الصناعية من `staging-sources/sim-plc-ref/` (PLC + Ladder Logic + I/O + راسم الإشارة + كتالوج القواطع والمحركات 131 KB + دروس الهيدروليك التفاعلية) | ✅ مدمج على `main` | `8a9fb3b` | 24 ملفاً (+3,308 سطراً)، `/engineering/simulators/plc` و`/engineering/simulators/training` |
 | **SCHOOL-SIMS-ARMY** | دمج جيش محاكيات وإنفوجرافيك الثانوية من `staging-sources/school-sims-ref/` (`simulations.ts` 89 KB + `infographics.ts` 47 KB + حلّال المصفوفات والجبر) | ⏳ جاهز للإرسال فور انتهاء الدفعة الحالية | `wave/school-sims-army` | تم تجهيز ملفاته في `staging-sources/school-sims-ref/` |
 | **ENG-PIPELINES-AND-ACADEMY** | دمج خطوط الحساب الهندسية (`engineering-pipelines.ts` 120 KB) + جداول الكابلات والمحركات + المقررات الهندسية الـ 5 (`837 KB`) من `staging-sources/eng-pipelines-ref/` | ⏳ جاهز للإرسال فور انتهاء الدفعة الحالية | `wave/eng-pipelines-and-academy` | تم تجهيز ملفاته في `staging-sources/eng-pipelines-ref/` |
 | **W9 Final (Architect)** | ملفات جوجل والذكاء الاصطناعي والإعلانات (`llms.txt`, `ads.txt`, `sitemap`, `JSON-LD`, `AdSense`, `GA4`) + حذف `staging-sources/` والمجلدات القديمة الـ 3 (~30 GB) + الإطلاق على `smarteducation.sbs` (مع حماية `invist.m2y.net` ثم 301 من `engisuite.m2y.net` ثم ترقية `m2y.net`) | ⏳ المرحلة الختامية (ينفذها المنسق المعماري) | — | بعد دمج موجات الكنوز وبإذن صريح قبل لمس Hostinger |
