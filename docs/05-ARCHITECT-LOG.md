@@ -4,7 +4,7 @@
 
 **آخر تحديث:** 2026-12-25  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** `f10091c`
+**آخر Commit على `main`:** `1692bb8` (بعد دمج W3+W4 و W5+W6 Core)
 
 ---
 
@@ -15,11 +15,11 @@
 | **W1** | Baseline Next.js + بيئة جذرية واحدة + Shared UI الأساسية + `verify-constitution.mjs` | ✅ مدمج على `main` | `ea439a5` | `verify:constitution` ناجح |
 | **W2** | Prisma Schema الموحد + DAL (`src/core/db/*`) + Auth + Server-side RBAC + 6 suites tests | ✅ مدمج على `main` | `70af295` | ممتاز: عزل كامل لـ Prisma، `requireSuperAdmin` يعيد فحص DB، كل ملف ≤ 261 سطر |
 | **Docs 03 & 04** | خريطة الـ 48 مستودعاً + استراتيجية المصادر المفتوحة العالمية | ✅ مدمج على `main` | `598cb43`, `f10091c` | ملزمة لكل المبرمجين من W5 فصاعداً |
-| **W3+W4** | Shared Design System + Auth UI + Dashboard + منتج CMRP الربحي كامل + تفعيل الدفع الإداري | 🔄 قيد التنفيذ (مبرمج سحابي) | `wave/w3-w4-ui-and-cmrp` | ننتظر `done` للمراجعة والدمج |
-| **W5** | Engineering Core + حاسبات بـ `mathjs` + KaTeX + حفظ/تصدير Pro (بدون `wirerope`/`LCT_Maintenance`) | ⏳ التالي بعد W3+W4 | — | يستخدم `CalculatorRunner` من W3 |
-| **W6** | School (الثانوية العامة: رياضيات وفيزياء) + KaTeX + `mafs` + `matter-js` | ⏳ مجدول | — | استخراج وتفكيك `education` + `Math` |
-| **W7** | Free Lead-Magnet Suite (`/free-tools/*`: PDF بـ `pdf-lib`/`pdfjs-dist` + Diagram بـ `@excalidraw/excalidraw` + CSV بـ `papaparse`) | ⏳ مجدول | — | كل أداة تنتهي بـ Conversion CTA |
-| **W8** | Simulators (`@xyflow/react`) + Admin Course Builder (`@tiptap/react`) + ContentStudio API + Hardening & Launch | ⏳ مجدول | — | مراجعة أمنية + E2E + نشر واحد |
+| **W3+W4** | Shared Design System + Auth UI + Dashboard + منتج CMRP الربحي كامل + تفعيل الدفع الإداري | ✅ مدمج على `main` | `ce5c398` (`9d42d26`) | مراجعة أمنية ومعمارية ناجحة: صفر `PrismaClient` خارج DAL، تفعيل الدفع يدوي `SUPER_ADMIN` فقط، `seed-cmrp` idempotent، `CalculatorRunner` جاهز |
+| **W5+W6 Core** | محرك الحاسبات الهندسية الموحد (8 حاسبات مرجعية بدون wirerope/LCT) + نواة ومحتوى الثانوية (رياضيات/فيزياء) + محرك تحليل CSV المجاني | ✅ مدمج على `main` | `1692bb8` (`0bcca1e`) | صفر تداخل مع W3+W4، جميع اختبارات `npm run verify` ناجحة (**19 ملف اختبار / 233 اختبار** + Next.js build) |
+| **W5+W6 UI** | واجهات `/engineering/*` (ربط `CalculatorRunner` + حفظ وتشغيل وتصدير Pro) + واجهات `/school/*` (رياضيات وفيزياء بـ `LessonViewer` وحلّالات وتدريب) | 🚀 جاهز للإسناد (مبرمج سحابي #1) | `wave/w5-w6-engineering-school-ui` | معزول 100% — لا يلمس `package.json` ولا `src/components/` |
+| **W7** | Free Lead-Magnet Suite (`/free-tools/*`: Data Analyzer فوق المحرك المدمج + PDF بـ `pdf-lib` + Diagram Studio بـ `@xyflow/react`) | 🚀 جاهز للإسناد (مبرمج سحابي #2 بالتوازي) | `wave/w7-free-tools-suite` | يملك `package.json` و`nav-bar.tsx` حصرياً؛ كل أداة تنتهي بـ Conversion CTA |
+| **W8** | Simulators (`@xyflow/react`) + Admin Course Builder (`@tiptap/react`) + استخراج كنوز CMRP/المعادلات + Hardening & Launch | ⏳ مجدول بعد W5+W6 UI و W7 | — | مراجعة أمنية + E2E + ترقية PostgreSQL + نشر واحد |
 
 ---
 
@@ -59,4 +59,9 @@
 - **2026-12-25:** اعتماد SQLite مع Prisma محلياً في المراحل الأولى ثم الترقية إلى PostgreSQL قبل الإطلاق الإنتاجي.
 - **2026-12-25:** استبعاد Flutter و`LCT_Maintenance` و`wirerope` و`GLMinvestment` نهائياً من منصة الويب ونقلها لـ `_archived_sources/`.
 - **2026-12-25:** اعتماد استراتيجية **Lead Magnets** تحت `/free-tools/*` لسحب العملاء عبر SEO وتحويلهم لاشتراكات CMRP وEngineering Pro والثانوية.
-- **ملاحظة للمراجعة القادمة (عند وصول W3+W4):** التأكد من أن `seed-cmrp.ts` يعمل بشكل idempotent، وأن مسارات الدفع تطبق `PENDING -> VERIFIED` يدوياً بواسطة `SUPER_ADMIN` بدون Mock إنتاج، وأن `CalculatorRunner` جاهز فعلياً لاستقبال حاسبات W5.
+- **2026-12-25 (قاعدة تنظيمية إلزامية من المالك):** كل خدمة لها مجلدها المستقل والواضح داخل `src/domains/<domain>/<service>/` (مثل `src/domains/engineering/calculators/electrical/`، `src/domains/free-tools/pdf/`، `src/domains/school/physics/`) بحيث أي تعديل مستقبلي يكون في مكان واحد معروف ومباشر. **صفر خلط بين Node وPython**: تشغيل المنصة بالكامل 100% TypeScript/Next.js، وPython محصور فقط في `scripts/python/` لسكربتات استيراد/تنظيف البيانات offline عند الحاجة.
+- **2026-12-25 (خريطة الاستضافة والإنتاج الحقيقية):**
+  - **Hostinger (استضافة متوسطة):** `m2y.net` (`m2y_home`) كواجهة الشركة التسويقية (Storefront) تعرض جميع خدمات الشركة مع روابط مباشرة لكل خدمة.
+  - **السيرفر الإنتاجي المتوسط (VPS واحد):** يستضيف تطبيقين فقط على المدى الطويل لتوفير الرامات والـ CPU: (1) `GLMinvestment` (مستقل تماماً لا يُلمس)، (2) `M2Y-Education-Platform` (التطبيق الموحد الخفيف لكل خدمات التعليم والهندسة والأدوات المجانية — صفر حاويات Python/Docker ثقيلة!).
+  - **`EngiSuite-Analytics` (حي حالياً في الإنتاج):** يُبقى شغالاً دون مساس حتى اكتمال `M2Y-Education-Platform` واختباره، ثم يتم عمل 301 Redirect واستبداله لتوفير موارد السيرفر.
+- **2026-12-25 (إغلاق W3+W4 و W5+W6 Core بنجاح):** تم دمج الفرعين على `main` بدون أي تعارضات (`ce5c398`, `1692bb8`) واجتاز المشروع `npm run verify` بالكامل (`verify:constitution` + `tsc --noEmit` + `eslint` بـ 0 تحذيرات + `vitest`: 19 suite / 233 tests + `next build`: 30 مساراً). المرحلة التالية تعمل بالتوازي التام بين المبرمج #1 (`wave/w5-w6-engineering-school-ui`) والمبرمج #2 (`wave/w7-free-tools-suite`) بصفر تداخل ملفات.
