@@ -1,0 +1,856 @@
+{
+  "course": {
+    "slug": "digital-logic-design",
+    "titleAr": "تصميم المنطق الرقمي",
+    "titleEn": "Digital Logic Design",
+    "descriptionAr": "الجبر البولياني وتحسين الدوال، الدوائر التوافقية والتركيبية، والدوائر التتابعية (الفليب-فلوب والعدادات وسجلات الإزاحة).",
+    "levelLabel": "University / Academic Publications",
+    "estimatedMinutes": 120,
+    "lessonCount": 3,
+    "questionCount": 12,
+    "sources": [
+      {
+        "title": "Mano & Ciletti — Digital Design (Pearson, 5th ed., 2013)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Mano, M. M., & Ciletti, M. D. (2013). Digital Design (5th ed.). Upper Saddle River, NJ: Pearson Education. ISBN 978-0-13-277420-8. Chapters 1 (Digital Systems & Binary Numbers — base conversion, complements, signed arithmetic), 2 (Boolean Algebra & Logic Gates — Huntington's postulates, De Morgan, duality, NAND/NOR universal), 3 (Gate-Level Minimization — Karnaugh maps of 2-6 variables, don't-care conditions, Quine–McCluskey tabular method), 4 (Combinational Logic — adders, subtractors, comparators, decoders, encoders, multiplexers), 5 (Synchronous Sequential Logic — SR/D/JK/T flip-flops, state diagrams, Mealy & Moore machines, synthesis procedure), 6 (Registers & Counters — shift registers, ripple/synchronous counters, modulo-N design), 7 (Memory & Programmable Logic — ROM, PLA, PAL, FPGA), 8 (Register-Transfer Level & HDL — Verilog & VHDL RTL descriptions). The canonical undergraduate digital-design textbook used by ABET-accredited ECE/CS programs."
+      },
+      {
+        "title": "Roth & Kinney — Fundamentals of Logic Design (Cengage, 7th ed., 2014)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Roth, C. H., Jr., & Kinney, L. L. (2014). Fundamentals of Logic Design (7th ed.). Boston, MA: Cengage Learning. ISBN 978-1-133-62828-3. Chapters 1 (Introduction — Number Systems & Conversion), 2 (Boolean Algebra — Huntington postulates, simplification theorems), 3 (Algebraic Simplification — consensus theorem, De Morgan), 4 (Applications of Boolean Algebra — MUX, decoder, adder implementations), 5 (Karnaugh Maps — 2-6 variable, don't-cares, POS & SOP minimization, XOR patterns), 6 (Quine–McCluskey Method — prime implicants, Petrick's method), 7 (Logic-Gate Circuit Examples — delays, hazards), 8 (Combinational Logic Design — multiplexers, decoders, ROM/PLA lookups), 11 (Latches & Flip-Flops — SR, gated SR, D, JK, T), 12 (Registers & Counters — shift registers, ring & Johnson, modulo-N), 13 (Analysis of Clocked Sequential Circuits — state tables, Mealy/Moore reduction), 14 (Derivation of State Graphs — synthesis, equivalent states). Reference for the rigorous K-map + state-machine minimization algorithms."
+      },
+      {
+        "title": "Wakerly — Digital Design: Principles and Practices (Pearson, 5th ed., 2018)",
+        "level": "7",
+        "levelLabel": "Technical Publications / Industry Sources",
+        "type": "BOOK",
+        "citation": "Wakerly, J. F. (2018). Digital Design: Principles and Practices (5th ed.). Hoboken, NJ: Pearson Education. ISBN 978-0-13-446035-7. Chapters 1 (Introduction — analog vs digital, digital devices, electronic aspects), 2 (Number Systems & Codes — binary, octal, hex, BCD, XS3, Gray, parity), 3 (Digital Circuits — logic families, CMOS & TTL, propagation delay t_pd, power dissipation, fan-out, noise margin), 4 (Combinational Logic Principles — SOP/POS, K-maps, hazards), 5 (Combinational Logic Practices — decoders, encoders, MUX, comparators, adders, ALU), 6 (Combinational-Circuit Design with VHDL — dataflow, behavioral, structural), 7 (Sequential Logic — latches, flip-flops, setup/hold time, metastability), 8 (Counters & Shift Registers — ripple, synchronous, ring, Johnson), 9 (Finite-State-Machine Design — state assignment, one-hot, Mealy vs Moore), 10 (Memory — RAM, ROM, FIFO). Practitioner-grade reference bridging academic K-map theory and industrial VHDL/FPGA implementation; cited in Lessons 2 and 3."
+      },
+      {
+        "title": "IEEE Std 91-1984 — Standard Graphic Symbols for Logic Functions",
+        "level": "2",
+        "levelLabel": "Official Standard / Standards Organization",
+        "type": "STANDARD",
+        "url": "https://standards.ieee.org/ieee/91-1984/",
+        "citation": "Institute of Electrical and Electronics Engineers. (1984). IEEE Std 91-1984, IEEE Standard Graphic Symbols for Logic Functions (ANSI/IEEE 91-1984, reaffirmed 1993). New York, NY: IEEE. Defines the distinctive-shape logic symbols (curved AND, blunted OR, NOT bubble, XOR shield), the dependency-notation system (G=AND, V=OR, N=Negate, Z=Interconnect, M=MUX, C=Control, EN=Enable, R=Reset, S=Set, CT=Counter), the rectangular-shape alternatives (IEEE Std 91a-1991), and the controlled-connection convention for hierarchical decomposition of complex functions (counters, multiplexers, ALUs). Cited in Lessons 1 and 2 for the canonical graphic notation of every logic gate; cross-referenced with IEC 60617-12 for the international equivalent."
+      },
+      {
+        "title": "IEEE Std 1076-2019 — VHDL Language Reference Manual",
+        "level": "3",
+        "levelLabel": "Official Body of Knowledge / Handbook / Exam Outline",
+        "type": "STANDARD",
+        "url": "https://standards.ieee.org/ieee/1076/10920/",
+        "citation": "IEEE. (2019). IEEE Std 1076-2019, IEEE Standard VHDL Language Reference Manual. New York, NY: IEEE. ISBN 978-1-5044-6632-5. Defines the VHDL hardware-description language used for synthesis and simulation of digital circuits: entity/architecture separation, signal-driven processes, sequential (if/then, case, for-loop) and concurrent (when-else, with-select, component instances) statements, generic & port clauses, the standard-logic-1164 9-valued type std_logic (U/X/0/Z/W/L/H/-), the numeric_std signed/unsigned arithmetic packages. Cited in Lessons 2 and 3 for the RTL synthesis design flow (VHDL → technology-mapped netlist → FPGA/ASIC) and the testbench verification discipline (assert-report, std_env stop)."
+      },
+      {
+        "title": "Brown & Vranesic — Fundamentals of Digital Logic with Verilog Design (McGraw-Hill, 3rd ed., 2014)",
+        "level": "6",
+        "levelLabel": "University / Academic Publications",
+        "type": "BOOK",
+        "citation": "Brown, S., & Vranesic, Z. (2014). Fundamentals of Digital Logic with Verilog Design (3rd ed.). New York, NY: McGraw-Hill Education. ISBN 978-0-07-338054-4. Chapters 1 (Design Concepts — top-down design, ASIC vs FPGA, synthesis flow), 2 (Introduction to Logic Circuits — SOP/POS, K-maps, NAND/NOR implementation), 3 (Implementation Technology — CMOS transistor-level, pass-transistor logic, propagation delay), 4 (Optimized Implementation of Logic Functions — multi-level, factorization, don't-cares), 5 (Number Representation & Arithmetic Circuits — ripple & carry-look-ahead adders, signed Booth multiplier), 6 (Combinational-Circuit Building Blocks — multiplexers, decoders, encoders, shifters, comparators), 7 (Flip-Flops, Registers & Counters — SR/D/JK/T, master-slave, edge-triggered, modulo-N), 8 (Synchronous Sequential Circuits — Mealy/Moore state diagrams, one-hot & encoded state assignment), 9 (Asynchronous Sequential Circuits — flow tables, races, state assignment), 10 (Computer-Aided Design — Verilog RTL, synthesis, FPGA place-and-route). Reference for the modern HDL-centric design flow used in industry."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "dig-boolean-algebra-gates",
+      "order": 1,
+      "titleAr": "جبر بول والبوابات المنطقية",
+      "titleEn": "Boolean Algebra & Gates",
+      "estimatedMinutes": 40,
+      "references": [
+        "Mano & Ciletti — Digital Design (Pearson, 5th ed., 2013)",
+        "Roth & Kinney — Fundamentals of Logic Design (Cengage, 7th ed., 2014)",
+        "Wakerly — Digital Design: Principles and Practices (Pearson, 5th ed., 2018)",
+        "IEEE Std 91-1984 — Standard Graphic Symbols for Logic Functions",
+        "IEEE Std 1076-2019 — VHDL Language Reference Manual",
+        "Brown & Vranesic — Fundamentals of Digital Logic with Verilog Design (McGraw-Hill, 3rd ed., 2014)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "Digital logic is the algebra of two-state signals. Every modern computer, microcontroller, DSP, and FPGA ultimately reduces to networks of *logic gates* — electronic switches whose output is a deterministic Boolean function of two or more Boolean inputs. The *fundamental gates* (AND, OR, NOT, NAND, NOR, XOR, XNOR) are the building blocks; their behaviour is captured precisely by *Boolean algebra*, a two-valued algebra formulated by George Boole in 1854 and adapted to switching circuits by Claude Shannon in his 1938 MIT master's thesis. Boolean algebra obeys the same algebraic laws as ordinary algebra — commutativity, associativity, distributivity — plus two that ordinary algebra lacks: absorption (A + AB = A) and De Morgan's laws ((AB)' = A' + B', (A + B)' = A'B'). These laws, together with the Karnaugh-map method (1953), let the designer reduce any Boolean expression to a minimal two-level SOP or POS form, minimizing the gate count, propagation delay, and silicon area of the implementation. This lesson covers the gates, the algebra, and K-map minimization, anchored by the canonical worked example F = AB + AB' = A."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Draw the IEEE Std 91 distinctive-shape symbol and write the truth table for each of the seven fundamental gates: AND, OR, NOT, NAND, NOR, XOR, XNOR.",
+            "State and apply Huntington's postulates of Boolean algebra (identity, complement, commutativity, associativity, distributivity, absorption, idempotency).",
+            "Apply De Morgan's laws: (AB)' = A' + B', (A + B)' = A'B'; use them to convert AND/OR/NOT networks to NAND-only or NOR-only equivalents.",
+            "Apply the duality principle: replace every + with ·, every · with +, every 0 with 1, every 1 with 0 — every theorem has a dual.",
+            "Read and draw a Karnaugh map of 2, 3, or 4 variables; group adjacent 1s into implicants of size 1, 2, 4, 8; extract the minimal SOP form.",
+            "Handle \"don't-care\" conditions in K-map minimization (use X to enlarge implicants when convenient, ignore X otherwise).",
+            "Convert a Boolean expression between SOP (sum-of-products), POS (product-of-sums), and canonical (minterm / maxterm) forms."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Binary arithmetic (base 2: digits 0, 1; place value 2^n).",
+            "Ordinary algebra (commutativity, associativity, distributivity).",
+            "Set theory (union, intersection, complement) — the visual analogy for OR / AND / NOT.",
+            "Engineering graphics — read a 2-D grid (K-map)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "A *Boolean variable* takes one of two values: 0 (false, low, off) or 1 (true, high, on). A *Boolean function* F(x_1, x_2, …, x_n) maps each of the 2^n input combinations to a single output bit. The function is fully specified by its *truth table* — a 2^n-row table listing every input combination and the resulting output."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *fundamental gates* and their two-input behaviour (IEEE Std 91 distinctive-shape symbols):\n  - **AND**: Y = A·B = A ∧ B — output 1 iff both inputs are 1. (Mathematical: intersection.)\n  - **OR**: Y = A + B = A ∨ B — output 1 iff at least one input is 1. (Union.)\n  - **NOT**: Y = A' = ¬A — output is the inverse of the input. (Complement.)\n  - **NAND**: Y = (A·B)' — AND followed by NOT; output 0 iff both inputs are 1.\n  - **NOR**: Y = (A + B)' — OR followed by NOT; output 0 iff at least one input is 1.\n  - **XOR**: Y = A ⊕ B — output 1 iff inputs *differ*. (Parity function.)\n  - **XNOR**: Y = (A ⊕ B)' = A ⊙ B — output 1 iff inputs *match*."
+        },
+        {
+          "type": "paragraph",
+          "text": "The NAND and NOR gates are *functionally complete* (universal): any Boolean function can be implemented using only NAND gates (or only NOR gates). This is the basis of integrated-circuit manufacturing — a single mask set can produce arbitrary logic from a single transistor-level gate type."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Boolean algebra* (Boole 1854; Shannon 1938) is the algebraic system whose domain is {0, 1} and whose operators are AND (·), OR (+), NOT ('). E. V. Huntington's 1904 postulates characterize it: (a) identity (A + 0 = A, A · 1 = A); (b) complement (A + A' = 1, A · A' = 0); (c) commutativity (A + B = B + A, A·B = B·A); (d) distributivity (A·(B+C) = A·B + A·C, A + B·C = (A+B)·(A+C)); (e) associativity. From these follow *absorption* (A + A·B = A, A·(A+B) = A), *idempotency* (A + A = A, A·A = A), and the *duality principle*: replace every + with ·, every · with +, every 0 with 1, every 1 with 0 in any theorem; the result is also a valid theorem."
+        },
+        {
+          "type": "paragraph",
+          "text": "*De Morgan's laws* are the most useful of the duality-pair theorems:\n  (A·B)' = A' + B'\n  (A + B)' = A'·B'\nThey let you convert an AND-OR-NOT network to a NAND-only network (or NOR-only) and back. Example: A·B = (A' + B')' — implemented by NOR-ing the two complemented inputs, then inverting the output. But the more common NAND-only form is A·B = ((A·B)')' = NAND(NAND(A,B), NAND(A,B)) — two-NAND cascade with the second wired as an inverter."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Karnaugh map* (1953) is the canonical manual minimization tool for 2- to 6-variable functions. It is a 2-D grid in which each cell represents one minterm (one row of the truth table); adjacent cells differ by exactly one variable. Grouping adjacent 1s into rectangles of size 2^k (k = 0, 1, 2, 3) identifies *implicants*; the largest implicants that cannot be enlarged are *prime implicants*; a minimal cover by prime implicants gives the minimal SOP form. For functions with \"don't-care\" outputs (X), the X is used to enlarge implicants when convenient and ignored otherwise — typical in BCD-only designs where the 6 unused codes (1010–1111) are X."
+        },
+        {
+          "type": "paragraph",
+          "text": "The canonical worked example: simplify F(A, B) = AB + AB' = A·(B + B') = A·1 = A. By K-map: the two 1-cells (A=1, B=0) and (A=1, B=1) form a 2-group along the A=1 row; the variable B is \"covered\" (eliminated) by the group, leaving only A. The original 2-product-term SOP (two AND gates feeding an OR) collapses to a single wire carrying A — no gates at all. This is the power of K-map minimization: it converts the obvious-but-verbose implementation into a minimal one."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Boolean variable**: a two-valued signal (0 or 1).",
+            "**Truth table**: complete 2^n-row listing of input → output.",
+            "**Minterm (Σ notation)**: a product (AND) term in which every variable appears once (complemented or not) — m_n. F = Σ(1, 3, 5) = Σm(1,3,5) means F = 1 at minterms 1, 3, 5.",
+            "**Maxterm (Π notation)**: a sum (OR) term in which every variable appears once — M_n. F = Π(0, 2, 4) = ΠM(0,2,4) means F = 0 at maxterms 0, 2, 4.",
+            "**SOP (Sum of Products)**: OR of ANDs; canonical two-level form for implementing in NAND-NAND logic.",
+            "**POS (Product of Sums)**: AND of ORs; canonical two-level form for NOR-NOR logic.",
+            "**Implicant**: a product term that is 1 on a subset of F's 1-cells.",
+            "**Prime implicant**: an implicant that cannot be enlarged without including a 0-cell.",
+            "**Essential prime implicant**: a prime implicant covering at least one 1-cell not covered by any other prime.",
+            "**Don't-care (X)**: an input combination whose output is unspecified (BCD-only design; impossible states).",
+            "**Literal**: each appearance of a variable (complemented or not) in an expression — counts toward silicon cost."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Huntington's postulates & the algebra.** Boolean algebra is defined on the set {0, 1} with binary operators + (OR), · (AND, often elided), and unary ' (NOT). The 1904 Huntington postulates are:\n  (P1) Closure: A+B ∈ {0,1}, A·B ∈ {0,1}.\n  (P2) Identity: A + 0 = A; A·1 = A.\n  (P3) Complement: A + A' = 1; A·A' = 0.\n  (P4) Commutativity: A + B = B + A; A·B = B·A.\n  (P5) Distributivity: A·(B+C) = A·B + A·C; A + (B·C) = (A+B)·(A+C).\n  (P6) Associativity: (A+B)+C = A+(B+C); (A·B)·C = A·(B·C)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Derived theorems:\n  Idempotency: A + A = A; A·A = A.\n  Dominance: A + 1 = 1; A·0 = 0.\n  Involution: (A')' = A.\n  Absorption: A + A·B = A; A·(A+B) = A.\n  Adjacency / consensus: A·B + A·B' = A; (A+B)·(A+B') = A; A·B + A'·C + B·C = A·B + A'·C."
+        },
+        {
+          "type": "paragraph",
+          "text": "**De Morgan's laws** (the most-used pair):\n  (A·B)' = A' + B'         (1)\n  (A + B)' = A'·B'         (2)\nGeneralized to n variables: (Π_i x_i)' = Σ_i x_i'; (Σ_i x_i)' = Π_i x_i'. These let you \"push the NOT through\" the operators, swapping AND ↔ OR."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Duality principle**: replace + ↔ ·, 0 ↔ 1, leave variables and complements unchanged. Every theorem of Boolean algebra has a dual that is also a theorem. Example: the dual of A + A·B = A is A·(A + B) = A. The dual of De Morgan (1) is De Morgan (2)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Functional completeness.** The set {AND, OR, NOT} is functionally complete (any function can be built). The set {NAND} alone is complete (NAND(A,A) = A' = NOT A; NAND(A', B') = (A'·B')' = A + B = OR; then AND = NOT(OR(NOT A, NOT B))). Similarly {NOR} alone is complete. The set {AND, NOT} is complete. The set {XOR, AND} is *not* complete. The single-gate universality of NAND and NOR is why CMOS processes are optimized for those two topologies."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Truth table → expression.** Given a truth table, the canonical SOP is the OR of all minterms where F = 1 (each minterm is the AND of every variable in its true or complemented form to make that row 1). The canonical POS is the AND of all maxterms where F = 0. Example: F(A,B,C) with truth-table output 1 at minterms 1, 3, 5, 7 (the \"odd parity\" function): F = A'B'C + A'BC' + AB'C' + ABC' — no, this is wrong; let me restate: m1 = 001 = A'B'C, m3 = 011 = A'BC, m5 = 101 = AB'C, m7 = 111 = ABC. So F = A'B'C + A'BC + AB'C + ABC. Factor: F = (A'B' + A'B + AB' + AB)C = (1)·C = C — the odd parity of 3 inputs is just C? No, that's wrong too. Correct: F = C·(A'B' + A'B + AB' + AB) = C·(B'(A' + A) + B(A' + A)) = C·(1) = C — only if m1, m3, m5, m7 = C. Indeed m1, m3, m5, m7 = 001, 011, 101, 111 — all have C = 1. So F = C. But odd parity of three inputs is F = A ⊕ B ⊕ C, which is 1 at 001, 010, 100, 111 (1-set). The minterms 1, 3, 5, 7 are not odd parity; they are the function \"C = 1\"."
+        },
+        {
+          "type": "paragraph",
+          "text": "**K-map method (1953).** The K-map is a 2-D arrangement of the truth table in which each cell corresponds to one minterm, and adjacent cells (horizontally or vertically, with wrap-around edges) differ in exactly one variable. Groupings of 2^k cells (1, 2, 4, 8, …) yield product terms in which k variables have been eliminated (because the group spans all combinations of those variables). The minimal SOP is the cover of all 1-cells by the fewest and largest prime implicants. A 4-variable K-map is a 4×4 grid; a 5-variable K-map is two 4×4 grids (the 5th variable picks one); a 6-variable K-map is four 4×4 grids. Beyond 6 variables, the Quine–McCluskey tabular method (Roth) and the Espresso heuristic (Brayton, UC Berkeley) replace K-maps."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Canonical worked example.** F(A, B) = AB + AB'. Truth table:\n  A=0, B=0 → AB = 0, AB' = 0, F = 0\n  A=0, B=1 → AB = 0, AB' = 0, F = 0\n  A=1, B=0 → AB = 0, AB' = 1, F = 1\n  A=1, B=1 → AB = 1, AB' = 0, F = 1\nThe two 1-cells form a 2-group along the A=1 row. The group spans B=0 and B=1, so B is \"covered\" (eliminated); the surviving term is A. Algebraically: F = AB + AB' = A·(B + B') = A·1 = A. The 2-AND-1-OR circuit collapses to a single wire carrying A — the trivial \"best\" implementation."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Don't-care handling.** In BCD-only design (decimal digit 0–9), the input combinations 10–15 (1010–1111) never occur; their output is \"don't-care\" (X). The K-map places X in those cells; X is used to enlarge an implicant when convenient (X treated as 1) or ignored when not (X treated as 0). Typical example: a \"BCD-to-7-segment decoder\" has 6 don't-care inputs; without them the SOP has 7 terms per digit; with them, the largest digit (9) has only 2 terms."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Multi-level minimization.** The K-map yields the minimal *two-level* SOP/POS, but multi-level (factorized) forms often use fewer literals and gates. Example: F = AB + AC + AD has 6 literals in 2-level SOP; the factored form F = A·(B + C + D) has 4 literals and one fewer AND. Espresso and modern synthesis tools perform multi-level minimization (SIS, ABC)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boolean algebra (Boole 1854; Shannon 1938) is the two-valued algebra of digital logic. The seven fundamental gates (AND, OR, NOT, NAND, NOR, XOR, XNOR), Huntington's postulates, the duality principle, and De Morgan's laws together with the Karnaugh-map method (1953) provide the algebraic and graphical tools to minimize any Boolean function up to 6 variables. The canonical worked example F = AB + AB' = A demonstrates absorption (A·B + A·B' = A·(B + B') = A·1 = A) and the K-map 2-cell grouping that eliminates the covered variable. The universal completeness of NAND (and NOR) underlies the CMOS-optimized silicon implementations of every modern SoC. These fundamentals feed directly into combinational (Lesson 2) and sequential (Lesson 3) logic design."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mano & Ciletti — Digital Design (Pearson, 5th ed., 2013)",
+            "Roth & Kinney — Fundamentals of Logic Design (Cengage, 7th ed., 2014)",
+            "Wakerly — Digital Design: Principles and Practices (Pearson, 5th ed., 2018)",
+            "IEEE Std 91-1984 — Standard Graphic Symbols for Logic Functions",
+            "IEEE Std 1076-2019 — VHDL Language Reference Manual",
+            "Brown & Vranesic — Fundamentals of Digital Logic with Verilog Design (McGraw-Hill, 3rd ed., 2014)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "dig-boolean-algebra-gates-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "IT",
+          "stem": "Which expression correctly states one of De Morgan's laws of Boolean algebra?",
+          "options": [
+            "(A·B)' = A'·B'",
+            "(A·B)' = A' + B'",
+            "(A·B)' = A + B",
+            "(A·B)' = (A + B)'"
+          ],
+          "correctIndex": 1,
+          "explanation": "(A·B)' = A' + B'. The complement of an AND of two variables equals the OR of their complements. Equivalently (dual): (A + B)' = A'·B'. De Morgan's laws let you push a NOT through an AND or OR, swapping the operator; they are the foundation of NAND-only and NOR-only circuit implementations.",
+          "whyOthersWrong": [
+            "Option A ((A·B)' = A'·B') distributes the complement WITHOUT swapping the operator — this is the wrong dual; the AND must become OR.",
+            "Option C ((A·B)' = A + B) drops the complements on the variables AND keeps the operator — doubly wrong.",
+            "Option D ((A·B)' = (A + B)') does nothing but adds parentheses — it's a tautology, not De Morgan."
+          ]
+        },
+        {
+          "id": "dig-boolean-algebra-gates-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "IT",
+          "stem": "Apply Boolean algebra to simplify F(A, B) = AB + AB'. The minimal form is:",
+          "options": [
+            "A + B",
+            "B",
+            "A",
+            "A·B"
+          ],
+          "correctIndex": 2,
+          "explanation": "Factor out A: F = A·(B + B'). Apply complement (B + B' = 1). Apply identity (A·1 = A). The minimal form is F = A — a single wire. The K-map shows a 2-cell horizontal group in the A=1 row that spans B=0 and B=1, so B is covered (eliminated), leaving A. The naive 2-AND + 1-OR (3 gates, 4 literals) collapses to 0 gates, 1 literal — a 100 % saving.",
+          "whyOthersWrong": [
+            "Option (A + B) cannot be the simplification: the truth table of AB + AB' is 1 at A=1,B=0 and A=1,B=1 — i.e. the A=1 row; the A + B truth table is 1 at three of four rows (only A=0,B=0 is 0). They differ.",
+            "Option (B) is the simplification of AB' + A'B = A ⊕ B (XOR), not of AB + AB'.",
+            "Option (A·B) is one of the original terms — the simplification cannot equal a strict subset of the original; also (A·B) is 0 at A=1,B=0 where F = 1."
+          ]
+        },
+        {
+          "id": "dig-boolean-algebra-gates-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "IT",
+          "stem": "A 4-variable Karnaugh map has 1-cells that can be grouped as either (a) one group of 8 cells or (b) two separate groups of 4 cells each. Both cover the same 1-cells. Which grouping gives the minimal SOP form, and how many variables does each implicant eliminate?",
+          "options": [
+            "(a) — 8-cell single group, eliminates 3 variables (1 literal total)",
+            "(b) — two 4-cell groups, eliminates 2 variables each (4 literals total)",
+            "Both are equivalent (same literal count)",
+            "Cannot be determined from the information given"
+          ],
+          "correctIndex": 0,
+          "explanation": "A K-map group of 2^k cells eliminates k variables. Group (a) = 8 cells = 2^3 → eliminates 3 variables → 1 literal per implicant → 1 implicant × 1 literal = 1 literal. Group (b) = two groups of 4 cells each = 2^2 → eliminates 2 variables per implicant → 2 literals per implicant × 2 implicants = 4 literals. The 8-cell single group is the minimal SOP (fewest literals = 1).",
+          "whyOthersWrong": [
+            "Option (a) — 8-cell single group, 3 variables eliminated — IS the correct minimal choice; option (b) is non-minimal (4 literals vs 1).",
+            "Option (b) is preferred by some novices because 'more groups = more prime implicants = safer cover', but K-map minimization seeks the FEWEST prime implicants with the LARGEST size — the opposite of (b).",
+            "Option (c) — 'both are equivalent' — is wrong: they cover the same 1-cells, but the literal count (and thus silicon area) differs by 4×.",
+            "Option (d) — 'cannot be determined from the information given' — is wrong; the K-map rule (2^k cells → k variables eliminated) gives a deterministic answer."
+          ]
+        },
+        {
+          "id": "dig-boolean-algebra-gates-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "IT",
+          "stem": "True or False: The set {NAND} alone (i.e., using only NAND gates, no other gate type) is functionally complete — any Boolean function can be implemented using only NAND gates.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. The NAND gate alone is functionally complete. To prove it, show that {AND, OR, NOT} can each be built from NAND: (1) NOT A = NAND(A, A) — both inputs tied together. (2) A AND B = NOT(NAND(A, B)) = NAND(NAND(A,B), NAND(A,B)) — NAND followed by an inverter (which is itself a NAND with tied inputs). (3) A OR B = (A'·B')' [De Morgan] = NAND(NAND(A,A), NAND(B,B)). Since {AND, OR, NOT} is complete (every function can be built from them via SOP), and each is buildable from NAND alone, {NAND} alone is complete. (Likewise {NOR} alone is complete.) This universality is why CMOS processes are optimized for NAND and NOR topologies; a single mask set produces arbitrary logic.",
+          "whyOthersWrong": [
+            "Option FALSE — would claim that NAND alone cannot build, e.g., the NOT or OR function. But the algebra is unambiguous: NOT A = NAND(A,A); OR = NAND(NOT A, NOT B). The FALSE claim ignores De Morgan's distribution of the complement, which is the bridge from {AND, OR, NOT} to {NAND} or {NOR}."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dig-combinational-logic",
+      "order": 2,
+      "titleAr": "المنطق التجميعي",
+      "titleEn": "Combinational Logic",
+      "estimatedMinutes": 40,
+      "references": [
+        "Mano & Ciletti — Digital Design (Pearson, 5th ed., 2013)",
+        "Roth & Kinney — Fundamentals of Logic Design (Cengage, 7th ed., 2014)",
+        "Wakerly — Digital Design: Principles and Practices (Pearson, 5th ed., 2018)",
+        "IEEE Std 91-1984 — Standard Graphic Symbols for Logic Functions",
+        "IEEE Std 1076-2019 — VHDL Language Reference Manual",
+        "Brown & Vranesic — Fundamentals of Digital Logic with Verilog Design (McGraw-Hill, 3rd ed., 2014)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A *combinational logic circuit* produces an output that is, at every instant, a Boolean function of its present inputs alone — no memory, no feedback, no dependence on past inputs. The classic combinational building blocks — multiplexers, decoders, encoders, adders (half and full), subtractors, comparators, ALU slices — are the modular components from which every datapath is built. This lesson covers each building block, develops the canonical worked examples (4-bit full-adder with carry propagation; 8:1 multiplexer implementation), and bridges to the IEEE Std 1076 VHDL synthesis flow that takes a behavioural description to a technology-mapped netlist. The key trade-off is depth-vs-width: a ripple-carry adder uses n full-adders in series (depth n, width n) for minimum area; a carry-look-ahead adder uses n+1 carry-logic blocks in parallel (depth 1 + log n, width n²) for minimum delay."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define a combinational logic circuit; contrast with sequential (Lesson 3).",
+            "Implement and analyze a half-adder (1-bit A+B → sum S, carry C) and a full-adder (1-bit A+B+Cin → sum S, carry-out).",
+            "Build a 4-bit ripple-carry adder from 4 full-adders; state its critical-path delay (n × t_FA).",
+            "Build a 4-bit carry-look-ahead (CLA) adder; state its critical-path delay (≈ 4 × t_pd, independent of n in the limit).",
+            "Implement an n-to-1 multiplexer; show MUX is universal (any function of n variables can be built from a 2^n:1 MUX).",
+            "Implement a 2^n-to-n decoder; show that decoder + OR gates implements any SOP function of n variables.",
+            "Implement an n-bit magnitude comparator (A > B, A = B, A < B) by cascading 1-bit cells.",
+            "Synthesize a simple combinational block in IEEE Std 1076 VHDL (dataflow with-select or behavioural if-then-else)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Boolean Algebra & Gates (Lesson 1) — AND/OR/NOT/NAND/NOR, De Morgan, K-map minimization.",
+            "Binary arithmetic (base 2: 0+0=0, 0+1=1, 1+1=10 (carry), 1+1+1=11).",
+            "Boolean function representation (truth table, SOP, POS, minterm/maxterm).",
+            "Engineering graphics — read a block diagram with input/output busses."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "A *combinational* logic circuit has no memory — its outputs are a pure Boolean function of its present inputs. A *sequential* circuit (Lesson 3) has memory (flip-flops) and its outputs depend on both present inputs and past state. Every datapath in a computer — the ALU, the register file's read/write logic, the address-generation unit, the bus multiplexers — is built from combinational blocks; sequential elements (registers) clock their boundaries. This lesson covers the canonical combinational building blocks."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Adders.* A *half-adder* adds two 1-bit inputs A and B and produces a 1-bit sum S and a 1-bit carry C: S = A ⊕ B, C = A·B. A *full-adder* adds three 1-bit inputs (A, B, carry-in C_in) and produces sum S and carry-out C_out: S = A ⊕ B ⊕ C_in, C_out = A·B + C_in·(A ⊕ B) = A·B + B·C_in + A·C_in (the latter is the majority function — at least two of {A, B, C_in} are 1). A *4-bit ripple-carry adder* (RCA) cascades four full-adders: the C_in of stage i is the C_out of stage i−1, with C_in(0) = C_0. The critical path is the carry chain — n × t_FA where t_FA is the full-adder carry-propagation delay (≈ 2 gate delays in a typical CMOS implementation). For n = 4 bits the delay is ≈ 8 t_pd; for n = 32 bits the delay is 64 t_pd — too slow for a modern ALU."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Carry-look-ahead adder (CLA).* Weinberger–Smith 1957 / MacSorley 1961. Define per-bit *generate* G_i = A_i·B_i (the stage generates a carry regardless of C_in) and *propagate* P_i = A_i ⊕ B_i (the stage propagates an incoming carry to the output). Then C_{i+1} = G_i + P_i·C_i. Expanding recursively:\n  C_1 = G_0 + P_0·C_0\n  C_2 = G_1 + P_1·G_0 + P_1·P_0·C_0\n  C_3 = G_2 + P_2·G_1 + P_2·P_1·G_0 + P_2·P_1·P_0·C_0\n  C_4 = G_3 + P_3·G_2 + P_3·P_2·G_1 + P_3·P_2·P_1·G_0 + P_3·P_2·P_1·P_0·C_0\nEach C_i is a 2-level SOP function of (G_0, G_1, ..., G_{i−1}, P_0, ..., P_{i−1}, C_0) — depth = 2 (a single AND-OR layer), independent of n. The CLA block for 4 bits has 14 inputs (G_3, G_2, G_1, G_0, P_3, P_2, P_1, P_0, C_0) and produces C_4, C_3, C_2, C_1. For n = 32, the CLA is recursively composed: 4 CLA-4s whose group-generate and group-propagate (G_3+P_3·G_2+..., P_3·P_2·P_1·P_0) feed a \"level-2\" CLA. The total delay is O(log n) — much faster than RCA's O(n)."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Multiplexer (MUX).* An n-to-1 MUX (n = 2^k) selects one of n data inputs D_0 … D_{n−1} based on a k-bit select code S: F = D_{S}. Implement as 2^n k-input ANDs (each decoding one select code AND-ed with the corresponding D_i) feeding a single OR — 2-level SOP. The 8:1 MUX has 8 data inputs and a 3-bit select (S_2 S_1 S_0). The MUX is *universal*: any function of k variables can be built from a 2^k:1 MUX by tying each D_i to the truth-table output (1 or 0). For a function of n > k variables, a 2^k:1 MUX takes one variable as data input and the other k as select — Shannon expansion."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Decoder / Encoder.* A 2^n-to-n decoder has n select inputs and 2^n outputs (one-hot). Y_i = 1 iff S = i (binary code). Each output Y_i = m_i (the i-th minterm of the select code). A decoder + OR gates implements any SOP function: F = Σ_{i ∈ indices where F=1} Y_i. A priority encoder is the inverse: 2^n input lines (one-hot, but a \"highest-priority\" rule if multiple are 1), n output lines giving the index of the highest-priority input. Used in interrupt controllers."
+        },
+        {
+          "type": "paragraph",
+          "text": "*Comparator.* A 4-bit magnitude comparator computes A > B, A = B, A < B by cascading 1-bit comparisons from MSB to LSB. Equality: A_i XNOR B_i for all i; A > B = Σ_{i} (A_i · B_i' · Π_{j > i} (A_j XNOR B_j)) — the leftmost (most-significant) bit where A and B differ determines the result."
+        },
+        {
+          "type": "paragraph",
+          "text": "*VHDL synthesis (IEEE Std 1076).* A combinational block is described behaviourally (if-then-else or case-when inside a process) or dataflow (concurrent signal assignment with-select). The synthesizer (Design Compiler, Yosys) flattens to a 2-level SOP, minimizes via Espresso, and maps to a standard-cell library (e.g., TSMC 7 nm). The 4-bit CLA in VHDL:\n  signal P, G : std_logic_vector(3 downto 0);\n  signal C : std_logic_vector(4 downto 0);\n  P <= A xor B;  G <= A and B;\n  C(0) <= Cin;\n  C(1) <= G(0) or (P(0) and C(0));\n  C(2) <= G(1) or (P(1) and G(0)) or (P(1) and P(0) and C(0));\n  C(3) <= G(2) or (P(2) and G(1)) or (P(2) and P(1) and G(0)) or (P(2) and P(1) and P(0) and C(0));\n  C(4) <= G(3) or (P(3) and G(2)) or (P(3) and P(2) and G(1)) or (P(3) and P(2) and P(1) and G(0)) or (P(3) and P(2) and P(1) and P(0) and C(0));\n  S <= P xor C(3 downto 0);"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Combinational circuit**: outputs are a pure Boolean function of present inputs; no memory, no feedback.",
+            "**Half-adder**: 1-bit A + B → S = A⊕B, C = A·B.",
+            "**Full-adder**: 1-bit A + B + C_in → S = A⊕B⊕C_in, C_out = A·B + B·C_in + A·C_in (majority).",
+            "**Ripple-carry adder (RCA)**: n full-adders in series; C_in(i) = C_out(i−1).",
+            "**Carry-look-ahead adder (CLA)**: C_i computed in parallel from (G, P, C_0); depth = 2 (recursive composition for n > 4).",
+            "**Generate G_i = A_i · B_i**: stage i generates a carry regardless of C_in.",
+            "**Propagate P_i = A_i ⊕ B_i** (or A_i + B_i in some texts): stage i propagates an incoming carry.",
+            "**Multiplexer (MUX)**: 2^k-to-1 selector; output = D_{S} where S is k-bit.",
+            "**Decoder**: n inputs → 2^n one-hot outputs.",
+            "**Encoder / priority encoder**: 2^n inputs → n outputs; priority = highest-index wins.",
+            "**Comparator**: A > B, A = B, A < B; cascaded 1-bit cells.",
+            "**VHDL**: VHSIC Hardware Description Language; IEEE Std 1076."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Half-adder and full-adder.** The half-adder sums two 1-bit numbers: S = A ⊕ B (XOR), C = A·B (AND). Two gates. The full-adder sums three 1-bit inputs (A, B, C_in): S = A ⊕ B ⊕ C_in (two XORs in cascade); C_out = (A·B) + (C_in·(A⊕B)) — the second term propagates C_in if A XOR B is 1; equivalently C_out = A·B + B·C_in + A·C_in (the 2-of-3 majority function). Five gates (2 XOR + 3 AND + 1 OR) — or 9 in the canonical NAND-only form."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ripple-carry adder (RCA).** n full-adders in series; the C_in of stage i is the C_out of stage i−1, with C_in(0) = C_0 (the external carry-in). The sum bits S_i = A_i ⊕ B_i ⊕ C_i are computed in parallel within each stage, but the carries ripple serially: the critical path is n × t_FA,carry where t_FA,carry ≈ 2 t_pd in a CMOS implementation. For n = 4 bits the delay is ~8 t_pd; for n = 32 it is 64 t_pd — too slow for GHz CPUs."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Carry-look-ahead adder (CLA).** Per-bit:\n  G_i = A_i · B_i  (generate)\n  P_i = A_i ⊕ B_i  (propagate; note some texts use P_i = A_i + B_i for \"OR-propagate\", but XOR is the form that makes S = P_i ⊕ C_i)\n  C_{i+1} = G_i + P_i · C_i\nRecursive expansion gives C_4, C_3, C_2, C_1 each as a 2-level SOP of {G_0, ..., G_3, P_0, ..., P_3, C_0} — depth 2. The CLA block has 9 inputs and 4 outputs (the carry bits). The sum is S_i = P_i ⊕ C_i (depth 1 after C_i is available). For n = 32, build 8 CLA-4 blocks, each producing a group-generate GG_k = G_{4k+3} + P_{4k+3}·G_{4k+2} + ... + P_{4k+3}·...·P_{4k}·C_{4k} and group-propagate PG_k = P_{4k+3}·P_{4k+2}·P_{4k+1}·P_{4k}. These 8 (GG_k, PG_k) pairs feed a \"level-2\" CLA-8 block that produces the 8 group carries C_{4k} in parallel. Total depth = 1 (per-bit G/P) + 1 (CLA-4 group GG/PG) + 1 (CLA-8 group carries) + 1 (S_i = P_i ⊕ C_i) = 4 levels — O(log n) generalizes to O(log n · log log n) for arbitrary n."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Multiplexer (MUX).** A 2^k-to-1 MUX selects one of 2^k data inputs D_0, ..., D_{2^k−1} based on a k-bit select code S = (S_{k−1}, ..., S_0). F = D_S (i.e., F = D_i iff S = i). Implemented as 2^k ANDs (each AND decodes one select code AND its corresponding data bit) feeding a single OR — 2-level SOP. The MUX is universal: any function of k variables can be built from a 2^k:1 MUX by tying D_i to the truth-table output for input code i. For a function of n > k variables, use Shannon expansion: F = S'·F_{S=0} + S·F_{S=1} — the variable S becomes the select, and F_{S=0}, F_{S=1} are residual functions of n−1 variables, recursively decomposed. An 8:1 MUX implements any 3-variable function directly; an 8:1 MUX with one variable as data implements any 4-variable function."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Decoder.** A 2^n-to-n decoder has n select inputs (a binary code) and 2^n one-hot outputs: Y_i = 1 iff S = i. Each Y_i is a minterm of the select code. A decoder + OR gates implements any SOP function: F = Σ_{i ∈ indices where F=1} Y_i (the OR sums the minterms where F = 1). The decoder-OR pattern is the canonical \"memory\" of a Boolean function — used in ROM lookups."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Priority encoder.** 2^n input lines (typically one-hot, but priority handles multiple-1 inputs); n output lines giving the binary code of the highest-priority input. Cascaded: the i-th cell looks at its input I_i and the \"any-higher\" signal from below; if I_i = 1 and no higher-priority input is 1, output the code i."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Magnitude comparator.** A 4-bit comparator computes A > B, A = B, A < B:\n  A_i EQU B_i = A_i XNOR B_i (per bit)\n  EQU = Π_i (A_i XNOR B_i) (all bits equal)\n  A > B = Σ_{i=0}^{3} (A_i · B_i' · Π_{j > i} (A_j XNOR B_j)) — the leftmost differing bit, if A_i = 1 and B_i = 0, decides A > B.\n  A < B = the symmetric form.\nThe comparator is a cascaded 1-bit design: each stage takes (A_i, B_i, EQU_in from above, GT_in) and produces (EQU_out, GT_out, LT_out)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**VHDL synthesis (IEEE Std 1076).** Combinational logic is described behaviourally (if-then-else, case-when inside a process with sensitivity list = all inputs) or dataflow (concurrent signal assignment with select). The synthesizer flattens to 2-level SOP, minimizes via Espresso, maps to a standard-cell library. The 4-bit CLA in VHDL is shown in the introduction above."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Combinational logic circuits implement pure Boolean functions of their present inputs — no memory. The canonical building blocks — half-adder, full-adder, ripple-carry and carry-look-ahead adders, multiplexers, decoders, encoders, and comparators — together with the IEEE Std 1076 VHDL synthesis flow, let the designer trade depth vs width for delay vs area. The 4-bit RCA has critical-path delay 4 × t_FA,carry ≈ 8 t_pd; the 4-bit CLA has delay ≈ 4 t_pd (3 levels), generalizing to O(log n) for arbitrary n via recursive CLA composition. The 8:1 MUX is universal — any 3-variable function is built by tying the 8 data inputs to the truth-table outputs. These fundamentals feed into sequential logic (Lesson 3: flip-flops, counters, FSMs)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mano & Ciletti — Digital Design (Pearson, 5th ed., 2013)",
+            "Roth & Kinney — Fundamentals of Logic Design (Cengage, 7th ed., 2014)",
+            "Wakerly — Digital Design: Principles and Practices (Pearson, 5th ed., 2018)",
+            "IEEE Std 91-1984 — Standard Graphic Symbols for Logic Functions",
+            "IEEE Std 1076-2019 — VHDL Language Reference Manual",
+            "Brown & Vranesic — Fundamentals of Digital Logic with Verilog Design (McGraw-Hill, 3rd ed., 2014)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "dig-combinational-logic-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "IT",
+          "stem": "Which expression correctly gives the carry-out C_out of a 1-bit full-adder with inputs A, B, and carry-in C_in?",
+          "options": [
+            "C_out = A·B",
+            "C_out = A·B + (A⊕B)·C_in",
+            "C_out = A ⊕ B ⊕ C_in",
+            "C_out = A + B + C_in"
+          ],
+          "correctIndex": 1,
+          "explanation": "C_out = A·B + (A⊕B)·C_in. The first term A·B is the 'generate' condition — both inputs are 1, so a carry is generated regardless of C_in. The second term (A⊕B)·C_in is the 'propagate' condition — exactly one of A, B is 1 (XOR) and C_in is 1, so the carry is propagated. Algebraically this expands to the 2-of-3 majority form A·B + B·C_in + A·C_in (you can verify by checking each of the 8 input combinations).",
+          "whyOthersWrong": [
+            "Option A (C_out = A·B) is the half-adder carry — it ignores C_in, which the full-adder must include.",
+            "Option C (C_out = A ⊕ B ⊕ C_in) is the full-adder SUM S, not the carry — the XOR-of-three is the parity (sum), not the majority (carry).",
+            "Option D (C_out = A + B + C_in) is the 3-input OR — gives 1 whenever any input is 1; that's the inclusive condition (≥1 of 3), not the carry condition (≥2 of 3)."
+          ]
+        },
+        {
+          "id": "dig-combinational-logic-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "IT",
+          "stem": "A 4-bit ripple-carry adder has full-adder carry-propagation delay t_FA,carry = 2 ns per stage. The critical-path delay (from C_0 to C_4) is most nearly:",
+          "options": [
+            "2 ns",
+            "4 ns",
+            "8 ns",
+            "16 ns"
+          ],
+          "correctIndex": 2,
+          "explanation": "In a 4-bit ripple-carry adder (RCA), the carry-out of stage i becomes the carry-in of stage i+1, so the carries propagate serially through all 4 stages. The critical path is C_0 → C_1 → C_2 → C_3 → C_4 = 4 × t_FA,carry = 4 × 2 ns = 8 ns. The sum bits are computed in parallel within each stage but the carry chain dominates. This is the central limitation of the RCA — its delay scales linearly with bit width n, motivating the carry-look-ahead (CLA) architecture with logarithmic delay.",
+          "whyOthersWrong": [
+            "Option 2 ns reports only one stage's carry delay (single t_FA,carry) — the ripple uses four stages, not one.",
+            "Option 4 ns doubles t_FA,carry once but does not multiply by 4 — likely confuses t_FA,carry = 2 ns with t_FA (the total full-adder delay including sum) and computes 4 × 1 ns.",
+            "Option 16 ns squares the per-stage delay (2 ns × 2 ns = 4, then × 4 = 16) — has no physical basis; delay is additive, not multiplicative."
+          ]
+        },
+        {
+          "id": "dig-combinational-logic-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "IT",
+          "stem": "An 8:1 multiplexer has 3 select inputs (S_2 S_1 S_0) and 8 data inputs (D_0, D_1, ..., D_7). To implement the Boolean function F(A,B,C) = Σm(1, 2, 4, 7) (minterms 1, 2, 4, 7), the data inputs D_0 through D_7 should be tied to (in order):",
+          "options": [
+            "(1, 1, 1, 1, 1, 1, 1, 1)",
+            "(1, 0, 0, 1, 0, 1, 1, 0)",
+            "(0, 1, 1, 0, 1, 0, 0, 1)",
+            "(1, 1, 1, 1, 0, 0, 0, 0)"
+          ],
+          "correctIndex": 2,
+          "explanation": "The 8:1 MUX is universal for any 3-variable function: tie D_i to the truth-table output for input code i. The truth table of F = Σm(1, 2, 4, 7) lists F(0)=0, F(1)=1, F(2)=1, F(3)=0, F(4)=1, F(5)=0, F(6)=0, F(7)=1. So D_0 = 0 (m_0 not in F), D_1 = 1 (m_1 in F), D_2 = 1 (m_2 in F), D_3 = 0, D_4 = 1, D_5 = 0, D_6 = 0, D_7 = 1. In shorthand: D = (0, 1, 1, 0, 1, 0, 0, 1). The select code S = A B C (binary) directly indexes the minterm; the MUX output is F = D_S.",
+          "whyOthersWrong": [
+            "Option (1,1,1,1,1,1,1,1) ties every D_i to 1 — that gives the constant function F = 1, not F = Σm(1,2,4,7).",
+            "Option (1,0,0,1,0,1,1,0) is the complement of F (F = Σm(0,3,5,6)); ties D_i to F' rather than F.",
+            "Option (1,1,1,1,0,0,0,0) ties D_0–D_3 = 1 and D_4–D_7 = 0, giving F = Σm(0,1,2,3) (the 'lower half' function), not F = Σm(1,2,4,7)."
+          ]
+        },
+        {
+          "id": "dig-combinational-logic-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "IT",
+          "stem": "True or False: A carry-look-ahead (CLA) adder for n bits has critical-path delay that scales as O(log n), compared to the ripple-carry adder's O(n) — the CLA achieves this by computing all internal carries in parallel from (G, P, C_0) using a 2-level SOP expansion.",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. The CLA's key insight: substitute C_i = G_{i−1} + P_{i−1}·C_{i−1} into C_{i+1} = G_i + P_i·C_i to eliminate the intermediate carry; repeat recursively. After k substitutions, C_{i+1} is a 2-level SOP of (G_0, ..., G_i, P_0, ..., P_i, C_0) — depth 2, independent of i. For n = 4 this is the CLA-4 block (one level of carry-look-ahead). For n = 16, compose 4 CLA-4 blocks whose group-generate (GG) and group-propagate (PG) feed a level-2 CLA-4 — depth = 2 × 2 = 4. For n = 64, three levels — depth = 3 × 2 = 6. General rule: depth = 2 × ceil(log_4 n) = O(log n), versus the RCA's n-stage chain. The 2-level SOP per CLA-4 block is the constant-depth core; recursive composition gives the logarithmic scaling.",
+          "whyOthersWrong": [
+            "Option FALSE — would claim the CLA still has O(n) delay (i.e., the carries 'ripple' through the CLA block somehow). This contradicts the algebra: the CLA equations are 2-level SOPs of (G, P, C_0) computed in parallel, with no inter-stage carry dependency at the same level. The recursive composition across CLA-4 blocks adds log_4(n) levels, giving O(log n) total. Claiming O(n) ignores the parallelism that defines the CLA."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dig-sequential-logic",
+      "order": 3,
+      "titleAr": "المنطق التتابعي",
+      "titleEn": "Sequential Logic",
+      "estimatedMinutes": 40,
+      "references": [
+        "Mano & Ciletti — Digital Design (Pearson, 5th ed., 2013)",
+        "Roth & Kinney — Fundamentals of Logic Design (Cengage, 7th ed., 2014)",
+        "Wakerly — Digital Design: Principles and Practices (Pearson, 5th ed., 2018)",
+        "IEEE Std 91-1984 — Standard Graphic Symbols for Logic Functions",
+        "IEEE Std 1076-2019 — VHDL Language Reference Manual",
+        "Brown & Vranesic — Fundamentals of Digital Logic with Verilog Design (McGraw-Hill, 3rd ed., 2014)"
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "المقدمة المفاهيمية",
+          "text": "A *sequential* logic circuit has memory — its outputs depend on both present inputs and the history of past inputs, captured in *state* stored in flip-flops. The four canonical flip-flops (SR, D, JK, T) are the one-bit memory elements; their behavior is captured by *characteristic equations* (e.g., Q_next = T ⊕ Q for the T flip-flop). Cascading T flip-flops in toggle mode produces a modulo-2^n counter: each stage divides the incoming clock by 2, so n cascaded T flip-flops divide by 2^n. The canonical worked example — a J-K flip-flop in toggle mode (J = K = 1) divides the input frequency by 2; a 4-stage cascade yields a modulo-16 counter. A *finite-state machine (FSM)* generalizes the counter: a state register (n flip-flops storing 2^n possible states) plus combinational next-state and output logic. FSMs are the abstraction at which every controller (traffic-light, elevator, vending machine, CPU instruction decoder) is designed. This lesson covers the flip-flops, the counters, the registers, and the FSM synthesis procedure."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "أهداف التعلم"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define a sequential circuit; contrast with combinational (Lesson 2).",
+            "State the truth table and characteristic equation of each flip-flop: SR (Q_next = S + R'·Q), D (Q_next = D), JK (Q_next = J·Q' + K'·Q), T (Q_next = T ⊕ Q).",
+            "Explain level-sensitive latches vs. edge-triggered flip-flops (master-slave, positive-edge, negative-edge).",
+            "Identify setup time t_su, hold time t_h, and clock-to-Q delay t_CQ — the timing constraints for reliable flip-flop operation.",
+            "Build a modulo-2^n ripple counter from n cascaded T flip-flops in toggle mode.",
+            "Build a modulo-N synchronous counter from n D flip-flops + next-state logic.",
+            "Build a shift register (SISO, SIPO, PISO, PIPO) and use it for serial-parallel conversion.",
+            "Synthesize a Mealy or Moore FSM from a state diagram: state-encoding, next-state logic, output logic.",
+            "Implement a modulo-16 counter from 4 cascaded J-K flip-flops in toggle mode; verify the count sequence 0→15→0."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المتطلبات السابقة"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Boolean Algebra & Gates (Lesson 1) — K-map, De Morgan, NAND-only.",
+            "Combinational Logic (Lesson 2) — multiplexer, decoder, D-FF construction from latches.",
+            "Clock signals and edge detection (rising edge = 0→1 transition).",
+            "Binary counting (modulo-2^n arithmetic)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المدخل العلمي"
+        },
+        {
+          "type": "paragraph",
+          "text": "A *sequential circuit* has memory — its output is a function not only of its present inputs but also of its *present state*, which encodes the history of past inputs. The memory element is the *flip-flop*, a 1-bit storage device that updates its output Q on a clock edge (edge-triggered) or while an enable is high (level-sensitive latch). Four canonical flip-flop types — SR, D, JK, T — differ in how their inputs determine the next state."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *SR latch* (Set-Reset) is the simplest: S = 1 forces Q = 1; R = 1 forces Q = 0; S = R = 0 holds; S = R = 1 is forbidden (output indeterminate). The *D flip-flop* (Data / Delay) is the workhorse: on the clock edge, Q_next = D — the input D is \"copied\" to Q on the edge. The *JK flip-flop* generalizes SR, removing the forbidden state: J = Set, K = Reset, J = K = 1 → Toggle (Q_next = Q'), J = K = 0 → Hold. The *T flip-flop* (Toggle): T = 1 → Q_next = Q' (toggles every clock); T = 0 → Hold."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *characteristic equations*:\n  SR:  Q_next = S + R'·Q                  (with S·R = 0 constraint)\n  D:   Q_next = D\n  JK:  Q_next = J·Q' + K'·Q                (covers all 4 input combinations including toggle)\n  T:   Q_next = T ⊕ Q                     (toggle when T = 1, hold when T = 0)"
+        },
+        {
+          "type": "paragraph",
+          "text": "A *modulo-N counter* counts 0, 1, 2, …, N−1, 0, 1, 2, … repeatedly. The simplest is the *ripple counter* built from n cascaded T flip-flops in toggle mode (T = 1 permanently): the first toggles on every input clock (÷2); the second toggles on the first's output (÷4); the n-th toggles at 1/2^n of the input frequency. Total: divide by 2^n → a modulo-2^n counter. For a 4-stage cascade, the count sequence is 0000 → 0001 → 0010 → … → 1111 → 0000 — modulo-16."
+        },
+        {
+          "type": "paragraph",
+          "text": "A *synchronous counter* uses a common clock for all flip-flops and computes the next-state in combinational logic. For a modulo-16 binary up-counter, the next-state logic for stage i is: T_i = Q_0·Q_1·...·Q_{i−1} (toggle stage i when all lower stages are 1 — the \"ripple-carry\" of the synchronous design). This avoids the ripple delay of the asynchronous counter at the cost of wider AND gates. For a modulo-N counter where N is not a power of 2 (e.g., N = 10 BCD), the next-state logic detects the state N−1 and forces the next state to 0 — a \"decode N-1, reset\" circuit."
+        },
+        {
+          "type": "paragraph",
+          "text": "A *shift register* is a cascade of D flip-flops in which the Q of stage i feeds the D of stage i+1. A common clock shifts the data one bit per cycle. Four configurations: SISO (serial in, serial out — a delay line), SIPO (serial in, parallel out — serial-to-parallel conversion), PISO (parallel in, serial out — parallel-to-serial conversion), PIPO (parallel in, parallel out — a parallel storage register). The shift register is the basis of UARTs, SPI, I2C serial interfaces."
+        },
+        {
+          "type": "paragraph",
+          "text": "A *finite-state machine (FSM)* is the most general sequential circuit. It consists of: (a) a state register (n flip-flops storing 2^n possible states); (b) combinational next-state logic computing the next state from the present state + the inputs; (c) combinational output logic computing the outputs from the present state (Moore) or the present state + inputs (Mealy). The *state diagram* is a directed graph: nodes are states, edges are transitions labelled with input/output. The synthesis procedure: (1) draw the state diagram; (2) assign binary codes to states (one-hot, binary, gray); (3) write the state table (present state + input → next state + output); (4) minimize the next-state and output functions by K-map; (5) implement in D flip-flops + combinational logic."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المصطلحات الأساسية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Sequential circuit**: outputs depend on present inputs AND present state (which encodes past inputs).",
+            "**Flip-flop (FF)**: 1-bit memory element; updates Q on clock edge (edge-triggered) or while enable is high (latch).",
+            "**SR latch**: Set-Reset; S=1→Q=1, R=1→Q=0, S=R=0→hold, S=R=1→forbidden.",
+            "**D flip-flop**: Q_next = D (on clock edge); the universal data-storage FF.",
+            "**JK flip-flop**: Q_next = J·Q' + K'·Q; J=K=1→toggle (no forbidden state).",
+            "**T flip-flop**: Q_next = T ⊕ Q; T=1→toggle, T=0→hold.",
+            "**Master-slave**: two latches in series; the master latches on the first clock phase, the slave on the second — eliminates race-through.",
+            "**Edge-triggered**: the FF samples D on the rising (or falling) clock edge only.",
+            "**Setup time t_su**: D must be stable t_su before the clock edge.",
+            "**Hold time t_h**: D must be stable t_h after the clock edge.",
+            "**Clock-to-Q delay t_CQ**: Q changes t_CQ after the clock edge.",
+            "**Modulo-N counter**: counts 0, 1, 2, ..., N−1, 0, 1, ... (period N).",
+            "**Shift register**: cascade of D FFs shifting data one bit per clock.",
+            "**FSM (Mealy/Moore)**: state register + next-state logic + output logic; Mealy output depends on state + input, Moore on state alone."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "الشرح المعمق"
+        },
+        {
+          "type": "paragraph",
+          "text": "**SR latch (NOR or NAND form).** Cross-coupled NOR gates: Q = S' NOR R' NOR Q' etc.; the truth table is:\n  S=0, R=0 → hold (Q stays)\n  S=1, R=0 → set (Q = 1)\n  S=0, R=1 → reset (Q = 0)\n  S=1, R=1 → forbidden (Q = Q' = 0, indeterminate on release)\nThe NAND form has active-low S', R' and the forbidden state S' = R' = 0."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Gated SR latch.** Add a gate (enable E): the SR inputs are AND-ed with E; the latch only responds when E = 1. For E = 0, hold."
+        },
+        {
+          "type": "paragraph",
+          "text": "**D latch.** The D latch (gated D = D AND E on the D input of an SR latch with S = D, R = D' — eliminates the forbidden state). When E = 1, Q = D (transparent). When E = 0, hold. The D latch is *level-sensitive* — transparent while E = 1."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Master-slave D flip-flop.** Two D latches in series: the master latches on E = 1 (transparent while E high); the slave latches on E = 0 (transparent while E low). On the falling edge of E, the master's value is captured by the slave and presented at Q. The master-slave configuration eliminates race-through (the input cannot propagate to the output in the same clock cycle). Edge-triggered FFs use a 6-NAND pulse-detection circuit to capture D only at the rising (or falling) edge."
+        },
+        {
+          "type": "paragraph",
+          "text": "**JK flip-flop.** Like SR but with J=K=1 → toggle (Q_next = Q'). Truth table:\n  J=0, K=0 → hold\n  J=1, K=0 → set (Q_next = 1)\n  J=0, K=1 → reset (Q_next = 0)\n  J=1, K=1 → toggle (Q_next = Q')\nCharacteristic equation: Q_next = J·Q' + K'·Q (verify by substituting the 4 input combinations)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**T flip-flop.** A JK with J = K = T: Q_next = T·Q' + T'·Q = T ⊕ Q. T = 1 → toggle every clock; T = 0 → hold. Built from a JK with J and K tied together to T."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Timing parameters.** *Setup time* t_su: D must be stable t_su before the active clock edge; if D changes too close to the edge, the master latch may capture the wrong value. *Hold time* t_h: D must remain stable t_h after the edge; if D changes too soon after, the slave may race through. *Clock-to-Q delay* t_CQ: the time from the clock edge to the Q output settling to its new value. The *maximum clock frequency* is bounded by: T_clk ≥ t_CQ + t_combinational + t_su (the path FF → combinational logic → FF must complete in one clock period). The *metastability* problem: if D violates t_su or t_h, the FF can enter a metastable state where Q is neither 0 nor 1 for an unbounded time (resolves stochastically to either value). Metastability is unavoidable when sampling asynchronous inputs (e.g., a button press); mitigated by a 2-FF or 3-FF synchronizer chain."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ripple (asynchronous) counter.** n T flip-flops in cascade, each clocked by the previous stage's Q output. Stage 0 toggles on every input clock (÷2); stage 1 toggles on stage 0's rising edge (÷4); stage i toggles at 1/2^{i+1} of the input frequency. Total: divide by 2^n → modulo-2^n counter. The count sequence is binary up (or down, depending on which edge each stage uses). The *ripple delay* accumulates: the worst-case propagation from the input clock to stage n−1's output is n × t_CQ. For high-speed counters (GHz), this is too slow."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Synchronous counter.** All n flip-flops share a common clock; the next-state logic computes T_i = Q_0·Q_1·...·Q_{i−1} (toggle stage i when all lower stages are 1 — the carry-look-ahead of counters). Delay = t_CQ + t_AND per stage — independent of n. For a modulo-N counter where N is not a power of 2, the next-state logic detects state N−1 (e.g., 1001 for modulo-10 BCD) and forces the next state to 0000. The *Johnson counter* uses n shift registers fed back with the inverted output → 2n states per n flip-flops (more efficient than binary for some applications)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Shift register.** Cascade of n D flip-flops: Q_i feeds D_{i+1}; the common clock shifts the data one bit per cycle. Four configurations:\n  - SISO (serial in, serial out): one bit in, one bit out per cycle, after n-cycle delay.\n  - SIPO (serial in, parallel out): serial in, all n bits read in parallel after n cycles.\n  - PISO (parallel in, serial out): parallel load (L = 1), then n cycles to shift out.\n  - PIPO (parallel in, parallel out): parallel storage register (n D FFs, common clock).\nShift registers implement UART (serial-to-parallel for receive, parallel-to-serial for transmit), SPI master/slave, and barrel shifters in CPUs."
+        },
+        {
+          "type": "paragraph",
+          "text": "**FSM synthesis.** Given a state diagram:\n1. Assign binary codes to states (one-hot: 1 FF per state — easy next-state logic, area-prohibitive for large FSMs; binary: ceil(log_2 N) FFs for N states — compact, complex next-state; gray: like binary with single-bit transitions — low power).\n2. Write the state table: rows = (present state, input); columns = (next state, output).\n3. K-map minimize the next-state function Q_next_i for each FF i.\n4. K-map minimize the output function (Moore: depends on state alone; Mealy: depends on state + input).\n5. Implement: n D flip-flops (state register) + combinational next-state logic (D inputs) + combinational output logic."
+        },
+        {
+          "type": "paragraph",
+          "text": "The *Mealy vs. Moore* trade-off: Mealy has fewer states (the input differentiates transitions) but glitches on input change mid-cycle; Moore is glitch-free but may have more states. The *one-hot encoding* is preferred for FPGA implementations (each FF = 1 LUT); binary is preferred for ASIC (fewer FFs)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Canonical worked example 1: J-K flip-flop in toggle mode ÷2.** A JK FF with J = K = 1: Q_next = J·Q' + K'·Q = 1·Q' + 0·Q = Q' → toggles every clock. The output Q has half the input clock's frequency — a ÷2 (divide-by-2) frequency divider."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Canonical worked example 2: Modulo-16 counter (4 cascaded T FFs in toggle mode).** Four T flip-flops (T_0 = T_1 = T_2 = T_3 = 1 permanently) cascaded: stage 0's Q clocks stage 1; stage 1's Q clocks stage 2; stage 2's Q clocks stage 3. The count sequence:\n  Cycle 0: Q_3 Q_2 Q_1 Q_0 = 0 0 0 0\n  Cycle 1: 0 0 0 1 (stage 0 toggles; stage 1 sees no edge)\n  Cycle 2: 0 0 1 0 (stage 0 toggles back; stage 1 sees rising edge of stage 0's Q)\n  Cycle 3: 0 0 1 1\n  Cycle 4: 0 1 0 0\n  …\n  Cycle 15: 1 1 1 1\n  Cycle 16: 0 0 0 0 (back to start — modulo 16)\nEach cycle is one input-clock period; the output is the binary representation of the count. The counter resets to 0000 after 16 cycles — a modulo-16 (divide-by-16) counter. For a synchronous modulo-16 counter, all 4 T FFs share the common clock; T_i = Q_0·Q_1·...·Q_{i−1}. The synchronous version has delay = t_CQ + t_AND (independent of n), vs. the ripple's n × t_CQ."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "خلاصة الدرس"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sequential logic adds memory to combinational logic — outputs depend on present inputs AND present state stored in flip-flops. The four canonical FF types — SR (forbidden state), D (universal), JK (no forbidden, toggle mode), T (toggle) — are characterized by Q_next equations (SR: S+R'·Q; D: D; JK: J·Q' + K'·Q; T: T⊕Q). The J-K FF in toggle mode (J = K = 1) gives Q_next = Q' → divides the input clock by 2. Four cascaded T FFs in toggle mode divide by 2^4 = 16 — a modulo-16 counter. Synchronous counters share a common clock and compute next-state in combinational logic for constant-delay (vs. ripple's linear-delay) operation. Shift registers (cascaded D FFs) implement serial-parallel conversion (UART, SPI). FSMs (state register + next-state + output logic) generalize sequential design; Mealy outputs depend on state + input, Moore on state alone. These fundamentals close the digital-logic design loop."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "المراجع الأكاديمية"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mano & Ciletti — Digital Design (Pearson, 5th ed., 2013)",
+            "Roth & Kinney — Fundamentals of Logic Design (Cengage, 7th ed., 2014)",
+            "Wakerly — Digital Design: Principles and Practices (Pearson, 5th ed., 2018)",
+            "IEEE Std 91-1984 — Standard Graphic Symbols for Logic Functions",
+            "IEEE Std 1076-2019 — VHDL Language Reference Manual",
+            "Brown & Vranesic — Fundamentals of Digital Logic with Verilog Design (McGraw-Hill, 3rd ed., 2014)"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "dig-sequential-logic-q1",
+          "type": "MultipleChoice",
+          "difficulty": "Easy",
+          "bloomLevel": "Remember",
+          "scenario": "IT",
+          "stem": "Which expression correctly gives the characteristic equation of a J-K flip-flop (next state Q_next as a function of J, K, and the present state Q)?",
+          "options": [
+            "Q_next = J·Q + K'·Q'",
+            "Q_next = J·Q' + K'·Q",
+            "Q_next = J·K + Q",
+            "Q_next = J ⊕ K"
+          ],
+          "correctIndex": 1,
+          "explanation": "Q_next = J·Q' + K'·Q. Verify each of the 4 input combinations: (J=0,K=0): Q_next = 0·Q' + 1·Q = Q (hold). (J=1,K=0): Q_next = 1·Q' + 1·Q = Q' + Q = 1 (set). (J=0,K=1): Q_next = 0·Q' + 0·Q = 0 (reset). (J=1,K=1): Q_next = 1·Q' + 0·Q = Q' (toggle). All four cases match the JK truth table — the equation is correct.",
+          "whyOthersWrong": [
+            "Option A (Q_next = J·Q + K'·Q') has the Q' / Q reversed in both terms — it would give the wrong value for the set and reset cases (try J=1,K=0: Q_next = 1·Q + 1·Q' = Q + Q' = 1, which happens to be correct, but J=0,K=1: Q_next = 0 + 0 = 0, also correct — but J=K=1: Q_next = Q + 0 = Q (hold, not toggle) — wrong!)",
+            "Option C (Q_next = J·K + Q) is a partial equation — J·K = 1 only when both are 1 (toggle case); then Q_next = 1 + Q = 1 (always 1), not toggle.",
+            "Option D (Q_next = J ⊕ K) is the XOR of J and K — gives 1 when J ≠ K (set/reset), 0 when J = K (hold/toggle), which is incorrect for the toggle case."
+          ]
+        },
+        {
+          "id": "dig-sequential-logic-q2",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "IT",
+          "stem": "A J-K flip-flop is wired with J = K = 1 (toggle mode) and driven by a 1 MHz clock. The output frequency at Q is:",
+          "options": [
+            "1 MHz",
+            "500 kHz",
+            "2 MHz",
+            "250 kHz"
+          ],
+          "correctIndex": 1,
+          "explanation": "With J = K = 1, the JK characteristic equation gives Q_next = J·Q' + K'·Q = 1·Q' + 0·Q = Q'. So Q toggles on every clock edge. If the input clock has frequency f_clk = 1 MHz (period 1 μs), Q toggles at twice the period (one toggle per edge, two edges per period of a square wave → one toggle per cycle of the input). So Q's period = 2 × 1 μs = 2 μs; its frequency = 1 / 2 μs = 500 kHz = f_clk / 2. The JK FF in toggle mode is a divide-by-2 frequency divider.",
+          "whyOthersWrong": [
+            "Option 1 MHz reports the input frequency unchanged — the JK FF would be a buffer (Q = D), not a divider; the toggle mode specifically divides.",
+            "Option 2 MHz doubles the input frequency — impossible for a passive flip-flop (it cannot generate a higher frequency than its input — energy conservation / Nyquist argument).",
+            "Option 250 kHz divides by 4, which would require TWO cascaded ÷2 stages (two JK FFs in toggle mode), not one."
+          ]
+        },
+        {
+          "id": "dig-sequential-logic-q3",
+          "type": "MultipleChoice",
+          "difficulty": "Medium",
+          "bloomLevel": "Apply",
+          "scenario": "IT",
+          "stem": "Four T flip-flops are cascaded in toggle mode (T_0 = T_1 = T_2 = T_3 = 1), with the Q output of stage i driving the clock input of stage i+1. Treating the outputs (Q_3, Q_2, Q_1, Q_0) as a 4-bit binary number, the count sequence over consecutive input-clock cycles is:",
+          "options": [
+            "0000 → 0001 → 0011 → 0111 → 1111 → 0000 (modulo-5, Gray-like)",
+            "0000 → 1111 → 0000 → 1111 → ... (period 2, modulo-2)",
+            "0000 → 0001 → 0010 → 0011 → ... → 1111 → 0000 (modulo-16 binary up)",
+            "1111 → 1110 → 1101 → ... → 0000 → 1111 (modulo-16 binary down)"
+          ],
+          "correctIndex": 2,
+          "explanation": "Stage 0 toggles on every input clock (÷2). Stage 1 toggles on stage 0's rising edge (÷4). Stage 2 toggles on stage 1's rising edge (÷8). Stage 3 toggles on stage 2's rising edge (÷16). The binary value (Q_3 Q_2 Q_1 Q_0) increments by 1 each input-clock cycle: 0000 → 0001 → 0010 → 0011 → 0100 → 0101 → 0110 → 0111 → 1000 → 1001 → 1010 → 1011 → 1100 → 1101 → 1110 → 1111 → 0000 → ... This is the modulo-16 binary up-counter, period 16 input-clock cycles. The implementation is exactly the 4-cascaded-T-FF ripple counter of the canonical worked example.",
+          "whyOthersWrong": [
+            "Option (0000 → 0001 → 0011 → 0111 → 1111 → 0000, modulo-5, Gray-like) is a Johnson counter sequence, not a binary ripple counter — Johnson counters use shift registers with inverted feedback, giving 2n states per n FFs in a Gray-code sequence.",
+            "Option (0000 → 1111 → 0000, period 2) is the modulo-2 (÷2) sequence of a single FF — would require only 1 FF, not 4.",
+            "Option (1111 → 1110 → 1101 → ... → 0000, down-count) is the binary DOWN counter — requires either complemented outputs (Q' instead of Q) or negative-edge-triggered FFs. The standard positive-edge cascade counts UP."
+          ]
+        },
+        {
+          "id": "dig-sequential-logic-q4",
+          "type": "TrueFalse",
+          "difficulty": "Hard",
+          "bloomLevel": "Analyze",
+          "scenario": "IT",
+          "stem": "True or False: In a Mealy finite-state machine, the output is a function of both the present state AND the present input, while in a Moore finite-state machine the output is a function of the present state alone — both styles are synthesizable, but a Mealy output can glitch (change mid-cycle) when the input changes between clock edges, while a Moore output is glitch-free (changes only at clock edges).",
+          "options": [
+            "TRUE",
+            "FALSE"
+          ],
+          "correctIndex": 0,
+          "explanation": "TRUE. In a Mealy FSM, the output combinational logic receives both the state register outputs (Q_i, which change only at clock edges) AND the primary inputs (which can change asynchronously between clock edges). Any input change between clock edges propagates through the output logic and can cause the output to glitch (transient change). In a Moore FSM, the output combinational logic receives only the state register outputs (Q_i) — no input dependence. Since the Q_i change only at clock edges (synchronously), the Moore output also changes only at clock edges and is glitch-free. The trade-off: Mealy uses fewer states (the input differentiates transitions), but at the cost of glitch-prone outputs; Moore is glitch-free but may require more states. For glitch-sensitive applications (motor drives, asynchronous control signals), Moore is preferred; for state-minimal controllers (small FSMs, registered outputs downstream), Mealy is acceptable.",
+          "whyOthersWrong": [
+            "Option FALSE — would claim that Mealy and Moore outputs behave identically with respect to glitches, or that Moore is glitch-prone while Mealy is glitch-free. Both claims are wrong: the Mealy output logic explicitly includes the input, so input changes propagate to the output mid-cycle (glitch-prone); the Moore output logic excludes the input, so only the state-register changes (which are clocked) propagate to the output (glitch-free). This is the defining difference between the two FSM styles."
+          ]
+        }
+      ]
+    }
+  ]
+}

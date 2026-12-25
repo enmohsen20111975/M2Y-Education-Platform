@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, FlaskConical, Wrench, Zap } from "lucide-react";
+import { ArrowLeft, FlaskConical, GitBranch, GraduationCap, Wrench, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -89,6 +89,50 @@ export function EngineeringCatalogView() {
           </Button>
         </CardContent>
       </Card>
+
+      {/* ENG-PIPELINES-AND-ACADEMY portals: chained pipelines + reference tables + foundation academy. */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card className="border-primary/50 bg-primary/5">
+          <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1.5">
+              <CardTitle className="flex items-center gap-2 text-lg leading-snug">
+                <GitBranch className="h-5 w-5" aria-hidden="true" />
+                خطوط الأنابيب الهندسية والجداول المرجعية
+              </CardTitle>
+              <CardDescription className="leading-7">
+                سلاسل حسابية متعددة الخطوات تُغذّي بعضها تلقائياً (حمل ← كابل ← قاطع ← هبوط جهد) مع 14 جدولاً قياسياً
+                IEC/NEC قابلاً للبحث الفوري.
+              </CardDescription>
+            </div>
+            <Button asChild size="sm" className="shrink-0">
+              <Link href="/engineering/pipelines">
+                افتح السلاسل
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+        <Card className="border-primary/50 bg-primary/5">
+          <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1.5">
+              <CardTitle className="flex items-center gap-2 text-lg leading-snug">
+                <GraduationCap className="h-5 w-5" aria-hidden="true" />
+                أكاديمية الأسس الهندسية
+              </CardTitle>
+              <CardDescription className="leading-7">
+                5 دورات أكاديمية عميقة بمصادر جامعية موثقة: ديناميكا حرارية، هيدروليكا، دوائر كهربائية، منطق رقمي،
+                وكيمياء هندسية.
+              </CardDescription>
+            </div>
+            <Button asChild size="sm" className="shrink-0">
+              <Link href="/engineering/academy">
+                افتح الأكاديمية
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
 
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="تصفية حسب التخصص">
         {DISCIPLINE_FILTERS.map((option) => (
