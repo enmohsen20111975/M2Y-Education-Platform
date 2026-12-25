@@ -29,3 +29,5 @@ prisma/*.db-journal
 *.log
 npm-debug.log*
 .DS_Store
+AGENTS.md
+.next/dev/**
