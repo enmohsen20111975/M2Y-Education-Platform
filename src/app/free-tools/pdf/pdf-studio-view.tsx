@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useLocale } from "@/components/shared/shell/locale-provider";
 import { PdfInspectCard } from "./pdf-inspect-card";
 import { PdfMergeCard } from "./pdf-merge-card";
+import { PdfPreviewCard } from "./pdf-preview-card";
 import { PdfSplitCard } from "./pdf-split-card";
 import { ConversionCta } from "../conversion-cta";
 
@@ -38,6 +39,7 @@ export function PdfStudioView() {
       </Alert>
 
       <PdfInspectCard />
+      <PdfPreviewCard />
       <PdfMergeCard />
       <PdfSplitCard />
 

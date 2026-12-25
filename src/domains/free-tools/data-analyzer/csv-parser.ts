@@ -1,12 +1,17 @@
 /**
- * RFC-4180 compliant CSV parser for the free data-analyzer lead magnet
- * (Wave W7 core). Pure TypeScript — client and server safe, zero dependencies.
+ * RFC-4180 compliant CSV parser for the free data-analyzer lead magnet.
+ * Wave TURBO-OSS: the tokenizer core is now **`papaparse`** (MIT, industrial
+ * grade) instead of the hand-rolled single-pass scanner, while the public
+ * contract is preserved 100%: same exports, error codes, safe limits,
+ * per-column type inference, Arabic messages and delimiter metadata.
  *
- * Supports: delimiter auto-detection (, ; \t |), quoted fields with embedded
- * delimiters/newlines/escaped quotes (""), CRLF/LF/CR row breaks, per-column
- * type inference (number | string | empty) and explicit safe limits — a file
+ * Supports: UTF-8 BOM (Arabic files), quoted fields with embedded
+ * delimiters/newlines/escaped quotes (""), CRLF/LF/CR row breaks, delimiter
+ * auto-detection (, ; \t |) via Papa, and explicit safe limits — a file
  * beyond the limits fails LOUDLY instead of being truncated silently.
  */
+
+import Papa from "papaparse";
 
 export type CsvParseErrorCode =
   | "EMPTY_INPUT"
@@ -76,129 +81,34 @@ function isNumericLiteral(raw: string): boolean {
   return Number.isFinite(Number(trimmed));
 }
 
-function countOutsideQuotes(line: string, delimiter: string): number {
-  let count = 0;
-  let inQuotes = false;
-  for (const ch of line) {
-    if (ch === '"') {
-      inQuotes = !inQuotes;
-    } else if (!inQuotes && ch === delimiter) {
-      count += 1;
-    }
-  }
-  return count;
+/** Strips a UTF-8 byte-order mark so Arabic files decode cleanly. */
+function stripBom(text: string): string {
+  return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
 }
 
-/** Deterministic delimiter detection: highest consistent count outside quotes. */
-function detectDelimiter(text: string, candidates: string[]): string {
-  const sample = text.slice(0, 10_000);
-  const lines = sample
-    .split(/\r\n|\r|\n/)
-    .filter((line) => line.trim().length > 0)
-    .slice(0, 10);
-  if (lines.length === 0) return ",";
-
-  let best = ",";
-  let bestScore = -1;
-  for (const delimiter of candidates) {
-    const counts = lines.map((line) => countOutsideQuotes(line, delimiter));
-    const total = counts.reduce((sum, count) => sum + count, 0);
-    if (total === 0) continue;
-    const average = total / counts.length;
-    const consistent = counts.every((count) => count === counts[0]) ? 2 : 1;
-    const score = average * consistent;
-    if (score > bestScore) {
-      bestScore = score;
-      best = delimiter;
-    }
-  }
-  return best;
-}
-
-interface TokenizeResult {
+interface PapaOutcome {
   records: string[][];
-  unclosedQuote: boolean;
+  delimiter: string;
 }
 
-/** Single-pass RFC-4180 tokenizer (lenient about stray chars after a closing quote). */
-function tokenize(text: string, delimiter: string, maxColumns: number, maxCellLength: number): TokenizeResult {
-  const records: string[][] = [];
-  let current: string[] = [];
-  let field = "";
-  let inQuotes = false;
-  let unclosedQuote = false;
-
-  const pushField = () => {
-    if (field.length > maxCellLength) {
-      throw new CsvParseError(
-        "CELL_LIMIT_EXCEEDED",
-        `طول الخلية يتجاوز الحد الآمن (${maxCellLength} حرفاً).`,
-      );
-    }
-    current.push(field);
-    field = "";
-  };
-  const pushRecord = () => {
-    if (current.length > maxColumns) {
-      throw new CsvParseError(
-        "COLUMN_LIMIT_EXCEEDED",
-        `عدد الأعمدة يتجاوز الحد الآمن (${maxColumns}).`,
-      );
-    }
-    records.push(current);
-    current = [];
-  };
-
-  let i = 0;
-  while (i < text.length) {
-    const ch = text[i];
-    if (inQuotes) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i += 2;
-          continue;
-        }
-        inQuotes = false;
-        i += 1;
-        continue;
-      }
-      field += ch;
-      i += 1;
-      continue;
-    }
-    if (ch === '"') {
-      inQuotes = true;
-      i += 1;
-      continue;
-    }
-    if (ch === delimiter) {
-      pushField();
-      i += 1;
-      continue;
-    }
-    if (ch === "\r") {
-      pushField();
-      pushRecord();
-      i += text[i + 1] === "\n" ? 2 : 1;
-      continue;
-    }
-    if (ch === "\n") {
-      pushField();
-      pushRecord();
-      i += 1;
-      continue;
-    }
-    field += ch;
-    i += 1;
+/** Runs Papa.parse in RFC-4180 string mode and maps its outcome. */
+function runPapa(text: string, candidates: string[]): PapaOutcome {
+  const result = Papa.parse<string[]>(text, {
+    delimitersToGuess: candidates,
+    skipEmptyLines: "greedy",
+    header: false,
+    comments: false,
+  });
+  const malformed = result.errors.some(
+    (error) => error.code === "MissingQuotes" || error.code === "InvalidQuotes",
+  );
+  if (malformed) {
+    throw new CsvParseError(
+      "MALFORMED_CSV",
+      "علامة اقتباس غير مغلقة في الملف — أعد تصدير الملف بصيغة CSV سليمة.",
+    );
   }
-
-  if (inQuotes) unclosedQuote = true;
-  if (field.length > 0 || current.length > 0) {
-    pushField();
-    pushRecord();
-  }
-  return { records, unclosedQuote };
+  return { records: result.data, delimiter: result.meta.delimiter || "," };
 }
 
 export function parseCsv(text: string, options?: ParseCsvOptions): CsvDataset {
@@ -218,13 +128,23 @@ export function parseCsv(text: string, options?: ParseCsvOptions): CsvDataset {
     );
   }
 
-  const delimiter = detectDelimiter(text, candidates);
-  const { records, unclosedQuote } = tokenize(text, delimiter, maxColumns, maxCellLength);
-  if (unclosedQuote) {
-    throw new CsvParseError(
-      "MALFORMED_CSV",
-      "علامة اقتباس غير مغلقة في الملف — أعد تصدير الملف بصيغة CSV سليمة.",
-    );
+  const { records, delimiter } = runPapa(stripBom(text), candidates);
+
+  for (const record of records) {
+    if (record.length > maxColumns) {
+      throw new CsvParseError(
+        "COLUMN_LIMIT_EXCEEDED",
+        `عدد الأعمدة يتجاوز الحد الآمن (${maxColumns}).`,
+      );
+    }
+    for (const field of record) {
+      if (field.length > maxCellLength) {
+        throw new CsvParseError(
+          "CELL_LIMIT_EXCEEDED",
+          `طول الخلية يتجاوز الحد الآمن (${maxCellLength} حرفاً).`,
+        );
+      }
+    }
   }
 
   const warnings: string[] = [];

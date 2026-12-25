@@ -1,183 +1,265 @@
 "use client";
 
 import * as React from "react";
+import nextDynamic from "next/dynamic";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { projectileResult, trajectoryAt } from "../physics-helpers";
+import {
+  inclineAcceleration,
+  pairKineticEnergy,
+  projectileAnalytical,
+  vectorMomentum,
+} from "../physics-helpers";
+import type { ExperimentKind, SceneParams, SceneSample } from "./motion-scenes";
 
-const W = 640;
-const H = 360;
-const GROUND = H - 36;
+const MotionCanvas = nextDynamic(() => import("./motion-canvas").then((m) => m.MotionCanvas), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-64 items-center justify-center rounded-xl border border-border bg-muted/30 text-sm text-muted-foreground">
+      جارٍ تشغيل محرك الفيزياء matter-js…
+    </div>
+  ),
+});
 
-interface SliderSpec {
-  key: "v0" | "angleDeg" | "g" | "mass";
-  labelAr: string;
-  min: number;
-  max: number;
-  step: number;
-  suffixAr: string;
-}
-
-const SLIDERS: SliderSpec[] = [
-  { key: "v0", labelAr: "السرعة الابتدائية v₀", min: 5, max: 60, step: 1, suffixAr: "م/ث" },
-  { key: "angleDeg", labelAr: "زاوية الإطلاق θ", min: 5, max: 85, step: 1, suffixAr: "درجة" },
-  { key: "g", labelAr: "الجاذبية g", min: 1.6, max: 20, step: 0.1, suffixAr: "م/ث²" },
-  { key: "mass", labelAr: "الكتلة m", min: 0.5, max: 10, step: 0.5, suffixAr: "كجم" },
+const EXPERIMENTS: Array<{ value: ExperimentKind; labelAr: string }> = [
+  { value: "projectile", labelAr: "المقذوفات" },
+  { value: "collisions", labelAr: "التصادمات والزخم" },
+  { value: "incline", labelAr: "السطح المائل والاحتكاك" },
 ];
 
-const DEFAULTS = { v0: 20, angleDeg: 45, g: 10, mass: 2 };
+const DEFAULT_PARAMS: SceneParams = {
+  v0: 20,
+  angleDeg: 45,
+  g: 10,
+  mass: 2,
+  m1: 2,
+  m2: 4,
+  v1: 6,
+  v2: 3,
+  restitution: 1,
+  inclineAngleDeg: 30,
+  mu: 0.3,
+};
 
 function formatNumber(value: number, digits = 2): string {
   return Number.isFinite(value) ? value.toFixed(digits) : "—";
 }
 
-/** Interactive projectile motion lab: live trajectory, velocity vector & energy bars (Wave C2). */
+function ParamSlider({
+  label,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <div className="space-y-1">
+      <div className="flex items-center justify-between text-sm">
+        <Label className="font-medium">{label}</Label>
+        <span className="font-mono text-xs text-muted-foreground" dir="ltr">
+          {formatNumber(value)}
+        </span>
+      </div>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(event) => onChange(Number(event.target.value))}
+        className="h-2 w-full cursor-pointer appearance-none rounded-md bg-muted accent-primary"
+        aria-label={label}
+      />
+    </div>
+  );
+}
+
+/** matter-js motion lab orchestrator: 3 experiments with live Arabic physics readouts. */
 export function MotionLab() {
-  const [inputs, setInputs] = React.useState(DEFAULTS);
-  const [playing, setPlaying] = React.useState(true);
-  const [t, setT] = React.useState(0);
+  const [experiment, setExperiment] = React.useState<ExperimentKind>("projectile");
+  const [params, setParams] = React.useState<SceneParams>(DEFAULT_PARAMS);
+  const [sample, setSample] = React.useState<SceneSample | null>(null);
+  const [running, setRunning] = React.useState(true);
 
-  const result = React.useMemo(() => projectileResult(inputs, 160), [inputs]);
-  const state = React.useMemo(() => trajectoryAt(result, t), [result, t]);
+  const analytical = React.useMemo(
+    () => projectileAnalytical(params.v0, params.angleDeg, params.g),
+    [params.v0, params.angleDeg, params.g],
+  );
+  const initialMomentum = React.useMemo(
+    () => vectorMomentum(params.m1, params.v1, 0).px + vectorMomentum(params.m2, -params.v2, 0).px,
+    [params.m1, params.v1, params.m2, params.v2],
+  );
+  const initialKe = React.useMemo(
+    () => pairKineticEnergy(params.m1, params.v1, 0, params.m2, -params.v2, 0),
+    [params.m1, params.v1, params.m2, params.v2],
+  );
+  const inclineA = React.useMemo(
+    () => inclineAcceleration(9.8, params.inclineAngleDeg, params.mu),
+    [params.inclineAngleDeg, params.mu],
+  );
 
-  React.useEffect(() => {
-    if (!playing) return;
-    let frame = 0;
-    let previous = performance.now();
-    const tick = (now: number) => {
-      const dt = Math.min((now - previous) / 1000, 0.05);
-      previous = now;
-      setT((current) => {
-        const speed = Math.max(result.flightTime / 3, 0.35);
-        const next = current + dt * speed;
-        return next >= result.flightTime ? 0 : next;
-      });
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [playing, result]);
+  const setParam = (key: keyof SceneParams) => (value: number) =>
+    setParams((current) => ({ ...current, [key]: value }));
 
-  const xScale = Math.max(result.range, 1) * 1.12;
-  const yScale = Math.max(result.maxHeight, 1) * 1.25;
-  const px = (x: number) => 40 + (x / xScale) * (W - 80);
-  const py = (y: number) => GROUND - (y / yScale) * (GROUND - 30);
-  const path = result.points.map((p, i) => `${i === 0 ? "M" : "L"}${px(p.x).toFixed(1)},${py(p.y).toFixed(1)}`).join(" ");
-  const arrowScale = 60 / Math.max(inputs.v0, 1);
-  const kePct = (state.ke / result.totalEnergy) * 100;
-  const pePct = (state.pe / result.totalEnergy) * 100;
+  const slider = (key: keyof SceneParams, label: string, min: number, max: number, step: number) => (
+    <ParamSlider label={label} value={params[key]} min={min} max={max} step={step} onChange={setParam(key)} />
+  );
+
+  const liveSpeed =
+    sample?.velocityMps ? Math.hypot(sample.velocityMps.x, sample.velocityMps.y) : null;
 
   return (
     <div className="space-y-4">
       <Card>
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <CardTitle className="text-lg">مختبر الحركة والمقذوفات التفاعلي</CardTitle>
+            <CardTitle className="text-lg">مختبر الفيزياء التفاعلي (محرك matter-js)</CardTitle>
             <div className="flex items-center gap-2">
-              <Button type="button" size="sm" onClick={() => setPlaying((v) => !v)}>
-                {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-                {playing ? "إيقاف مؤقت" : "تشغيل"}
-              </Button>
-              <Button type="button" size="sm" variant="ghost" onClick={() => { setInputs(DEFAULTS); setT(0); setPlaying(true); }}>
+              {EXPERIMENTS.map((item) => (
+                <Button
+                  key={item.value}
+                  type="button"
+                  size="sm"
+                  variant={experiment === item.value ? "default" : "outline"}
+                  onClick={() => {
+                    setExperiment(item.value);
+                    setSample(null);
+                    setRunning(true);
+                  }}
+                >
+                  {item.labelAr}
+                </Button>
+              ))}
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  setParams(DEFAULT_PARAMS);
+                  setSample(null);
+                  setRunning(true);
+                }}
+              >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                إعادة الضبط
               </Button>
             </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SLIDERS.map((slider) => (
-              <div key={slider.key} className="space-y-1">
-                <div className="flex items-center justify-between text-sm">
-                  <Label className="font-medium">{slider.labelAr}</Label>
-                  <span className="font-mono text-xs text-muted-foreground" dir="ltr">
-                    {formatNumber(inputs[slider.key], slider.key === "g" ? 1 : 1)} {slider.suffixAr}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={slider.min}
-                  max={slider.max}
-                  step={slider.step}
-                  value={inputs[slider.key]}
-                  onChange={(event) => {
-                    setInputs((current) => ({ ...current, [slider.key]: Number(event.target.value) }));
-                    setT(0);
-                  }}
-                  className="h-2 w-full cursor-pointer appearance-none rounded-md bg-muted accent-primary"
-                  aria-label={slider.labelAr}
-                />
-              </div>
-            ))}
+            {experiment === "projectile"
+              ? [
+                  slider("v0", "السرعة الابتدائية v₀ (م/ث)", 5, 60, 1),
+                  slider("angleDeg", "زاوية الإطلاق θ (درجة)", 5, 85, 1),
+                  slider("g", "الجاذبية g (م/ث²)", 1.6, 20, 0.1),
+                  slider("mass", "الكتلة m (كجم)", 0.5, 10, 0.5),
+                ]
+              : null}
+            {experiment === "collisions"
+              ? [
+                  slider("m1", "كتلة الكرة الأولى m₁ (كجم)", 0.5, 10, 0.5),
+                  slider("m2", "كتلة الكرة الثانية m₂ (كجم)", 0.5, 10, 0.5),
+                  slider("v1", "سرعة الأولى v₁ (م/ث)", 1, 12, 0.5),
+                  slider("v2", "سرعة الثانية v₂ (م/ث)", 1, 12, 0.5),
+                  slider("restitution", "معامل الارتداد e", 0, 1, 0.05),
+                ]
+              : null}
+            {experiment === "incline"
+              ? [
+                  slider("inclineAngleDeg", "زاوية الميل θ (درجة)", 5, 60, 1),
+                  slider("mu", "معامل الاحتكاك μ", 0, 1, 0.05),
+                  slider("mass", "كتلة الصندوق (كجم)", 0.5, 10, 0.5),
+                ]
+              : null}
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-border bg-white">
-            <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label="مشهد محاكاة المقذوف">
-              <line x1={20} x2={W - 20} y1={GROUND} y2={GROUND} stroke="#6b7280" strokeWidth={2} />
-              {Array.from({ length: 9 }, (_, index) => (xScale * index) / 8).map((x, index) => (
-                <g key={`tick${index}`}>
-                  <line x1={px(x)} x2={px(x)} y1={GROUND} y2={GROUND + 6} stroke="#9ca3af" strokeWidth={1} />
-                  <text x={px(x)} y={GROUND + 18} fontSize={10} textAnchor="middle" fill="#6b7280">
-                    {formatNumber(x, 0)}
-                  </text>
-                </g>
-              ))}
-              <line x1={px(0)} x2={px(result.range)} y1={py(result.maxHeight)} y2={py(result.maxHeight)} stroke="#9ca3af" strokeWidth={1} strokeDasharray="5 4" />
-              <text x={px(result.range / 2)} y={py(result.maxHeight) - 6} fontSize={11} textAnchor="middle" fill="#6b7280">
-                أعلى ارتفاع {formatNumber(result.maxHeight)} م
-              </text>
-              <path d={path} fill="none" stroke="#17855c" strokeWidth={2} strokeDasharray="2 3" />
-              <circle cx={px(state.x)} cy={py(state.y)} r={7} fill="#17855c" stroke="#fff" strokeWidth={2} />
-              <line
-                x1={px(state.x)}
-                y1={py(state.y)}
-                x2={px(state.x) + result.vx * arrowScale}
-                y2={py(state.y) - state.vy * arrowScale}
-                stroke="#d97706"
-                strokeWidth={2.5}
-                markerEnd="url(#vel-arrow)"
-              />
-              <defs>
-                <marker id="vel-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                  <path d="M0,0 L7,3 L0,6 Z" fill="#d97706" />
-                </marker>
-              </defs>
-              <text x={px(state.x) + result.vx * arrowScale + 8} y={py(state.y) - state.vy * arrowScale - 6} fontSize={11} fill="#d97706" style={{ direction: "ltr" }}>
-                v = {formatNumber(state.v)} م/ث
-              </text>
-            </svg>
+          <MotionCanvas experiment={experiment} params={params} paused={!running} onSample={setSample} />
+
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => {
+                setRunning((v) => !v);
+              }}
+            >
+              {running ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
+              {running ? "إيقاف مؤقت" : "تشغيل"}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setParams((current) => ({ ...current }));
+                setSample(null);
+                setRunning(true);
+              }}
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              إعادة إطلاق
+            </Button>
+            <span className="text-xs text-muted-foreground">
+              تعديل أي قيمة يعيد إطلاق التجربة تلقائياً بالقيم الجديدة.
+            </span>
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-3">
-            <Badge variant="secondary" className="justify-center">المدى الأفقي: {formatNumber(result.range)} م</Badge>
-            <Badge variant="secondary" className="justify-center">أعلى ارتفاع: {formatNumber(result.maxHeight)} م</Badge>
-            <Badge variant="secondary" className="justify-center">زمن الطيران: {formatNumber(result.flightTime)} ث</Badge>
-          </div>
+          {experiment === "projectile" ? (
+            <div className="flex flex-wrap gap-2" aria-label="قراءات المقذوفات">
+              <Badge variant="secondary" dir="ltr">
+                تحليلي: المدى = {formatNumber(analytical.range)} م ، الارتفاع = {formatNumber(analytical.maxHeight)} م
+              </Badge>
+              <Badge variant="secondary" dir="ltr">
+                محاكاة matter-js: الارتفاع = {formatNumber(sample?.peakHeightM ?? 0)} م
+              </Badge>
+              <Badge variant="secondary" dir="ltr">
+                السرعة اللحظية = {formatNumber(liveSpeed ?? 0)} م/ث {sample?.landed ? "(هبوط)" : ""}
+              </Badge>
+            </div>
+          ) : null}
+          {experiment === "collisions" ? (
+            <div className="flex flex-wrap gap-2" aria-label="قراءات التصادمات">
+              <Badge variant="secondary" dir="ltr">
+                الزخم الابتدائي = {formatNumber(initialMomentum)} kg·m/s
+              </Badge>
+              <Badge variant="secondary" dir="ltr">
+                الزخم الحركي الكلي = {formatNumber(initialKe)} J (e = {formatNumber(params.restitution)})
+              </Badge>
+              <Badge variant="secondary" dir="ltr">
+                v₁ = {formatNumber(sample?.velocityMps?.x ?? 0)} ، v₂ = {formatNumber(sample?.velocityBMps?.x ?? 0)} م/ث
+              </Badge>
+            </div>
+          ) : null}
+          {experiment === "incline" ? (
+            <div className="flex flex-wrap gap-2" aria-label="قراءات السطح المائل">
+              <Badge variant="secondary" dir="ltr">
+                التسارع التحليلي على السطح = {formatNumber(inclineA)} م/ث²
+              </Badge>
+              <Badge variant="secondary" dir="ltr">
+                السرعة اللحظية = {formatNumber(liveSpeed ?? 0)} م/ث {sample?.landed ? "(وصل الأرض)" : ""}
+              </Badge>
+              <Badge variant="secondary">
+                {inclineA === 0 ? "الاحتكاك الساكن يمنع الانزلاق (μ ≥ tan θ)" : "الصندوق ينزلق — راقب السهمين"}
+              </Badge>
+            </div>
+          ) : null}
 
-          <div className="space-y-3 rounded-xl border border-border p-4">
-            <p className="text-sm font-medium">الطاقة لحظة بلحظة (المجموع محفوظ = {formatNumber(result.totalEnergy, 1)} جول)</p>
-            {[
-              { labelAr: "الطاقة الحركية (حركة)", pct: kePct, value: state.ke, bar: "bg-primary" },
-              { labelAr: "الطاقة الوضعية (ارتفاع)", pct: pePct, value: state.pe, bar: "bg-amber-500" },
-            ].map((row) => (
-              <div key={row.labelAr} className="space-y-1">
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{row.labelAr}</span>
-                  <span dir="ltr" className="font-mono">{formatNumber(row.value, 1)} J</span>
-                </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
-                  <div className={`h-full rounded-full ${row.bar}`} style={{ width: `${Math.min(100, Math.max(0, row.pct))}%` }} />
-                </div>
-              </div>
-            ))}
-            <p className="text-xs text-muted-foreground">
-              الزمن الحالي t = {formatNumber(state.t)} ث — لاحظ تحول الطاقة الحركية إلى وضعية أثناء الصعود والعكس أثناء النزول.
-            </p>
-          </div>
+          <p className="text-xs leading-6 text-muted-foreground">
+            المحاكاة تعمل بمحرك الأجسام الصلبة matter-js داخل متصفحك: قارن المدى والأرتفاع
+            المحاكى بالحل التحليلي في المقذوفات، ولاحظ حفظ الزخم وتحول الطاقة الحركية في
+            التصادمات المرنة وغير المرنة، وراقب سهمي السرعة والتسارع على السطح المائل.
+          </p>
         </CardContent>
       </Card>
     </div>

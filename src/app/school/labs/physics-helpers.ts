@@ -132,3 +132,104 @@ export function trajectoryAt(result: ProjectileResult, t: number): TrajectoryPoi
     pe: mix(left.pe, right.pe),
   };
 }
+
+/* ────────────────────────────────────────────────────────────────────────
+ * Wave TURBO-OSS additions: pure analytical helpers shared by the
+ * matter-js motion lab UI, its comparison readouts and the accuracy tests.
+ * Matter mapping: bodies move in pixels; one meter = `pxPerM` pixels, and
+ * matter velocities are px/step with a 60 Hz step (1000/60 ms).
+ * ──────────────────────────────────────────────────────────────────────── */
+
+/** Matter fixed step used by the lab loop (ms). */
+export const MATTER_STEP_MS = 1000 / 60;
+
+/** Converts m/s to a matter velocity (px/step) for a given px-per-meter scale. */
+export function mpsToMatterVelocity(mps: number, pxPerM: number): number {
+  if (!Number.isFinite(pxPerM) || pxPerM <= 0) {
+    throw new Error("motion-lab: pxPerM must be a finite number > 0");
+  }
+  return (mps * pxPerM) / (1000 / MATTER_STEP_MS);
+}
+
+/** Converts a matter velocity (px/step) back to m/s. */
+export function matterVelocityToMps(matterVelocity: number, pxPerM: number): number {
+  if (!Number.isFinite(pxPerM) || pxPerM <= 0) {
+    throw new Error("motion-lab: pxPerM must be a finite number > 0");
+  }
+  return (matterVelocity * (1000 / MATTER_STEP_MS)) / pxPerM;
+}
+
+/**
+ * Engine gravity value for a target g (m/s²): matter accelerates bodies by
+ * `gravity.y * gravity.scale(0.001)` px/ms² = `gravity.y * 1000` px/s².
+ */
+export function gravityEngineValue(g: number, pxPerM: number): number {
+  if (!Number.isFinite(g) || g <= 0) {
+    throw new Error("motion-lab: g must be a finite number > 0");
+  }
+  return (g * pxPerM) / 1000;
+}
+
+/** Analytical ideal-projectile solution (range, max height, flight time). */
+export function projectileAnalytical(
+  v0: number,
+  angleDeg: number,
+  g: number,
+): { range: number; maxHeight: number; flightTime: number } {
+  validateProjectileInput({ v0, angleDeg, g, mass: 1 });
+  const theta = (angleDeg * Math.PI) / 180;
+  const vy0 = v0 * Math.sin(theta);
+  const flightTime = (2 * vy0) / g;
+  return {
+    range: flightTime * v0 * Math.cos(theta),
+    maxHeight: (vy0 * vy0) / (2 * g),
+    flightTime,
+  };
+}
+
+/**
+ * Acceleration down an inclined plane with friction: g·(sinθ − μ·cosθ),
+ * clamped at zero when static friction holds the body (μ ≥ tanθ).
+ */
+export function inclineAcceleration(g: number, angleDeg: number, mu: number): number {
+  if (!Number.isFinite(g) || g <= 0) {
+    throw new Error("motion-lab: g must be a finite number > 0");
+  }
+  if (!Number.isFinite(mu) || mu < 0) {
+    throw new Error("motion-lab: mu must be a finite number ≥ 0");
+  }
+  if (!Number.isFinite(angleDeg) || angleDeg < 0 || angleDeg > 90) {
+    throw new Error("motion-lab: incline angleDeg must be within [0, 90]");
+  }
+  const theta = (angleDeg * Math.PI) / 180;
+  const alongSlope = g * (Math.sin(theta) - mu * Math.cos(theta));
+  return Math.max(0, alongSlope);
+}
+
+/** Linear momentum vector of a point mass (kg·m/s). */
+export function vectorMomentum(
+  mass: number,
+  vx: number,
+  vy: number,
+): { px: number; py: number; magnitude: number } {
+  if (!Number.isFinite(mass) || mass <= 0) {
+    throw new Error("motion-lab: mass must be a finite number > 0");
+  }
+  const px = mass * vx;
+  const py = mass * vy;
+  return { px, py, magnitude: Math.hypot(px, py) };
+}
+
+/** Total kinetic energy of a two-body system from SI velocities (J). */
+export function pairKineticEnergy(
+  massA: number,
+  vAx: number,
+  vAy: number,
+  massB: number,
+  vBx: number,
+  vBy: number,
+): number {
+  return (
+    kineticEnergy(massA, Math.hypot(vAx, vAy)) + kineticEnergy(massB, Math.hypot(vBx, vBy))
+  );
+}

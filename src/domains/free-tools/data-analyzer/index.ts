@@ -32,6 +32,8 @@ export function analyzeCsvDataset(text: string, options?: ParseCsvOptions): CsvA
 }
 
 export { CsvParseError, parseCsv } from "./csv-parser";
+export { computeHistogram, numericValuesOfColumn } from "./histogram";
+export type { HistogramBin } from "./histogram";
 export { pearsonCorrelation, quantile, summarizeDataset } from "./stats-engine";
 export type {
   CsvCell,
