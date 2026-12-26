@@ -16,6 +16,12 @@
       "summaryAr": "يكشف الدرس أن القليل فقط من أنماط الفشل يرتبط بالعمر مباشرة، ويقدم منهجية RCM وأسئلتها السبعة لاختيار الاستراتيجية الصحيحة، ثم تحليل أنماط الفشل وآثارها FMEA وحساب أولوية المخاطر RPN.",
       "blocks": [
         {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "أنماط الفشل الستة (ثلاثة مرتبطة بالعمر وثلاثة عشوائية) تحكم كل قرار صيانة: فقط الأنماط المرتبطة بالعمر تستجيب للتدخل الزمني، والأنماط العشوائية تحتاج رصد حالة أو قبول — تطبيق وقائية زمنية على نمط عشوائي يضيف أعطالاً لا يخفضها."
+        },
+        {
           "type": "heading",
           "text": "الحقيقة المزعجة: عمر خدمة واحد لا يكفي",
           "level": 2
@@ -76,6 +82,22 @@
             "RCM تسلسل من سبعة أسئلة يبدأ بالوظيفة ولا يبدأ بمهام الصيانة",
             "RPN في FMEA هو حاصل ضرب الشدة في الاحتمال في الكشف"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Failure patterns — أنماط الفشل: ستة أنماط كلاسيكية.",
+            "Age-related — مرتبط بالعمر: تستجيب للوقت.",
+            "Random — عشوائي: لا يستجيب للوقت.",
+            "RCM — الصيانة المتمركزة حول الموثوقية: منطق اختيار الاستراتيجية.",
+            "FMEA — تحليل الأنماط والأثر: أداة تفكيك وتقدير.",
+            "P-F interval — فاصل P-F: نافذة التدخل المتاحة."
+          ]
         }
       ]
     },
@@ -86,6 +108,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يقارن الدرس سلسلة الاستراتيجيات من الصيانة التصحيحية إلى الاستباقية، ويستعرض تقنيات المراقبة الشرطية ومفهوم فاصل P-F، ثم ممارسات الصيانة الدقيقة والتشحيم التي تقلل التدخلات غير المضبوطة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "الصيانة الدقيقة هي الجسر بين الوقائية والمتوقعة: محاذاة ليزر، توازن ديناميكي، تزييت صحي بالكمية والنوع والفاصل — معظم أعطال المحامل ليست عيوب صناعة بل أخطاء تركيب وتشحيم. البرنامج المتوقع يكشف التدهور؛ والدقة يمنعه."
+        },
         {
           "type": "heading",
           "text": "سلسلة الاستراتيجيات: من التصحيحية إلى الاستباقية",
@@ -144,6 +172,22 @@
             "الاهتزاز والحرارة والزيت والصوت فوق السمعي وتيار المحرك تقنيات المراقبة الشرطية الأساسية",
             "محاذاة الأعمدة والموازنة والتشحيم المنضبط جوهر الصيانة الدقيقة"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Precision maintenance — الصيانة الدقيقة: محاذاة وتوازن وتشحيم صحيح.",
+            "Laser alignment — المحاذاة الليزرية: دقة تكسب عمر محامل.",
+            "Lubrication management — إدارة التشحيم: كمية ونوع وفاصل.",
+            "Condition monitoring — مراقبة الحالة: رصد التدهور.",
+            "PdM — الصيانة المتوقعة: تدخل عند إشارة.",
+            "Root cause prevention — منع الجذر: منع قبل الإصلاح."
+          ]
         }
       ]
     },
@@ -154,6 +198,12 @@
       "estimatedMinutes": 35,
       "summaryAr": "يبني الدرس صيغ MTBF وMTTR وMTTF والإتاحة خطوة بخطوة بأمثلة صناعية رقمية كاملة، ويوضح الفروق الدقيقة التي توقعه امتحانات CMRP بين الأنظمة القابلة للإصلاح وغير القابلة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "المقاييس الثلاثة تلتقي في التوافر: MTBF يرفعه التصميم والصيانة الجيدة، MTTR يخفضه التشخيص السريع والقطع الجاهزة، والتوافر حاصل ضرب القواعد. القاعدة الامتحانية: تحسين MTBF يكلف تصميماً وتشغيلاً؛ تحسين MTTR يبدأ بالتخزين والتدريب — أول مسار أبطأ لكنه أعمق."
+        },
         {
           "type": "heading",
           "text": "MTBF: متوسط الوقت بين الأعطال",
@@ -209,6 +259,22 @@
             "MTTF للغير قابلة للإصلاح وMTBF للقابلة — الخلط مصيدة امتحان كلاسيكية",
             "الإتاحة = MTBF ÷ (MTBF + MTTR) وتتحسن بتحسن أي من العاملين"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "MTBF — متوسط الفاصل بين الأعطال: زمن تشغيل ÷ أعطال.",
+            "MTTR — متوسط زمن الإصلاح: تشخيص + إصلاح + تحقق.",
+            "Availability — التوافر: MTBF/(MTBF+MTTR).",
+            "Inherent availability — التوافر الفطري: يستبعد اللوجستيات.",
+            "Operational availability — التوافر التشغيلي: يضم اللوجستيات.",
+            "Failure rate — معدل الفشل: معكوس MTBF."
+          ]
         }
       ]
     },
@@ -219,6 +285,12 @@
       "estimatedMinutes": 35,
       "summaryAr": "يعلم الدرس قراءة بيانات الفشل عبر توزيع Weibull ومعامل الشكل beta، وتحديد مرحلة التدهور من شكل معدل الفشل، ثم اتخاذ قرار الإصلاح أو الاستبدال بتكلفة دورة الحياة لا بالتكاليف الغارقة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "بيانات الأعطال وتوزيع Weibull يقرران: إصلاح أم استبدال؟ β>1 (تآكل) يدعم استبدالاً زمنياً محسوباً، وβ≤1 (عشوائي) يجعل الاستبدال الوقائي هدراً. القاعدة الامتحانية: قرار الإصلاح مقابل الاستبدال يُبنى على نمط الفشل وكلفة دورة الحياة — لا على عمر المعدة الرقمي وحده."
+        },
         {
           "type": "heading",
           "text": "توزيع Weibull ومعامل الشكل Beta",
@@ -268,6 +340,22 @@
             "التوقيت الوقائي فعال فقط مع أنماط معدل فشل متزايد Beta أكبر من 1",
             "قرار الإصلاح أو الاستبدال يقارن التكاليف المستقبلية فقط ويستبعد الغارقة"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Weibull β — معامل الشكل: نمط الفشل.",
+            "Repair vs replace — إصلاح مقابل استبدال: قرار دورة الحياة.",
+            "Failure data — بيانات الأعطال: أساس القرار.",
+            "Censored data — بيانات مقصوصة: الوحدات الحية تدل.",
+            "Economic life — العمر الاقتصادي: أدنى كلفة سنوية.",
+            "Renewal decision — قرار التجديد: مبني على البيانات."
+          ]
         }
       ]
     },
@@ -278,6 +366,12 @@
       "estimatedMinutes": 35,
       "summaryAr": "ينظم الدرس خطوات بناء برنامج مراقبة شرطية ناجح: الترشيح بالحرجية، اختيار التقنية لكل نمط فشل، تحديد الخطوط الأساسية وحدود الإنذار، وجدول الرصد، وربط النتائج بأوامر العمل المخططة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "تصميم برنامج مراقبة حالة يبدأ بالحرجية ونمط الفشل: كل أصل حرج يحتاج تقنية تناسب آلية تدهوره، وفواصل رصد أقصر من فاصل P-F، وحدود إنذار معلنة، وإجراءات استجابة موثقة — برنامج بلا إجراءات استجابة هو رصد للفضول."
+        },
         {
           "type": "heading",
           "text": "الترشيح بالحرجية قبل شراء أي أجهزة",
@@ -330,6 +424,22 @@
             "خط أساس وحدود إنذار واتجاه زمني شروط قراءة صالحة",
             "نجاح البرنامج يُقاس بأعمال مخططة وأعطال مُنعت لا بعدد القراءات"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "PdM program design — تصميم برنامج متوقع: حرجية ونمط فشل.",
+            "Alarm limits — حدود الإنذار: استناد للمعايير والأساس.",
+            "Baseline — خط الأساس: قياس أولي للمقارنة.",
+            "Response procedure — إجراء الاستجابة: ماذا عند الإنذار؟",
+            "Monitoring interval — فاصل الرصد: أقصر من P-F.",
+            "Data integration — دمج البيانات: اهتزاز وحرارة وزيت معاً."
+          ]
         }
       ]
     },
@@ -340,6 +450,12 @@
       "estimatedMinutes": 32,
       "summaryAr": "يؤسس هندسة موثوقية المعدات من أنماط الأعطال ومنحنى حوض الاستحمام إلى الصيانة المركزة على الموثوقية وتحليل الأنماط والتأثيرات مع معادلات ومثال محلول.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "موثوقية المعدات تبدأ من مواصفات الاقتناء: متطلبات توثوقية معلنة، اختبارات قبول، وبيانات أساس قبل التشغيل — الأصل الذي لم يُشترط توثوقياً لن يتحسن بالصيانة وحدها."
+        },
         {
           "type": "heading",
           "text": "هندسة موثوقية المعدات",
@@ -760,6 +876,22 @@
         {
           "type": "paragraph",
           "text": "Equipment Reliability engineering converts failure-time data into decisions. The four levers are: MTBF/MTTR (point estimates of life and repair), the Weibull fit (β diagnoses the failure pattern: infant, random, wear-out), the Pareto bad-actor analysis (prioritize by cost), and the RAM model (system-level availability from series/parallel blocks). The ISO 14224 taxonomy ties it all together by ensuring the failure data has a consistent mode/cause/mechanism structure. The reliability engineer's deliverable is a strategy-per-asset: CBM, PM, redesign, or run-to-failure, with the choice driven by β, by criticality, and by cost. The PM interval for wear-out is set at 0.30–0.50·η (where R is still 0.85–0.95), never at MTBF — that is the canonical reliability-engineering error."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Reliability specification — مواصفة توثوقية: متطلب رقمي في العقد.",
+            "Acceptance testing — اختبار القبول: يثبت المواصفة.",
+            "Baseline — خط الأساس: النقطة المرجعية.",
+            "LCC in procurement — LCC في الاقتناء: القرار لا السعر.",
+            "Vendor data — بيانات المورد: أساس التوقع.",
+            "Warranty leverage — استفادة الضمان: حقوق موثقة."
+          ]
         }
       ]
     },
@@ -770,6 +902,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يغطي تصميم برنامج المراقبة الشرطية والتشخيص: التحليل الاهتزازي والحرارة والزيوت والأمواج فوق الصوتية، وعتبات الإنذار ومعايير اتخاذ القرار.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "التشخيص يفصل بين العلامة والسبب: اهتزاز مرتفع علامة، والمحمل المتآكل سبب، وعدم التوازن سبب آخر — تشخيص خاطئ يُصحح العلامة ويترك السبب يعيد العطل. أداة التشخيص (الطيف، الطور، الاتجاه) تحدد الجذر."
+        },
         {
           "type": "heading",
           "text": "المراقبة والتشخيص",
@@ -1207,6 +1345,22 @@
         {
           "type": "paragraph",
           "text": "Condition Monitoring & Diagnostics is the sensor layer of the Equipment Reliability pillar. The five core technologies — vibration, oil analysis, thermography, ultrasonic, MCSA — cover the canonical failure modes. ISO 10816 (vibration severity), ISO 4406 (oil cleanliness), and the P-F interval together set the alarm thresholds and route intervals. The discipline is operationalized at the alert-to-WO interface: a CBM alert that does not generate a CMMS WO has no reliability value. The CMRP candidate must master the technology-to-failure-mode mapping, the three threshold philosophies (absolute, statistical, trending), and the routing architecture."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Diagnosis — التشخيص: من العلامة للسبب.",
+            "Spectrum — الطيف: تكرارات تحدد المصدر.",
+            "Phase analysis — تحليل الطور: يفرّق عدم التوازن عن عدم المحاذاة.",
+            "Root cause — السبب الجذري: الهدف من التشخيص.",
+            "Symptom vs cause — العلامة مقابل السبب: فرق حاسم.",
+            "Fault signatures — بصمات الأعطال: أنماط معروفة."
+          ]
         }
       ]
     },
@@ -1217,6 +1371,12 @@
       "estimatedMinutes": 28,
       "summaryAr": "يشرح تحليل منطقة العمل وتحسين بيئة التنفيذ وزمن المفتاح ومصادر الفاقد من الانتظار والبحث والتنقل وكيفية قياسها وتحسينها ميدانياً.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "تحليل مناطق العمل يفحص التفاعل بين الأصول المترابطة: توقف نظام واحد يكلف خطاً كاملاً إذا لم يُفصل تصميمياً، ومنطقة عمل سيئة الفصل تضاعف توقفات العطل عبر الأنظمة المجاورة."
+        },
         {
           "type": "heading",
           "text": "تحليل منطقة العمل",
@@ -1644,6 +1804,22 @@
         {
           "type": "paragraph",
           "text": "Work Zone Analysis prioritizes the reliability-engineering effort by intersecting a design-view criticality matrix with a data-view bad-actor Pareto. The priority-1 zone is the high-criticality + high-failure-cost intersection; it commands the RCA, redesign, and capex effort. The Pareto is empirical (re-derive per plant; 80/8 to 80/30 is typical) and refreshed quarterly; criticality is re-validated annually. The addressable-cost calculation (FC × (1 − FR_target/FR_current)) converts the Pareto into a business case. Work-zone analysis is the bridge between the per-asset reliability engineering of Lessons 1-2 and the asset-management steering-committee decision-making of ISO 55001 Clause 9.3."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Work zone — منطقة العمل: حصر النشاط الصيانتي.",
+            "System interaction — تفاعل الأنظمة: أثر العطل على الجيران.",
+            "Isolation — العزل: فصل آمن للأعمال.",
+            "Downtime propagation — انتشار التوقف: أثر متتالٍ.",
+            "Zoning plan — خطة المناطق: حصر قبل التنفيذ.",
+            "Permit system — نظام التصاريح: أمان وتنسيق."
+          ]
         }
       ]
     },
@@ -1654,6 +1830,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يغطي بناء سجل تاريخ المعدات وتحليلات الموثوقية من بيانات نظام إدارة الصيانة: اتجاهات الأعطال، الأصول سيئة السمعة، وتحليل باريتو لدعم القرار.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "تاريخ المعدات هو ذاكرة القرار: سجل أعطال بترميز صحيح، وسجل إصلاحات بكلفة، وسجل تعديلات — معاً يرسم مسار التدهور ويحمل قرارات الاستبدال. سجل ناقص يعني قرارات مستنيرة جزئياً."
+        },
         {
           "type": "heading",
           "text": "تاريخ المعدات وتحليلات الموثوقية",
@@ -2095,6 +2277,22 @@
         {
           "type": "paragraph",
           "text": "Equipment History is the data foundation of the Equipment Reliability pillar. The CMMS WO closeout record, coded to ISO 14224, is the raw material for every reliability analytic in Lessons 1-3 — MTBF, Weibull, Pareto, and the asset-management plan update. Code-completeness is the KPI of equipment history: ≥95% failure mode, ≥85% cause, ≥70% mechanism. The closed-loop reliability cycle (alert → WO → closeout with code → analytics → strategy shift → CMMS update) is the operational expression of the asset-management system required by ISO 55001. Equipment history is an engineered data product, not a passive record."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Equipment history — تاريخ المعدات: سجل الأعطال والإصلاحات.",
+            "Failure coding — ترميز الأعطال: لغة موحدة للتحليل.",
+            "Trend — الاتجاه: مسار التدهور.",
+            "Replace decision — قرار الاستبدال: من التاريخ.",
+            "Data completeness — اكتمال البيانات: شرط التحليل.",
+            "Analytics — التحليلات: من السجل للقرار."
+          ]
         }
       ]
     }

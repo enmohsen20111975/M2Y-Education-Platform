@@ -16,6 +16,12 @@
       "summaryAr": "يشرح الدرس الفرق بين اعتمادية المعدات واعتمادية العملية، ومصادر التباين الستة وفق إطار 6M، وكيف تميز مخططات التحكم بين الأسباب المشتركة والخاصة قبل تطبيق التدخلات الصحيحة.",
       "blocks": [
         {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "اختلاف العملية عدو الموثوقية الصامت: كل اختلاف زائد في المدخلات (مواد، إعدادات، مهارات) يتضاعف في المخرجات. الضبط الإحصائي يفصل الاختلاف الخاص (مُصحح) عن العام (يحتاج قرار نظامي) — علاج الخاطئ يزيد الاختلاف."
+        },
+        {
           "type": "heading",
           "text": "اعتمادية العملية مقابل اعتمادية المعدات",
           "level": 2
@@ -70,6 +76,22 @@
             "الأسباب المشتركة تُعالج بإعادة التصميم، والأسباب الخاصة بتدخل فوري",
             "Cpk يقيس القدرة الفعلية مع الانزياح، بينما Cp يقيس القدرة الكامنة عند المركز المثالي"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Variation — الاختلاف: انتشار النتائج حول المعدل.",
+            "Common cause — سبب عام: اختلاف طبيعي للنظام.",
+            "Special cause — سبب خاص: حدث خارجي يُرصد ويُصحح.",
+            "SPC — الضبط الإحصائي: خرائط تحكم تكشف الخروج.",
+            "Process capability — قدرة العملية: Cp/Cpk مقابل الحدود.",
+            "Tampering — التدخل العشوائي: تعديل على سبب عام يزيد الاختلاف."
+          ]
         }
       ]
     },
@@ -80,6 +102,12 @@
       "estimatedMinutes": 25,
       "summaryAr": "يتناول الدرس حساب OEE من عوامله الثلاثة وربطه بالخسائر الست الكبرى، ثم يعرف إدارة عمليات الأعمال BPM ومخطط SIPOC كأدوات لفهم العمليات وتحسينها.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "OEE يفكك الفعالية إلى توافر وأداء وجودة — كل عامل يحمل قراراً مختلفاً وإدارة مختلفة، وإدارة عمليات الأعمال (BPM) توثق العمليات التي تُصنع بها القرارات. القاعدة الامتحانية: OEE المركب يخفي السبب؛ افحص الأعوامل الثلاثة قبل أن تختار العلاج."
+        },
         {
           "type": "heading",
           "text": "حساب OEE: الإتاحة × الأداء × الجودة",
@@ -136,6 +164,22 @@
             "المستوى العالمي المُستشهد به لـ OEE يقارب 85%",
             "مخطط SIPOC يحدد حدود العملية ومورديها وعملاءها قبل التحسين"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "OEE — الفعالية الإجمالية: توافر × أداء × جودة.",
+            "Availability factor — معامل التوافر: زمن التشغيل ÷ المخطط.",
+            "Performance factor — معامل الأداء: الإنتاج الفعلي ÷ المثالي.",
+            "Quality factor — معامل الجودة: الجيد ÷ المنتَج.",
+            "BPM — إدارة عمليات الأعمال: توثيق وتحسين العمليات.",
+            "Loss tree — شجرة الخسائر: تفكيك الفجوة إلى أسباب."
+          ]
         }
       ]
     },
@@ -146,6 +190,12 @@
       "estimatedMinutes": 35,
       "summaryAr": "يشرح الدرس كيف يحدد الاختناق نقطة الحد الأقصى للإنتاج، وخطوات التركيز الخمس في نظرية القيود، ومفهوم الطبل والحاجز والحبل، مع أمثلة رقمية على استثمار التحسين في المكان الصحيح.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "نظرية القيود تنص: رفع أي عنصر غير العنقود لا يرفع إنتاج النظام — العنقود وحده يحكم. خمس خطوات: اكتشف، استغل (اعبث لا يغيب)، توافق كل شيء معه، ارفع قدرته، ثم أعيد النظر. القاعدة الامتحانية: صيانة العنقود أولوية مطلقة — ساعة توقف عنقود تساوي ساعة توقف مصنع."
+        },
         {
           "type": "heading",
           "text": "الاختناق يحدد إنتاج النظام كله",
@@ -193,6 +243,22 @@
             "خطوات التركيز الخمس: حدد، استغل، أخضع، ارفع، وكرر",
             "الطبل والحاجز والحبل تحمي القيد من الانتظار والتوقف"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Bottleneck — العنقود: أدنى سعة تحكم الإنتاج.",
+            "TOC — نظرية القيود: خمس خطوات للتركيز.",
+            "Buffer — المخزن: حماية العنقود من التوقف.",
+            "Drum-buffer-rope — طبول-مخزن-حبل: جدولة مبنية على العنقود.",
+            "Exploit — استغلال: أول خطوة عملية قبل الاستثمار.",
+            "Subordination — التواصل التابع: الكل يخدم العنقود."
+          ]
         }
       ]
     },
@@ -203,6 +269,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يغطي الدرس حساب العائد الأول FPY والعائد التراكمي عبر الخطوات RTY، والفرق بين النفايات وإعادة العمل، وترجمة خسائر الجودة إلى تكلفة الجودة الرديئة COPQ بأمثلة رقمية صناعية.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "المردود الأول (FPY) يكشف جودة العملية مباشرة، والمردود المتدحرج (RTY) يضرب مراحل العملية ويكشف التجميع الكلي — فجوة FPY عن RTY تعني أن العيوب تُخفى بمراحل الإصلاح. كلفة الجودة الرديئة تظهر في إعادة العمل والخردة والفحص والسمعة."
+        },
         {
           "type": "heading",
           "text": "العائد الأول FPY والعائد التراكمي RTY",
@@ -249,6 +321,22 @@
             "النفايات فقدان كامل، وإعادة العمل استهلاك موارد مضاعف، والفشل الخارجي الأغلى والأخطر",
             "COPQ تجمع النفايات وإعادة العمل والضمان لتقدم الوفر مباشرة في درجة الأعمال"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "FPY — المردود الأول: الجيد من أول مرة ÷ المدخل.",
+            "RTY — المردود المتدحرج: ضرب المردود عبر المراحل.",
+            "Rework — إعادة العمل: عمل مزدوج كلفة صامتة.",
+            "Scrap — الخردة: مادة ضاعت نهائياً.",
+            "COPQ — كلفة الجودة الرديئة: داخلي + خارجي.",
+            "Hidden factory — المصنع المخفي: الجهد الذي لا يظهر في الإنتاج."
+          ]
         }
       ]
     },
@@ -259,6 +347,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يعرف الدرس شبكة التصنيع Manufacturing Grid كأداة لربط خطوات العملية بالخصائص الحرجة وتحديد أين تُطبق الإحصاء، ولماذا يحتاج قرار التشغيل إلى الإحصاء، والفرق بين OEE وTEEP في احتساب الاستغلال.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "شبكة التصنيع والإحصاء يكشفان التوقفات المخططة عبر TEEP والاختلاف عبر SPC: مصنع بOEE عالٍ وTEEP منخفض يخسر طاقة مدرجة لا عطلاً — القرار استثماري (شرطة أو طلبات إضافية) لا تشغيلي."
+        },
         {
           "type": "heading",
           "text": "شبكة التصنيع Manufacturing Grid",
@@ -310,6 +404,22 @@
             "حدود التحكم ±3σ تُبنى من بيانات العملية لا من حدود المواصفات",
             "TEEP = OEE × الاستغلال، ويفصل بين أداء المعدة وقرارات الاستغلال التجارية"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "TEEP — الفعالية الإجمالية للطاقة: يشمل التوقفات المخططة.",
+            "Planned downtime — التوقف المخطط: نوافذ مبررة لكنها تكلف.",
+            "Manufacturing grid — شبكة التصنيع: خريطة خسائر الكمي.",
+            "Statistics for decision — إحصاء للقرار: بالأدلة لا الحس.",
+            "Shrinkage — الانحصار: فقدان سعة مدرجة.",
+            "Capacity utilization — استغلال السعة: نسبة الطاقة المستخدمة."
+          ]
         }
       ]
     },
@@ -320,6 +430,12 @@
       "estimatedMinutes": 32,
       "summaryAr": "يشرح تصميم العمليات للموثوقية والقابلية للصيانة الفطرية من مرحلة التصور، ومعايير اختيار التقنية، ودور هندسة RAM في المواصفات والقبول.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "تصميم العمليات من أجل الموثوقية يبدأ قبل التركيب: فصل الوظائف، إزالة نقاط الفشل المفردة، وتصميم الوصول للصيانة والحدود الطبيعية للفشل — عطل مصمم للحصر يكلف ساعة، وعطل مفاجئ كلي يكلف يوم."
+        },
         {
           "type": "heading",
           "text": "تصميم العمليات للموثوقية والقابلية للصيانة الكامنة",
@@ -710,6 +826,22 @@
         {
           "type": "paragraph",
           "text": "Process Design is the design-stage engineering of inherent reliability, RAM, the P-F interval, and maintainability. It sets the ceiling that operations and maintenance can never exceed. The discipline's tools — RBD, FMEA, RAM simulator, P-F/2 rule, LCC — convert design choices (redundancy, material, sizing, access) into a single availability number that can be compared to a target. The CMRP exam tests the engineer's fluency in moving from a process-flow diagram to a quantified RAM, identifying the dominant contributor, and selecting the design alternative that minimizes LCC. The output of Process Design — the inherent-reliability baseline — is the handover to the Work-Management pillar: every operational KPI is measured against this design-stage baseline."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Inherent reliability — الموثوقية الفطرية: تُبنى في التصميم.",
+            "Design for maintainability — تصميم لقابلية الصيانة: وصول وتشخيص أسهل.",
+            "Fault isolation — حصر العطل: حدود تمنع الانتشار.",
+            "Redundancy design — تصميم التكرار: احتياط محسوب.",
+            "Process RAM — تحليل RAM: موثوقية وتوافر وصيانة.",
+            "Design review — مراجعة التصميم: بوابة قبل التنفيذ."
+          ]
         }
       ]
     },
@@ -720,6 +852,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يغطي تركيب الأصول واختبارات القبول والتشغيل التجريبي وضمان تحقيق الموثوقية المصممة قبل التشغيل الصناعي الكامل بمثال صناعي مفصل.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "التركيب والتشغيل الأولي يحدد عمر الأصل الفعلي: محاذاة دقيقة، أساس صلب، تشغيل تجريبي موثق، وقبول اختباري معلن المعايير — نصف أعطال المواليد المبكرة تُدخل بتركيب رديء لا بتصنيع رديء."
+        },
         {
           "type": "heading",
           "text": "تركيب الأصول واختبارات القبول والتشغيل التجريبي للموثوقية",
@@ -1099,6 +1237,22 @@
         {
           "type": "paragraph",
           "text": "Installation & Commissioning is the gate through which inherent reliability passes into operational reliability. The five discrete stages — mechanical completion, FAT, SAT, commissioning, and startup reliability — verify that the as-built asset matches the as-designed inherent-reliability baseline. The statistical tools (RAT, MTBF lower confidence bound, Duane / Crow-AMSAA growth models) quantify the demonstration; the 168-h clean run is the handover gate; the as-commissioned baseline (vibration spectrum, performance curve) is the operational reference. The CMRP exam tests the engineer's fluency in designing the commissioning program, the statistical demonstration, and the reliability-growth interpretation. The output — the as-commissioned baseline and the handover deliverable set — is the operational reference against which the Equipment Reliability and Work Management pillars will measure drift."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Commissioning — التشغيل الأولي: اختبار شامل قبل الاعتماد.",
+            "Acceptance test — اختبار القبول: معايير معلنة مسبقاً.",
+            "Alignment — المحاذاة: أساس عمر المحامل.",
+            "Punch list — قائمة النواقص: تُغلق قبل التسليم.",
+            "Baseline data — بيانات الأساس: اهتزاز وحرارة أولية للمقارنة.",
+            "Infant failures — أعطال المواليد: تُكشف في التشغيل الأولي."
+          ]
         }
       ]
     },
@@ -1109,6 +1263,12 @@
       "estimatedMinutes": 34,
       "summaryAr": "يقدم هندسة الموثوقية والتوافر وقابلية الصيانة للعمليات: مخططات الموثوقية ونمذجة الاعتمادية والزيادة والاحتياط مع معادلات الحساب ومثال محلول.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "هندسة RAM للمخطط الصناعي تحسب التوافر قبل البناء: مخططات كتلية لنمذجة التكرار، وقرارات تكرار محسوبة بكلفة مقابل عائد توافر — كل توازي إضافي يكلف رأسمالاً ويكسب دقائق توافر؛ الحساب يحدد الحد."
+        },
         {
           "type": "heading",
           "text": "هندسة الموثوقية والقابلية للصيانة للعملية — مخططات الكتل، نمذجة التوافر والتكرار",
@@ -1521,6 +1681,22 @@
         {
           "type": "paragraph",
           "text": "Reliability & Maintainability engineering is the quantitative core of the MPR pillar. The RBD, the availability formulas (series, parallel, k-of-n, standby), the β-factor model of common-cause failure, and the LCC decision are the engineer's tools. The recurring task is to re-run the RAM model with operational data, identify the dominant contributor, and redesign the dominant block before it dominates system unavailability. The CMRP exam tests the engineer's fluency in computing availability for mixed series/parallel RBDs, recognizing the limits of redundancy (1.5× not 2× MTBF, CCF dominating with non-trivial β), and choosing the redundancy strategy that meets the target at minimum LCC. The output — the RAM model and the dominant-contributor Pareto — is the recurring deliverable that feeds spares provisioning, maintenance-resource sizing, and life-extension decisions."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "RAM analysis — تحليل RAM: موثوقية وتوافر وصيانة.",
+            "RBD — المخطط الكتلي: نمذجة البنية.",
+            "Availability target — هدف التوافر: رقم يعتمد على الأعمال.",
+            "Redundancy cost — كلفة التكرار: رأسمال مقابل توافر.",
+            "Maintainability design — تصميم قابلية الصيانة: MTTR مقصود.",
+            "Trade-off — المفاضلة: رأسمال مقابل تشغيل."
+          ]
         }
       ]
     },
@@ -1531,6 +1707,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يغطي اختيار وتطبيق تقنيات الصيانة عبر العملية من الوقائي والتنبؤي إلى التصحيحي، ومصفوفة اختيار التقنية وفق حرجية الأصل ونمط الفشل.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "اختيار تقنيات الصيانة يتبع نمط الفشل: اهتزاز للأجزاء الدوارة، حرارة لتوزيع الأحمال، تحليل زيوت للتآكل الداخلي، وتصوير حراري للاتصالات الكهربائية — التقنية تخدم نمط الفشل لا العكس، والبرنامج الذي يطبق كل شيء على كل شيء يهدر الميزانية."
+        },
         {
           "type": "heading",
           "text": "اختيار وتطبيق تقنيات الصيانة عبر العملية",
@@ -1944,6 +2126,22 @@
         {
           "type": "paragraph",
           "text": "Maintenance Technologies is the operating-arm of the P-F interval. The four canonical technologies (vibration, oil, IR, ultrasonic) plus MCSA and performance trending cover ~80% of plant failure modes; each is selected per the technology-fit matrix, deployed at an inspection interval justified by P-F/2, and justified by ROI. The CMMS integration — alarm thresholds, WO auto-generation, closed-loop feedback — is the dominant lever that converts a PdM investment into avoided lost-production. The CMRP exam tests the engineer's fluency in selecting the right technology for a failure mode, setting the inspection interval from the P-F interval, computing the ROI, and integrating the technology with the CMMS and the planning function. The output — the technology-fit matrix, the routes, the alarm thresholds, and the closed-loop feedback — is the recurring deliverable of the MPR pillar's operating arm."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Vibration analysis — تحليل الاهتزاز: الأجزاء الدوارة.",
+            "Thermography — التصوير الحراري: الحرارة والتوصيل.",
+            "Oil analysis — تحليل الزيوت: التآكل الداخلي.",
+            "Ultrasound — الموجات فوق الصوتية: تسريبات وتفريغ كهربائي.",
+            "Technology selection — اختيار التقنية: بنمط الفشل.",
+            "PdM program — برنامج متوقع: تقنيات مركبة."
+          ]
         }
       ]
     }

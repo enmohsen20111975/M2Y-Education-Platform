@@ -16,6 +16,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useLocale } from "@/components/shared/shell/locale-provider";
 import { CMRP_PILLAR_LABELS, type Flashcard } from "./flashcards-schema";
 import { useFlashcards, type CategoryFilter, type PillarFilter } from "./use-flashcards";
+import { StudyTabsBar, CMRP_STUDY_TABS } from "../../study-tabs-bar";
 
 /**
  * CMRP Active Recall studio: flip flashcards + KPI formula drill driven by
@@ -102,6 +103,7 @@ export function FlashcardsView({ cards }: { cards: readonly Flashcard[] }) {
 
   return (
     <div className="space-y-8">
+      <StudyTabsBar tabs={CMRP_STUDY_TABS} />
       <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-3">
           <Badge><Layers className="me-1 h-3.5 w-3.5" aria-hidden="true" />CMRP</Badge>

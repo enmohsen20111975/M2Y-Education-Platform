@@ -15,6 +15,12 @@
           "summaryAr": "يبني الدرس الأدوات الكمية الأولى للمهندس المعتمد: تعريفات MTBF وMTTF وMTTR الحرفية، صيغ الإتاحة الثلاث، والتوزيع الأُسّي كنموذج الفشل العشوائي مع صيغ الاعتمادية الزمنية.",
           "blocks": [
             {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "المقاييس الثلاثة الأساسية (MTBF، MTTR، التوافر) تحكم كل قرارات الاعتمادية لاحقاً: MTBF يعكس الموثوقية الفطرية، MTTR قابلية الصيانة، والتوافر هو حاصل توافق الاثنين. القاعدة الامتحانية: التوافر = MTBF/(MTBF+MTTR) فقط للتشغيل الثابت وتوزيع أسي — وأي خروج عن هذا الافتراض يحتاج نموذج التوزيع الصحيح."
+            },
+            {
               "type": "heading",
               "text": "المؤشرات الأربعة وتعريفاتها الحرفية",
               "level": 2
@@ -96,6 +102,22 @@
                 "التوزيع الأُسّي: R(t) = e^{-λt} مع معدل خطر ثابت وخاصية لاذاكرة.",
                 "MTBF = 1/λ في النموذج الأُسّي، وR(t) احتمال البقاء المتواصل لا نسبة الوقت."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "MTBF — متوسط الفاصل بين الأعطال: للأنظمة القابلة للإصلاح — زمن تشغيل ÷ أعطال.",
+                "MTTF — متوسط زمن الفشل الأول: لغير القابلة للإصلاح — عمر متوسط.",
+                "MTTR — متوسط زمن الإصلاح: تشخيص + إصلاح + تحقق + إعادة تشغيل.",
+                "Availability — التوافر: MTBF/(MTBF+MTTR) لحالة الأسّي.",
+                "Failure rate λ — معدل الفشل: معكوس MTBF في المنطقة الثابتة من الحوض.",
+                "Inherent availability — التوافر الفطري: يقصّز التوقفات الإدارية واللوجستية."
+              ]
             }
           ]
         },
@@ -106,6 +128,12 @@
           "estimatedMinutes": 45,
           "summaryAr": "يتعمق الدرس في توزيع Weibull كمُنمّط عالمي لبيانات الفشل: معامل الشكل Beta ومعامل النطاق Eta، ودالة معدل الخطر h(t)، وقراءة كل قيمة Beta كقرار صيانة.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "توزيع Weibull هو محرك هندسة الاعتمادية: شكل β يقرأ نمط الفشل (β<1 ارتفاع مواليد، β=1 عشوائي، β>1 تآكل)، وη مقايسة العمر المميز. القاعدة الامتحانية: خطورة Weibull متغيرة زمنياً إلا عند β=1، وسؤال «أي توزيع يناسب بيانات ميدانية بميل متزايد؟» يُجاب بـ Weibull β>1 لا بالأسّي."
+            },
             {
               "type": "heading",
               "text": "لماذا Weibull التحفة؟",
@@ -180,6 +208,22 @@
                 "β < 1 موت مبكر، β = 1 فشل عشوائي أُسّي، β > 1 تدهور بالعمر.",
                 "قرار الاستراتيجية يتبع β: جودة تركيب، مراقبة حالة، أو استبدال وقائي مخطط."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Shape β — معامل الشكل: نمط الفشل: تدهور مبكر، عشوائي، أو تآكل.",
+                "Scale η — المعايرة المميزة: العمر الذي تكون فيه الموثوقية 36.8%.",
+                "Hazard h(t) — الدالة الخطرة: معدل الفشل اللحظي المشروط بالبقاء.",
+                "Weibull plot — الخط البياني: خط مستقيم على ورق Weibull يقرأ β وη.",
+                "Two-parameter — الشكل ذو معاملين: β وη — الأشيع في البيانات الميدانية.",
+                "Characteristic life — العمر المميز: قيمة η نفسها بالوحدات الزمنية."
+              ]
             }
           ]
         },
@@ -190,6 +234,12 @@
           "estimatedMinutes": 30,
           "summaryAr": "يؤسس مفاهيم الموثوقية والمصطلحات الأساسية: دالة الموثوقية ومعدل الفشل وأنماط الفشل الميكانيكية والإلكترونية ومراحل حياة المنتج.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "مفاهيم الاعتمادية الصمّام الأمني: الموثوقية احتمال زمني مشروط (R(t) = P(Beyond t))، والفشل انحراف عن الوظيفة المطلوبة كما حددها المستخدم لا كما تصوره المصنع. القاعدة الامتحانية: أي إجابة توثيقية تفتقر لتعريف حد الفشل المعياري غير مكتملة — حد الفشل جزء من المواصفة لا من الحدث."
+            },
             {
               "type": "heading",
               "text": "مفاهيم الموثوقية والمصطلحات",
@@ -562,6 +612,22 @@
             {
               "type": "paragraph",
               "text": "Reliability is the probability that an item performs its intended function for a specified interval under stated conditions. Three flavors — inherent (design), operational (field), and mission (specific mission profile) — answer different engineering questions. The reliability function R(t) = P(T > t) is the mathematical core; for a constant failure rate it reduces to R(t) = exp(−λ·t), with MTTF = 1/λ and mission reliability M(t_m) = exp(−λ·t_m). The bathtub curve (infant, useful, wear-out) links the hazard shape (β < 1, β = 1, β > 1) to the maintenance strategy (burn-in, CBM/RTF, time-based PM). FMEA, RCM, and TPM operationalize the discipline across design, service, and operations, each referencing the shared R(t) vocabulary."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Reliability — الموثوقية: احتمال أداء الوظيفة في ظروف معلنة حتى زمن t.",
+                "Failure criterion — حد الفشل: المعيار المعلن الذي يتجاوزه الأداء يصير فشلاً.",
+                "Mission time — زمن المهمة: الأفق الذي يُحسب الموثوقية عنه.",
+                "Operational profile — البروفايل التشغيلي: أنماط الاستخدام الحقيقية التي تُحسب على أساسها.",
+                "Design margin — هامش التصميم: مسافة بين الإجهاد والقوة.",
+                "Use condition — ظروف الاستخدام: حرارة، اهتزاز، تشغيل — تُدخل في الحساب لا تُهمل."
+              ]
             }
           ]
         },
@@ -572,6 +638,12 @@
           "estimatedMinutes": 32,
           "summaryAr": "يغطي مقاييس الموثوقية الأساسية: متوسط الزمن بين الأعطال وزمن الإصلاح والاعتمادية والتوافر مع علاقاتها الرياضية ومثال حسابي محلول.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "مقاييس الاعتمادية المتقدمة تفصل المصادر: MTBF يخفي طبيعة الأعطال، فمؤشرات التوقفات (MTTR، MFOT) والمؤشرات المستهدفة (MTBF زمني مقابل دوري) تحمل القرار. القاعدة الامتحانية: MTBF لا يُحسب بتقسيم زمن التقويم على الأعطال — بل زمن التشغيل الصافي."
+            },
             {
               "type": "heading",
               "text": "مقاييس الموثوقية — MTBF وMTTR والتوفّرية",
@@ -942,6 +1014,22 @@
             {
               "type": "paragraph",
               "text": "Reliability metrics convert R(t) into point estimates that drive maintenance, design, and asset-management decisions. MTBF = Σt/n (repairable, steady state), MTTR = Στ/n (active repair), λ = 1/MTBF, and availability splits into inherent A_i = MTBF/(MTBF+MTTR), achieved A_a (adds PM), and operational A_o (adds full MDT). A_i ≥ A_a ≥ A_o; the gaps decompose the addressable downtime opportunity into design, PM, and logistics levers. Mission reliability M(t_m) = exp(−λ·t_m) ties the metrics back to R(t). Downtime cost = (operating_h/MTBF) × MDT × /h funds reliability-improvement capex; ISO 55001 Cl. 7.2 consumes these metrics in the asset-management plan."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Operating time — زمن التشغيل: الأساس الصحيح لحساب MTBF.",
+                "Calendar time — زمن التقويم: خطأ شائع يخفي التوقفات.",
+                "MFOT — متوسط الفشل لكل توقفات: يستبعد التوقفات المخططة من البسط والمقام.",
+                "Availability impact — أثر التوافر: MTBF قصير مع MTTR قصير قد يحفظ التوافر.",
+                "Trend analysis — تحليل الاتجاه: MTBF مقارنةً بذاته الشهرية تُظهر التدهور.",
+                "Censored data — بيانات مقصوصة: وحدات لم تفشل بعد — تدخل الحساب لا تُهمل."
+              ]
             }
           ]
         },
@@ -952,6 +1040,12 @@
           "estimatedMinutes": 34,
           "summaryAr": "يشرح تحليل أنماط الفشل وتأثيراتها وحساب رقم أولوية المخاطر وشجرة الأخطاء والفرق بين التحليل النوعي والكمي مع مثال عملي مفصل.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "عائلة FMEA تُرتّب المخاطر بالأرقام: S (شدة)، O (حدوث)، D (اكتشاف) تضرب في RPN حتى 1000؛ وFMECA تضيف حرجية قائمة على الخطورة وحدها؛ وFTA ينزل من الحدث الأعلى إلى أسبابه بالبوابات المنطقية. القاعدة الامتحانية: الأولوية تعتمد RPN المركب، لكن خفض D (تحسين الاكتشاف) لا يلغي الخطر — إنه يجعله أقل مفاجأة."
+            },
             {
               "type": "heading",
               "text": "أنماط الأعطال وتأثيراتها (FMEA، FMECA، RPN، FTA)",
@@ -1346,6 +1440,56 @@
             {
               "type": "paragraph",
               "text": "FMEA is the bottom-up structured technique that identifies every component's failure modes and effects, scores each by RPN = S × O × D, and drives corrective action above a threshold (typically 100). FTA is the top-down complement that decomposes a top event through AND/OR gates into basic events and computes the top-event probability via Boolean algebra (AND: ∏ P_i; OR: 1 − ∏(1 − P_i)). Fussell-Vesely importance ranks basic events by contribution to the top-event probability. FMEA ensures coverage; FTA quantifies system-level failure probability for safety cases. Both feed the design review (RDD), RCM (maintenance strategy), and the asset-management plan (ISO 55001 Cl. 7.2)."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: ترتيب أنماط فشل صمام تنفيس بالـ RPN وتوجيه الضوابط",
+              "given": [
+                "صمام تنفيس بخطي بترول: (نمط 1) التصاق القرص بفتح متأخر — S=9, O=3, D=6؛ (نمط 2) تسريب خفيف عبر مقعد — S=4, O=6, D=3؛ (نمط 3) فشل تشغيل المحرك — S=8, O=2, D=5.",
+                "ضوابط متاحة: فحص دوري للمقعد (يخفض D النمط 2 إلى 1)، اختبار سنة للتصاق (يخفض O النمط 1 إلى 1)، مراقبة تيار المحرك (يخفض D النمط 3 إلى 2).",
+                "ميزانية التحسين تسمح بتدخلين فقط هذا الربع."
+              ],
+              "steps": [
+                {
+                  "label": "حساب RPN الابتدائي لكل نمط.",
+                  "detail": "النمط 1: $9 \\times 3 \\times 6 = 162$؛ النمط 2: $4 \\times 6 \\times 3 = 72$؛ النمط 3: $8 \\times 2 \\times 5 = 80$ — الترتيب: 1 ثم 3 ثم 2.",
+                  "math": "RPN = S \\times O \\times D"
+                },
+                {
+                  "label": "فحص الشدة المستقلة.",
+                  "detail": "النمط 1 شدته 9 (خطر انفجار محتمل) — قاعدة الحرجية: أي S ≥ 8 يُعالج حتى لو RPN أقل من غيره؛ يُثبت ذلك في خطة الفحص السنوي."
+                },
+                {
+                  "label": "أثر الضوابط المقترحة.",
+                  "detail": "اختبار التصاق: RPN النمط 1 → $9 \\times 1 \\times 6 = 54$؛ فحص المقعد: RPN النمط 2 → $4 \\times 6 \\times 1 = 24$؛ مراقبة التيار: RPN النمط 3 → $8 \\times 2 \\times 2 = 32$."
+                },
+                {
+                  "label": "اختيار التدخلين.",
+                  "detail": "اختبار سنة للتصاق (النمط 1 — شدة حرجة) + مراقبة تيار المحرك (النمط 3 — ثانياً بعد الشدة)؛ فحص المقعد يُؤجل لربع قادم لأن النمط 2 شدته منخفضة وRPN بعد الترتيب صار الأدنى."
+                },
+                {
+                  "label": "توثيق قرار FMEA.",
+                  "detail": "يُحدّث الفMEA بدرجات ما بعد الضوابط والتواريخ والمسؤولين، وتُراجع الدرجات بعد ربع تشغيل فعلي."
+                }
+              ],
+              "result": "الترتيب بالـ RPN (162/80/72) صار خطة ضوابط مؤرخة تخفض النمطين الأعلى خطورة، مع حكم شدة مستقل يحمي من الاستسلام لقاعدة الأرقام وحدها.",
+              "teacherNote": "فخ الامتحان: RPN ليست إجابة نهائية؛ الشدة العالية (S≥8) تتجاوز الترجيح، وخفض D يقلل المفاجأة ولا يمنع الفشل."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "FMEA — تحليل أنماط الفشل وأثرها: قائمة أنماط، أسباب، أثر، ومؤشرات ترجيح.",
+                "RPN — رقم أولوية المخاطرة: S × O × D حتى 1000.",
+                "FMECA — النسخة الحرجة: حرجية تعتمد شدة الأثر ومعدله.",
+                "FTA — شجرة العطل: من حدث أعلى نزولاً عبر بوابات AND/OR.",
+                "Detectability D — قابلية الاكتشاف: 1 سهل الاكتشاف، 10 صامت تماماً.",
+                "Design controls — ضوابط التصميم: أدوات تمنع النمط أو تكشفه مبكراً."
+              ]
             }
           ]
         },
@@ -1356,6 +1500,12 @@
           "estimatedMinutes": 36,
           "summaryAr": "يغطي بناء برنامج الموثوقية المتكامل: التخصيص والتنبؤ وخطة التحقق التصميمي ومنحنى نمو الموثوقية ومسؤوليات مهندس الموثوقية.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "برنامج الاعتمادية المؤسسي يتكامل: توزيع أهداف (Allocation) يهبط من النظام إلى الوحدات، وخطة DVP&R تؤكد التحقق التصميمي، ومنحنى نمو الموثوقية يرصد التقدم بالتجارب المبكرة. القاعدة الامتحانية: التخصيص يوزع الهدف على الحدود الرسمية للموازنة، ولو توزع بالتساوي دون اعتبار الصعوبة والحرجية فسيُرفض."
+            },
             {
               "type": "heading",
               "text": "برنامج الموثوقية، التخصيص، DVP&R، والنمو",
@@ -1774,6 +1924,22 @@
             {
               "type": "paragraph",
               "text": "A reliability program delivers a stated reliability target through five lifecycle phases — allocation (equal/ARINC/AGREE), design-for-reliability (FMEA, FTA, derating, redundancy), qualification (DVP&R: HALT, ALT, reliability demonstration), growth (Duane: MTBF_cum = (1/α)·T^β, MTBF_inst = MTBF_cum/(1−β); Crow-AMSAA: E[N(t)] = λ·t^β, β_Crow = 1 − β_Duane), and sustainment (FRACAS + CMMS field feedback). The DVP&R is the program's accountability instrument; the growth test is the improvement engine. Culture — leadership, collaboration, data-driven, no-blame — is the social substrate. ISO 55001 Cl. 7.2 (asset-management plan) and Cl. 9.3 (management review) consume the program's outputs."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Reliability allocation — توزيع الأهداف: هبوط هدف النظام إلى وحداته.",
+                "DVP&R — خطة التحقق والتصميم: خريطة اختبارات تؤكد كل متطلب.",
+                "Reliability growth — نمو الموثوقية: رفع MTBF عبر دورات كشف وإصلاح.",
+                "Program plan — خطة البرنامج: منهج موثق يربط الأهداف بالأدلة.",
+                "Requirement flow-down — هبوط المتطلبات: من عقد العميل إلى مواصفة الوحدة.",
+                "Design review gate — بوابة المراجعة: نقطة قرار موثقة قبل الانتقال."
+              ]
             }
           ]
         },
@@ -1784,6 +1950,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يشرح منهجية التصميم من أجل الموثوقية من تحديد المتطلبات إلى التحقق، وأدوات التصميم القوي واكتشاف الهشاشة ومراجعات الموثوقية.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "التصميم من أجل الموثوقية يحول الاعتمادية من نتيجة صدفة إلى قرار مبكر: إجهاد/قوة، تقليل الاختلاف، تكرار محسوب، واختبارات مكثفة مبكرة. القاعدة الامتحانية: إصلاح عطل في الميدان يكلف عشرات أضعاف إصلاحه في التصميم — فالسؤال الموقفي يفضّل الاستثمار المبكر دائماً."
+            },
             {
               "type": "heading",
               "text": "التصميم من أجل الموثوقية (DFR)",
@@ -2177,6 +2349,22 @@
             {
               "type": "paragraph",
               "text": "Design for Reliability (DFR) is the systematic application of methods during design to meet the allocated targets. The DFR lifecycle spans PLAN → DESIGN → ANALYZE → VERIFY → SUSTAIN. Six core methods: DERATING (lower π_S; 50% voltage derating cuts capacitor λ_p 10×); REDUNDANCY (parallel, k-out-of-n, standby, voting); FMEA (RPN = S×O×D, threshold 100); DESIGN REVIEWS (PDR, CDR, TRR with entry/exit criteria); TAGUCHI ROBUST DESIGN (orthogonal arrays, SNR, loss function L(y)=k·(y−T)²); PHYSICS-OF-FAILURE (Coffin-Manson, Black, TDDB). DFR closes the prediction-vs-allocation gap: each method lowers λ_system or changes the architecture (E_i); the iteration re-predicts and re-checks feasibility until predicted ≤ allocated. Taguchi's loss function captures the cost of being off-target (even within-spec deviations incur loss); the SNR captures the design's robustness to noise factors. PoF designs out the dominant failure mechanism. The DVP&R (Lesson 2) verifies the design meets the allocation under test."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "DFR — التصميم من أجل الموثوقية: قرارات تصميمية ترفع R(t) من الأصل.",
+                "Stress-strength — إجهاد مقابل قوة: هامش التوزيع يحكم الاحتمال.",
+                "Derating — التخفيض المقدر: تشغيل المكونات دون حدودها الاسمية.",
+                "Robust design — التصميم المتين: أداء مقاوم لاختلاف الظروف.",
+                "HALT early — اختبارات مكثفة مبكرة: كشف الحدود قبل الإنتاج.",
+                "Cost of field failure — كلفة عطل الميدان: مضاعفات الإصلاح اللاحق."
+              ]
             }
           ]
         }
@@ -2197,6 +2385,12 @@
           "estimatedMinutes": 45,
           "summaryAr": "يبني الدرس هندسة الاعتمادية: حساب اعتمادية الأنظمة التسلسلية والمتوازية ومتكررة k-out-of-n، والمقايضة بين التكرار والتكلفة والوزن، وحساب التكرار الاحتياطي Standby.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "المخططات الكتلية تحوّل البنية إلى احتمالات: المتسلسل يضاعف المخاطر (يضرب الموثوقيات)، والتوازي يخفضها (1 − ∏(1−R))، وk-out-of-n يقيس حد الاكتفاء. القاعدة الامتحانية: تسلسل عناصر R متساوية = R^n — السؤال الرقمي الشائع يُحسب سطراً واحداً إن حفظت القاعدتين."
+            },
             {
               "type": "heading",
               "text": "التسلسل: أضعف حلقة يحدد النظام",
@@ -2278,6 +2472,22 @@
                 "k-out-of-n: مجموع الاحتمالات التبادلية من k إلى n.",
                 "الاحتياطي Standby أعلى اعتمادية من الفعال، وبشرط موثوقية مفتاح التبديل."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Series — متسلسل: R = ∏Ri — أي عطل يوقف الكل.",
+                "Parallel — موازي: R = 1 − ∏(1−Ri) — يتحمل عطل عنصر.",
+                "k-out-of-n — أقل من عناصر كافية: يحتاج k من n للعمل.",
+                "Bridge network — شبكة جسر: تركيب متوسط لا يختزل ببساطة.",
+                "Redundancy — التكرار: احتياطي نشط أو بديل خامل.",
+                "Block diagram — المخطط الكتلي: خريطة الوظيفة لا المخطط الكهربائي."
+              ]
             }
           ]
         },
@@ -2288,6 +2498,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يعلّم الدرس كيف تُوزع هدف اعتمادية النظام على مكوّناته وفق طرق التخصيص المعتمدة، ومبدأ التحميل العكسي Derating الذي يطيل عمر الإلكترونيات بتخفيض الإجهاد دون تغيير التصميم.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "التخصيص والتخفيض المقدر أداة الوقاية المزدوجة: التخصيص يوزع الهدف على الوحدات وفق صعوبتها وكرجيتها، والتخفيض يقرر تشغيل المكونات دون حدودها لتوسيع عمرها. القاعدة الامتحانية: التخفيض لا يرفع الموثوقية مجاناً — قد يكلف حجم ووزناً وسعة أعلى."
+            },
             {
               "type": "heading",
               "text": "طرق تخصيص الاعتمادية",
@@ -2355,6 +2571,22 @@
                 "Derating يخفض الإجهاد التشغيلي دون القدرة القصوى — نِسَب عادة أقل من 50% للحساس.",
                 "علاقة الإجهاد بالعمر أُسّية: تخفيض صغير للإجهاد يعطي مضاعفات عمر كبيرة."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Allocation — التخصيص: وزن الهدف على الوحدات.",
+                "Derating — التخفيض: تشغيل دون الحد الاسمي.",
+                "Difficulty factor — معامل الصعوبة: وحدة أصعب تأخذ هدف أقل صرامة.",
+                "Complexity weighting — وزن التعقيد: أجزاء أكثر = هدف أخفض.",
+                "Margin — الهامش: المسافة المتبقية قبل الحد.",
+                "Stress ratio — نسبة الإجهاد: إجهاد فعلي ÷ حد اسمي."
+              ]
             }
           ]
         },
@@ -2365,6 +2597,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يغطي بناء وتحليل مخططات الموثوقية للسلاسل والتوازي والشبكات المعقدة مع حساب الاعتمادية الكلية وتحويل المخطط إلى معادلات قابلة للحل.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "المخططات الكتلية المتقدمة تنتقل من الاحتمالات الثابتة إلى الزمن: كتل R(t) تتدرج، والشبكات المركبة تُحل بالتقاطع بين المسارات الصحيحة (نجاح المجموعات الدنيا). القاعدة الامتحانية: كل قاطع مسار صحيح يحدد احتمال النجاح — أدوات الحد الأدنى هي الأسلوب المنهجي للشبكات المعقدة."
+            },
             {
               "type": "heading",
               "text": "مخططات الموثوقية (RBD)",
@@ -2729,6 +2967,22 @@
             {
               "type": "paragraph",
               "text": "The RBD is the foundational modeling tool of reliability engineering. Series reliability multiplies (weakest-link), parallel reliability reduces unreliability geometrically (active redundancy), and koon generalizes both for voting architectures. Minimal cut sets are the dual representation; the rare-event approximation Q_sys ≈ Σ Q_cut_j is the workhorse for system unreliability estimation. Complex topologies (bridge) require inclusion-exclusion or factorization. The RBD assumes block independence and binary states — common-cause failures (Lesson 3) and degraded states (Lesson 4 Markov) are the principal extensions."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Minimal path sets — مجموعات المسارات الدنيا: أدنى مسارات نجاح مكتملة.",
+                "Minimal cut sets — مجموعات القطع الدنيا: أدنى مجموعات عطل توقف النظام.",
+                "Time-dependent R — موثوقية زمنية: R(t) لكل كتلة بدل قيمة ثابتة.",
+                "System R(t) — موثوقية النظام: تركيب الكتل على الزمن.",
+                "Availability modeling — نموذج التوافر: MTBF وMTTR تُدخل في الكتل.",
+                "Reliability block — الكتلة: وحدة وظيفية تُقاس مستقلة."
+              ]
             }
           ]
         },
@@ -2739,6 +2993,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يقدم تحليل شجرة الأخطاء من البوابات المنطقية إلى حساب الاحتمال القمي والقطعات الحرجة والتحليل الكمي والنوعي مع مثال نظام كامل.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "شجرة العطل تبدأ من حدث أعلى (خطر) وتنزول بالبوابات المنطقية: OR يزيد الاحتمال (أي فرع يفجّر)، وAND يخفضه (تزامن الفروع). القاعدة الامتحانية: احتمال حدث أعلى ببوابة OR هو اتحاد الاحتمالات، وببوابة AND هو تقاطعها — وكل باب يُقرأ منطقياً قبل الأرقام."
+            },
             {
               "type": "heading",
               "text": "تحليل شجرة الأخطاء (FTA)",
@@ -3106,6 +3366,22 @@
             {
               "type": "paragraph",
               "text": "Fault Tree Analysis is the top-down deductive complement to the bottom-up RBD. AND gates encode joint-failure modes (redundancy-defeating); OR gates encode single-failure modes (series cascade). Minimal cut sets are the central qualitative output; the rare-event approximation P_top ≈ Σ P_cut_j screens top-event probability, refined by inclusion-exclusion when intersections are non-negligible. Fussell-Vesely importance ranks maintenance priorities; RAW ranks safety significance; RRW ranks design-improvement potential. FTA is the workhorse of SIS SIL verification (IEC 61511) and nuclear PSA — both anchored in ASQ CRE Reliability Modeling."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Top event — الحدث الأعلى: العطل الذي تُحلل شجرة له.",
+                "OR gate — بوابة أو: فشل أي فرع يفعّل الحدث — يزيد الاحتمال.",
+                "AND gate — بوابة و: تزامن الفروع لازٍم — يخفض الاحتمال.",
+                "Basic event — الحدث الأساسي: نقطة لا تُفصّل أكثر.",
+                "Minimal cut set — القطع الدنيا: أصغر مجموعة أساسية تكفي للعطل.",
+                "Importance measure — قياس الأهمية: أي فرع يساهم أكثر في الخطر."
+              ]
             }
           ]
         },
@@ -3116,6 +3392,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يحلل أنظمة الاحتياط والتصويت من نوع MooN واحتساب اعتماديتها وتكلفة التعقيد، والفرق بين الاحتياط النشط والخامل مع مثال محلول.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "هندسة التكرار MoN (M-out-of-N) ترفع التوافر بحكم تصويت: 2oo3 يحمل عطل حساس واحد، و1oo2 يغادر إلى الأمان عند الخلاف. القاعدة الامتحانية: MoN ليست موازي عام — يجب أن يعمل بالضبط M من N؛ والأعطال المشتركة تفسد الاحتمالات إذا أهملت."
+            },
             {
               "type": "heading",
               "text": "التكرار والتصويت (MooN)",
@@ -3490,6 +3772,22 @@
             {
               "type": "paragraph",
               "text": "Redundancy is the principal lever for raising system reliability beyond the per-block ceiling. Active MooN voting (R_MooN = Σ C(N,i)·R^i·(1−R)^(N−i)) is the SIS workhorse — 2oo3 survives 1 failure, fails on 2 (availability + safety). Standby redundancy (cold/warm/hot) adds switching (R_sw) and failover delay. Common-cause failure (β-factor) is the dark side — λ_ind = (1−β)·λ, λ_CC = β·λ, and R_MooN^CCF = R_MooN^indep · exp(−β·λ·t). For SIS verification, the architecture + λ + test interval + β determine the SIL (IEC 61511)."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "MooN — أقل من عناصر كافية: يعمل عند توفّر M من N.",
+                "2oo3 — اثنان من ثلاثة: يتحمل عطلاً واحداً صامتاً.",
+                "1oo2 — واحد من اثنين: أي إشارة خطر تفجّر — أمان مرتفع.",
+                "Common cause — الأسباب المشتركة: عامل واحد يعطل المتكررات معاً.",
+                "Voting logic — منطق التصويت: وحدة تحكم تقارن الإشارات.",
+                "Redundancy benefit — منفعة التكرار: ترفع التوافر بلا تغيير الوحدات."
+              ]
             }
           ]
         },
@@ -3500,6 +3798,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يغطي نمذجة ماركوف وانتقال الحالات لأنظمة الإصلاح والاحتياط، ومصفوفات الانتقال وحساب الاعتمادية اللحظية والتوافر المستقر.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "نماذج ماركوف تلتقط الديناميكا: حالات النظام وانتقالاته (فشل/إصلاح) بمعدلات λ وμ، وحل المعادلات يعطي التوافر الثابت وغير الثابت. القاعدة الامتحانية: التوافر الثابت A = μ/(λ+μ) هو حد الزمن الطويل — والانتقالات المتبادلة تعكس ماذا يحدث بعد كل حالة."
+            },
             {
               "type": "heading",
               "text": "نماذج ماركوف وانتقال الحالات",
@@ -3869,6 +4173,22 @@
             {
               "type": "paragraph",
               "text": "Markov models are the continuous-time state-transition generalization of RBD/FTA. The Chapman-Kolmogorov forward equations govern P_i(t); in steady state, the linear system Q·P = 0 with ΣP = 1 yields A_ss = Σ_{operating} P_i^ss. The 2-state repairable formula A_ss = μ/(λ+μ) = MTBF/(MTBF+MTTR) is the workhorse. Multi-state Markov captures degraded operation, partial failure, and CCF (β-factor as transition). Monte-Carlo is the practical alternative for large state spaces or non-exponential transitions — confidence intervals shrink as 1/sqrt(N_sim). Markov generalizes RBD (binary, combinatorial, non-repairable) to multi-state, dynamic, repairable systems."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "State — الحالة: وصف عددي للنظام في لحظة.",
+                "Transition rate — معدل الانتقال: λ للفشل وμ للإصلاح.",
+                "Steady state — الحالة الثابتة: التوافر بعد زمن طويل.",
+                "Transient — الحالة العابرة: التوافر المبكر قبل الاستقرار.",
+                "Repairable system — نظام قابل للإصلاح: يعود لالحالة العاملة.",
+                "Absorbing state — حالة امتصاص: توقفات نهائية بلا عودة."
+              ]
             }
           ]
         },
@@ -3879,6 +4199,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يقدم أساليب تخصيص وتوزيع موثوقية النظام على المكونات الفرعية: التخصيص المتساوي والموزون وأسلوب AGREE مع مثال حسابي محلول.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "التخصيص المفصّل يوزع هدف النظام على الوحدات بأوزان مبررة: تعقيد، حرجية، صعوبة تشغيلية، وزمن تشغيل متوقع. القاعدة الامتحانية: مجموع موثوقيات الوحدات يجب أن يحقق هدف النظام، وكل وحدة تأخذ حصة تُناسب قدرتها الفعلية — التوزيع بالتساوي يخدع الشهادة."
+            },
             {
               "type": "heading",
               "text": "تخصيص وتوزيع الموثوقية",
@@ -4255,6 +4581,57 @@
             {
               "type": "paragraph",
               "text": "Reliability allocation is the top-down decomposition of the system target into subsystem design budgets. The three CRE-BOK methods — equal, ARINC, AGREE — trade simplicity for sophistication: equal allocation is the 5-minute baseline; ARINC weights by historical complexity; AGREE adds operating time and redundancy importance. The AGREE formula λ_i = (n_i/Σn_j)·(−ln R_system)/(E_i·t_i) is the standard for mission systems. The allocation table is the design contract — each team's reliability prediction (Lesson 2) must meet or beat the allocated R_i or MTBF_i. The series-system check Π R_i^(t_i/t) = R_system verifies the allocation. Trade-offs: equal over-allocates to complex subsystems; ARINC requires history; AGREE requires the system architecture (complexity, duty cycle, redundancy) but produces the most defensible allocation."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: توزيع هدف موثوقية على ثلاث وحدات بمعاملات صعوبة",
+              "given": [
+                "هدف النظام: موثوقية 0.95 لمهمة 500 ساعة؛ الوحدات: (أ) وحدة تحكم بتعقيد منخفض (معامل صعوبة 1)، (ب) وحدة قياس متوسطة (2)، (ج) وحدة ميكانيكية صعبة (3).",
+                "معامل الصعوبة يفسر نسبة الخطر: الهدف لكل وحدة = $R_{sys}^{w_i/\\sum w}$ حيث w معامل الصعوبة."
+              ],
+              "steps": [
+                {
+                  "label": "حساب الأوزان.",
+                  "detail": "المجموع = $1+2+3 = 6$؛ الأوزان النسبية: أ = 1/6 ≈ 0.167، ب = 2/6 ≈ 0.333، ج = 3/6 = 0.5.",
+                  "math": "w_A = 1/6,\\ w_B = 2/6,\\ w_C = 3/6"
+                },
+                {
+                  "label": "أهداف الوحدات.",
+                  "detail": "أ: $0.95^{0.167} = 0.9915$؛ ب: $0.95^{0.333} = 0.9830$؛ ج: $0.95^{0.5} = 0.9747$ — الوحدة الصعبة تُمنح هدف أخف.",
+                  "math": "R_i = 0.95^{w_i}"
+                },
+                {
+                  "label": "التحقق من النظام.",
+                  "detail": "التركيب المتسلسل: $0.9915 \\times 0.9830 \\times 0.9747 = 0.9500$ — الهدف حقق تماماً.",
+                  "math": "R_{sys} = \\prod R_i = 0.95"
+                },
+                {
+                  "label": "تقييم القابلية.",
+                  "detail": "الوحدة الميكانيكية (هدف 0.9747) صعبة؛ مراجعة الفريق تقرح تكرار محدود أو تحسين مادة — بديل التوزيع الصارم."
+                },
+                {
+                  "label": "توثيق الخطة.",
+                  "detail": "الأهداف والحصص وقابلية التنفيذ تُوثّق في خطة DVP&R لتتحقق باختبارات لاحقة."
+                }
+              ],
+              "result": "أهداف الوحدات 0.9915/0.9830/0.9747 تركّب إلى 0.95 بالنظام؛ وقرار قابلية الوحدة الميكانيكية يفتح النقاش التصميمي — تخصيص مبرر لا متساوٍ.",
+              "teacherNote": "فخ الامتحان: التوزيع المتساوٍ للوحدات المختلفة خطأ شائع؛ معامل الصعوبة هو ما يجعل التوزيع قابل التنفيذ."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Equal apportionment — توزيع متساوٍ: غير مبرر إلا لوحدات متماثلة.",
+                "Complexity method — طريقة التعقيد: أجزاء أكثر = هدف أخفض.",
+                "AGREE method — طريقة AGREE: توزيع بوزن التعقيد والأهمية.",
+                "Feasibility — القابلية للتنفيذ: الهدف يجب أن يكون قابلاً للتحقيق.",
+                "Budget flow — انسياب الموازنة: هدف النظام إلى وحدات.",
+                "Verification plan — خطة التحقق: اختبارات تثبت تحقق الحصة."
+              ]
             }
           ]
         }
@@ -4275,6 +4652,12 @@
           "estimatedMinutes": 45,
           "summaryAr": "يعلّم الدرس منطق الاختبار المسرّع: رفع الإجهاد للحصول على أعطال سريعة ثم ترجمتها لظروف الاستخدام، وبعامل التسريع الحراري وفق أرهينيوس، ونموذج القانون العكسي للجهد.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "الاختبارات المسرّعة تختصر العمر بالحرارة والإجهاد: قانون أرهينيوس يربط معدل الفشل بدرجة الحرارة بمعامل التنشيط، ومعامل التسريع AF يُحسب لمقارنة عمر التسريع بعمر الاستخدام. القاعدة الامتحانية: استخراج AF يحتاج درجتي حرارة ومعامل تنشيط معلناً — وإسقاط النتائج على ظروف التشغيل الفعلية هو العبرة لا رقم الاختبار."
+            },
             {
               "type": "heading",
               "text": "لماذا نسرّع الاختبار؟",
@@ -4341,6 +4724,22 @@
                 "ثابت بولتزمان k = 8.617×10^{-5} eV/K وEa طاقة التنشيط بالفولت-إلكترون.",
                 "عمر الاستخدام ≈ AF × زمن الاختبار، وخطأ السليزيوس يفسد كل الحساب."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Arrhenius — قانون أرهينيوس: معدل الفشل يتناسب مع الطاقة الحرارية.",
+                "Activation energy — طاقة التنشيط: معامل المادة الذي يحدد حساسية الحرارة.",
+                "AF — معامل التسريع: نسبة عمر الاستخدام إلى عمر الاختبار.",
+                "Accelerated test — اختبار مسرّع: إجهاد أعلى بزمن أقصر.",
+                "Extrapolation — الاستقراء: إسقاط نتائج الاختبار على التشغيل.",
+                "Thermal stress — الإجهاد الحراري: المتحول المستخدم للتسريع."
+              ]
             }
           ]
         },
@@ -4351,6 +4750,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يشرح الدرس نماذج نمو الاعتمادية وفق دوان Duane وأمضا AMC، ومنطق اختبار الصفر أعطال Zero-Failure Testing وحساب حدود الثقة، وقرارات النمو المخطط.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "نمو الموثوقية يُدار بمواقيت التجارب والإصلاحات: كل عطل مكتشف وإصلاح جوهري يرفع MTBF، ومنحنى Duane يصف العلاقة باللوغاريتمات. القاعدة الامتحانية: نمو حقيقي يتطلب إصلاحاً جذرياً للسبب — إصلاح استبدالي بلا تحليل يعيد الحالة لا يرفعها."
+            },
             {
               "type": "heading",
               "text": "نمو الاعتمادية: التعلم المؤسسي",
@@ -4418,6 +4823,22 @@
                 "حد MTBF الأدنى = 2T ÷ χ²_{α, 2(r+1)} — والصفر أعطال حدٌ بثقة لا إثبات لانهاية.",
                 "كاي مربع يربط حجم الاختبار وعدد الأعطال بمستوى الثقة — وسّع T ليرفع الحد."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Reliability growth — نمو الموثوقية: رفع MTBF عبر دورات اختبار وإصلاح.",
+                "Duane model — نموذج دوين: لوغاريتم زمن المهمة مقابل عدد الأعطال.",
+                "Corrective action — الإجراء الجذري: يمنع تكرار السبب.",
+                "Test-fix-test — دورة النمو: اختبار ← إصلاح ← اختبار.",
+                "Growth tracking — تتبع النمو: منحنى مقارن بالهدف.",
+                "Failure mode — نمط الفشل: التصنيف الذي يُصلح جذرياً."
+              ]
             }
           ]
         },
@@ -4428,6 +4849,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يغطي تخطيط اختبارات الموثوقية ووثيقة خطة التحقق: أهداف الاختبار والعينات ومعايير القبول وجدولة أنشطة التحقق التصميمي.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "تخطيط الاختبار وDVP&R هما عقد التحقق: كل متطلب تصميمي يربط باختبار، بطريقة، بأحجام عينة، ومعايير قبول مسبقة. القاعدة الامتحانية: خطة اختبار بلا معيار قبول رقمي تُرفض — «ينجح» كلمة غير علمية، والرقم أو النسبة هو اللغة المطلوبة."
+            },
             {
               "type": "heading",
               "text": "تخطيط اختبار الموثوقية و DVP&R",
@@ -4759,6 +5186,57 @@
             {
               "type": "paragraph",
               "text": "The DVP&R ties every reliability requirement to a verification method, conditions, sample size, and acceptance criterion. Reliability demonstration uses success-run (zero-failure) or MTBF CI (time-truncated) — sample size from n = ln(1 − CL)/ln(R) or T = −ln(1 − CL)/λ. The OC curve quantifies α and β; the test contract is on the curve, not the pass/fail. Qualification (deterministic, spec-limited) and reliability demonstration (statistical, MTBF-targeted) are distinct DVP&R rows. Similarity is valid only with documented identical design and stress. ALT (Lesson 2) and HALT (Lesson 3) are test methods that populate specific DVP&R rows."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: تخطيط اختبار موثوقية لصمامات تحكم بخطة DVP&R",
+              "given": [
+                "متطلب تصميمي: MTBF ≥ 10,000 ساعة تشغيلية؛ متاح للاختبار: 20 وحدة لمدة شهر (720 ساعة) بسرعة تشغيل مضاعفة (تسريع 2×).",
+                "معايير القبول المقترحة: صفر أعطال جوهرية في الشهر، أو معدل فشل ≤ 0.00005 لكل ساعة.",
+                "شروط بيئية: حرارة 45°C ورطوبة 60% ومحاكاة اهتزاز تشغيلي."
+              ],
+              "steps": [
+                {
+                  "label": "زمن اختبار مكافئ.",
+                  "detail": "الساعات الفعلية = $20 \\times 720 = 14{,}400$ ساعة، ومع التسريع المكافئ = $14{,}400 \\times 2 = 28{,}800$ ساعة تشغيلية مكافئة.",
+                  "math": "T_{equiv} = 20 \\times 720 \\times 2 = 28{,}800\\ h"
+                },
+                {
+                  "label": "فحص كفاية الاختبار للهدف.",
+                  "detail": "الهدف MTBF = 10,000 ساعة — الساعات المجمّعة (28,800) تعادل 2.88 × MTBF؛ مع صفر أعطال، حدود الثقة المنخفضة تُقبل كدليل أولي لا نهائي."
+                },
+                {
+                  "label": "صياغة معيار القبول الرقمي.",
+                  "detail": "قبول: صفر أعطال جوهرية في 28,800 ساعة مكافئة، أو معدل ≤ $5 \\times 10^{-5}$ فشل/ساعة — رقمي لا وصفي.",
+                  "math": "\\lambda_{accept} \\le 5 \\times 10^{-5}"
+                },
+                {
+                  "label": "خريطة DVP&R.",
+                  "detail": "متطلب MTBF ← اختبار عمر مسرّع ← معيار قبول رقمي ← مسؤولية ونتيجة موثقة، وشروط بيئة تعكس الميدان الفعلي."
+                },
+                {
+                  "label": "خطة الفشل.",
+                  "detail": "عطل واحد يُفتح بتحليل جذري وإعادة اختبار وحدة بديلة بعد التصحيح — لا إغلاق قبل تحليل السبب."
+                }
+              ],
+              "result": "اختبار مُخطط برقم معيار ومعايير بيئة حقيقية ودليل رفض واضح — DVP&R تتحول من وثيقة إدارية إلى أداة هندسية.",
+              "teacherNote": "فخ الامتحان: «اختبار ناجح» دون معيار قبول رقمي يُرفض؛ وبيانات التسريع تُحوَّل بحساب مكافئ لا تُستخدم خاماً."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "DVP&R — خطة التحقق: متطلب ← اختبار ← معيار ← نتيجة.",
+                "Sample size — حجم العينة: قوة إحصائية تكشف الفرق.",
+                "Acceptance criterion — معيار القبول: حد رقمي معلن مسبقاً.",
+                "Test matrix — مصفوفة الاختبارات: شروط متعددة تُغطي المساحات.",
+                "Environmental testing — اختبار البيئة: حرارة ورطوبة واهتزاز.",
+                "Verification vs validation — تحقق مقابل تأكيد: هل بنينا الصحيح؟ هل بنيناه صحيحاً؟"
+              ]
             }
           ]
         },
@@ -4769,6 +5247,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يقدم اختبار الحياة المعجل بنماذج أرهينيوس وآيرينغ وكوفين-مانسون والقدرة العكسية مع تقدير معاملات النموذج وتحويل الإجهاد إلى زمن.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "نماذج التسريع المتعددة: أرهينيوس للحرارة، آيرينج للجمع الحراري والجهد، كوفين-مانسون للإجهاد الدوري، والقوى المعكوسة للاهتزاز. القاعدة الامتحانية: نموذج التسريع يتبع طبيعة الآلية الفاشلة — الحرارة أرهينيوس، الدورة كوفين-مانسون، والخلط بينها يفسد الاستقراء."
+            },
             {
               "type": "heading",
               "text": "اختبار الحياة المعجل (ALT)",
@@ -5119,6 +5603,22 @@
             {
               "type": "paragraph",
               "text": "ALT compresses calendar time by testing at S_acc > S_use and extrapolating back via an acceleration model. Arrhenius (T, Ea) for reaction-rate mechanisms, Coffin-Manson (ΔT, m) for low-cycle fatigue, Inverse-Power (V or S, n) for stress-driven. The mechanism-change threshold caps the maximum useful S_acc; failure-mode validation (SEM/EDX) at each stress level is mandatory. Multi-mechanism systems require mechanism-specific ALTs and a combined reliability model — a single AF is invalid. ALT extrapolation gives use-condition MTBF with a CI, not a point estimate. HALT (Lesson 3) is the destruct-limit discovery counterpart."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Eyring — نموذج آيرينج: حرارة ومتحول ثانٍ (جهد، رطوبة).",
+                "Coffin-Manson — كوفين-مانسون: دورات الفشل بالأحمال الدورية.",
+                "Inverse power law — قوى معكوسة: اهتزاز وإجهاد ميكانيكي.",
+                "Accelerated aging — شيخوخة مسرّعة: تقصير العمر بالاختبار.",
+                "Failure mechanism — آلية الفشل: المحدد لنموذج التسريع.",
+                "Acceleration factor — معامل التسريع: نسبة العمر الطبيعي إلى الاختبار."
+              ]
             }
           ]
         },
@@ -5129,6 +5629,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يشرح اختبارات الحياة والتحري المعجل لاكتشاف حدود التصميم والهشاشة التشغيلية وبناء غرفة الاهتزاز الحراري وتحديد شروط التشغيل.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "HALT يكشف حدود التصميم بتصعيد الإجهاد حتى الفشل، وHASS يطبق الإجهادات المكتشفة على الإنتاج لكشف المواليد الضعيفة. القاعدة الامتحانية: HALT اختبار اكتشاف حدود لا اختبار موثوقية بالمعنى الإحصائي؛ وحدود HASS يجب أن تكون دون حدود الفشل المعياري للتصميم الصحيح."
+            },
             {
               "type": "heading",
               "text": "HALT و HASS — اختبار الحياة المعجل بشدة وفحص الإجهاد",
@@ -5502,6 +6008,22 @@
             {
               "type": "paragraph",
               "text": "HALT is a step-stress test-to-fail method that discovers the design margin (destruct limit and operating limit); HASS is a 100% production screen at 50% of destruct that catches latent manufacturing defects. HALT is a design-improvement method (root-cause every failure, redesign, re-HALT until margins meet target ≥ 20–50%); HASS is validated by 10× HASS on a single unit (≤ 10% design-life consumption at 1× HASS). HALT/HASS are complementary to ALT (Lesson 2) and DVP&R test-to-pass (Lesson 1) — together they answer \"where does the design break?\" \"how long will it last?\" \"does it meet the spec?\" and \"which production units have latent defects?\""
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "HALT — اختبار عمر مكثف: تصعيد إجهاد لتحديد نقاط الضعف.",
+                "HASS — فحص تشغيلي مكثف: إجهاد ثابت لكشف الضعف الإنتاجي.",
+                "Operating limit — حد التشغيل: نقطة توقف العمل قبل الفشل.",
+                "Destruct limit — حد التدمير: نقطة الفشل المادي.",
+                "Screen profile — بوفيل الفحص: جدول إجهادات HASS.",
+                "Marginal testing — اختبار الهامش: تشغيل قرب الحدود لا عبرها."
+              ]
             }
           ]
         },
@@ -5512,6 +6034,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يغطي إثبات الموثوقية باختبار النجاح الخالي من الأعطال باستخدام إحصاء مربع كاي لبناء فترات ثقة متوسط الزمن بين الأعطال والاختبار المتتالي.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "إثبات الموثوقية بالاختبار الناجح: صفر أعطال في زمن T يعطي حد ثقة للمعدل بمعادلة λ ≤ −ln(1−C)/(n·T) حيث C مستوى الثقة. القاعدة الامتحانية: صفر أعطال لا يعني معدل صفراً — بل حد أعلى للمعدل عند مستوى الثقة المعلن، والاختبارات التتابعية توقف عند قرار موثوق."
+            },
             {
               "type": "heading",
               "text": "إثبات الموثوقية واختبار النجاح المتواصل",
@@ -5891,6 +6419,22 @@
             {
               "type": "paragraph",
               "text": "Reliability demonstration converts observed test data (failures, unit-hours) into a confidence statement about the population MTBF. Success-run (r = 0): MTBF_L = 2T/χ²_{α;2}. Time-truncated χ² (r ≥ 0): MTBF_L = 2T/χ²_{α; 2r+2}, MTBF_U = 2T/χ²_{1−α/2; 2r}. Failure-truncated: MTBF_L = 2t_(r)/χ²_{α; 2r}. SPRT (Wald) gives earlier decisions on clearly-good or clearly-bad designs at the cost of random test duration. The demonstrated MTBF is the LOWER BOUND at CL confidence — never the observed point estimate. ALT (Lesson 2) AF-weighted unit-hours feed the success-run; HALT (Lesson 3) discovers margin but does not demonstrate MTBF. The DVP&R (Lesson 1) records the chosen method with the OC curve contract."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Success-run — اختبار النجاح: زمن الاختبار بلا أعطال.",
+                "Confidence bound — حد الثقة: نطاق المعدل عند C.",
+                "Sequential testing — الاختبار التتابعي: توقف عند قرار قاطع.",
+                "Chi-square — طريقة مربع كاي: حدود ثقة على معدل الفشل.",
+                "Zero-failure test — اختبار الصفر أعطال: دليل إثبات لا إثبات مطلق.",
+                "Test time — زمن الاختبار: مجمّع على الوحدات."
+              ]
             }
           ]
         },
@@ -5901,6 +6445,12 @@
           "estimatedMinutes": 38,
           "summaryAr": "يغطي التنبؤ بالموثوقية بالأساليب الجزئية والمماثلة وفق معايير MIL-HDBK-217 وTelcordia وبناء خطة التحقق التصميمي ووثائقها.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "التنبؤ بالموثوقية يبدأ من قواعد بيانات الأجزاء (MIL-HDBK-217 وTelcordia وغيرها) ينتج معدلات فشل نظرية تُركب في النظام، ثم تُدخل في DVP&R كخط أساس للتحقق. القاعدة الامتحانية: التنبؤ نظري مقارن — لا يعني عمراً مضموناً، ودمج دليل الميدان يحسّن الأرقام."
+            },
             {
               "type": "heading",
               "text": "التنبؤ بالموثوقية وخطة التحقق من التصميم (DVP&R)",
@@ -6313,6 +6863,58 @@
             {
               "type": "paragraph",
               "text": "Reliability prediction is the bottom-up counterpart to allocation: from the BOM and operating conditions, predict λ_system and MTBF. Parts-count sums λ_Q·N (conservative, concept phase); parts-stress applies multiplicative pi-factors λ_b·π_T·π_E·π_Q·π_S·π_C·... (production-grade, PDR/CDR). Three handbooks dominate: MIL-HDBK-217F (DoD, canonical, stale data), Telcordia SR-332 (telecom), FIDES (physics-of-failure, modern). IEC 61709:2017 standardizes the reference conditions and stress models for cross-handbook conversion. The feasibility check (predicted ≤ allocated) drives the design iteration; DFR (Lesson 3) closes the gap. The DVP&R is the structured test plan (items, conditions, sample size, accept/reject, HALT, ALT, demonstration, FRACAS, growth). The Duane model MTBF_cum = (1/α)·T^β and the Crow-AMSAA model E[N(T)] = λ·T^β track reliability growth; MTBF_inst = MTBF_cum/(1−β). The growth trend informs the test-stop decision (when MTBF_inst crosses the allocation, the design is accepted)."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: تنبؤ موثوقية لوحة تحكم بجزأين حاسمين ودمج البيانات",
+              "given": [
+                "لوحة تحكم بمكونين رئيسيين: ميكروكونترولر (λ = 0.00002 لكل ساعة) ودرايفر قدرة (λ = 0.00006 لكل ساعة) بتصميم متسلسل.",
+                "بيانات ميدانية من 5 لوحات مماثلة سابقة: 3 أعطال على مدى 40,000 ساعة تشغيل مجمّعة.",
+                "المطلوب: معدل الفشل النظامي النظري، وحد أعلى 90% من الميدان، ثم قرار خط أساس DVP&R."
+              ],
+              "steps": [
+                {
+                  "label": "المعدل النظري للنظام.",
+                  "detail": "متسلسل: $\\lambda_{sys} = 0.00002 + 0.00006 = 0.00008$ فشل/ساعة؛ MTBF نظري = $12{,}500$ ساعة.",
+                  "math": "\\lambda_{sys} = 8 \\times 10^{-5}\\ /h"
+                },
+                {
+                  "label": "المعدل الميداني.",
+                  "detail": "3 أعطال ÷ 40,000 ساعة = $7.5 \\times 10^{-5}$ فشل/ساعة — قريب من النظري بتحفظ طفيف.",
+                  "math": "\\lambda_{field} = 7.5 \\times 10^{-5}"
+                },
+                {
+                  "label": "حد الثقة العليا 90%.",
+                  "detail": "بتوزيع مربع كاي مع ن مرات صفر تقريبية وعدد أعطال 3 ودرجة حرية 2×(3+1): $\\lambda_{upper} = \\chi^2_{0.9,8}/(2 \\times 40{,}000) = 13.36/80{,}000 = 1.67 \\times 10^{-4}$ فشل/ساعة.",
+                  "math": "\\lambda_{u} = \\frac{\\chi^2_{0.9,8}}{2T} = 1.67 \\times 10^{-4}"
+                },
+                {
+                  "label": "قرار خط الأساس.",
+                  "detail": "خط أساس DVP&R: القيمة النظرية (8×10⁻⁵) كمرجع تصميمي، والحد الميداني 90% (1.67×10⁻⁴) كمعيار قبول اختبار التحقق."
+                },
+                {
+                  "label": "خطة التحسين.",
+                  "detail": "الدرايفر قدرة يساهم 75% من المعدل النظري — أولوية تحسين التبريد أو تخفيض الإجهاد عليه."
+                }
+              ],
+              "result": "تنبؤ نظري MTBF 12,500 ساعة وحد ميداني 90% ≈ 6,000 ساعة MTBF مكافئ؛ وخط أساس مزدوج يوجّه التحقق والتحسين — الدمج أهم من الرقم الواحد.",
+              "teacherNote": "فخ الامتحان: التنبؤ النظري ليس حدثاً مضموناً؛ قاعدة الأجزاء تقديرية، ودمج البيانات الميدانية برموز إحصائية صارمة هو ممارسة CRE."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Parts count — عدد الأجزاء: طريقة تقديرية بجمع معدلات.",
+                "Parts stress — إجهاد الأجزاء: أدق مع ظروف تشغيل.",
+                "MIL-HDBK-217 — مرجع عسكري: قاعدة معدلات الفشل.",
+                "Telcordia SR-332 — مرجع اتصالات: قاعدة معدلات معدلة.",
+                "Field data calibration — معايرة الميدان: تصحيح التنبؤ بالبيانات الفعلية.",
+                "Baseline prediction — خط أساس التنبؤ: يُدخل DVP&R للمقارنة."
+              ]
             }
           ]
         }
@@ -6333,6 +6935,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يعمّق الدرس الصيانة المتمركزة حول الاعتمادية بأسئلتها السبعة ومنطق قراراتها، وFMEA/FMECA ببنية أوراقها ومعايير الأولوية وعلاقتها بخطة الاختبار والمراقبة.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "RCM المتقدم يسأل سبعة أسئلة لكل وظيفة: ما الوظيفة؟ ما الفشل الوظيفي؟ ما أنماطه؟ ما آثاره؟ ماذا يحدث؟ وما الذي يمنع أو يكشف؟ وماذا لو لم نتعامل؟ القاعدة الامتحانية: الفشل الوظيفي يُكتب بلغة الأداء المطلوب (كم، بأي دقة) — لا بلغة الأجزاء."
+            },
             {
               "type": "heading",
               "text": "RCM: الأسئلة السبعة وقرارات المهام",
@@ -6400,6 +7008,22 @@
                 "RPN = S×O×D أداة ترتيب، وأنماط الشدة القصوى تُعالج فورًا خارج الترتيب.",
                 "FMECA يضيف بعد الحرجية الكمية إلى FMEA النوعي."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "RCM — الصيانة المتمركزة حول الموثوقية: قرارات صيانة من وظيفة الأصل.",
+                "Functional failure — الفشل الوظيفي: عدم أداء الوظيفة المطلوبة.",
+                "Failure consequence — تبعات الفشل: سلامة، تشغيلية، غير تشغيلية.",
+                "Proactive task — مهمة استباقية: تُمنع الفشل أو تُنقص خطورته.",
+                "Default action — الإجراء الافتراضي: تصميم جديد أو قبول.",
+                "Interval optimization — تحسين الفاصل: أقصر من عمر الفشل بفاصل آمن."
+              ]
             }
           ]
         },
@@ -6410,6 +7034,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يبرّر الدرس استثمار قطع الغيار إحصائيًا: نموذج بواسون للأعطال العشوائية، وحساب مخزون القطع الحرجة بحدود خدمة معلنة، ومقايضة تكلفة النفاد مع تكلفة الارتباط.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "التنبؤ بالقطع الغيار يفترض توزيع بواسون للطلبات العشوائية: احتمال طلب k قطع في فترة = λ^k·e^(−λ)/k!، ومستوى الخدمة يحدد المخزون الآمن. القاعدة الامتحانية: قطع غيار الأصول الحرجة تُرى بمستوى خدمة أعلى (أقل خطر نفاد) — فقرار المخزون يتبع حرجية الأصل لا سعر القطعة وحدها."
+            },
             {
               "type": "heading",
               "text": "نموذج بواسون للأعطال النادرة",
@@ -6467,6 +7097,22 @@
                 "القرار الرشيد يوازن تكلفة النفاد بالتكلفة المترتبة على الارتباط بالموارد.",
                 "القطع الحرجة تُخزن بقرار مخاطرة، والقطع المتاحة محليًا بقرار اقتصادي صرف."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Poisson demand — طلب بواسون: طلبات عشوائية بمعدل λ.",
+                "Service level — مستوى الخدمة: احتمال عدم النفاد.",
+                "Safety stock — المخزون الآمن: يزيد فوق الطلب المتوسط.",
+                "Lead time — زمن التوريد: زمن انتظار القطعة بعد الطلب.",
+                "Fill rate — نسبة التلبية: طلبات ملبّاة فوراً ÷ الكل.",
+                "Criticality stocking — التخزين بالحرجية: الأصل الحرج يحتاج مستوى أعلى."
+              ]
             }
           ]
         },
@@ -6477,6 +7123,12 @@
           "estimatedMinutes": 38,
           "summaryAr": "يغطي استراتيجيات الصيانة والصيانة المركزة على الموثوقية من تحليل أنماط الفشل وآثارها إلى اختيار مهمة الصيانة الأنسب لكل نمط.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "استراتيجيات الصيانة الأربع (استباقية، وقائية زمنية، متوقّعة بالحالة، تصحيحية) تُختار بمنطق RCM: نمط الفشل يحدد الاستراتيجية — التآكل يُدار زمنياً، والفشل العشوائي يُدار بالحالة أو القبول. القاعدة الامتحانية: الورق الزمني على فشل عشوائي يزيد الأعطال (مواليد الصيانة) لا يخفضها."
+            },
             {
               "type": "heading",
               "text": "استراتيجيات الصيانة والصيانة المركزة على الموثوقية",
@@ -6859,6 +7511,54 @@
             {
               "type": "paragraph",
               "text": "Maintenance strategy selection is per failure mode, not per asset. The four strategies (reactive, preventive, predictive, RCM) form a decision tree where RCM is the meta-process. SAE JA1011 prescribes the seven RCM questions (functions → functional failures → failure modes → failure effects → failure consequences → proactive tasks → default actions). PM optimization uses the age-replacement model C(T_p) = [C_p·R + C_f·F]/M(T_p), with the optimal T_p found by numerical search; T_p exists only when h(t) is increasing (Weibull β>1). For exponential constant-hazard regimes (β=1) PM is non-beneficial — the memoryless property makes any planned replacement waste. CBM requires a detectable P-F interval with sample rate ≤ P-F/2. RCM requires annual re-baselining from field failure data to re-fit β/η and re-optimize T_p."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: اختيار استراتيجية صيانة لثلاثة أصول بنمط أعطال مختلف",
+              "given": [
+                "أصل (أ) رافعة جسرية بعطل تآكل حبل مرتبط بالعمر (β = 3.2)؛ أصل (ب) مغير تردد بفشل إلكتروني عشوائي (β ≈ 1.0)؛ أصل (ج) ناقل حركة بعطل محمل يتطور تدريجياً بصوت واهتزاز (فاصل P-F ≈ 3 أسابيع).",
+                "معدلات الأعطال الحالية: (أ) كل 24 شهراً، (ب) كل 9 أشهر، (ج) كل 6 أشهر."
+              ],
+              "steps": [
+                {
+                  "label": "قراءة الأنماط.",
+                  "detail": "(أ) β = 3.2 تآكل قوي مرتبط بالعمر؛ (ب) β = 1.0 عشوائي صرف؛ (ج) تطور قابل للرصد — كل نمط يقود استراتيجية مختلفة."
+                },
+                {
+                  "label": "استراتيجية (أ).",
+                  "detail": "وقائية زمنية مبررة: استبدال الحبل عند 20 شهراً (قبل العمر المتوسط بفاصل أمان) — الفشل مرتبط بالعمر فالوقت ينجح."
+                },
+                {
+                  "label": "استراتيجية (ب).",
+                  "detail": "وقت زمني على إلكترونيات عشوائية خطأ شائع — يُنتج مواليد صيانة؛ الاستراتيجية: تهوية ونظافة + مراقبة حرارة + قبول العشوائية بمخزون قطع سريع."
+                },
+                {
+                  "label": "استراتيجية (ج).",
+                  "detail": "صيانة بالحالة: مسار اهتزاز شهري + تحليل طيفي — إشارة P-F تفتح نافذة 3 أسابيع للتخطيط قبل الفشل."
+                },
+                {
+                  "label": "قرار الموازنة.",
+                  "detail": "الوقائية المبررة (أ) + الحالة (ج) تخفضان الفشل، و(ب) يحتاج ميزانية مراقبة خفيفة ومخزون؛ إجمالي القرار يوثق بفMEA مساعد."
+                }
+              ],
+              "result": "ثلاثة أنماط ثلاث استراتيجيات: زمنية مبررة، قبول مع مراقبة خفيفة، وحالة تفاعلية — RCM يمنع تطبيق استراتيجية واحدة على الجميع.",
+              "teacherNote": "فخ الامتحان: التدخل الزمني على فشل عشوائي يعيد الأخطار الجديدة (military infants)؛ إن نمط الفشل عشوائي فالوقت لا يحمي."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Time-based PM — وقائية زمنية: فواصل ثابتة — للأعطال المرتبطة بالعمر.",
+                "Condition-based — متوقّعة بالحالة: تدخل عند إشارة تدهور.",
+                "Corrective — تصحيحية: بعد الفشل — للأصول غير الحرجة.",
+                "Infant mortality — مواليد الصيانة: أعطال تُدخل بالتدخل الزائد.",
+                "P-F interval — فاصل P-F: بين إشارة التدهور والفشل.",
+                "Run-to-failure — تشغيل حتى الفشل: استراتيجية مقصودة لا إهمال."
+              ]
             }
           ]
         },
@@ -6869,6 +7569,12 @@
           "estimatedMinutes": 38,
           "summaryAr": "يقدم لوجستيات قطع الغيار وتحليل مستوى الإصلاح لاتخاذ قرار الإصلاح مقابل الاستبدال على مستويات الصيانة المختلفة اقتصادياً وتقنياً.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "تحليل مستوى الإصلاح (LORA) يقرر: أين يُصلح؟ على السطح، في الورشة الوسيطة، أم في المستوى العميق — مع موازنة كلفة إصلاح كل مستوى وزمنه وتوافر القطع. القاعدة الامتحانية: الاستبدال السريع في الميدان مع إصلاح مركزي يرفع التوافر لكنه يرفع المخزون — التوازن قرار اقتصادي مُقاس."
+            },
             {
               "type": "heading",
               "text": "لوجستيات قطع الغيار وتحليل مستوى الإصلاح",
@@ -7269,6 +7975,58 @@
             {
               "type": "paragraph",
               "text": "Spare-parts logistics combines MTBF-driven demand (D = N·t_op/MTBF) with classical inventory theory: EOQ = √(2DS/H) sets the order quantity, safety stock SS = Z·σ_LT (with σ_LT = σ_d·√L and Poisson σ_d = √d) sets the buffer, and ROP = d·L + SS triggers the next order. Critical-spares classification (VED × ABC × HML) sets the service level Z per item. LORA per MIL-STD-1388 decides repair vs discard per LRU/SRU by the break-even failure count n = C_standby/(C_d - C_r - C_log); above n, repair pays. Multi-echelon VARI-METRIC (Sherbrooke) extends single-echelon models to distributed fleets. LSA documents each decision. The spares plan must integrate with the maintenance plan (T_p from Lesson 1) — PM reduces failure demand and may shift the LORA decision from repair to discard."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: LORA لمحرك سيرفو في خط تعبئة",
+              "given": [
+                "عطل المحرك يوقف الخط 20,000 ج.م/ساعة؛ إصلاح الميدان ممكن بفني متاح بزمن 6 ساعات ونجاح 85%، أو استبدال بوحدة غيار من المخزون بساعة واحدة ثم إصلاح الوحدة التالفة مركزياً بزمن 10 أيام.",
+                "كلفة المحرك الغيار الجاهز 45,000 ج.م (هامش مخزون)، والفني الميداني 400 ج.م/ساعة، وإصلاح مركزي للمحرك 18,000 ج.م للوحدة.",
+                "عدد الأعطال المتوقع: 6 سنوياً."
+              ],
+              "steps": [
+                {
+                  "label": "كلفة سيناريو الإصلاح الميداني.",
+                  "detail": "لكل عطل: $6 \\times (20{,}000 + 400) = 122{,}400$ ج.م توقفات وأجور؛ سنوياً = $6 \\times 122{,}400 = 734{,}400$ ج.م.",
+                  "math": "C_{field} = 6 \\times 122{,}400 = 734{,}400"
+                },
+                {
+                  "label": "كلفة سيناريو الاستبدال السريع.",
+                  "detail": "لكل عطل: ساعة توقف + إصلاح مركزي لاحق = $20{,}000 + 18{,}000 = 38{,}000$ ج.م؛ سنوياً = $6 \\times 38{,}000 = 228{,}000$ ج.م + هامش مخزون 45,000 = 273,000 ج.م.",
+                  "math": "C_{swap} = 6 \\times 38{,}000 + 45{,}000 = 273{,}000"
+                },
+                {
+                  "label": "المقارنة الصافية.",
+                  "detail": "الفرق = $734{,}400 - 273{,}000 = 461{,}400$ ج.م سنوياً لصالح الاستبدال السريع — رغم كلفة المخزون.",
+                  "math": "\\Delta = 461{,}400"
+                },
+                {
+                  "label": "حساسية النجاح الميداني.",
+                  "detail": "لو صار نجاح الميدان 95% وزمنه 3 ساعات: $6 \\times 3 \\times 20{,}400 + \\ldots \\approx 367{,}200$ — ما زال الاستبدال أرخص، فالقرار متين."
+                },
+                {
+                  "label": "قرار LORA.",
+                  "detail": "خط الإصلاح: استبدال سريع من المخزون + إصلاح مركزي للوحدة التالفة، بمخزون جاهز وحدة واحدة وقرار مراجعة عند تغيّر معدل الأعطال."
+                }
+              ],
+              "result": "استبدال سريع + إصلاح مركزي يوفر ≈ 461,000 ج.م سنوياً — LORA قرار اقتصادي كامل بالمخزون والفني والتوقفات معاً.",
+              "teacherNote": "فخ الامتحان: التوفير الحقيقي في التوقفات؛ كلفة المخزون تدخل قبل المقارنة، وحساسية النجاح الميداني تحكم متانة القرار."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "LORA — تحليل مستوى الإصلاح: قرار مكان إصلاح كل عطل.",
+                "Line-replaceable — قابل للاستبدال الخطي: استبدال سريع في الميدان.",
+                "Depot repair — إصلاح المستوى العميق: ورشة متخصصة بمعدلات أعلى.",
+                "Repair turnaround — دورة الإصلاح: زمن إعادة القطعة للخدمة.",
+                "Spares pipeline — خط القطع: القطع في مسار الإصلاح تشغل مخزوناً.",
+                "Economic trade-off — الموازنة الاقتصادية: كلفة المخزون مقابل زمن التوقف."
+              ]
             }
           ]
         },
@@ -7279,6 +8037,12 @@
           "estimatedMinutes": 38,
           "summaryAr": "يغطي مقاييس قابلية الصيانة والدعم: زمن الإصلاح والوصولية وقابلية التشخيص ومعايير التصميم الصيانة ومتطلبات الدعم اللوجستي.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "قابلية الصيانة تصميم قبل أن تكون ممارسة: وصول آمن، تشخيص مدمج، تعاير موثق، وقطع معيارية — كل ساعة MTTR تُحدد في الرسم قبل أن تُقاس في الميدان. القاعدة الامتحانية: مؤشرات القابلية للدعم (نسبة توفر القطع، مهارات الفريق) تدخل توافر التشغيل الكلّي — لا يكفي أن المعدة قابلة للإصلاح إن القطعة غائبة."
+            },
             {
               "type": "heading",
               "text": "قابلية الصيانة وقابلية الدعم",
@@ -7691,6 +8455,22 @@
             {
               "type": "paragraph",
               "text": "Maintainability is the asset-level design characteristic (MTTR, Mmax, M(t) = 1 - exp(-t/MTTR)); supportability is the system-level engineering characteristic (MDT, A_o). MTTR_sys = Σ(λ_i·MTTR_i)/Σλ_i (failure-rate-weighted). Allocation (Greenman's): MTTR_i = MTTR_sys·(K_i/λ_i)/Σ(K_j/λ_j). Prediction (MIL-HDBK-472): MTTR from elementary maintenance actions. Mmax_95 = 2.996·MTTR. MDT = MTTR + LDT + ADT. A_inherent = MTBF/(MTBF+MTTR) (design); A_o = MTBF/(MTBF+MDT) (field). BIT bridges maintainability and supportability — high coverage (≥95%) drives MTTR down; high false-alarm rate (≤5%) keeps it down. LSA (MIL-STD-1388) integrates LORA + spares + support + training + tech data + BIT into the MDT and A_o. Supportability is improved more cost-effectively by reducing LDT (spares) than by reducing MTTR (design) in many fielded systems."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Maintainability — قابلية الصيانة: احتمال استرداد الوظيفة في زمن معلن.",
+                "MTTR components — مكونات MTTR: تشخيص + إصلاح + تحقق.",
+                "Built-in test — اختبار مدمج: تشخيص يسقط زمن البحث.",
+                "Accessibility — إمكانية الوصول: تصميم يفتح المسار.",
+                "Supportability — قابلية الدعم: قطع، مهارات، وثائق.",
+                "Operational availability — التوافر التشغيلي: يضم كل التوقفات الحقيقية."
+              ]
             }
           ]
         }
@@ -7711,6 +8491,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يعلّم الدرس حقيقة ميدانية أساسية: بيانات الاعتمادية الحقيقية مكتملة بلا أعطال فقط — لكن أغلب الوحدات لم تفشل بعد. طرق التعامل مع البيانات الخاضعة للرقابة Right-Censored وتقدير MTBF وWeibull منها.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "البيانات المقصوصة هي قاعدة الميدان الحقيقية: وحدات لم تفشل بعد (يمين مقصوصة)، فشلت قبل بدء الرصد (يسار)، وفقط في نافذة (فاصل). القاعدة الامتحانية: تجاهل المقصوص يفسد المعدل — الوحدات الحية تدل على عمر أطول ولا تُحسب كأعطال أو تُستبعد."
+            },
             {
               "type": "heading",
               "text": "أنواع الرقابة على البيانات",
@@ -7771,6 +8557,22 @@
                 "حد الثقة MTBF_L = 2T ÷ χ²_{α, 2(r+1)} يوازن الاختبار بالثقة المعلنة.",
                 "رسم Weibull الاحتمالي يتحقق من ملاءمة النموذج قبل اعتماد β وη."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Right-censored — مقصوص يميناً: لم تفشل بعد نهاية الرصد.",
+                "Left-censored — مقصوص يساراً: فشلت قبل بدء الرصد.",
+                "Interval-censored — مقصوصة فاصل: فشلت بين نقطتين رصدين.",
+                "Kaplan-Meier — منحنى كابلان-ماير: تقدير الموثوقية مع مقصوص.",
+                "Suspension — وحدة حية: تدخل كدليل على عمر أعلى.",
+                "MLE — الأرجحية القصوى: تقدير معاملات التوزيع."
+              ]
             }
           ]
         },
@@ -7781,6 +8583,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يختتم الدرس الأسس النظرية: معدل الخطر اللحظي، منحنى الحوض بمراحله الثلاث، ونماذج البرميات Burn-In وتصميمها الصحيح، وربط كل ذلك بقرارات الصيانة والاختبار الصناعي.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "منحنى الحوض يفسر ثلاث مناطق: مواليد فشل مرتفعة تهبط، فترة عمر نافعة بمعدل شبه ثابت، ثم تآكل صاعد يتسارع. القاعدة الامتحانية: التدخل الزمني يفيد فقط في المناطق الأولى والثالثة — وفي المنطقة الثابتة يزيد الأعطال بدلاً من أن يخفضها."
+            },
             {
               "type": "heading",
               "text": "معدل الخطر: المؤشر اللحظي",
@@ -7847,6 +8655,22 @@
                 "البرميات Burn-In تجتاز مرحلة الموت المبكر قبل الشحن بجهد ومدة مضبوطين.",
                 "كل مرحلة لها أداة: جودة وBurn-In، مراقبة حالة، أو استبدال مخطط."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Infant mortality — مواليد الفشل: أعطال مبكرة بسبب عيوب.",
+                "Useful life — العمر النافع: معدل فشل شبه ثابت.",
+                "Wear-out — التآكل: معدل صاعد يتسارع.",
+                "Burn-in — الاحتراق المبكر: تشغيل أولي لكشف المواليد.",
+                "Hazard curve — منحنى الخطورة: رسم معدل الفشل مع الزمن.",
+                "Random failure zone — منطقة العشوائية: لا يفيد التدخل الزمني."
+              ]
             }
           ]
         },
@@ -7857,6 +8681,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يقدم التوزيعات الاحتمالية المستخدمة في الموثوقية: الأسي وويبل واللوغاريتمي الطبيعي مع دوالها الرياضية وتطبيقاتها على بيانات الأعطال.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "اختيار التوزيع يتبع الآلية: أسّي لعشوائي بمعدل ثابت، وWeibull لتحول الأنماط، ولوغ-نورمال لأزمنة الإصلاح، وExponential for MTBF في حالات بسيطة. القاعدة الامتحانية: التوزيع الأسّي افتراض ذاكرة صفرية — أي سؤال عن «احتمال البقاء t بعد البقاء حتى t₀» يُجاب بالأسّي يساوي البقاء على t."
+            },
             {
               "type": "heading",
               "text": "التوزيعات الاحتمالية للموثوقية",
@@ -8219,6 +9049,22 @@
             {
               "type": "paragraph",
               "text": "Probability distributions are the model connecting time-to-failure data to the reliability function R(t). The four inter-derivable functions — pdf, cdf, reliability, hazard — encode the failure physics: the exponential (constant λ) models random failures; the Weibull (β shape, η scale) covers decreasing/constant/increasing hazard; the lognormal models multiplicative degradation; the normal models additive wear-out. Parameters are estimated by MLE (general) or median-rank regression (graphical). The Weibull β selects the failure regime; β=1 is the exponential limit and the basis of the constant-λ assumption downstream in the RM pillar. Always report R(t) with confidence bounds and validate the distribution choice with a goodness-of-fit test (Anderson-Darling A²)."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Exponential — التوزيع الأسّي: معدل ثابت وذاكرة صفرية.",
+                "Lognormal — لوغ-نورمال: أزمنة إصلاح وتشغيل متفاوتة.",
+                "Normal — التوزيع الطبيعي: قياسات متمركزة.",
+                "Memoryless — بلا ذاكرة: الماضي لا يغير المستقبل.",
+                "Distribution fitting — ملاءمة التوزيع: اختبارات جودة الملاءمة.",
+                "CDF/PDF — الدوال التراكمية: أساس كل حساب."
+              ]
             }
           ]
         },
@@ -8229,6 +9075,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يغطي الاستدلال الإحصائي وبناء فترات الثقة لمقاييس الموثوقية من البيانات المختصرة مع طرق التقدير الرسومية والعددية.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "الاستدلال الإحصائي يحوّل عينات إلى قرارات: فترات الثقة تحدد حدود المعدل، واختبارات الفرضية تفصل بين فرق حقيقي وضجيج. القاعدة الامتحانية: فترة ثقة 95% تعني أن التكرار المنهجي يغطي المعامل الحقيقي 95% — لا أن احتمال وقوع المعامل في هذه الفترة تحديداً 95%."
+            },
             {
               "type": "heading",
               "text": "الاستدلال الإحصائي وفترات الثقة",
@@ -8606,6 +9458,22 @@
             {
               "type": "paragraph",
               "text": "Statistical inference turns a sample of failure data into a defensible estimate of population MTBF. The point estimate MTBF̂ = T/r is unbiased but uninformative about precision; the chi-square CI 2T/χ²(α, ν) quantifies the lower bound at chosen confidence (90%, 95%, 99%). Time-truncated tests use ν = 2r+2 (the +2 corrects for fixed-T censoring); failure-truncated tests use ν = 2r. The reliability lower bound follows: R_L(t) = exp(−t/MTBF_L). Hypothesis testing (H0: MTBF ≤ MTBF₀ vs H1: MTBF > MTBF₀) applies the same chi-square machinery; the OC curve sizes the test plan to balance producer's risk α and consumer's risk β at the discrimination ratio d. The chi-square CI is exact only for the exponential (β=1); for Weibull β≠1, use likelihood-ratio CIs."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Confidence interval — فترة الثقة: حدود تقدير عند مستوى معلن.",
+                "Hypothesis test — اختبار الفرضية: رفض أو عدم رفض H0.",
+                "p-value — قيمة p: احتمال الحد الأدنى تحت H0.",
+                "Type I/II error — أخطاء الأول والثاني: رفض خاطئ أو قبول خاطئ.",
+                "Statistical power — القوة الإحصائية: قدرة كشف الفرق الحقيقي.",
+                "Sample size — حجم العينة: قوة الاختبار تحدده."
+              ]
             }
           ]
         },
@@ -8616,6 +9484,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يشرح تحليل بايزي في الموثوقية: تحديث المعتقدات المسبقة ببيانات الاختبار وتوزيعات غاما وتطبيقاتها في تقدير معدل الفشل والاعتمادية.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "التحليل البايزي يدمج معرفة سابقة مع بيانات جديدة: توزيع مسبق + دليل ميداني ← توزيع لاحق، فيتقّص فترات الثقة بدليل أكبر. القاعدة الامتحانية: المسبق الحيادي يترك البيانات تحكم؛ والمسبق القوي يحتاج تبريراً — بيانات جديدة لا تلغي مسبقاً قوياً فوراً بل تعدّله."
+            },
             {
               "type": "heading",
               "text": "تحليل بايزي وبيانات الموثوقية",
@@ -9002,6 +9876,58 @@
             {
               "type": "paragraph",
               "text": "Bayesian reliability analysis treats the unknown parameter θ as a random variable with a prior encoding pre-data knowledge. Bayes' theorem combines prior × likelihood → posterior; for the Beta-Binomial (failure-on-demand p) and Gamma-Poisson (failure rate λ) conjugate pairs, the posterior is closed-form. The Bayesian credible interval (CRI) is a parameter-level probability statement (\"95% probability θ in [L,U]\") — more natural for engineering decisions than the frequentist procedure-level CI. Bayesian methods excel on small samples where the frequentist chi-square CI is wide; they are mandatory in IEC 61508/61511 route 2H \"prior use\" for SIL 3/4 verification. The Maximum Likelihood Estimation (MLE) is the bridge: the Bayesian uses the same likelihood with a prior; for large n the posterior → MLE (\"data swamps the prior\"). Always document the prior justification — for SIL verification, the prior must come from prior-use evidence (ISO 14224, prior-generation data, physics-of-failure)."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: تحديث معدل فشل مضخة بالمنهج البايزي",
+              "given": [
+                "معرفة سابقة من تطبيقات مشابهة: معدل الفشل يتبع توزيع Gamma بمعدل شكل k = 2 ومعدل θ = 40,000 ساعة (معدل متوقع 2/40,000 = 5×10⁻⁵/ساعة).",
+                "بيانات جديدة من الميدان: مضخة باسمز تعمل 20,000 ساعة بتسجيل عطل واحد.",
+                "المطلوب: المعدل اللاحق وفترة ثقة 90% مقارنة بالمسبق."
+              ],
+              "steps": [
+                {
+                  "label": "بناء الأرجحية.",
+                  "detail": "عطل واحد في 20,000 ساعة يعطي أرجحية بواسون: $L(\\lambda) \\propto \\lambda e^{-\\lambda \\cdot 20{,}000}$.",
+                  "math": "L(\\lambda) \\propto \\lambda^{1} e^{-\\lambda T}"
+                },
+                {
+                  "label": "دمج المسبق (Gamma قرين لـ Poisson).",
+                  "detail": "اللاحق Gamma: شكل جديد $k' = k + r = 2 + 1 = 3$، ومعدل جديد $\\theta' = \\theta + T = 40{,}000 + 20{,}000 = 60{,}000$ ساعة.",
+                  "math": "k' = 3,\\ \\theta' = 60{,}000"
+                },
+                {
+                  "label": "المعدل اللاحق المتوقع.",
+                  "detail": "$E[\\lambda] = k'/\\theta' = 3/60{,}000 = 5 \\times 10^{-5}$ فشل/ساعة — المعدل استقر عند قيمة المسبق رغم العطل المبكر.",
+                  "math": "E[\\lambda] = 5 \\times 10^{-5}"
+                },
+                {
+                  "label": "فترة الثقة اللاحقة.",
+                  "detail": "Gamma بالشكل 3 يعطي فترة 90% أضيق حوالي من الفترة المسبقة بنسبة يعكسها نمو دليل الزمن — الانحصار هو العبرة العملية."
+                },
+                {
+                  "label": "القرار الهندسي.",
+                  "detail": "متابعة المضخة بمراقبة حالة عادية دون تدخل استثنائي، وتحديث المسبق بعد كل 20,000 ساعة تشغيل جديدة."
+                }
+              ],
+              "result": "المعدل اللاحق 5×10⁻⁵/ساعة مع فترة ثقة أضيق — دليل زمني جديد يضيق عدم اليقين حتى مع عطل مبكر واحد، وهذه قوة بايز.",
+              "teacherNote": "فخ الامتحان: العطل الواحد لا يقلب المعدل؛ الدمج المتوازن (مسبق + دليل) هو الإجابة المنهجية، وقرين Gamma/Poisson يختصر الحساب."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Prior — التوزيع المسبق: معرفة قبل البيانات.",
+                "Likelihood — دالة الأرجحية: ماذا تقول البيانات؟",
+                "Posterior — التوزيع اللاحق: النتيجة المدمجة.",
+                "Bayes rule — قاعدة بايز: آلية التحديث.",
+                "Conjugate prior — مسبق قرين: يُبسط الحساب.",
+                "Uncertainty reduction — انحصار عدم اليقين: النتيجة الرئيسية للتحديث."
+              ]
             }
           ]
         },
@@ -9012,6 +9938,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يغطي موثوقية الإنتاج والفعالية الكلية للمعدات ومكوناتها التوافر والأداء والجودة مع حسابها وربطها بتحسين خطوط الإنتاج.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "موثوقية الإنتاج تُدار بالأرقام الثلاثية: OEE يفكك التوقفات والأداء والجودة، وTEEP يضم التوقفات المخططة، وكل رقم يحمل قراراً مختلفاً — التوقفات تُعالج بالاعتمادية، والأداء بالتشغيل، والجودة بالعملية. القاعدة الامتحانية: OEE عالمي معياري 85% كحد ممتاز، والفرق بين TEEP وOEE هو الخطط المدرجة."
+            },
             {
               "type": "heading",
               "text": "موثوقية الإنتاج والفعالية الكلية للمعدات",
@@ -9419,6 +10351,22 @@
             {
               "type": "paragraph",
               "text": "Production reliability is the realized availability, performance, and quality of equipment in service. OEE = A × P × Q (Nakajima, 1988) decomposes production reliability into three independent factors; the 6 big losses map 1:1 to A, P, Q and the loss-tree is the diagnostic discipline. World-class OEE is ≥ 85%; the gap to current performance is hidden capacity. Quality converts to DPMO and process-sigma (3.4 DPMO = 6σ); rolled throughput yield compounds across multi-step lines. TEEP = OEE × Utilization scales OEE to 24×7 calendar — exposing the no-shift window that OEE alone hides. The Pareto attack on the top-2 losses recovers the majority of the gap at the lowest cost."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "OEE — الفعالية الإجمالية: توافر × أداء × جودة.",
+                "TEEP — الفعالية الإجمالية للطاقة: يشمل التوقفات المخططة.",
+                "Planned downtime — التوقفات المخططة: كشوف، تغييرات، صيانة مدرجة.",
+                "Performance loss — خسارة الأداء: تشغيل أبطأ من المعدل.",
+                "Quality loss — خسارة الجودة: منتج لا يطابق.",
+                "Bottleneck impact — أثر العنقود: خسارة العنقود تُضاعف."
+              ]
             }
           ]
         },
@@ -9429,6 +10377,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يقدم نظام الإبلاغ والتحليل والتصحيح للأعطال من جمع بيانات الميدان إلى الإجراءات التصحيحية وإغلاق الدورة وتغذية التصميم الراجع.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "دورة FRACAS تحول الأعطال الميدانية إلى معرفة: تسجيل ← تحليل جذري ← إجراء تصحيحي ← تحقق ← تغذية تصميمية. القاعدة الامتحانية: بيانات FRACAS ذات قيمة تتناسب مع اكتمال السجل — عطل بلا رمز فشل صحيح هو ضجيج يفسد التحليل."
+            },
             {
               "type": "heading",
               "text": "بيانات الميدان ونظام الإبلاغ وتحليل وإجراءات تصحيحية للإخفاقات",
@@ -9841,6 +10795,22 @@
             {
               "type": "paragraph",
               "text": "FRACAS is the closed-loop operational engine of reliability growth: capture → record (ISO 14224 mode/cause/mechanism) → analyze (Pareto + Crow-AMSAA trend + RCA) → action (countermeasure) → verify (re-measure MTBF) → close. The Pareto principle concentrates corrective-action effort on the top-20% of failure modes that typically cause 80% of failures. MTBF trend is quantified by the Crow-AMSAA NHPP model (β<1 improving, β=1 stationary, β>1 deteriorating) and the Laplace test (|U|>1.96 → trend significant). ISO 14224 mode/cause/mechanism taxonomy is mandatory for cross-site/cross-supplier data exchange. FRACAS lessons-learned propagate forward to design FMEA, PFMEA, and the maintenance strategy."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "FRACAS — نظام تحليل وتصحيح الفشل: حلقة مغلقة للبيانات.",
+                "Failure coding — ترميز الفشل: لغة موحدة للتحليل.",
+                "Root cause analysis — تحليل السبب الجذري: خمس لماذا، إيشيكاوا.",
+                "Corrective action loop — حلقة التصحيح: من التقرير للتحقق.",
+                "Fleet data — بيانات الأسطول: عبر الوحدات يكشف الأنماط.",
+                "Design feedback — التغذية التصميمية: معرفة تعود للتصميم."
+              ]
             }
           ]
         },
@@ -9851,6 +10821,12 @@
           "estimatedMinutes": 35,
           "summaryAr": "يشرح تحليل أنماط فشل العمليات وربطه بدورة التحسين المستمر ومعايير الأولوية وخطة الضبط وثائق عملية التحسين.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "Process FMEA يحمي العملية لا المنتج: أنماط فشل العملية (خطأ إعداد، تفاوت آلة، عيب مادة) تُرتب بـ RPN وتُغلق بضوابط عملية. القاعدة الامتحانية: ضوابط الاكتشاف في العملية أثبت أثراً من ضوابط التصميم — إشارة ألارم لولبية تفوق فحص عينات."
+            },
             {
               "type": "heading",
               "text": "تحليل أنماط الإخفاق وإجراءاته في العمليات والتحسين المستمر",
@@ -10273,6 +11249,22 @@
             {
               "type": "paragraph",
               "text": "Process FMEA (PFMEA) is the proactive counterpart to FRACAS: it predicts process-step failure modes before they occur, scores them by RPN = S × O × D (1-1000), and triggers countermeasures on the highest-RPN or S ≥ 8 modes. The three countermeasure strategies — reduce S (product redesign), reduce O (process redesign / poka-yoke), reduce D (in-line gauging) — differ in cost and risk; D reduction is a containment (does not reduce S×O risk), while S or O reduction is the root-cause countermeasure. The DMAIC-for-reliability loop operationalizes the countermeasure; Kaizen (5S, SMED, Jishu Hozen) sustains the gains between DMAIC projects; the 8D problem-solving process is the structured closure framework. PFMEA + FRACAS form the closed loop — PFMEA predicts the modes, FRACAS validates them, PFMEA re-scoring uses FRACAS Pareto data."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Process FMEA — تحليل فشل العملية: أنماط خطأ العملية.",
+                "Process controls — ضوابط العملية: منع أو كشف.",
+                "SPC — الضبط الإحصائي للعمليات: خريطة تحكم تكشف الانحراف.",
+                "Cp/Cpk — قدرة العملية: مقارنة انتشار العملية بالحدود.",
+                "Alarm automation — أتمتة الألارم: اكتشاف فوري.",
+                "Continuous improvement — تحسين مستمر: دورة إغلاق كل نمط."
+              ]
             }
           ]
         }

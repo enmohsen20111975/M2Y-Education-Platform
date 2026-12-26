@@ -8,6 +8,7 @@ import { DataTable } from "@/components/shared/data-table";
 import { StatusBanner } from "@/components/shared/status-banner";
 import { useLocale } from "@/components/shared/shell/locale-provider";
 import { apiErrorMessage, fetchJson, postJson } from "@/lib/http-client";
+import { StudyTabsBar, CMRP_STUDY_TABS } from "../../study-tabs-bar";
 import type { CmrpExamPayload, CmrpExamSubmitPayload } from "@/domains/certifications/cmrp-exam-service";
 
 /**
@@ -130,6 +131,7 @@ export function ExamView() {
 
   return (
     <div className="space-y-8">
+      <StudyTabsBar tabs={CMRP_STUDY_TABS} />
       <header className="space-y-1">
         <p className="text-sm font-medium text-primary">{copy.cmrp.badge}</p>
         <h1 className="text-2xl font-bold tracking-tight">{payload.exam.titleAr}</h1>
