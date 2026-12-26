@@ -25,7 +25,8 @@
 ## 2. الحالة اللحظية للمنصة وفريق المبرمجين الثابت (2026-12-26)
 
 - **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`
-- **حالة `main`:** أخضر 100% في `npm run verify` — **54 ملف اختبار / 982 اختباراً ناجحاً + 97 مساراً (0 أخطاء، 0 تحذيرات، 0 ملفات DB مسرّبة في `prisma/`).**
+- **الفريق السحابي الثابت (6 مبرمجين بالتوازي):** **براف (`Brave`)** | **فوكس (`Fox`)** | **كروم (`Chrome`)** | **أوبرا (`Opera`)** | **إدج (`Edge`)** | **دراجون (`Dragon`)**
+- **حالة `main`:** أخضر 100% في `npm run verify` — **55 ملف اختبار / 1,010 اختباراً ناجحاً + 100 مساراً (0 أخطاء، 0 تحذيرات، 0 ملفات DB مسرّبة في `prisma/`).**
 - **الأصول المرفوعة في `staging-sources/s3-sims-harvest/`:** `eng-sims` (13 محاكياً / 100KB) + `sinamics` (76KB) + `pdf-tables` (24KB) + `school-sims` (2.1MB).
 - **ما تم بناؤه وتثبيته حتى الآن:**
   - **الشهادات الـ 7 (`CMRP, CAMA, CRE, PMP, Six Sigma, MLT, CRL`):** 4.7+ MB، تم إثراء 123 درساً بـ 738 مصطلحاً ثنائي اللغة و26 مثالاً ميدانياً بالـ KaTeX + شريط تبويبات موحد + شارات لغة المحتوى + شهادات PDF + FSRS-4.5 + إصلاح مسار `/certifications/[slug]/lessons/[lessonSlug]`.
@@ -41,8 +42,9 @@
 | **براف (`Brave`)** | `S3 MEGA-A`: حصاد **13 محاكياً هندسياً** (`mechanical-civil` + `Transformer3D/Lissajous/SineWave`) + **`SINAMICS MasterClass` الكامل** (`/engineering/sinamics`) في رسالة واحدة | `wave/s3-brave-eng-sims-sinamics` | 🚀 جاهز للإرسال الآن (`S2` ✅ مدمج `5fc3c12`) |
 | **فوكس (`Fox`)** | `S3 MEGA-C`: **التأسيس التراكمي من ابتدائي للثانوي (`/school/foundations`) + موسوعة القوانين البصرية المجمّعة (`/school/formulas`) + حصاد 16 محاكياً جاهزاً (`/school/labs/interactive-suite`)** في رسالة واحدة | `wave/s3-fox-foundations-formulas-sims` | 🚀 جاهز للإرسال الآن (`S2` ✅ مدمج `ec9e36f`) |
 | **كروم (`Chrome`)** | `S2`: بنك الأسئلة المقالية + طريقتا الحل (مقالي + اختصار MCQ) + مسائل المستويات العليا (`/school/essay-bank`) | `wave/s2-chrome-school-essay-mastery` | 🔄 شغال الآن |
-| **أوبرا (`Opera`)** | `S3 MEGA-B`: **`echarts`** (منحنيات Pump/Weibull/Motor/Bode في `/engineering/charts`) + **`mermaid`** (`/free-tools/mermaid-studio`) + **حصاد `pdf-scribe-tables`** (`/free-tools/pdf-tables`) في رسالة واحدة | `wave/s3-opera-echarts-mermaid-pdftables` | 🚀 جاهز للإرسال الآن (`S2` ✅ مدمج `930becb`) |
-| **إدج (`Edge`)** | `S3 MEGA-D`: **محطة الجبر الرمزي CAS بـ `nerdamer` (`/school/labs/cas`) + مركز الامتحانات الشاملة الموقّتة (`/school/exams`) + مناهج أولى وثانية ثانوي المعمّقة (`/school/grades` — 24 درساً / 120 سؤالاً)** في رسالة واحدة | `wave/s3-edge-cas-exams-grades` | 🚀 جاهز للإرسال الآن (`S2` ✅ مدمج `d8a4a7b`) |
+| **أوبرا (`Opera`)** | `S3/S4 MEGA-F`: **السبورة الهندسية الحرة (`/free-tools/whiteboard`) + مختبر AC/RLC وتصحيح معامل القدرة + شبكات المواسير Darcy-Weisbach فوق `echarts` (`/engineering/simulators/ac-pipe-lab`)** | `wave/s3-opera-whiteboard-ac-pipe` | 🚀 جاهز للإرسال الآن (`S3 MEGA-B` ✅ مدمج `e3d9fb5`) |
+| **إدج (`Edge`)** | `S3 MEGA-D`: **محطة الجبر الرمزي CAS بـ `nerdamer` (`/school/labs/cas`) + مركز الامتحانات الشاملة الموقّتة (`/school/exams`) + مناهج أولى وثانية ثانوي المعمّقة (`/school/grades` — 24 درساً / 120 سؤالاً)** في رسالة واحدة | `wave/s3-edge-cas-exams-grades` | 🔄 شغال الآن (`S2` ✅ مدمج `d8a4a7b`) |
+| **دراجون (`Dragon`)** | `S3/S4 MEGA-E`: **تعميق الشرح العربي لآخر 3 شهادات (`Six Sigma`, `MLT`, `CRL`) → 7/7 مكتملة + معاينة KaTeX الحية في `/admin` + إغلاق `useLocale()` لـ `/admin`, `/dashboard`, `/(auth)` → 100% i18n** | `wave/s3-dragon-certs3-admin-i18n` | 🚀 جاهز للإرسال الآن (عضو جديد #6) |
 
 ---
 
