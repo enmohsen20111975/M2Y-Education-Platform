@@ -29,14 +29,24 @@ const ICONS = {
   certificate: GraduationCap,
 } as const;
 
-export function isTabActive(href: string, pathname: string | null): boolean {
+export function isTabActive(href: string, pathname: string | null, allHrefs?: readonly string[]): boolean {
   if (!pathname) return false;
-  return pathname === href || pathname.startsWith(`${href}/`);
+  if (!pathname.startsWith(href)) return false;
+  // Longest matching prefix wins, so "/certifications/cmrp" is not active on
+  // deeper CMRP pages like "/certifications/cmrp/flashcards".
+  const hrefs = allHrefs ?? [href];
+  const longest = hrefs.reduce(
+    (best, candidate) =>
+      pathname.startsWith(candidate) && candidate.length > best.length ? candidate : best,
+    "",
+  );
+  return longest === href;
 }
 
 export function StudyTabsBar({ tabs }: { tabs: readonly StudyTabLink[] }) {
   const { locale } = useLocale();
   const pathname = usePathname();
+  const hrefs = tabs.map((tab) => tab.href);
 
   return (
     <nav
@@ -45,7 +55,7 @@ export function StudyTabsBar({ tabs }: { tabs: readonly StudyTabLink[] }) {
     >
       {tabs.map((tab) => {
         const Icon = ICONS[tab.icon];
-        const active = isTabActive(tab.href, pathname);
+        const active = isTabActive(tab.href, pathname, hrefs);
         return (
           <Link
             key={tab.href}
