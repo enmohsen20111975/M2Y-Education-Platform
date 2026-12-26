@@ -1,0 +1,860 @@
+{
+  "count": 12,
+  "questionCount": 60,
+  "quizzes": [
+    {
+      "quizId": 11,
+      "title": "اختبار الوحدة الأولى - الأعداد المركبة",
+      "grade": "grade-10",
+      "subject": "math",
+      "difficulty": "medium",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 101,
+          "text": "ما قيمة i²؟",
+          "questionType": "multiple_choice",
+          "explanation": "i² = -1 بحسب التعريف",
+          "options": [
+            "1",
+            "-1",
+            "i",
+            "-i"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 102,
+          "text": "ما مرافق العدد 3 + 4i؟",
+          "questionType": "multiple_choice",
+          "explanation": "مرافق a + bi هو a - bi",
+          "options": [
+            "3 + 4i",
+            "3 - 4i",
+            "-3 + 4i",
+            "-3 - 4i"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 103,
+          "text": "ما طول العدد المركب 3 + 4i؟",
+          "questionType": "multiple_choice",
+          "explanation": "الطول = √(9+16) = 5",
+          "options": [
+            "7",
+            "5",
+            "25",
+            "1"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 104,
+          "text": "العدد 5 هو عدد مركب",
+          "questionType": "true_false",
+          "explanation": "كل عدد حقيقي هو عدد مركب",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 105,
+          "text": "ما ناتج (2+3i) + (4+5i)؟",
+          "questionType": "multiple_choice",
+          "explanation": "نجمع الأجزاء المتشابهة",
+          "options": [
+            "6 + 8i",
+            "8 + 6i",
+            "6 + 15i",
+            "2 + 8i"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "quizId": 12,
+      "title": "اختبار الوحدة الثانية - المعادلات",
+      "grade": "grade-10",
+      "subject": "math",
+      "difficulty": "medium",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 106,
+          "text": "حل المعادلة: x² - 9 = 0",
+          "questionType": "multiple_choice",
+          "explanation": "x² = 9، إذن x = ±3",
+          "options": [
+            "x = 3",
+            "x = ±3",
+            "x = 9",
+            "x = 0"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 107,
+          "text": "حل المعادلة: 2x + 6 = 0",
+          "questionType": "multiple_choice",
+          "explanation": "2x = -6، إذن x = -3",
+          "options": [
+            "x = 3",
+            "x = -3",
+            "x = 6",
+            "x = -6"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 108,
+          "text": "المعادلة x² + 1 = 0 لها حلول حقيقية",
+          "questionType": "true_false",
+          "explanation": "x² = -1 ليس لها حل حقيقي",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 109,
+          "text": "ما جذري المعادلة: x² - 5x + 6 = 0؟",
+          "questionType": "multiple_choice",
+          "explanation": "(x-2)(x-3) = 0",
+          "options": [
+            "1, 6",
+            "2, 3",
+            "-2, -3",
+            "0, 5"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 110,
+          "text": "المعادلة من الدرجة الثانية لها جذران على الأكثر",
+          "questionType": "true_false",
+          "explanation": "المعادلة من الدرجة الثانية لها جذران على الأكثر",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "quizId": 13,
+      "title": "اختبار الوحدة الثالثة - الدوال",
+      "grade": "grade-10",
+      "subject": "math",
+      "difficulty": "hard",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 111,
+          "text": "ما مجال الدالة f(x) = 1/x؟",
+          "questionType": "multiple_choice",
+          "explanation": "لا يمكن القسمة على صفر",
+          "options": [
+            "ℝ",
+            "ℝ - {0}",
+            "ℝ⁺",
+            "ℝ⁻"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 112,
+          "text": "ما مدى الدالة f(x) = x²؟",
+          "questionType": "multiple_choice",
+          "explanation": "مربع أي عدد حقيقي موجب أو صفر",
+          "options": [
+            "ℝ",
+            "ℝ⁺ ∪ {0}",
+            "ℝ⁺",
+            "ℝ⁻"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 113,
+          "text": "الدالة f(x) = x³ دالة زوجية",
+          "questionType": "true_false",
+          "explanation": "x³ دالة فردية لأن f(-x) = -f(x)",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 114,
+          "text": "الدالة f(x) = x² دالة زوجية",
+          "questionType": "true_false",
+          "explanation": "f(-x) = (-x)² = x² = f(x)",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 115,
+          "text": "ما نقطة تقاطع f(x) = 2x - 4 مع محور x؟",
+          "questionType": "multiple_choice",
+          "explanation": "2x - 4 = 0 → x = 2",
+          "options": [
+            "0, 0)",
+            "(2, 0)",
+            "(0, -4)",
+            "(4, 0)"
+          ],
+          "correctIndex": 1
+        }
+      ]
+    },
+    {
+      "quizId": 14,
+      "title": "اختبار الوحدة الأولى - الحركة",
+      "grade": "grade-10",
+      "subject": "physics",
+      "difficulty": "medium",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 116,
+          "text": "ما وحدة قياس السرعة في النظام الدولي؟",
+          "questionType": "multiple_choice",
+          "explanation": "متر/ثانية هي وحدة السرعة",
+          "options": [
+            "m/s",
+            "km/h",
+            "m/s²",
+            "N"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 117,
+          "text": "التسارع هو معدل تغير السرعة مع الزمن",
+          "questionType": "true_false",
+          "explanation": "a = Δv/Δt",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 118,
+          "text": "ما قانون السرعة النهائية؟",
+          "questionType": "multiple_choice",
+          "explanation": "معادلة الحركة",
+          "options": [
+            "v = v₀ + at",
+            "v = v₀t",
+            "v = at",
+            "v = v₀/t"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 119,
+          "text": "إذا تحرك جسم بسرعة ثابتة، فإن تسارعه يساوي صفر",
+          "questionType": "true_false",
+          "explanation": "التسارع هو تغير السرعة",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 120,
+          "text": "ما وحدة قياس التسارع؟",
+          "questionType": "multiple_choice",
+          "explanation": "متر/ثانية²",
+          "options": [
+            "m/s",
+            "m/s²",
+            "N",
+            "J"
+          ],
+          "correctIndex": 1
+        }
+      ]
+    },
+    {
+      "quizId": 15,
+      "title": "اختبار الوحدة الثانية - القوى",
+      "grade": "grade-10",
+      "subject": "physics",
+      "difficulty": "medium",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 121,
+          "text": "ما قانون نيوتن الثاني؟",
+          "questionType": "multiple_choice",
+          "explanation": "القوة = الكتلة × التسارع",
+          "options": [
+            "F = ma",
+            "F = mv",
+            "F = m/a",
+            "F = mg"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 122,
+          "text": "وحدة قياس القوة هي النيوتن",
+          "questionType": "true_false",
+          "explanation": "النيوتن (N) = kg·m/s²",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 123,
+          "text": "إذا كانت القوة 10N والكتلة 2kg، ما التسارع؟",
+          "questionType": "multiple_choice",
+          "explanation": "a = F/m = 10/2 = 5",
+          "options": [
+            "5 m/s²",
+            "20 m/s²",
+            "0.2 m/s²",
+            "12 m/s²"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 124,
+          "text": "قانون نيوتن الأول ينص على أن الجسم الساكن يبقى ساكناً",
+          "questionType": "true_false",
+          "explanation": "ما لم تؤثر عليه قوة خارجية",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 125,
+          "text": "ما قوة الجاذبية على جسم كتلته 5kg؟ (g = 10)",
+          "questionType": "multiple_choice",
+          "explanation": "W = mg = 5 × 10 = 50 N",
+          "options": [
+            "5 N",
+            "50 N",
+            "0.5 N",
+            "500 N"
+          ],
+          "correctIndex": 1
+        }
+      ]
+    },
+    {
+      "quizId": 16,
+      "title": "اختبار الوحدة الأولى - الذرة",
+      "grade": "grade-10",
+      "subject": "chemistry",
+      "difficulty": "medium",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 126,
+          "text": "ما مكونات الذرة؟",
+          "questionType": "multiple_choice",
+          "explanation": "الذرة تتكون من البروتونات والنيوترونات في النواة والإلكترونات تدور حولها",
+          "options": [
+            "بروتونات فقط",
+            "بروتونات، نيوترونات، إلكترونات",
+            "إلكترونات فقط",
+            "نيوترونات فقط"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 127,
+          "text": "العدد الذري يساوي عدد البروتونات",
+          "questionType": "true_false",
+          "explanation": "العدد الذري Z = عدد البروتونات",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 128,
+          "text": "أين توجد البروتونات في الذرة؟",
+          "questionType": "multiple_choice",
+          "explanation": "البروتونات والنيوترونات في النواة",
+          "options": [
+            "في النواة",
+            "حول النواة",
+            "في المستويات",
+            "في الأغلفة"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 129,
+          "text": "الإلكترونات سالبة الشحنة",
+          "questionType": "true_false",
+          "explanation": "شحنة الإلكترون = -1",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 130,
+          "text": "ما العدد الكتلي؟",
+          "questionType": "multiple_choice",
+          "explanation": "A = p + n",
+          "options": [
+            "عدد البروتونات",
+            "عدد الإلكترونات",
+            "عدد البروتونات + عدد النيوترونات",
+            "عدد النيوترونات"
+          ],
+          "correctIndex": 2
+        }
+      ]
+    },
+    {
+      "quizId": 17,
+      "title": "اختبار الوحدة الأولى - الخلية",
+      "grade": "grade-10",
+      "subject": "biology",
+      "difficulty": "easy",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 131,
+          "text": "ما العضو المسؤول عن إنتاج الطاقة في الخلية؟",
+          "questionType": "multiple_choice",
+          "explanation": "الميتوكوندريا هي محطة الطاقة",
+          "options": [
+            "النواة",
+            "الميتوكوندريا",
+            "الريبوسومات",
+            "جهاز جولجي"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 132,
+          "text": "الغشاء الخلوي يتحكم في دخول وخروج المواد",
+          "questionType": "true_false",
+          "explanation": "الغشاء نفاذي انتقائي",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 133,
+          "text": "أين توجد المادة الوراثية؟",
+          "questionType": "multiple_choice",
+          "explanation": "DNA في النواة",
+          "options": [
+            "النواة",
+            "السيتوبلازم",
+            "الغشاء",
+            "الميتوكوندريا"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 134,
+          "text": "الخلية النباتية تحتوي على جدار خلوي",
+          "questionType": "true_false",
+          "explanation": "جدار خلوي من السيليلوز",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 135,
+          "text": "ما وظيفة الريبوسومات؟",
+          "questionType": "multiple_choice",
+          "explanation": "الريبوسومات تصنع البروتين",
+          "options": [
+            "إنتاج الطاقة",
+            "تصنيع البروتين",
+            "هضم المواد",
+            "تخزين المواد"
+          ],
+          "correctIndex": 1
+        }
+      ]
+    },
+    {
+      "quizId": 18,
+      "title": "اختبار النحو - المعرب والمبني",
+      "grade": "grade-10",
+      "subject": "arabic",
+      "difficulty": "medium",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 136,
+          "text": "ما إعراب كلمة 'الطالب' في: جاء الطالبُ؟",
+          "questionType": "multiple_choice",
+          "explanation": "الطالب: فاعل مرفوع بالضمة",
+          "options": [
+            "فاعل مرفوع",
+            "مبتدأ مرفوع",
+            "خبر مرفوع",
+            "مفعول به"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 137,
+          "text": "الفعل الماضي مبني على الفتح",
+          "questionType": "true_false",
+          "explanation": "الفعل الماضي مبني",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 138,
+          "text": "ما إعراب 'الكتابَ' في: قرأتُ الكتابَ؟",
+          "questionType": "multiple_choice",
+          "explanation": "مفعول به منصوب بالفتحة",
+          "options": [
+            "فاعل",
+            "مفعول به منصوب",
+            "مبتدأ",
+            "خبر"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 139,
+          "text": "الاسم المفرد يرفع بالضمة",
+          "questionType": "true_false",
+          "explanation": "الضمة علامة الرفع",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 140,
+          "text": "ما نوع الجملة: العلمُ نورٌ؟",
+          "questionType": "multiple_choice",
+          "explanation": "تبدأ باسم",
+          "options": [
+            "جملة اسمية",
+            "جملة فعلية",
+            "شبه جملة",
+            "جملة شرطية"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "quizId": 19,
+      "title": "اختبار التفاضل - المشتقات",
+      "grade": "grade-11",
+      "subject": "math",
+      "difficulty": "hard",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 141,
+          "text": "ما مشتقة x²؟",
+          "questionType": "multiple_choice",
+          "explanation": "d/dx(x²) = 2x",
+          "options": [
+            "x",
+            "2x",
+            "2x²",
+            "x²"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 142,
+          "text": "مشتقة sin(x) هي cos(x)",
+          "questionType": "true_false",
+          "explanation": "d/dx(sin x) = cos x",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 143,
+          "text": "ما مشتقة eˣ؟",
+          "questionType": "multiple_choice",
+          "explanation": "d/dx(eˣ) = eˣ",
+          "options": [
+            "xeˣ",
+            "eˣ",
+            "e",
+            "1"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 144,
+          "text": "مشتقة ln(x) هي 1/x",
+          "questionType": "true_false",
+          "explanation": "d/dx(ln x) = 1/x",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 145,
+          "text": "ما مشتقة 3x³؟",
+          "questionType": "multiple_choice",
+          "explanation": "d/dx(3x³) = 9x²",
+          "options": [
+            "3x²",
+            "9x²",
+            "x²",
+            "9x"
+          ],
+          "correctIndex": 1
+        }
+      ]
+    },
+    {
+      "quizId": 20,
+      "title": "اختبار الكهرباء الساكنة",
+      "grade": "grade-11",
+      "subject": "physics",
+      "difficulty": "hard",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 146,
+          "text": "ما قانون كولوم؟",
+          "questionType": "multiple_choice",
+          "explanation": "قوة التجاذب/التنافر",
+          "options": [
+            "F = kq₁q₂/r²",
+            "F = kq₁q₂/r",
+            "F = q₁q₂/r²",
+            "F = kr²/q₁q₂"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 147,
+          "text": "الشحنات المتشابهة تتنافر",
+          "questionType": "true_false",
+          "explanation": "الموجب يتنافر مع الموجب",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 148,
+          "text": "ما وحدة الشحنة الكهربائية؟",
+          "questionType": "multiple_choice",
+          "explanation": "الكولوم (C)",
+          "options": [
+            "نيوتن",
+            "كولوم",
+            "جول",
+            "فولت"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 149,
+          "text": "الشحنة السالبة تتجاذب مع الموجبة",
+          "questionType": "true_false",
+          "explanation": "الشحنات المختلفة تتجاذب",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 150,
+          "text": "ما المجال الكهربائي عند نقطة؟",
+          "questionType": "multiple_choice",
+          "explanation": "القوة لكل وحدة شحنة",
+          "options": [
+            "E = F/q",
+            "E = Fq",
+            "E = q/F",
+            "E = 1/Fq"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "quizId": 21,
+      "title": "اختبار التكامل - الأساسيات",
+      "grade": "grade-10",
+      "subject": "math",
+      "difficulty": "hard",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 151,
+          "text": "ما تكامل x dx؟",
+          "questionType": "multiple_choice",
+          "explanation": "∫x dx = x²/2 + C",
+          "options": [
+            "x² + C",
+            "x²/2 + C",
+            "2x + C",
+            "x/2 + C"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 152,
+          "text": "تكامل sin(x) هو -cos(x)",
+          "questionType": "true_false",
+          "explanation": "∫sin x dx = -cos x + C",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 153,
+          "text": "ما تكامل eˣ؟",
+          "questionType": "multiple_choice",
+          "explanation": "∫eˣ dx = eˣ + C",
+          "options": [
+            "xeˣ + C",
+            "eˣ + C",
+            "e + C",
+            "1/eˣ + C"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 154,
+          "text": "تكامل 1/x هو ln|x|",
+          "questionType": "true_false",
+          "explanation": "∫1/x dx = ln|x| + C",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 155,
+          "text": "ما تكامل 2x³؟",
+          "questionType": "multiple_choice",
+          "explanation": "∫2x³ dx = x⁴/2 + C",
+          "options": [
+            "2x⁴ + C",
+            "x⁴/2 + C",
+            "6x² + C",
+            "x⁴ + C"
+          ],
+          "correctIndex": 1
+        }
+      ]
+    },
+    {
+      "quizId": 22,
+      "title": "اختبار الفيزياء الحديثة",
+      "grade": "grade-10",
+      "subject": "physics",
+      "difficulty": "hard",
+      "questionCount": 5,
+      "questions": [
+        {
+          "questionId": 156,
+          "text": "ما معادلة أينشتاين للطاقة؟",
+          "questionType": "multiple_choice",
+          "explanation": "تكافؤ الطاقة والكتلة",
+          "options": [
+            "E = mc²",
+            "E = mv²",
+            "E = ½mv²",
+            "E = mgh"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 157,
+          "text": "سرعة الضوء في الفراغ ثابتة",
+          "questionType": "true_false",
+          "explanation": "c ≈ 3 × 10⁸ m/s",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 158,
+          "text": "ما ظاهرة التأثير الكهروضوئي؟",
+          "questionType": "multiple_choice",
+          "explanation": "أينشتاين فسرها",
+          "options": [
+            "انبعاث إلكترونات من سطح معدني",
+            "انعكاس الضوء",
+            "انكسار الضوء",
+            "تشتت الضوء"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "questionId": 159,
+          "text": "الفوتون له كتلة سكون",
+          "questionType": "true_false",
+          "explanation": "الفوتون كتلته صفر",
+          "options": [
+            "صح",
+            "خطأ"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "questionId": 160,
+          "text": "ما ثابت بلانك؟",
+          "questionType": "multiple_choice",
+          "explanation": "h = 6.63 × 10⁻³⁴",
+          "options": [
+            "6.63 × 10⁻³⁴ J·s",
+            "3 × 10⁸ m/s",
+            "9.8 m/s²",
+            "6.67 × 10⁻¹¹ N·m²/kg²"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    }
+  ]
+}
