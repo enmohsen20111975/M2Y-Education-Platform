@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, BarChart3, FileText, Sparkles, Workflow, type LucideIcon } from "lucide-react";
+import { ArrowLeft, BarChart3, ClipboardList, FileText, Sparkles, Workflow, type LucideIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLocale } from "@/components/shared/shell/locale-provider";
 import { homeCopyFor, type LeadMagnetItem } from "./copy";
@@ -10,12 +10,13 @@ const ICONS: Record<LeadMagnetItem["icon"], LucideIcon> = {
   chart: BarChart3,
   pdf: FileText,
   diagram: Workflow,
+  report: ClipboardList,
 };
 
 /**
- * Lead-magnet strip (Wave UX-2): a high-energy violet showcase of the three
- * browser-native free tools with explicit conversion framing — try free,
- * then pick a paid portal.
+ * Lead-magnet strip (Wave UX-2 + S1-Brave IA): a high-energy violet showcase
+ * of the four browser-native free tools with explicit conversion framing —
+ * try free, then pick a paid portal.
  */
 export function LeadMagnetStrip() {
   const { locale } = useLocale();
@@ -33,7 +34,7 @@ export function LeadMagnetStrip() {
           {copy.leadMagnet.subtitle}
         </p>
       </div>
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {copy.leadMagnet.items.map((item) => {
           const Icon = ICONS[item.icon];
           return (

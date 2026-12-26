@@ -21,7 +21,7 @@ export const HOME_COPY_EN: HomeCopy = {
   ctaTertiary: {
     label: "Try the free tools now",
     href: "/free-tools",
-    description: "Data analyzer, PDF studio, and diagram studio — no sign-up, no server uploads.",
+    description: "Data analyzer, PDF studio, diagram studio, and BI report builder — no sign-up, no server uploads.",
   },
   portalsIntro: {
     title: "Two separated portals… one integrated experience",
@@ -30,39 +30,46 @@ export const HOME_COPY_EN: HomeCopy = {
   },
   engineersPortal: {
     eyebrow: "Engineers & Professionals sector",
-    title: "The 7 global certifications + reference engineering calculators + live simulators",
+    title: "7 global certifications, 20 reference calculators, 298 equations, and live industrial simulators",
     subtitle:
-      "A complete professional track: from certification prep to reference calculators with measured examples, to live physics simulators on real mathematical models.",
+      "A complete professional track: global certification prep, reference calculators and equations with measured examples, chained design pipelines & IEC/NEC tables, the scientific & chemistry workbench, interactive simulators, and a 22-course foundation academy.",
     highlights: [
       "Seven global certifications: CMRP, CAMA, CRE, PMP, Six Sigma, MLT, CRL",
-      "Reference calculators (electrical, mechanical, hydraulic, reliability) with documented steps",
-      "Interactive electrical and hydraulic simulators that run in your browser",
+      "20 reference engineering calculators and 298 interactive equations with documented steps",
+      "4 industrial simulators: electrical, hydraulic, PLC, and digital logic gates",
+      "Engineering Foundation Academy: 22 complete university-grade courses",
     ],
-    chips: ["Global certifications", "Reference calculators", "Live simulators"],
+    chips: ["7 certifications", "20 calculators", "298 equations", "4 simulators", "22 courses"],
     ctaLabel: "Enter the Engineers & Certifications portal",
     ctaHref: "/certifications",
     quickLinks: [
       { label: "Engineering calculators", href: "/engineering", description: "" },
-      { label: "Live physics simulators", href: "/engineering/simulators", description: "" },
+      { label: "Equations encyclopedia (298)", href: "/engineering/equations", description: "" },
+      { label: "Foundation Academy (22 courses)", href: "/engineering/academy", description: "" },
+      { label: "Live industrial simulators", href: "/engineering/simulators", description: "" },
     ],
   },
   schoolPortal: {
     eyebrow: "High-school science sector",
-    title: "Math & physics like a pro tutor + the interactive function & motion lab",
+    title: "Math & physics like a pro tutor + a video academy and interactive labs",
     subtitle:
-      "A structured senior-grade curriculum: deep unhurried explanations, step-by-step worked examples, instant graded practice, and an interactive lab.",
+      "A structured senior-grade curriculum: deep unhurried explanations, step-by-step worked examples, instant graded practice, a 400+ video academy, and interactive labs to experiment with concepts.",
     highlights: [
       "Math curriculum: algebra, equations, calculus, and geometry",
-      "Physics curriculum: mechanics, electricity, and modern physics",
-      "Interactive function & motion lab to experiment with concepts live",
+      "Physics curriculum: all 8 official chapters from electricity to modern physics",
+      "Video academy: 400+ videos with grade 10/11 curriculum maps",
+      "Interactive labs: functions, motion, simulations, and matrix solving",
     ],
-    chips: ["Math", "Physics", "Interactive labs"],
+    chips: ["Math", "Physics", "400+ videos", "Interactive labs"],
     ctaLabel: "Enter the High School portal",
     ctaHref: "/school",
-    quickLinks: [{ label: "Interactive function & motion lab", href: "/school/labs", description: "" }],
+    quickLinks: [
+      { label: "Interactive function & motion lab", href: "/school/labs", description: "" },
+      { label: "Video academy (400+ videos)", href: "/school/videos", description: "" },
+    ],
   },
   leadMagnet: {
-    title: "Try before you subscribe — three fully free tools",
+    title: "Try before you subscribe — four fully free tools",
     subtitle: "Every tool runs 100% in your browser: no account, no uploads, no waiting.",
     note: "The free tools are your practical first step toward the paid professional suites — try them, then pick your portal.",
     items: [
@@ -84,6 +91,12 @@ export const HOME_COPY_EN: HomeCopy = {
         description: "Build professional interactive flowcharts and engineering diagrams.",
         icon: "diagram",
       },
+      {
+        href: "/free-tools/report-builder",
+        title: "BI Report Builder",
+        description: "KPI reports and charts from CSV data with ready templates and instant export.",
+        icon: "report",
+      },
     ],
   },
   howItWorks: {
@@ -95,7 +108,7 @@ export const HOME_COPY_EN: HomeCopy = {
         icon: "compass",
         title: "1. Pick your portal and try for free",
         description:
-          "The engineers & certifications portal, or the science portal — and start instantly with the three free tools, no sign-up.",
+          "The engineers & certifications portal, or the science portal — and start instantly with the four free tools, no sign-up.",
       },
       {
         icon: "shield",
@@ -114,7 +127,10 @@ export const HOME_COPY_EN: HomeCopy = {
   stats: {
     certificationsLabel: "global certifications on the engineers track",
     calculatorsLabel: "reference engineering calculators",
-    simulatorsLabel: "live interactive simulators",
+    equationsLabel: "interactive engineering equations",
+    academyCoursesLabel: "engineering academy courses",
+    simulatorsLabel: "live industrial simulators",
+    schoolVideosLabel: "high-school video lessons",
     freeToolsLabel: "100% free tools",
   },
   closing: {

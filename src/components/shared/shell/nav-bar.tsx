@@ -9,7 +9,6 @@ import {
   LayoutDashboard,
   Menu,
   ShieldCheck,
-  Sparkles,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -18,7 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useLocale } from "./locale-provider";
 import { PortalMenu } from "./portal-menu";
 import { MobileNavDrawer } from "./mobile-nav-drawer";
-import { isNavActive, planPrimaryNav } from "./nav-model";
+import { planPrimaryNav } from "./nav-model";
 import { fetchJson, postJson } from "@/lib/http-client";
 import { localeLabel, oppositeLocale } from "@/lib/i18n";
 import { portalCopyOf } from "@/lib/i18n-copy-ar";
@@ -32,19 +31,12 @@ interface MeResponse {
 
 type AuthState = "loading" | "signed-in" | "signed-out";
 
-function navLinkClass(href: string, pathname: string | null, extra?: string): string {
-  return cn(
-    "rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground",
-    isNavActive(href, pathname) ? "font-semibold text-primary" : "font-medium text-foreground/80",
-    extra,
-  );
-}
-
 /**
- * Commercial NavBar (Wave UX-2): primary navigation organized into
- * color-coded portals — engineers & certifications, high school, free tools
- * — plus the session-gated «لوحتي» entry. The `/admin` link renders ONLY
- * when `/api/v1/auth/me` reports `user.role === "SUPER_ADMIN"`; it is
+ * Commercial NavBar (Wave UX-2 + S1-Brave IA): primary navigation organized
+ * into three color-coded portals — engineers & certifications (7 wings),
+ * high school (3 wings), and the free-tools hub with all 4 browser-native
+ * tools — plus the session-gated «لوحتي» entry. The `/admin` link renders
+ * ONLY when `/api/v1/auth/me` reports `user.role === "SUPER_ADMIN"`; it is
  * absent for anonymous, USER, and STUDENT sessions (server-side RBAC still
  * enforces the route itself). BiDi: user email isolated with `bidi-ltr`,
  * layout uses logical start/end utilities only.
@@ -113,10 +105,6 @@ export function NavBar() {
           {plan.portals.map((portal) => (
             <PortalMenu key={portal.id} portal={portal} pathname={pathname} />
           ))}
-          <Link href={plan.freeTools.href} className={navLinkClass(plan.freeTools.href, pathname)}>
-            <Sparkles className="me-1 inline h-4 w-4 text-sector-free" aria-hidden="true" />
-            {ext.portals.freeTools}
-          </Link>
           {plan.showDashboard ? (
             <Link
               href="/dashboard"

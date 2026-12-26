@@ -17,14 +17,18 @@ import {
  * gating of the `/admin` nav entry.
  */
 
-/** The six commercial destinations the home page must cover. */
+/** The commercial destinations the home page must cover (S1-Brave IA). */
 const REQUIRED_PORTAL_LINKS = [
   "/certifications",
   "/engineering",
+  "/engineering/equations",
+  "/engineering/academy",
   "/engineering/simulators",
   "/school",
+  "/school/videos",
   "/school/labs",
   "/free-tools",
+  "/free-tools/report-builder",
 ] as const;
 
 /** The mandated Arabic hero CTA labels (quoted verbatim from Wave UX-2). */
@@ -79,7 +83,12 @@ describe("home page copy & portal links", () => {
       );
       expect(copy.schoolPortal.quickLinks.map((link) => link.href)).toContain("/school/labs");
       expect(copy.leadMagnet.items.map((item) => item.href)).toEqual(
-        expect.arrayContaining(["/free-tools/data-analyzer", "/free-tools/pdf", "/free-tools/diagram-studio"]),
+        expect.arrayContaining([
+          "/free-tools/data-analyzer",
+          "/free-tools/pdf",
+          "/free-tools/diagram-studio",
+          "/free-tools/report-builder",
+        ]),
       );
     }
     expect(homeCopyFor("ar")).toBe(HOME_COPY_AR);
@@ -179,14 +188,14 @@ describe("nav visibility helper — /admin is SUPER_ADMIN-only", () => {
     expect(planPrimaryNav(false, "SUPER_ADMIN").showAdmin).toBe(false);
   });
 
-  it("always includes the two portals and the free-tools link", () => {
+  it("always includes the three portals and the free-tools link", () => {
     for (const [signedIn, role] of [
       [false, null],
       [true, "STUDENT"],
       [true, "SUPER_ADMIN"],
     ] as const) {
       const plan = planPrimaryNav(signedIn, role);
-      expect(plan.portals.map((portal) => portal.id)).toEqual(["engineers", "school"]);
+      expect(plan.portals.map((portal) => portal.id)).toEqual(["engineers", "school", "free"]);
       expect(plan.freeTools.href).toBe(FREE_TOOLS_LINK.href);
     }
   });
