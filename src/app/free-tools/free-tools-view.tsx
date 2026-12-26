@@ -22,8 +22,18 @@ interface ToolCardSpec {
 }
 
 function useToolCards(): ToolCardSpec[] {
-  const { copy } = useLocale();
+  const { locale, copy } = useLocale();
   const { analyzer, pdf, diagram } = copy.freeTools;
+  const reportBuilder =
+    locale === "ar"
+      ? {
+          name: "منشئ التقارير التفاعلية (BI)",
+          description: "تقارير KPI ورسوم بيانية وجداول من بيانات CSV مع 3 قوالب جاهزة وتصدير JSON/HTML/طباعة — كل شيء داخل المتصفح.",
+        }
+      : {
+          name: "Visual BI report builder",
+          description: "KPI reports, charts and tables from CSV data with 3 ready templates and JSON/HTML/print export — everything inside your browser.",
+        };
   return [
     {
       href: "/free-tools/data-analyzer",
@@ -46,8 +56,8 @@ function useToolCards(): ToolCardSpec[] {
     {
       href: "/free-tools/report-builder",
       icon: <ClipboardList className="h-6 w-6 text-primary" aria-hidden="true" />,
-      name: "منشئ التقارير التفاعلية (BI)",
-      description: "تقارير KPI ورسوم بيانية وجداول من بيانات CSV مع 3 قوالب جاهزة وتصدير JSON/HTML/طباعة — كل شيء داخل المتصفح.",
+      name: reportBuilder.name,
+      description: reportBuilder.description,
     },
   ];
 }

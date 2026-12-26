@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useLocale } from "@/components/shared/shell/locale-provider";
 import {
   solveCubic,
   solveQuadratic,
@@ -13,12 +14,13 @@ import {
   vectorMagnitude,
   vectorUnit,
 } from "@/domains/engineering/scientific/solvers";
+import { SCIENTIFIC_COPY } from "./copy";
 
-function NumberField({ id, labelAr, value, onChange }: { id: string; labelAr: string; value: string; onChange: (v: string) => void }) {
+function NumberField({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (v: string) => void }) {
   return (
     <div className="space-y-1">
       <Label htmlFor={id} className="text-sm">
-        {labelAr}
+        {label}
       </Label>
       <Input id={id} type="number" dir="ltr" value={value} onChange={(event) => onChange(event.target.value)} />
     </div>
@@ -26,6 +28,8 @@ function NumberField({ id, labelAr, value, onChange }: { id: string; labelAr: st
 }
 
 function VectorPanel() {
+  const { locale } = useLocale();
+  const t = SCIENTIFIC_COPY[locale].numeric;
   const [a, setA] = React.useState<[string, string, string]>(["1", "2", "2"]);
   const [b, setB] = React.useState<[string, string, string]>(["3", "0", "4"]);
   const av = a.map(Number);
@@ -38,9 +42,9 @@ function VectorPanel() {
         ["|b|", vectorMagnitude(bv).toFixed(4)],
         ["a · b", vectorDot(av, bv).toFixed(4)],
         ["a × b", `[${vectorCross(av as never, bv as never).map((x) => x.toFixed(3)).join(", ")}]`],
-        ["الزاوية بينهما", `${vectorAngleDeg(av, bv).toFixed(3)}°`],
+        [t.angleBetween, `${vectorAngleDeg(av, bv).toFixed(3)}°`],
         ["a + b", `[${vectorAdd(av, bv).join(", ")}]`],
-        ["â (موحد)", `[${vectorUnit(av).map((x) => x.toFixed(4)).join(", ")}]`],
+        [t.unitVector, `[${vectorUnit(av).map((x) => x.toFixed(4)).join(", ")}]`],
       ]
     : [];
 
@@ -50,14 +54,14 @@ function VectorPanel() {
         {([["a", setA], ["b", setB]] as const).map(([name, setter]) => (
           <div key={name} className="rounded-lg border p-3">
             <p className="mb-2 text-sm font-semibold" dir="ltr">
-              Vector {name}
+              {t.vectorLabel(name)}
             </p>
             <div className="grid grid-cols-3 gap-2">
               {([0, 1, 2] as const).map((index) => (
                 <NumberField
                   key={index}
                   id={`vec-${name}-${index}`}
-                  labelAr={`${name}[${index + 1}]`}
+                  label={`${name}[${index + 1}]`}
                   value={name === "a" ? a[index] : b[index]}
                   onChange={(next) =>
                     setter((previous) => {
@@ -84,13 +88,15 @@ function VectorPanel() {
           </div>
         ))}
       </dl>
-      {!valid ? <p className="text-sm text-red-700">أدخل مركبات رقمية صالحة.</p> : null}
+      {!valid ? <p className="text-sm text-red-700">{t.invalidComponents}</p> : null}
     </div>
   );
 }
 
 
 function EquationsPanel() {
+  const { locale } = useLocale();
+  const t = SCIENTIFIC_COPY[locale].numeric;
   const [quadratic, setQuadratic] = React.useState<[string, string, string]>(["1", "-5", "6"]);
   const [cubic, setCubic] = React.useState<[string, string, string, string]>(["1", "-6", "11", "-6"]);
   const quad = quadratic.map(Number);
@@ -104,10 +110,10 @@ function EquationsPanel() {
       const solved = solveQuadratic(quad[0], quad[1], quad[2]);
       quadResult = solved.realRoots.length > 0
         ? `x = ${solved.realRoots.map((root) => root.toFixed(6)).join(", ")}`
-        : `جذور مركبة: ${solved.complexRoots.map((root) => `${root.re}${root.im >= 0 ? "+" : ""}${root.im}i`).join(" ، ")}`;
+        : `${t.complexRoots}${solved.complexRoots.map((root) => `${root.re}${root.im >= 0 ? "+" : ""}${root.im}i`).join(" ، ")}`;
     }
   } catch (caught) {
-    quadResult = caught instanceof Error ? caught.message : "لا حل";
+    quadResult = caught instanceof Error ? caught.message : t.noSolution;
   }
   let cubicResult = "";
   try {
@@ -115,10 +121,10 @@ function EquationsPanel() {
       const solved = solveCubic(cub[0], cub[1], cub[2], cub[3]);
       cubicResult = solved.realRoots.length > 0
         ? `x = ${solved.realRoots.map((root) => root.toFixed(6)).join(", ")}`
-        : "لا جذور حقيقية — راجع المعاملات";
+        : t.noRealRoots;
     }
   } catch (caught) {
-    cubicResult = caught instanceof Error ? caught.message : "لا حل";
+    cubicResult = caught instanceof Error ? caught.message : t.noSolution;
   }
 
   return (
@@ -132,7 +138,7 @@ function EquationsPanel() {
             <NumberField
               key={name}
               id={`quad-${name}`}
-              labelAr={name}
+              label={name}
               value={quadratic[index]}
               onChange={(next) =>
                 setQuadratic((previous) => {
@@ -157,7 +163,7 @@ function EquationsPanel() {
             <NumberField
               key={name}
               id={`cubic-${name}`}
-              labelAr={name}
+              label={name}
               value={cubic[index]}
               onChange={(next) =>
                 setCubic((previous) => {

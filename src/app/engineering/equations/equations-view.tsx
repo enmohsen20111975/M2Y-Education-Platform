@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { useLocale } from "@/components/shared/shell/locale-provider";
 import {
   getEquationPack,
   listEquationPacks,
@@ -14,27 +15,21 @@ import {
   type Discipline,
   type EquationRecord,
 } from "@/domains/engineering/equations/equations-service";
+import { EQUATIONS_COPY } from "./copy";
 import { EquationDetail } from "./equation-detail";
 
-const DISCIPLINE_LABELS_AR: Record<Discipline, string> = {
-  electrical: "كهربائية",
-  mechanical: "ميكانيكية",
-  civil: "مدني",
-  chemical: "كيميائية",
-  mathematics: "رياضيات",
-};
-
-const DIFFICULTY_AR: Record<string, string> = {
-  beginner: "مبتدئ",
-  intermediate: "متوسط",
-  advanced: "متقدم",
-};
+/** Substitutes the "{count}" placeholder in count-aware copy templates. */
+function withCount(template: string, count: number): string {
+  return template.replace("{count}", String(count));
+}
 
 /**
  * Equations encyclopedia view (P2-EQUATIONS-SCIENTIFIC): whole-corpus search,
  * discipline tabs + category chips, and a live solve panel per equation.
  */
 export function EquationsView() {
+  const { locale } = useLocale();
+  const t = EQUATIONS_COPY[locale];
   const packs = React.useMemo(() => listEquationPacks(), []);
   const total = React.useMemo(() => packs.reduce((sum, pack) => sum + pack.total, 0), [packs]);
   const [discipline, setDiscipline] = React.useState<Discipline>("electrical");
@@ -49,26 +44,28 @@ export function EquationsView() {
     [results, selectedId],
   );
 
+  // Category chips: the slug is the English form (no categoryEn in the domain);
+  // Arabic reuses the harvested categoryAr of the first matching equation.
+  const categoryChipLabel = (slug: string): string =>
+    locale === "en" ? slug : (pack.equations.find((equation) => equation.category === slug)?.categoryAr ?? slug);
+
   return (
     <div className="space-y-8">
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge>
             <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
-            موسوعة المعادلات الهندسية
+            {t.title}
           </Badge>
-          <Badge variant="outline">{total} معادلة موثقة</Badge>
-          <Badge variant="outline">حل مباشر آمن بدون eval</Badge>
+          <Badge variant="outline">{withCount(t.documentedBadge, total)}</Badge>
+          <Badge variant="outline">{t.safeSolveBadge}</Badge>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">موسوعة المعادلات الهندسية</h1>
-        <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-          مكتبة تفاعلية من معادلات هندسية تم التحقق من قابليتها للحل آلياً — اختر معادلة، أدخل القيم، وشاهد الناتج
-          فوراً مع عرض المعادلة بـ KaTeX. المصدر: حزمة معادلات هندسية متحقق منها + ملحقات الآلة الحاسبة العلمية.
-        </p>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.title}</h1>
+        <p className="max-w-3xl text-base leading-8 text-muted-foreground">{t.intro}</p>
         <Button asChild size="sm" variant="ghost" className="w-fit">
           <Link href="/engineering/scientific">
             <FlaskConical className="h-4 w-4" aria-hidden="true" />
-            المحطة العلمية الكاملة: وحدات وثوابت وحلّالات
+            {t.scientificStationLink}
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
@@ -81,13 +78,13 @@ export function EquationsView() {
             type="search"
             dir="auto"
             className="ps-9"
-            placeholder={`ابحث في ${total} معادلة: أوم، Reynolds، ampacity…`}
+            placeholder={withCount(t.searchPlaceholder, total)}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label="بحث في المعادلات"
+            aria-label={t.searchAriaLabel}
           />
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="التبويب حسب التخصص">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t.disciplineGroupAriaLabel}>
           {packs.map((pack) => (
             <Button
               key={pack.discipline}
@@ -101,21 +98,21 @@ export function EquationsView() {
                 setSelectedId(null);
               }}
             >
-              {DISCIPLINE_LABELS_AR[pack.discipline]}
+              {t.disciplines[pack.discipline]}
               <Badge variant="outline" className="ms-1.5 border-current/30">
                 {pack.total}
               </Badge>
             </Button>
           ))}
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="التصفية حسب الفئة">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t.categoryGroupAriaLabel}>
           <Button
             type="button"
             size="sm"
             variant={category === "all" ? "secondary" : "ghost"}
             onClick={() => setCategory("all")}
           >
-            كل الفئات ({pack.total})
+            {withCount(t.allCategories, pack.total)}
           </Button>
           {pack.categories.map((categorySlug) => (
             <Button
@@ -125,7 +122,7 @@ export function EquationsView() {
               variant={category === categorySlug ? "secondary" : "ghost"}
               onClick={() => setCategory(categorySlug)}
             >
-              {pack.equations.find((equation) => equation.category === categorySlug)?.categoryAr ?? categorySlug}
+              {categoryChipLabel(categorySlug)}
             </Button>
           ))}
         </div>
@@ -133,8 +130,8 @@ export function EquationsView() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
         <div className="space-y-3">
-          <p className="text-xs text-muted-foreground">{results.length} نتيجة</p>
-          <ul className="max-h-[560px] space-y-2 overflow-y-auto pe-1" aria-label="قائمة المعادلات">
+          <p className="text-xs text-muted-foreground">{withCount(t.resultsCount, results.length)}</p>
+          <ul className="max-h-[560px] space-y-2 overflow-y-auto pe-1" aria-label={t.resultsListAriaLabel}>
             {results.slice(0, 80).map((equation) => (
               <li key={equation.id}>
                 <Card
@@ -148,13 +145,13 @@ export function EquationsView() {
                 >
                   <CardHeader className="space-y-1.5 p-4">
                     <CardTitle className="text-sm leading-snug" dir="auto">
-                      {equation.nameEn}
+                      {locale === "ar" ? equation.nameAr : equation.nameEn}
                     </CardTitle>
                     <CardDescription className="flex flex-wrap items-center gap-2 text-xs">
                       <Badge variant="outline" className="border-current/30">
-                        {equation.categoryAr}
+                        {locale === "ar" ? equation.categoryAr : equation.category}
                       </Badge>
-                      <Badge variant="secondary">{DIFFICULTY_AR[equation.difficulty] ?? equation.difficulty}</Badge>
+                      <Badge variant="secondary">{t.difficulties[equation.difficulty]}</Badge>
                       <span dir="ltr" className="font-mono">
                         {equation.formula.length > 42 ? `${equation.formula.slice(0, 42)}…` : equation.formula}
                       </span>
@@ -165,7 +162,7 @@ export function EquationsView() {
             ))}
           </ul>
           {results.length > 80 ? (
-            <p className="text-xs text-muted-foreground">تُعرض أول 80 نتيجة — استخدم البحث لتضييق النطاق.</p>
+            <p className="text-xs text-muted-foreground">{t.resultsCapped}</p>
           ) : null}
         </div>
 

@@ -16,6 +16,9 @@ import {
   type CalculatorValues,
 } from "@/lib/calculator-helpers";
 import { HttpApiError, apiErrorMessage, postJson } from "@/lib/http-client";
+import { useLocale } from "@/components/shared/shell/locale-provider";
+import { SLUG_COPY } from "./copy";
+import { EngineeringGuidePanel } from "./engineering-guide-panel";
 import { RunHistory } from "./run-history";
 import { ReportExportButton } from "./report-export-button";
 import {
@@ -49,6 +52,8 @@ function downloadFile(filename: string, content: string, mimeType: string): void
  * No calculation happens in the browser — zero duplicated solver logic.
  */
 export function CalculatorToolView({ tool }: { tool: ToolMeta }) {
+  const { locale } = useLocale();
+  const t = SLUG_COPY[locale];
   const fields = React.useMemo(() => adaptToolFields(tool), [tool]);
   const [values, setValues] = React.useState<CalculatorValues>(() => defaultCalculatorValues(fields));
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
@@ -81,7 +86,7 @@ export function CalculatorToolView({ tool }: { tool: ToolMeta }) {
     setFieldErrors(validation.errors);
     if (!validation.isValid) {
       setResult(null);
-      throw new Error("تحقق من القيم المدخلة قبل الحساب.");
+      throw new Error(t.validationFailed);
     }
     const numericInputs: Record<string, number> = {};
     for (const [key, value] of Object.entries(validation.parsed)) {
@@ -103,7 +108,7 @@ export function CalculatorToolView({ tool }: { tool: ToolMeta }) {
       setLastInputs(payload.run.inputs);
     } catch (caught) {
       setResult(null);
-      setRunError(apiErrorMessage(caught, "تعذر تنفيذ الحساب، حاول مرة أخرى."));
+      setRunError(apiErrorMessage(caught, t.runFailed));
     } finally {
       setRunning(false);
     }
@@ -138,17 +143,19 @@ export function CalculatorToolView({ tool }: { tool: ToolMeta }) {
   }
 
   const hasResult = result !== null && lastInputs !== null;
+  const toolName = locale === "ar" ? tool.nameAr : tool.nameEn;
+  const toolNameAlt = locale === "ar" ? tool.nameEn : tool.nameAr;
 
   return (
     <div className="space-y-8">
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="secondary">{tool.discipline}</Badge>
-          <Badge variant="outline">{tool.referenceExamples.length} مثال مرجعي</Badge>
+          <Badge variant="outline">{tool.referenceExamples.length} {t.referenceExamplesBadge}</Badge>
         </div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{tool.nameAr}</h1>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{toolName}</h1>
         <p className="text-sm text-muted-foreground" dir="ltr">
-          {tool.nameEn}
+          {toolNameAlt}
         </p>
         <p className="max-w-3xl text-base leading-8 text-muted-foreground">{tool.descriptionAr}</p>
       </header>
@@ -156,15 +163,15 @@ export function CalculatorToolView({ tool }: { tool: ToolMeta }) {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">مدخلات الحساب</CardTitle>
-            <CardDescription>كل القيم بالوحدات القياسية الموضحة بجانب كل حقل.</CardDescription>
+            <CardTitle className="text-base">{t.inputsTitle}</CardTitle>
+            <CardDescription>{t.inputsHint}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <CalculatorForm fields={fields} values={values} errors={fieldErrors} onChange={handleChange} />
             <div className="flex flex-wrap items-center gap-2">
               <Button type="button" onClick={() => void handleRun()} disabled={running}>
                 <Sigma className="h-4 w-4" aria-hidden="true" />
-                {running ? "جارٍ الحساب..." : "احسب عبر الخادم"}
+                {running ? t.running : t.runCta}
               </Button>
               <Button
                 type="button"
@@ -173,7 +180,7 @@ export function CalculatorToolView({ tool }: { tool: ToolMeta }) {
                 disabled={running || !hasResult || saveState === "saving"}
               >
                 <Save className="h-4 w-4" aria-hidden="true" />
-                {saveState === "saving" ? "جارٍ الحفظ..." : "حفظ النتيجة"}
+                {saveState === "saving" ? t.saving : t.saveCta}
               </Button>
               <Button type="button" variant="outline" onClick={() => handleExport("json")} disabled={!hasResult}>
                 <FileJson className="h-4 w-4" aria-hidden="true" />
@@ -190,20 +197,20 @@ export function CalculatorToolView({ tool }: { tool: ToolMeta }) {
         <div className="space-y-4">
           {runError ? <StatusBanner state="error" message={runError} /> : null}
           {saveState === "saved" ? (
-            <StatusBanner state="success" title="تم حفظ النتيجة" message="أُضيفت هذه النتيجة إلى سجل عملياتك." />
+            <StatusBanner state="success" title={t.savedTitle} message={t.savedMessage} />
           ) : null}
           {saveState === "unauthenticated" ? (
             <StatusBanner
               state="unauthenticated"
               action={
                 <Button asChild size="sm">
-                  <Link href="/login">تسجيل الدخول</Link>
+                  <Link href="/login">{t.loginCta}</Link>
                 </Button>
               }
             />
           ) : null}
           {saveState === "error" ? (
-            <StatusBanner state="error" message="تعذر حفظ النتيجة، حاول مرة أخرى." />
+            <StatusBanner state="error" message={t.saveFailed} />
           ) : null}
           {hasResult && result ? (
             <>
@@ -213,16 +220,18 @@ export function CalculatorToolView({ tool }: { tool: ToolMeta }) {
           ) : (
             <StatusBanner
               state="empty"
-              message="أدخل القيم المطلوبة ثم اضغط زر الحساب — يتم التنفيذ عبر واجهة الخادم المعتمدة."
+              message={t.emptyResultMessage}
             />
           )}
         </div>
       </div>
 
+      <EngineeringGuidePanel slug={tool.slug} />
+
       {tool.equations.length > 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">المعادلات المستخدمة</CardTitle>
+            <CardTitle className="text-base">{t.equationsTitle}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {tool.equations.map((equation) => (
@@ -242,8 +251,8 @@ export function CalculatorToolView({ tool }: { tool: ToolMeta }) {
       {tool.referenceExamples.length > 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">أمثلة مرجعية مقاسة</CardTitle>
-            <CardDescription>اضغط على أي مثال لتعبئة مدخلاته المعتمدة من المراجع.</CardDescription>
+            <CardTitle className="text-base">{t.examplesTitle}</CardTitle>
+            <CardDescription>{t.examplesHint}</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2">
             {tool.referenceExamples.map((example) => (

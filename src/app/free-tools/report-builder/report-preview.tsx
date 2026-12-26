@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useLocale } from "@/components/shared/shell/locale-provider";
 import {
   AGGREGATE_LABELS_AR,
   chartSvg,
@@ -21,12 +22,31 @@ import {
 
 const CHART_TYPES: readonly ReportWidgetType[] = ["bar", "line", "pie"];
 
+const PREVIEW_COPY = {
+  ar: {
+    title: "معاينة حية",
+    aggregateLabels: null,
+    sampleSize: (count: number) => `${count} قيمة`,
+    meta: (rows: number, columns: number) => `${rows} صف × ${columns} عمود`,
+  },
+  en: {
+    title: "Live preview",
+    aggregateLabels: { sum: "Sum", avg: "Average", min: "Min", max: "Max", count: "Count" } as Record<string, string>,
+    sampleSize: (count: number) => `${count} values`,
+    meta: (rows: number, columns: number) => `${rows} rows × ${columns} columns`,
+  },
+} as const;
+
 export function ReportPreview({ doc }: { doc: ReportDoc }) {
+  const { locale } = useLocale();
+  const t = PREVIEW_COPY[locale];
+  const aggregateLabel = (key: string): string =>
+    t.aggregateLabels && key in t.aggregateLabels ? t.aggregateLabels[key] : AGGREGATE_LABELS_AR[key as keyof typeof AGGREGATE_LABELS_AR];
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg">معاينة حية</CardTitle>
-        <CardDescription>{doc.title} — {doc.dataset.rows.length} صف × {doc.dataset.columns.length} عمود</CardDescription>
+        <CardTitle className="text-lg">{t.title}</CardTitle>
+        <CardDescription dir="auto">{doc.title} — {t.meta(doc.dataset.rows.length, doc.dataset.columns.length)}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {doc.widgets.map((widget) => {
@@ -38,7 +58,7 @@ export function ReportPreview({ doc }: { doc: ReportDoc }) {
                   {kpi.value.toLocaleString("en-US", { maximumFractionDigits: 2 })}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {kpi.label} — {AGGREGATE_LABELS_AR[widget.aggregate ?? "sum"]} ({kpi.sampleSize} قيمة)
+                  {kpi.label} — {aggregateLabel(widget.aggregate ?? "sum")} ({t.sampleSize(kpi.sampleSize)})
                 </p>
               </div>
             );

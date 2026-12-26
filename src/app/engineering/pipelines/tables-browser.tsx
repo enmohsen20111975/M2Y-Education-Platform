@@ -15,12 +15,16 @@ import {
   totalTableRowCount,
 } from "@/domains/engineering/tables/tables-service";
 import type { StandardTable } from "@/domains/engineering/tables/types";
+import { useLocale } from "@/components/shared/shell/locale-provider";
+import { PIPELINES_COPY } from "./copy";
 
 /**
  * IEC/NEC reference tables browser (ENG-PIPELINES-AND-ACADEMY): instant
  * whole-corpus search + per-table row filtering with category chips.
  */
 export function TablesBrowser() {
+  const { locale } = useLocale();
+  const t = PIPELINES_COPY[locale].tables;
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<StandardTable["category"] | "all">("all");
   const [openTableId, setOpenTableId] = React.useState<string | null>("cable-ampacity-b2");
@@ -38,13 +42,13 @@ export function TablesBrowser() {
             type="search"
             dir="auto"
             className="ps-9"
-            placeholder="ابحث في الجداول: IP66، Class J، 192 أمبير، AC-3…"
+            placeholder={t.searchPlaceholder}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label="بحث في الجداول المرجعية"
+            aria-label={t.searchAriaLabel}
           />
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="تصفية حسب التصنيف">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t.filterAriaLabel}>
           <Button
             type="button"
             size="sm"
@@ -52,7 +56,7 @@ export function TablesBrowser() {
             aria-pressed={category === "all"}
             onClick={() => setCategory("all")}
           >
-            الكل
+            {t.allCategories}
           </Button>
           {listTableCategories().map((option) => (
             <Button
@@ -63,17 +67,15 @@ export function TablesBrowser() {
               aria-pressed={category === option.value}
               onClick={() => setCategory(option.value)}
             >
-              {option.labelAr}
+              {t.tableCategories[option.value]}
             </Button>
           ))}
         </div>
       </div>
 
-      <p className="text-xs text-muted-foreground">
-        {STANDARD_TABLES.length} جدولاً قياسياً • {totalTableRowCount()} صفاً بيانات موثقاً من IEC/NEC/Eurocode
-      </p>
+      <p className="text-xs text-muted-foreground">{t.summary(STANDARD_TABLES.length, totalTableRowCount())}</p>
 
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="قائمة الجداول">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label={t.listAriaLabel}>
         {visible.map((table) => (
           <li key={table.id}>
             <Card
@@ -84,11 +86,11 @@ export function TablesBrowser() {
                   <Badge variant="outline" dir="ltr">
                     {table.standardRef}
                   </Badge>
-                  <Badge variant="secondary">{table.rows.filter((row) => !row.isSectionHeader).length} صف</Badge>
+                  <Badge variant="secondary">{t.rowsBadge(table.rows.filter((row) => !row.isSectionHeader).length)}</Badge>
                 </div>
-                <CardTitle className="text-base leading-snug">{table.titleAr}</CardTitle>
+                <CardTitle className="text-base leading-snug">{locale === "ar" ? table.titleAr : table.titleEn}</CardTitle>
                 <CardDescription dir="ltr" className="text-xs">
-                  {table.titleEn}
+                  {locale === "ar" ? table.titleEn : table.titleAr}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -100,7 +102,7 @@ export function TablesBrowser() {
                   aria-expanded={openTableId === table.id}
                   onClick={() => setOpenTableId(openTableId === table.id ? null : table.id)}
                 >
-                  {openTableId === table.id ? "أغلق الجدول" : "اعرض الجدول"}
+                  {openTableId === table.id ? t.closeTable : t.openTable}
                 </Button>
               </CardContent>
             </Card>
@@ -111,7 +113,7 @@ export function TablesBrowser() {
       {openTable ? (
         <Card>
           <CardHeader className="space-y-1.5">
-            <CardTitle className="text-lg leading-snug">{openTable.titleAr}</CardTitle>
+            <CardTitle className="text-lg leading-snug">{locale === "ar" ? openTable.titleAr : openTable.titleEn}</CardTitle>
             <CardDescription className="leading-6">{openTable.descriptionAr}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -148,9 +150,7 @@ export function TablesBrowser() {
               </table>
             </div>
             {openRows.length === 0 ? (
-              <p className="rounded-md border bg-muted/40 p-3 text-sm text-muted-foreground">
-                لا توجد صفوف مطابقة لبحثك في هذا الجدول.
-              </p>
+              <p className="rounded-md border bg-muted/40 p-3 text-sm text-muted-foreground">{t.noMatchingRows}</p>
             ) : null}
           </CardContent>
         </Card>

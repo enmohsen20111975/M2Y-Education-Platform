@@ -6,7 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { useLocale } from "@/components/shared/shell/locale-provider";
 import { MECHANICAL_TABLES, PHYSICAL_CONSTANTS } from "@/domains/engineering/scientific/constants-data";
+import { SCIENTIFIC_COPY } from "./copy";
 
 /**
  * Constants & mechanical tables panel (P2-EQUATIONS-SCIENTIFIC): CODATA SI
@@ -14,6 +16,8 @@ import { MECHANICAL_TABLES, PHYSICAL_CONSTANTS } from "@/domains/engineering/sci
  * harvested from the staged mechanical corpus, with instant search.
  */
 export function ConstantsPanel() {
+  const { locale } = useLocale();
+  const t = SCIENTIFIC_COPY[locale].constants;
   const [query, setQuery] = React.useState("");
   const needle = query.trim().toLowerCase();
 
@@ -46,41 +50,39 @@ export function ConstantsPanel() {
       <Input
         type="search"
         dir="auto"
-        placeholder="ابحث: ثابت بلانك، 7850، Grade 8، ASME…"
+        placeholder={t.searchPlaceholder}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        aria-label="بحث في الثوابت والجداول"
+        aria-label={t.searchAria}
       />
 
       <Card>
         <CardHeader className="space-y-2">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Atom className="h-5 w-5" aria-hidden="true" />
-            الثوابت الفيزيائية القياسية (CODATA 2018)
+            {t.constantsTitle}
           </CardTitle>
-          <CardDescription className="leading-7">
-            {constants.length} ثابتاً — القيم الدقيقة وفق تعريف النظام الدولي 2019 مؤشرة بعلامة ✓.
-          </CardDescription>
+          <CardDescription className="leading-7">{t.constantsDescription(constants.length)}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto" dir="rtl">
             <table className="w-full min-w-[560px] border-collapse text-sm">
               <thead>
                 <tr className="border-b bg-muted/50">
-                  <th className="px-3 py-2 text-start font-semibold">الثابت</th>
-                  <th className="px-3 py-2 text-start font-semibold">الرمز</th>
-                  <th className="px-3 py-2 text-start font-semibold">القيمة</th>
-                  <th className="px-3 py-2 text-start font-semibold">الوحدة</th>
+                  <th className="px-3 py-2 text-start font-semibold">{t.columns.constant}</th>
+                  <th className="px-3 py-2 text-start font-semibold">{t.columns.symbol}</th>
+                  <th className="px-3 py-2 text-start font-semibold">{t.columns.value}</th>
+                  <th className="px-3 py-2 text-start font-semibold">{t.columns.unit}</th>
                 </tr>
               </thead>
               <tbody>
                 {constants.map((constant) => (
                   <tr key={constant.key} className="border-b">
                     <td className="px-3 py-2">
-                      {constant.nameAr}
+                      {locale === "ar" ? constant.nameAr : constant.nameEn}
                       {constant.exact ? <span className="ms-1 text-emerald-600">✓</span> : null}
                       <span className="ms-2 text-xs text-muted-foreground" dir="ltr">
-                        {constant.nameEn}
+                        {locale === "ar" ? constant.nameEn : constant.nameAr}
                       </span>
                     </td>
                     <td className="px-3 py-2 font-mono" dir="ltr">
@@ -102,16 +104,16 @@ export function ConstantsPanel() {
 
       <div className="flex items-center gap-2">
         <Table2 className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-        <h2 className="text-lg font-bold">الجداول الميكانيكية المرجعية ({tables.length}/{MECHANICAL_TABLES.length})</h2>
+        <h2 className="text-lg font-bold">{t.tablesHeading(tables.length, MECHANICAL_TABLES.length)}</h2>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         {tables.map((table) => (
           <Card key={table.id}>
             <CardHeader className="space-y-1.5">
-              <CardTitle className="text-base leading-snug">{table.titleAr}</CardTitle>
+              <CardTitle className="text-base leading-snug">{locale === "ar" ? table.titleAr : table.titleEn}</CardTitle>
               <CardDescription className="flex flex-wrap items-center gap-2 text-xs">
-                <span dir="ltr">{table.titleEn}</span>
+                <span dir="ltr">{locale === "ar" ? table.titleEn : table.titleAr}</span>
                 {table.standardRef ? (
                   <Badge variant="outline" dir="ltr">
                     {table.standardRef}
@@ -150,7 +152,7 @@ export function ConstantsPanel() {
       </div>
 
       <Button type="button" variant="ghost" size="sm" onClick={() => setQuery("")}>
-        إظهار الكل
+        {t.showAll}
       </Button>
     </div>
   );

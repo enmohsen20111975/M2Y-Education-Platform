@@ -8,6 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { DataTable } from "@/components/shared/data-table";
 import { StatusBanner } from "@/components/shared/status-banner";
 import { HttpApiError, fetchJson } from "@/lib/http-client";
+import { useLocale } from "@/components/shared/shell/locale-provider";
+import { SLUG_COPY } from "./copy";
 import {
   formatPairs,
   formatRunStatus,
@@ -50,6 +52,8 @@ export function RunHistory({
   inputFields: ToolMetaInputField[];
   outputFields: ToolMetaOutputField[];
 }) {
+  const { locale } = useLocale();
+  const t = SLUG_COPY[locale];
   const [state, setState] = React.useState<"loading" | "ready" | "unauthenticated" | "error">("loading");
   const [runs, setRuns] = React.useState<RunHistoryItem[]>([]);
   const [error, setError] = React.useState<string | null>(null);
@@ -103,14 +107,14 @@ export function RunHistory({
         <div className="space-y-1.5">
           <CardTitle className="flex items-center gap-2 text-base">
             <History className="h-4 w-4" aria-hidden="true" />
-            سجل العمليات المحفوظة لهذه الحاسبة
+            {t.historyTitle}
           </CardTitle>
-          <CardDescription>نتائجك المحفوظة عبر حساب موحد — تصدير CSV متاح للحساب المسجل.</CardDescription>
+          <CardDescription>{t.historyHint}</CardDescription>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {state === "ready" && runs.length > 0 ? (
             <Button type="button" size="sm" variant="outline" onClick={handleExport}>
-              تصدير CSV
+              {t.exportCsv}
             </Button>
           ) : null}
           <Button
@@ -118,9 +122,9 @@ export function RunHistory({
             size="sm"
             variant="ghost"
             onClick={refetch}
-            aria-label="تحديث السجل"
+            aria-label={t.refreshAria}
           >
-            تحديث
+            {t.refresh}
           </Button>
         </div>
       </CardHeader>
@@ -131,7 +135,7 @@ export function RunHistory({
             state="unauthenticated"
             action={
               <Button asChild size="sm">
-                <Link href="/login">تسجيل الدخول</Link>
+                <Link href="/login">{t.loginCta}</Link>
               </Button>
             }
           />
@@ -142,22 +146,22 @@ export function RunHistory({
             message={error ?? undefined}
             action={
               <Button type="button" size="sm" variant="outline" onClick={refetch}>
-                إعادة المحاولة
+                {t.retry}
               </Button>
             }
           />
         ) : null}
         {state === "ready" ? (
           <DataTable<RunRow>
-            caption={`سجل عمليات حاسبة ${slug}`}
+            caption={`${t.historyCaption} ${slug}`}
             keyOf={(row) => row.id}
             rows={rows}
-            emptyTitle="لا توجد عمليات محفوظة بعد"
-            emptyMessage="اضغط «حفظ النتيجة» بعد أي حساب لتظهر هنا."
+            emptyTitle={t.historyEmptyTitle}
+            emptyMessage={t.historyEmptyMessage}
             columns={[
-              { key: "statusLabel", header: "الحالة", className: "whitespace-nowrap" },
-              { key: "inputsText", header: "المدخلات", className: "min-w-64 text-xs" },
-              { key: "outputsText", header: "المخرجات", className: "min-w-64 text-xs" },
+              { key: "statusLabel", header: t.colStatus, className: "whitespace-nowrap" },
+              { key: "inputsText", header: t.colInputs, className: "min-w-64 text-xs" },
+              { key: "outputsText", header: t.colOutputs, className: "min-w-64 text-xs" },
             ]}
           />
         ) : null}
