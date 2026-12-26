@@ -61,6 +61,7 @@
 | **محاكاة الدوائر الحقيقية (SPICE WASM)** | **`eecircuit-engine`** (Ngspice WASM) | BSD/MIT | ترقية محاكي الكهرباء من DC فقط إلى **AC/Transient + ترانزستورات + Op-Amp** 100% في المتصفح |
 | **محاكاة شبكات الموائع والأنابيب (WASM)** | **`epanet-js`** / **`FluidLab`** (`thepacket/fluidlab`) | MIT | ترقية المحاكي الهيدروليكي لشبكات مواسير ومضخات وخزانات وتحكم PID حقيقي |
 | **محاكاة فيزياء وكيمياء عالمية مرجعية** | **PhET (`phetsims` / `scenerystack.org`)** + **`novasolver/physics-simulators`** | MIT / CC-BY | مرجع فيزيائي وهندسي مفتوح المصدر لـ 1,600+ محاكي ومعادلة |
+| **موسوعة أدوات المتصفح المجانية (v2.0 Post-Launch)** | **`OpenJellyKit` (`OpenJellyKit/openjellykit`)** | MIT | مئات الأدوات Offline-First بالـ WebAssembly (`PDF, Images, Audio, Video, LaTeX, Data`) — مؤجلة رسمياً لما **بعد الإطلاق (`v2.0 SEO Growth`)** التزاماً بميثاق التجميد التجاري! |
 
 ---
 

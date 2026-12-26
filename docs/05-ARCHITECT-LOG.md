@@ -29,7 +29,7 @@
 
 - **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`
 - **الفريق السحابي الثابت (6 مبرمجين بالتوازي):** **براف (`Brave`)** | **فوكس (`Fox`)** | **كروم (`Chrome`)** | **أوبرا (`Opera`)** | **إدج (`Edge`)** | **دراجون (`Dragon`)**
-- **حالة `main`:** أخضر 100% في `npm run verify` — **61 ملف اختبار / 1,175 اختباراً ناجحاً + 109 مسارات (0 أخطاء، 0 تحذيرات، 0 ملفات DB مسرّبة في `prisma/`).**
+- **حالة `main`:** أخضر 100% في `npm run verify` — **62 ملف اختبار / 1,211 اختباراً ناجحاً + 112 مساراً (0 أخطاء، 0 تحذيرات، 0 ملفات DB مسرّبة في `prisma/`، بورت التطوير المحلي `3010`).**
 - **الأصول المرفوعة في `staging-sources/s3-sims-harvest/`:** `eng-sims` (13 محاكياً / 100KB) + `sinamics` (76KB) + `pdf-tables` (24KB) + `school-sims` (2.1MB).
 - **ما تم بناؤه وتثبيته حتى الآن:**
   - **الشهادات الـ 7 (`CMRP, CAMA, CRE, PMP, Six Sigma, MLT, CRL`):** 4.7+ MB، تم إثراء 123 درساً بـ 738 مصطلحاً ثنائي اللغة و26 مثالاً ميدانياً بالـ KaTeX + شريط تبويبات موحد + شارات لغة المحتوى + شهادات PDF + FSRS-4.5 + إصلاح مسار `/certifications/[slug]/lessons/[lessonSlug]`.
@@ -42,12 +42,12 @@
 
 | الاسم الثابت | المهمة الحالية (Live In-Flight) | الفرع | الحالة |
 |---|---|---|---|
-| **براف (`Brave`)** | `S3 MEGA-A` ✅ مدمج (`0b3132a`) — جاهز لمهمة `S4` الختامية (الربط النهائي في الـ Navbar/Hubs/Sitemap بعد اكتمال دراجون وإدج وأوبرا وكروم) | `wave/s3-brave-eng-sims-sinamics` | ✅ مدمج (`0b3132a`) — جاهز لـ `S4` |
+| **براف (`Brave`)** | `S4 FINAL`: إصلاح الـ 5 عيوب الحية (`matrix-solver` كرامر، `motion-lab` delta، تحديات المحاكيات EN، تنظيف `videos.json`) + ربط كل المسارات + شاشة `InstaPay/Vodafone Cash` | `wave/s4-brave-final-qa-wiring` | 🔄 بانتظار `git push` |
 | **فوكس (`Fox`)** | `S3 MEGA-C` ✅ مدمج (`6a956cc`) — التأسيس التراكمي (`/school/foundations`) + 96 قانوناً بصرياً (`/school/formulas`) + 16 محاكياً (`/school/labs/interactive-suite`) | `wave/s3-fox-foundations-formulas-sims` | ✅ مدمج (`6a956cc`) — جاهز لـ `S4` |
 | **كروم (`Chrome`)** | `S4 MEGA-A` ✅ مدمج (`5978126`) — فصل الشرح عن بنك الأسئلة + **355 مثالاً محلولاً** + `/school/question-bank` وتشخيص نقاط الضعف | `wave/s4-chrome-clean-lessons-and-question-bank` | ✅ مدمج (`5978126`) — متوقف وفق ميثاق التجميد |
 | **أوبرا (`Opera`)** | `S3/S4 MEGA-F` ✅ مدمج (`fab448e`) — السبورة الهندسية الحرة (`/free-tools/whiteboard`) + مختبر AC/RLC والمواسير (`/engineering/simulators/ac-pipe-lab`) | `wave/s3-opera-whiteboard-ac-pipe` | ✅ مدمج (`fab448e`) — متوقف وفق ميثاق التجميد |
-| **إدج (`Edge`)** | `S3 MEGA-D`: **محطة الجبر الرمزي CAS بـ `nerdamer` (`/school/labs/cas`) + مركز الامتحانات الشاملة الموقّتة (`/school/exams`) + مناهج أولى وثانية ثانوي المعمّقة (`/school/grades`)** | `wave/s3-edge-cas-exams-grades` | ⚠️ الفرع رُفع فارغاً عند `f6dac30` — بانتظار `git commit + push` |
-| **دراجون (`Dragon`)** | `S3/S4 MEGA-E` ✅ مدمج (`da73ed7`) — تعميق `Six Sigma / MLT / CRL` (**7/7 شهادات**) + معاينة KaTeX في `/admin` + 100% i18n | `wave/s3-dragon-certs3-admin-i18n` | ✅ مدمج (`da73ed7`) — متوقف وفق ميثاق التجميد |
+| **إدج (`Edge`)** | `S3 MEGA-D` ✅ مدمج (`e240fa4`) — الجبر الرمزي `nerdamer` (`/school/labs/cas`) + الامتحانات الشاملة (`/school/exams`) + أولى وثانية ثانوي (`/school/grades`) | `wave/s3-edge-cas-exams-grades` | ✅ مدمج (`e240fa4`) — متوقف وفق ميثاق التجميد |
+| **دراجون (`Dragon`)** | `S4-LAUNCH-CORE`: **Google OAuth 2.0 + لوحة الترافيك والأعضاء `/admin` + `StudyActivity` (جاهزة لتطبيق Android) + بوابة ولي الأمر `/parent` ومراقب التركيز** | `wave/s4-dragon-google-analytics-parent` | 🔄 شغال الآن (`S3` ✅ مدمج `da73ed7`) |
 
 ---
 

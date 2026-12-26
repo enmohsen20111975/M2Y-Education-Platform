@@ -4,7 +4,7 @@
   "private": true,
   "description": "M2Y Education Platform — Unified Modular Monolith for School, Engineering Tools, and Professional Certifications",
   "scripts": {
-    "dev": "next dev -p 3000",
+    "dev": "next dev -p 3010",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

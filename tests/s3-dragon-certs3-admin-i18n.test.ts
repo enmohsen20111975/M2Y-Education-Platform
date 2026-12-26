@@ -492,8 +492,9 @@ describe("constitution & honesty guards for the touched surfaces", () => {
   it("keeps package.json untouched by this wave (zero new npm dependencies)", () => {
     const pkg = JSON.parse(repoFile("package.json")) as { dependencies: Record<string, string>; devDependencies: Record<string, string> };
     expect(pkg.dependencies.katex, "katex was already canonical").toBeTruthy();
-    // The studio uses no runtime dependency that the platform did not ship before.
+    // The admin studio adds no markdown/editor runtime dependency of its own
+    // (nerdamer is an authorized CAS dependency from Wave S3-EDGE-CAS-EXAMS-GRADES).
     const manifest = repoFile("package.json");
-    expect(manifest).not.toMatch(/mathlive|nerdamer|react-markdown-preview|@mates|marked/);
+    expect(manifest).not.toMatch(/mathlive|react-markdown-preview|@mates|marked/);
   });
 });
