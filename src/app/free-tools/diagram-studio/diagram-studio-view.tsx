@@ -29,7 +29,8 @@ import { useLocale } from "@/components/shared/shell/locale-provider";
 import {
   createEmptyDiagram,
   deserializeDiagram,
-  DIAGRAM_PRESETS,
+  DIAGRAM_TEMPLATES,
+  diagramToSvg,
   DiagramValidationError,
   nextNodeId,
   serializeDiagram,
@@ -46,14 +47,14 @@ export function DiagramStudioView() {
   const { copy } = useLocale();
   const c = copy.freeTools.diagram;
   const [doc, setDoc] = useState<{ model: DiagramModel; version: number }>(() => ({
-    model: DIAGRAM_PRESETS[1].model,
+    model: DIAGRAM_TEMPLATES[1].model,
     version: 0,
   }));
-  const latestModel = useRef<DiagramModel>(DIAGRAM_PRESETS[1].model);
+  const latestModel = useRef<DiagramModel>(DIAGRAM_TEMPLATES[1].model);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [counts, setCounts] = useState<{ nodes: number; edges: number }>(() => ({
-    nodes: DIAGRAM_PRESETS[1].model.nodes.length,
-    edges: DIAGRAM_PRESETS[1].model.edges.length,
+    nodes: DIAGRAM_TEMPLATES[1].model.nodes.length,
+    edges: DIAGRAM_TEMPLATES[1].model.edges.length,
   }));
   const [editTarget, setEditTarget] = useState<NodeEditTarget | null>(null);
   const [importOpen, setImportOpen] = useState(false);
@@ -82,12 +83,25 @@ export function DiagramStudioView() {
   }
 
   function loadPreset(presetId: string) {
-    const preset = DIAGRAM_PRESETS.find((candidate) => candidate.id === presetId);
+    const preset = DIAGRAM_TEMPLATES.find((candidate) => candidate.id === presetId);
     if (!preset) return;
     setSelectedIds([]);
     setNotice(null);
     setError(null);
     pushDoc(preset.model);
+  }
+
+  function handleExportSvg() {
+    const svg = diagramToSvg(latestModel.current);
+    const blob = new Blob([svg], { type: "image/svg+xml" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "m2y-diagram.svg";
+    anchor.click();
+    URL.revokeObjectURL(url);
+    setNotice("تم تصدير المخطط بصيغة SVG.");
+    setError(null);
   }
 
   function handleAddNode() {
@@ -183,13 +197,15 @@ export function DiagramStudioView() {
         <CardContent className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <Select onValueChange={loadPreset}>
-              <SelectTrigger className="w-64" aria-label={c.presetLabel}>
+              <SelectTrigger className="w-72" aria-label={c.presetLabel}>
                 <SelectValue placeholder={c.presetLabel} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={DIAGRAM_PRESETS[0].id}>{c.presetElectrical}</SelectItem>
-                <SelectItem value={DIAGRAM_PRESETS[1].id}>{c.presetProcess}</SelectItem>
-                <SelectItem value={DIAGRAM_PRESETS[2].id}>{c.presetRca}</SelectItem>
+                {DIAGRAM_TEMPLATES.map((candidate) => (
+                  <SelectItem key={candidate.id} value={candidate.id}>
+                    {candidate.title}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
             <Button size="sm" onClick={handleAddNode}>
@@ -216,6 +232,10 @@ export function DiagramStudioView() {
             <Button size="sm" variant="secondary" onClick={handleExportJson}>
               <Download className="h-4 w-4" aria-hidden="true" />
               {c.exportJson}
+            </Button>
+            <Button size="sm" variant="secondary" onClick={handleExportSvg}>
+              <Download className="h-4 w-4" aria-hidden="true" />
+              تصدير SVG
             </Button>
             <Button size="sm" variant="secondary" onClick={() => { setImportOpen(true); setImportText(""); }}>
               <Upload className="h-4 w-4" aria-hidden="true" />

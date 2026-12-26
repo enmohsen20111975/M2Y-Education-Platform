@@ -1,8 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { BookOpenCheck, Droplets, GraduationCap, Network, Zap } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, BookOpenCheck, CircuitBoard, Droplets, GraduationCap, Network, Zap } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
 import { ElectricalSimulatorView } from "./electrical/electrical-simulator-view";
 import { HydraulicSimulatorView } from "./hydraulic/hydraulic-simulator-view";
 import { PlcLabView } from "./plc/plc-lab-view";
@@ -10,14 +12,23 @@ import { TrainingLabView } from "./training/training-lab-view";
 import { ChallengesView } from "./challenges/challenges-view";
 
 /**
- * Simulators hub (Waves W8-C + C3 + SIM-PLC-ARMY): one canonical tabs surface
- * switching between the electrical/hydraulic/PLC simulators, the interactive
- * training & catalog lab, and the guided challenges. Each tab owns its model
- * and solver; nothing is shared between the runs.
+ * Simulators hub (Waves W8-C + C3 + SIM-PLC-ARMY + P2-Pro-Tools): one
+ * canonical tabs surface switching between the electrical/hydraulic/PLC
+ * simulators, the interactive training & catalog lab, and the guided
+ * challenges — plus a dedicated link to the standalone digital logic
+ * simulator route. Each tab owns its model and solver; nothing is shared.
  */
 export function SimulatorsView() {
   return (
-    <Tabs defaultValue="electrical" className="space-y-6">
+    <div className="space-y-4">
+      <Button asChild variant="outline" size="sm" className="w-fit">
+        <Link href="/engineering/simulators/logic">
+          <CircuitBoard className="h-4 w-4" aria-hidden="true" />
+          محاكي البوابات المنطقية الرقمية (جديد)
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </Button>
+      <Tabs defaultValue="electrical" className="space-y-6">
       <TabsList aria-label="اختيار المحاكي أو التحدي">
         <TabsTrigger value="electrical" className="gap-2">
           <Zap className="h-4 w-4" aria-hidden="true" />
@@ -55,6 +66,7 @@ export function SimulatorsView() {
       <TabsContent value="challenges">
         <ChallengesView />
       </TabsContent>
-    </Tabs>
+      </Tabs>
+    </div>
   );
 }
