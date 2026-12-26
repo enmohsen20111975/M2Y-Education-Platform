@@ -7,9 +7,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LessonViewer } from "@/components/shared/lesson-viewer";
+import { useLocale } from "@/components/shared/shell/locale-provider";
+import type { ArabicGuide } from "@/domains/engineering/academy/arabic-guides";
+import type { CourseCrossLink } from "@/domains/engineering/academy/course-crosslinks";
 import type { AcademyPack, AcademyLesson } from "@/domains/engineering/academy/types";
+import { academyLabels, type AcademyChromeLabels } from "../academy-labels";
+import { ArabicGuideSection } from "./arabic-guide-section";
+import { CrosslinksCard } from "./crosslinks-card";
 
-function QuizPanel({ lesson }: { lesson: AcademyLesson }) {
+function QuizPanel({ lesson, labels }: { lesson: AcademyLesson; labels: AcademyChromeLabels }) {
   const [answers, setAnswers] = React.useState<Record<string, number>>({});
   const [submitted, setSubmitted] = React.useState(false);
 
@@ -21,10 +27,10 @@ function QuizPanel({ lesson }: { lesson: AcademyLesson }) {
       <CardHeader className="space-y-2">
         <CardTitle className="flex flex-wrap items-center gap-2 text-lg">
           <ListChecks className="h-5 w-5" aria-hidden="true" />
-          الاختبار القصير — {lesson.quiz.length} أسئلة
+          {labels.quizTitle} — {lesson.quiz.length}
           {submitted ? (
             <Badge variant={scorePct >= 70 ? "default" : "outline"} className={scorePct >= 70 ? "" : "border-red-500/60 text-red-700"}>
-              النتيجة: {scorePct}% ({correctCount}/{lesson.quiz.length})
+              {labels.scoreLabel} {scorePct}% ({correctCount}/{lesson.quiz.length})
             </Badge>
           ) : null}
         </CardTitle>
@@ -33,7 +39,7 @@ function QuizPanel({ lesson }: { lesson: AcademyLesson }) {
         {lesson.quiz.map((question, questionIndex) => (
           <fieldset key={question.id} className="space-y-2 rounded-lg border p-4">
             <legend className="px-1 text-sm font-semibold">
-              س{questionIndex + 1}. {question.stem}
+              {questionIndex + 1}. {question.stem}
               <span className="ms-2 text-xs font-normal text-muted-foreground" dir="ltr">
                 [{question.bloomLevel} • {question.difficulty}]
               </span>
@@ -74,7 +80,7 @@ function QuizPanel({ lesson }: { lesson: AcademyLesson }) {
             </div>
             {submitted ? (
               <p className="rounded-md bg-muted/50 px-3 py-2 text-xs leading-6 text-muted-foreground" dir="auto">
-                <strong>لماذا الإجابة صحيحة:</strong> {question.explanation}
+                <strong>{labels.whyCorrect}</strong> {question.explanation}
               </p>
             ) : null}
           </fieldset>
@@ -86,11 +92,11 @@ function QuizPanel({ lesson }: { lesson: AcademyLesson }) {
             disabled={Object.keys(answers).length < lesson.quiz.length}
             onClick={() => setSubmitted(true)}
           >
-            قدّم الاختبار ({Object.keys(answers).length}/{lesson.quiz.length})
+            {labels.quizSubmit} ({Object.keys(answers).length}/{lesson.quiz.length})
           </Button>
         ) : (
           <Button type="button" size="sm" variant="outline" onClick={() => { setAnswers({}); setSubmitted(false); }}>
-            إعادة المحاولة
+            {labels.quizRetry}
           </Button>
         )}
       </CardContent>
@@ -99,10 +105,22 @@ function QuizPanel({ lesson }: { lesson: AcademyLesson }) {
 }
 
 /**
- * Engineering academy course view (ENG-PIPELINES-AND-ACADEMY): lesson
- * navigation + canonical LessonViewer rendering + interactive quiz panel.
+ * Engineering academy course view (ENG-PIPELINES-AND-ACADEMY + S1-OPERA):
+ * locale-aware chrome, the prominent live-tools practice card, the deep
+ * Arabic study-guide layer, then canonical LessonViewer rendering + quiz.
  */
-export function CourseView({ pack }: { pack: AcademyPack }) {
+export function CourseView({
+  pack,
+  guide,
+  crossLinks,
+}: {
+  pack: AcademyPack;
+  guide: ArabicGuide;
+  crossLinks: readonly CourseCrossLink[];
+}) {
+  const { locale } = useLocale();
+  const labels = academyLabels(locale);
+  const isArabic = locale !== "en";
   const [activeSlug, setActiveSlug] = React.useState(pack.lessons[0]?.slug ?? "");
   const activeLesson = pack.lessons.find((lesson) => lesson.slug === activeSlug) ?? pack.lessons[0];
   const activeIndex = pack.lessons.findIndex((lesson) => lesson.slug === activeLesson?.slug);
@@ -116,21 +134,21 @@ export function CourseView({ pack }: { pack: AcademyPack }) {
         <div className="flex flex-wrap items-center gap-2">
           <Button asChild size="sm" variant="ghost">
             <Link href="/engineering/academy">
-              <ArrowLeft className="h-4 w-4 rotate-180" aria-hidden="true" />
-              كل الدورات
+              <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              {labels.backToCourses}
             </Link>
           </Button>
-          <Badge>{pack.course.titleAr}</Badge>
-          <Badge variant="outline">{pack.course.lessonCount} دروس</Badge>
-          <Badge variant="outline">{pack.course.questionCount} سؤال</Badge>
+          <Badge>{isArabic ? pack.course.titleAr : pack.course.titleEn}</Badge>
+          <Badge variant="outline" className="tabular-nums">{pack.course.lessonCount} {labels.lessonsBadge}</Badge>
+          <Badge variant="outline" className="tabular-nums">{pack.course.questionCount} {labels.questionsBadge}</Badge>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{pack.course.titleAr}</h1>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{isArabic ? pack.course.titleAr : pack.course.titleEn}</h1>
         <p className="max-w-3xl text-base leading-8 text-muted-foreground">{pack.course.descriptionAr}</p>
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-sm">
               <BookMarked className="h-4 w-4" aria-hidden="true" />
-              المراجع الأكاديمية ({pack.course.sources.length})
+              {labels.sourcesTitle} ({pack.course.sources.length})
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -146,7 +164,11 @@ export function CourseView({ pack }: { pack: AcademyPack }) {
         </Card>
       </header>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="دروس الدورة">
+      <CrosslinksCard links={crossLinks} locale={locale} />
+
+      <ArabicGuideSection guide={guide} locale={locale} />
+
+      <div className="flex flex-wrap gap-2" role="group" aria-label={labels.lessonsGroupAria}>
         {pack.lessons.map((lesson, index) => (
           <Button
             key={lesson.slug}
@@ -159,7 +181,7 @@ export function CourseView({ pack }: { pack: AcademyPack }) {
               window.scrollTo({ top: 0 });
             }}
           >
-            {index + 1}. {lesson.titleAr}
+            {index + 1}. {isArabic ? lesson.titleAr : lesson.titleEn}
           </Button>
         ))}
       </div>
@@ -167,14 +189,14 @@ export function CourseView({ pack }: { pack: AcademyPack }) {
       <LessonViewer
         titleAr={activeLesson.titleAr}
         titleEn={activeLesson.titleEn}
-        pillarBadge={`دورة ${pack.course.titleAr} — الدرس ${activeIndex + 1}`}
+        pillarBadge={`${labels.hubBadge} — ${isArabic ? pack.course.titleAr : pack.course.titleEn} · ${activeIndex + 1}`}
         estimatedMinutes={activeLesson.estimatedMinutes}
         blocks={activeLesson.blocks}
         isCompleted={false}
         completeEndpoint={null}
       />
 
-      <QuizPanel lesson={activeLesson} />
+      <QuizPanel lesson={activeLesson} labels={labels} />
 
       {nextLesson ? (
         <Button
@@ -185,8 +207,8 @@ export function CourseView({ pack }: { pack: AcademyPack }) {
             window.scrollTo({ top: 0 });
           }}
         >
-          الدرس التالي: {nextLesson.titleAr}
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          {labels.nextLesson} {isArabic ? nextLesson.titleAr : nextLesson.titleEn}
+          <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
         </Button>
       ) : null}
     </div>
