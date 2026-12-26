@@ -6,8 +6,10 @@ import { Crown, FileDown, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/shared/status-banner";
 import { fetchJson } from "@/lib/http-client";
+import { useLocale } from "@/components/shared/shell/locale-provider";
 import type { CalculatorResult } from "@/lib/calculator-helpers";
 import { DISCIPLINE_LABELS_AR, type ToolMeta } from "../engineering-ui-helpers";
+import { SLUG_COPY } from "./copy";
 
 /**
  * Pro Engineering Calculation PDF Report export (Wave PRO-REPORTS).
@@ -56,6 +58,8 @@ export function ReportExportButton({
   const [access, setAccess] = React.useState<AccessState>("checking");
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const { locale } = useLocale();
+  const t = SLUG_COPY[locale];
 
   React.useEffect(() => {
     let active = true;
@@ -101,7 +105,7 @@ export function ReportExportButton({
       });
       downloadBytes(`M2Y-Report-${tool.slug}.pdf`, bytes);
     } catch {
-      setError("تعذر توليد تقرير الـ PDF، حاول تشغيل الحساب مرة أخرى.");
+      setError(t.pdfFailed);
     } finally {
       setBusy(false);
     }
@@ -119,25 +123,24 @@ export function ReportExportButton({
             ) : (
               <FileDown className="h-4 w-4" aria-hidden="true" />
             )}
-            {busy ? "جارٍ توليد التقرير..." : "تصدير تقرير PDF هندسي"}
+            {busy ? t.pdfBusy : t.pdfExportCta}
           </Button>
           <p className="text-xs text-muted-foreground">
-            ورقة حسابية رسمية بالمدخلات والنتائج والوحدات — جاهزة للإرفاق في مستندات العملاء والمصانع.
+            {t.pdfExportHint}
           </p>
         </>
       ) : (
         <div className="rounded-lg border border-dashed border-amber-500/50 bg-amber-500/5 p-4">
           <p className="flex items-center gap-2 text-sm font-medium">
             <Crown className="h-4 w-4 text-amber-600" aria-hidden="true" />
-            تقارير PDF الهندسية الاحترافية
+            {t.pdfLockedTitle}
           </p>
           <p className="mt-1 text-xs leading-6 text-muted-foreground">
-            ميزة اشتراك Engineering Pro: صدّر كل حساب كورقة حسابية هندسية منسقة بعنوان الحاسبة والمدخلات
-            والنتائج والتحذيرات — {access === "anonymous" ? "سجّل الدخول أولاً لتفعيل الميزة." : "ترقية الاشتراك من لوحة المتعلم."}
+            {t.pdfLockedMessage} {access === "anonymous" ? t.pdfLockedAnonymous : t.pdfLockedUpgrade}
           </p>
           <Button asChild size="sm" variant="secondary" className="mt-2">
             <Link href={access === "anonymous" ? "/login" : "/dashboard"}>
-              {access === "anonymous" ? "تسجيل الدخول" : "ترقية الاشتراك"}
+              {access === "anonymous" ? t.pdfLoginCta : t.pdfUpgradeCta}
             </Link>
           </Button>
         </div>

@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { StatusBanner } from "@/components/shared/status-banner";
+import { useLocale } from "@/components/shared/shell/locale-provider";
 import {
   renderReportHtml,
   REPORT_AGGREGATES,
@@ -22,22 +23,15 @@ import {
   type ReportWidget,
   type ReportWidgetType,
 } from "@/domains/free-tools/report-builder";
+import { REPORT_BUILDER_COPY } from "./copy";
 import { ReportPreview } from "./report-preview";
 
 /**
- * Visual BI report builder view (P2-Pro-Tools wave): template gallery, CSV
- * data binding, six widget types with live preview and JSON/HTML/Print
- * export — all rendering through the pure domain engine, 100% client-side.
+ * Visual BI report builder view (P2-Pro-Tools wave): template gallery (the
+ * one-click realistic engineering samples), CSV data binding, six widget
+ * types with live preview and JSON/HTML/Print export — all rendering through
+ * the pure domain engine, 100% client-side. Wave S1 (Edge): bilingual AR/EN.
  */
-
-const WIDGET_LABELS: Record<ReportWidgetType, string> = {
-  kpi: "بطاقة مؤشر KPI",
-  bar: "رسم أعمدة",
-  line: "رسم خطي",
-  pie: "رسم دائري",
-  table: "جدول بيانات",
-  text: "نص/استنتاجات",
-};
 
 const CHART_TYPES: readonly ReportWidgetType[] = ["bar", "line", "pie"];
 
@@ -62,6 +56,8 @@ function csvToText(dataset: ReportDoc["dataset"]): string {
 }
 
 export function ReportBuilderView() {
+  const { locale } = useLocale();
+  const t = REPORT_BUILDER_COPY[locale];
   const [title, setTitle] = React.useState(REPORT_TEMPLATES[0].doc.title);
   const [subtitle, setSubtitle] = React.useState(REPORT_TEMPLATES[0].doc.subtitle ?? "");
   const [csvText, setCsvText] = React.useState(() => csvToText(REPORT_TEMPLATES[0].doc.dataset));
@@ -74,9 +70,9 @@ export function ReportBuilderView() {
     try {
       return [validateReportDoc({ title, subtitle, dataset: parseDatasetCsv(csvText), widgets }), null];
     } catch (caught) {
-      return [null, caught instanceof ReportValidationError ? caught.message : "تقرير غير صالح — تحقق من CSV والودجات."];
+      return [null, caught instanceof ReportValidationError ? caught.message : t.invalidReport];
     }
-  }, [title, subtitle, csvText, widgets]);
+  }, [title, subtitle, csvText, widgets, t]);
   const error = parseError;
 
   function loadTemplate(templateId: string) {
@@ -91,7 +87,7 @@ export function ReportBuilderView() {
 
   function addWidget(type: ReportWidgetType) {
     const dataset = doc?.dataset ?? parseDatasetCsv(csvText);
-    const widget: ReportWidget = { id: `w${widgetCounter.current++}`, type, title: WIDGET_LABELS[type] };
+    const widget: ReportWidget = { id: `w${widgetCounter.current++}`, type, title: t.widgetLabels[type] };
     if (type === "kpi" || CHART_TYPES.includes(type)) {
       widget.column = dataset.columns[0];
       widget.aggregate = "sum";
@@ -100,7 +96,7 @@ export function ReportBuilderView() {
       widget.categoryColumn = dataset.columns[0];
       widget.column = dataset.columns[1] ?? dataset.columns[0];
     }
-    if (type === "text") widget.text = "اكتب استنتاجاتك هنا…";
+    if (type === "text") widget.text = t.textPlaceholder;
     setWidgets((current) => [...current, widget]);
     setSelectedId(widget.id);
   }
@@ -139,6 +135,9 @@ export function ReportBuilderView() {
 
   const selected = widgets.find((widget) => widget.id === selectedId) ?? null;
   const datasetColumns = doc?.dataset.columns ?? [];
+  const aggregateOptions = REPORT_AGGREGATES.map((value) => t.aggregateLabels[value]);
+  const aggregateFromLabel = (label: string): ReportAggregate =>
+    (REPORT_AGGREGATES.find((value) => t.aggregateLabels[value] === label) ?? "sum") as ReportAggregate;
 
   return (
     <div className="space-y-6">
@@ -146,34 +145,33 @@ export function ReportBuilderView() {
         <CardHeader className="space-y-2">
           <CardTitle className="flex flex-wrap items-center gap-2 text-lg">
             <BarChart3 className="h-5 w-5" aria-hidden="true" />
-            منشئ التقارير التفاعلية (BI)
-            <Badge variant="outline">100% داخل المتصفح</Badge>
+            {t.title}
+            <Badge variant="outline">{t.badge}</Badge>
           </CardTitle>
-          <CardDescription>
-            اختر قالباً جاهزاً أو ابدأ من صفر: اربط بيانات CSV، أضف ودجات (مؤشرات، رسوم، جداول، استنتاجات)، ثم
-            صدّر JSON أو HTML أو اطبع مباشرة كـPDF — لا يُرفع أي شيء لأي خادم.
-          </CardDescription>
+          <CardDescription>{t.description}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex flex-wrap gap-2">
+          <p className="text-sm font-semibold">{t.templatesLabel}</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t.templatesLabel}>
             {REPORT_TEMPLATES.map((template) => (
               <Button key={template.id} size="sm" variant="outline" onClick={() => loadTemplate(template.id)}>
-                {template.title}
+                {t.templateLabels[template.id] ?? template.title}
               </Button>
             ))}
           </div>
+          <p className="text-xs leading-6 text-muted-foreground">{t.templatesHint}</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1.5">
-              <Label htmlFor="rb-title">عنوان التقرير</Label>
+              <Label htmlFor="rb-title">{t.titleLabel}</Label>
               <Input id="rb-title" value={title} onChange={(event) => setTitle(event.target.value)} />
             </div>
             <div className="grid gap-1.5">
-              <Label htmlFor="rb-subtitle">العنوان الفرعي</Label>
+              <Label htmlFor="rb-subtitle">{t.subtitleLabel}</Label>
               <Input id="rb-subtitle" value={subtitle} onChange={(event) => setSubtitle(event.target.value)} />
             </div>
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor="rb-csv">بيانات CSV (سطر أول = العناوين)</Label>
+            <Label htmlFor="rb-csv">{t.csvLabel}</Label>
             <Textarea id="rb-csv" dir="ltr" rows={6} className="font-mono text-xs" value={csvText} onChange={(event) => setCsvText(event.target.value)} />
           </div>
         </CardContent>
@@ -181,15 +179,15 @@ export function ReportBuilderView() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">الودجات ({widgets.length})</CardTitle>
-          <CardDescription>أضف ودجات، اختر واحدة لتعديلها، وشاهد المعاينة الحية أسفل الصفحة.</CardDescription>
+          <CardTitle className="text-lg">{t.widgetsHeading(widgets.length)}</CardTitle>
+          <CardDescription>{t.widgetsHint}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="إضافة ودجة">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t.addWidgetAria}>
             {(REPORT_WIDGET_TYPES as readonly ReportWidgetType[]).map((type) => (
               <Button key={type} size="sm" variant="outline" onClick={() => addWidget(type)}>
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                {WIDGET_LABELS[type]}
+                {t.widgetLabels[type]}
               </Button>
             ))}
           </div>
@@ -202,7 +200,7 @@ export function ReportBuilderView() {
                   className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${widget.id === selectedId ? "border-primary bg-primary/10 font-semibold" : "border-border hover:bg-muted"}`}
                 >
                   {widget.title}
-                  <span className="ms-1 text-xs text-muted-foreground">({WIDGET_LABELS[widget.type]})</span>
+                  <span className="ms-1 text-xs text-muted-foreground">({t.widgetLabels[widget.type]})</span>
                 </button>
               </li>
             ))}
@@ -211,37 +209,37 @@ export function ReportBuilderView() {
           {selected ? (
             <div className="grid gap-3 rounded-lg border border-dashed p-4 sm:grid-cols-3">
               <div className="grid gap-1.5">
-                <Label htmlFor="w-title">عنوان الودجة</Label>
+                <Label htmlFor="w-title">{t.widgetTitleLabel}</Label>
                 <Input id="w-title" value={selected.title} onChange={(event) => updateWidget(selected.id, { title: event.target.value })} />
               </div>
               {(selected.type === "kpi" || CHART_TYPES.includes(selected.type)) && (
                 <>
                   <div className="grid gap-1.5">
-                    <Label htmlFor="w-col">عمود القيم</Label>
+                    <Label htmlFor="w-col">{t.valueColumnLabel}</Label>
                     <MiniSelect id="w-col" value={selected.column ?? datasetColumns[0] ?? ""} onChange={(value) => updateWidget(selected.id, { column: value })} options={datasetColumns} />
                   </div>
                   <div className="grid gap-1.5">
-                    <Label htmlFor="w-agg">التجميع</Label>
-                    <MiniSelect id="w-agg" value={selected.aggregate ?? "sum"} onChange={(value) => updateWidget(selected.id, { aggregate: value as ReportAggregate })} options={REPORT_AGGREGATES} />
+                    <Label htmlFor="w-agg">{t.aggregateLabel}</Label>
+                    <MiniSelect id="w-agg" value={t.aggregateLabels[selected.aggregate ?? "sum"]} onChange={(value) => updateWidget(selected.id, { aggregate: aggregateFromLabel(value) })} options={aggregateOptions} />
                   </div>
                 </>
               )}
               {CHART_TYPES.includes(selected.type) && (
                 <div className="grid gap-1.5 sm:col-span-3">
-                  <Label htmlFor="w-cat">عمود الفئات</Label>
+                  <Label htmlFor="w-cat">{t.categoryColumnLabel}</Label>
                   <MiniSelect id="w-cat" value={selected.categoryColumn ?? datasetColumns[0] ?? ""} onChange={(value) => updateWidget(selected.id, { categoryColumn: value })} options={datasetColumns} />
                 </div>
               )}
               {selected.type === "text" && (
                 <div className="grid gap-1.5 sm:col-span-3">
-                  <Label htmlFor="w-text">نص الاستنتاجات</Label>
+                  <Label htmlFor="w-text">{t.textLabel}</Label>
                   <Textarea id="w-text" rows={4} value={selected.text ?? ""} onChange={(event) => updateWidget(selected.id, { text: event.target.value })} />
                 </div>
               )}
               <div className="sm:col-span-3">
                 <Button size="sm" variant="destructive" onClick={removeSelected}>
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  حذف الودجة
+                  {t.deleteWidget}
                 </Button>
               </div>
             </div>
@@ -249,15 +247,15 @@ export function ReportBuilderView() {
 
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="secondary" disabled={!doc} onClick={() => { if (doc) download(JSON.stringify(doc, null, 2) + "\n", "m2y-report.json", "application/json"); }}>
-              تصدير JSON
+              {t.exportJson}
             </Button>
             <Button size="sm" variant="secondary" disabled={!doc} onClick={() => { if (doc) download(renderReportHtml(doc), "m2y-report.html", "text/html"); }}>
               <Download className="h-4 w-4" aria-hidden="true" />
-              تصدير HTML
+              {t.exportHtml}
             </Button>
             <Button size="sm" disabled={!doc} onClick={printReport}>
               <Printer className="h-4 w-4" aria-hidden="true" />
-              طباعة / حفظ PDF
+              {t.printPdf}
             </Button>
           </div>
           {error ? <StatusBanner state="error" message={error} /> : null}

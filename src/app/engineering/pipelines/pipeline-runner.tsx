@@ -12,6 +12,8 @@ import {
   type PipelineInputValue,
 } from "@/domains/engineering/pipelines";
 import type { EngineeringPipeline, PipelineInputField, StepRunResult } from "@/domains/engineering/pipelines/types";
+import { useLocale } from "@/components/shared/shell/locale-provider";
+import { PIPELINES_COPY } from "./copy";
 
 const STATUS_STYLES: Record<string, string> = {
   pass: "border-emerald-500/50 bg-emerald-500/10 text-emerald-700",
@@ -19,24 +21,22 @@ const STATUS_STYLES: Record<string, string> = {
   fail: "border-red-500/50 bg-red-500/10 text-red-700",
 };
 
-const STATUS_LABELS_AR: Record<string, string> = { pass: "مستوفى", warn: "تحذير", fail: "مرفوض" };
-
 function StepCard({ result }: { result: StepRunResult }) {
+  const { locale } = useLocale();
+  const t = PIPELINES_COPY[locale].runner;
   return (
     <Card className={STATUS_STYLES[result.status]}>
       <CardHeader className="space-y-1.5">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline">
-            خطوة {result.stepNumber}
-          </Badge>
-          <Badge className={STATUS_STYLES[result.status]}>{STATUS_LABELS_AR[result.status]}</Badge>
+          <Badge variant="outline">{t.stepBadge(result.stepNumber)}</Badge>
+          <Badge className={STATUS_STYLES[result.status]}>{t.statusLabels[result.status]}</Badge>
           <span className="text-xs text-muted-foreground" dir="ltr">
             {result.standardRef}
           </span>
         </div>
-        <CardTitle className="text-base leading-snug">{result.nameAr}</CardTitle>
+        <CardTitle className="text-base leading-snug">{locale === "ar" ? result.nameAr : result.nameEn}</CardTitle>
         <CardDescription dir="ltr" className="text-xs">
-          {result.nameEn}
+          {locale === "ar" ? result.nameEn : result.nameAr}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -85,15 +85,17 @@ function InputField({
   autoFed?: number;
   onChange: (value: PipelineInputValue) => void;
 }) {
+  const { locale } = useLocale();
+  const t = PIPELINES_COPY[locale].runner;
   const id = `pipe-${field.name}`;
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id} className="flex items-center gap-2 text-sm">
-        {field.labelAr}
+        {locale === "ar" ? field.labelAr : field.labelEn}
         <span className="text-xs text-muted-foreground" dir="ltr">
           {field.unit}
         </span>
-        {autoFed ? <Badge variant="secondary">مُغذّى من الخطوة {autoFed}</Badge> : null}
+        {autoFed ? <Badge variant="secondary">{t.autoFedBadge(autoFed)}</Badge> : null}
       </Label>
       {field.type === "select" ? (
         <select
@@ -104,7 +106,7 @@ function InputField({
         >
           {field.options?.map((option) => (
             <option key={String(option.value)} value={String(option.value)}>
-              {option.labelAr}
+              {locale === "ar" ? option.labelAr : option.label}
             </option>
           ))}
         </select>
@@ -129,6 +131,8 @@ function InputField({
  * outputs auto-feed the next step's inputs (with a manual override option).
  */
 export function PipelineRunner({ pipeline }: { pipeline: EngineeringPipeline }) {
+  const { locale } = useLocale();
+  const t = PIPELINES_COPY[locale].runner;
   const [overrides, setOverrides] = React.useState<PipelineInputBundle>({});
 
   // The runner is pure: any override change deterministically re-runs the chain.
@@ -149,23 +153,20 @@ export function PipelineRunner({ pipeline }: { pipeline: EngineeringPipeline }) 
       <Card>
         <CardHeader className="space-y-2">
           <CardTitle className="flex items-center gap-2 text-xl">
-            <span aria-hidden="true">{pipeline.icon}</span> {pipeline.nameAr}
+            <span aria-hidden="true">{pipeline.icon}</span> {locale === "ar" ? pipeline.nameAr : pipeline.nameEn}
             <Badge variant={result.status === "pass" ? "default" : "secondary"}
               className={result.status === "fail" ? "bg-red-100 text-red-800" : result.status === "warn" ? "bg-amber-100 text-amber-800" : ""}>
-              الحالة العامة: {STATUS_LABELS_AR[result.status]}
+              {t.overallStatus(t.statusLabels[result.status])}
             </Badge>
           </CardTitle>
           <CardDescription className="leading-7">{pipeline.descriptionAr}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">
-            الزمن التقديري: {pipeline.estimatedTimeAr} • {pipeline.steps.length} خطوات مترابطة — عدّل مدخلات الخطوة
-            الأولى وستتحدث السلسلة كلها فوراً.
-          </p>
+          <p className="text-sm text-muted-foreground">{t.timeHint(pipeline.estimatedTimeAr, pipeline.steps.length)}</p>
           {firstStep ? (
             <div className="grid gap-4 rounded-lg border p-4 sm:grid-cols-2">
               <p className="text-sm font-semibold sm:col-span-2">
-                مدخلات الخطوة 1: {firstStep.nameAr}
+                {t.stepInputsHeading(1, locale === "ar" ? firstStep.nameAr : firstStep.nameEn)}
                 <span className="ms-2 text-xs text-muted-foreground" dir="ltr">
                   {firstStep.standardRef}
                 </span>
@@ -183,7 +184,7 @@ export function PipelineRunner({ pipeline }: { pipeline: EngineeringPipeline }) 
         </CardContent>
       </Card>
 
-      <ol className="space-y-4" aria-label="خطوات السلسلة">
+      <ol className="space-y-4" aria-label={t.stepsListAriaLabel}>
         {result.steps.map((step) => (
           <li key={step.stepNumber} className="relative">
             <StepCard result={step} />
@@ -193,7 +194,7 @@ export function PipelineRunner({ pipeline }: { pipeline: EngineeringPipeline }) 
 
       {result.status === "fail" && result.steps.length === 0 ? (
         <p className="rounded-md border border-red-500/50 bg-red-500/10 p-4 text-sm text-red-700">
-          تعذر تشغيل السلسلة — راجع مدخلات الخطوة الأولى.
+          {t.runFailed}
         </p>
       ) : null}
     </div>

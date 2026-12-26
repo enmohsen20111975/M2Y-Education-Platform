@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useLocale } from "@/components/shared/shell/locale-provider";
+import { SCIENTIFIC_COPY } from "./copy";
 import {
   convertUnit,
   getCategoryUnits,
@@ -19,6 +21,8 @@ import {
  * peer conversion — including offset-aware temperature scales.
  */
 export function UnitConverterPanel() {
+  const { locale } = useLocale();
+  const t = SCIENTIFIC_COPY[locale].converter;
   const categories = React.useMemo(() => listUnitCategories(), []);
   const [categoryId, setCategoryId] = React.useState<UnitCategoryDefinition["id"]>("pressure");
   const [requestedFromUnitId, setRequestedFromUnitId] = React.useState<string>("bar");
@@ -46,7 +50,7 @@ export function UnitConverterPanel() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="فئات الوحدات">
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t.categoriesAria}>
         {categories.map((entry) => (
           <button
             key={entry.id}
@@ -66,20 +70,17 @@ export function UnitConverterPanel() {
         <CardHeader className="space-y-2">
           <CardTitle className="flex items-center gap-2 text-lg">
             <ArrowRightLeft className="h-5 w-5" aria-hidden="true" />
-            محول {category.labelAr}
+            {t.title(category.labelAr)}
             <Badge variant="outline" dir="ltr">
-              base: {category.base}
+              {t.baseLabel} {category.base}
             </Badge>
           </CardTitle>
-          <CardDescription className="leading-7">
-            أدخل القيمة واختر الوحدة المصدر — تُحوَّل لحظياً إلى جميع وحدات الفئة عبر عامل SI الأساسي (ومع الإزاحة
-            المناسبة لمقاييس الحرارة).
-          </CardDescription>
+          <CardDescription className="leading-7">{t.description}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
             <div className="space-y-1.5">
-              <Label htmlFor="uc-value">القيمة</Label>
+              <Label htmlFor="uc-value">{t.valueLabel}</Label>
               <Input
                 id="uc-value"
                 type="number"
@@ -89,7 +90,7 @@ export function UnitConverterPanel() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="uc-from">من وحدة</Label>
+              <Label htmlFor="uc-from">{t.fromLabel}</Label>
               <select
                 id="uc-from"
                 className="h-9 w-full rounded-md border bg-background px-3 text-sm"
@@ -121,7 +122,7 @@ export function UnitConverterPanel() {
           </div>
           {!Number.isFinite(value) ? (
             <p className="rounded-md border border-red-500/50 bg-red-500/10 px-3 py-2 text-sm text-red-700">
-              أدخل رقماً صالحاً للتحويل.
+              {t.invalidNumber}
             </p>
           ) : null}
         </CardContent>

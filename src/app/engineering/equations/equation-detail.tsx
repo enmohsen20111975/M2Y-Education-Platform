@@ -8,17 +8,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MathText } from "@/components/shared/lesson/math-text";
+import { useLocale } from "@/components/shared/shell/locale-provider";
 import {
   solveEquation,
   usedVariables,
   type EquationRecord,
 } from "@/domains/engineering/equations/equations-service";
-
-const DIFFICULTY_AR: Record<string, string> = {
-  beginner: "مبتدئ",
-  intermediate: "متوسط",
-  advanced: "متقدم",
-};
+import { EQUATIONS_COPY } from "./copy";
 
 /**
  * Live solve panel for one harvested equation: KaTeX display, variable inputs
@@ -26,6 +22,8 @@ const DIFFICULTY_AR: Record<string, string> = {
  * output — no eval(), deterministic result.
  */
 export function EquationDetail({ equation }: { equation: EquationRecord }) {
+  const { locale } = useLocale();
+  const t = EQUATIONS_COPY[locale];
   const relevantVariables = React.useMemo(() => usedVariables(equation), [equation]);
   // Values state holds USER OVERRIDES only — defaults come from the verified
   // harvest data, so no effect-based state sync is needed.
@@ -42,9 +40,9 @@ export function EquationDetail({ equation }: { equation: EquationRecord }) {
     try {
       return { ok: true as const, result: solveEquation(equation, numeric) };
     } catch (caught) {
-      return { ok: false as const, errorAr: caught instanceof Error ? caught.message : "تعذر الحل — راجع القيم" };
+      return { ok: false as const, error: caught instanceof Error ? caught.message : t.solveErrorFallback };
     }
-  }, [equation, relevantVariables, values]);
+  }, [equation, relevantVariables, values, t]);
 
   const latexDisplay = equation.latex.includes("\\") ? `$$${equation.latex}$$` : `$$\\text{${equation.formula}}$$`;
 
@@ -53,15 +51,15 @@ export function EquationDetail({ equation }: { equation: EquationRecord }) {
       <CardHeader className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" dir="auto">
-            {equation.categoryAr}
+            {locale === "ar" ? equation.categoryAr : equation.category}
           </Badge>
-          <Badge variant="secondary">{DIFFICULTY_AR[equation.difficulty] ?? equation.difficulty}</Badge>
+          <Badge variant="secondary">{t.difficulties[equation.difficulty]}</Badge>
           <span className="text-xs text-muted-foreground" dir="ltr">
             {equation.id}
           </span>
         </div>
         <CardTitle className="text-lg leading-snug" dir="auto">
-          {equation.nameEn}
+          {locale === "ar" ? equation.nameAr : equation.nameEn}
         </CardTitle>
         <CardDescription className="leading-7" dir="auto">
           {equation.descriptionAr}
@@ -108,7 +106,7 @@ export function EquationDetail({ equation }: { equation: EquationRecord }) {
         <div className="rounded-lg border-2 border-primary/50 bg-primary/5 p-4">
           <div className="flex items-center gap-2 text-sm font-semibold">
             <Sigma className="h-4 w-4" aria-hidden="true" />
-            الناتج
+            {t.resultLabel}
             <span dir="ltr" className="font-mono">
               {equation.output.symbol}
             </span>
@@ -121,7 +119,7 @@ export function EquationDetail({ equation }: { equation: EquationRecord }) {
           </div>
           {!solve.ok ? (
             <p className="mt-2 rounded-md border border-red-500/50 bg-red-500/10 px-3 py-2 text-sm text-red-700" dir="auto">
-              {solve.errorAr}
+              {solve.error}
             </p>
           ) : (
             <p className="mt-2 font-mono text-3xl font-extrabold" dir="ltr">
@@ -137,7 +135,7 @@ export function EquationDetail({ equation }: { equation: EquationRecord }) {
           variant="outline"
           onClick={() => setValues({})}
         >
-          إعادة القيم الافتراضية المحققة
+          {t.resetDefaults}
         </Button>
       </CardContent>
     </Card>

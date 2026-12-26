@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowLeft, Atom, FlaskConical, Ruler, Sigma } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useLocale } from "@/components/shared/shell/locale-provider";
+import { SCIENTIFIC_COPY } from "./copy";
 import { UnitConverterPanel } from "./unit-converter-panel";
 import { ConstantsPanel } from "./constants-panel";
 import { SolversPanel } from "./solvers-panel";
@@ -12,11 +14,11 @@ import { ChemistryPanel } from "./chemistry-panel";
 
 type WorkbenchTab = "units" | "constants" | "solvers" | "chemistry";
 
-const TABS: Array<{ id: WorkbenchTab; labelAr: string; icon: React.ComponentType<{ className?: string }> }> = [
-  { id: "units", labelAr: "محول الوحدات الهندسي", icon: Ruler },
-  { id: "constants", labelAr: "الثوابت الفيزيائية والجداول الميكانيكية", icon: Atom },
-  { id: "solvers", labelAr: "المتجهات والمعادلات والتفاضل/التكامل", icon: Sigma },
-  { id: "chemistry", labelAr: "مختبر الكيمياء والتفاعلات", icon: FlaskConical },
+const TABS: Array<{ id: WorkbenchTab; icon: React.ComponentType<{ className?: string }> }> = [
+  { id: "units", icon: Ruler },
+  { id: "constants", icon: Atom },
+  { id: "solvers", icon: Sigma },
+  { id: "chemistry", icon: FlaskConical },
 ];
 
 /**
@@ -24,6 +26,8 @@ const TABS: Array<{ id: WorkbenchTab; labelAr: string; icon: React.ComponentType
  * 100% browser-native with zero extra npm dependencies.
  */
 export function ScientificView() {
+  const { locale } = useLocale();
+  const t = SCIENTIFIC_COPY[locale];
   const [tab, setTab] = React.useState<WorkbenchTab>("units");
   const activeTab = TABS.find((entry) => entry.id === tab) ?? TABS[0];
 
@@ -33,28 +37,26 @@ export function ScientificView() {
         <div className="flex flex-wrap items-center gap-2">
           <Badge>
             <Sigma className="h-3.5 w-3.5" aria-hidden="true" />
-            المحطة العلمية والميكانيكية
+            {t.shared.badge}
           </Badge>
-          <Badge variant="outline">14 فئة وحدات</Badge>
-          <Badge variant="outline">20 ثابتاً CODATA + 7 جداول ميكانيكية</Badge>
-          <Badge variant="outline">موازن تفاعلات كيميائية خوارزمي</Badge>
+          {t.shared.badges.map((badge) => (
+            <Badge key={badge} variant="outline">
+              {badge}
+            </Badge>
+          ))}
         </div>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">المحطة العلمية والميكانيكية</h1>
-        <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-          محطة عمل متكاملة تعمل بالكامل في المتصفح: تحويل وحدات دقيق بما فيه مقاييس الحرارة ذات الإزاحة، ثوابت فيزيائية
-          موثقة وجداول مواد وبراغٍ وأنابيب حقيقية، حلّال متجهات ومعادلات وتفاضل وتكامل عددي، ومختبر كيمياء يوازن أي
-          تفاعل خوارزمياً ويحسب الكتل المولية.
-        </p>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.shared.title}</h1>
+        <p className="max-w-3xl text-base leading-8 text-muted-foreground">{t.shared.description}</p>
         <Button asChild size="sm" variant="ghost" className="w-fit">
           <Link href="/engineering/equations">
             <Atom className="h-4 w-4" aria-hidden="true" />
-            موسوعة المعادلات التفاعلية (298 معادلة)
+            {t.shared.equationsLink}
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
       </header>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="تبويبات المحطة">
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t.shared.tabsAria}>
         {TABS.map((entry) => (
           <Button
             key={entry.id}
@@ -65,12 +67,12 @@ export function ScientificView() {
             onClick={() => setTab(entry.id)}
           >
             <entry.icon className="h-4 w-4" aria-hidden="true" />
-            {entry.labelAr}
+            {t.shared.tabs[entry.id]}
           </Button>
         ))}
       </div>
 
-      <section aria-label={activeTab.labelAr}>
+      <section aria-label={t.shared.tabs[activeTab.id]}>
         {tab === "units" ? <UnitConverterPanel /> : null}
         {tab === "constants" ? <ConstantsPanel /> : null}
         {tab === "solvers" ? <SolversPanel /> : null}

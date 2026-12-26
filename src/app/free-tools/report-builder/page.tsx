@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ReportBuilderView } from "./report-builder-view";
+import { ConversionCta } from "../conversion-cta";
 
 export const metadata: Metadata = {
   title: "منشئ التقارير التفاعلية (BI) | M2Y Education",
@@ -22,6 +23,7 @@ export default function ReportBuilderPage() {
         </Link>
       </Button>
       <ReportBuilderView />
+      <ConversionCta />
     </div>
   );
 }

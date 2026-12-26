@@ -10,6 +10,7 @@ import { PdfInspectCard } from "./pdf-inspect-card";
 import { PdfMergeCard } from "./pdf-merge-card";
 import { PdfPreviewCard } from "./pdf-preview-card";
 import { PdfSplitCard } from "./pdf-split-card";
+import { SamplePdfsCard } from "./sample-pdfs-card";
 import { ConversionCta } from "../conversion-cta";
 
 /**
@@ -39,6 +40,8 @@ export function PdfStudioView() {
         <AlertTitle>{c.privacyNote}</AlertTitle>
         <AlertDescription>{copy.freeTools.hubBadge}</AlertDescription>
       </Alert>
+
+      <SamplePdfsCard />
 
       <PdfInspectCard />
       <PdfPreviewCard />
