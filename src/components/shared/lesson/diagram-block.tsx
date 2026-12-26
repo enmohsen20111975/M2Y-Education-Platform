@@ -3,10 +3,13 @@ import type { DiagramBlockContent } from "@/domains/certifications/content-schem
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MathText } from "@/components/shared/lesson/math-text";
 import { cn } from "@/lib/utils";
+import { DiagramPreset, hasPreset } from "@/components/shared/lesson/diagram-presets";
 
 /**
- * Structured visual diagrams in four pedagogical variants (flow, comparison,
- * hierarchy, cycle) with crisp numbered nodes, connectors and a caption.
+ * Structured visual diagrams: technical SVG presets (S2-FOX — keyed by the
+ * first node's `svg:<preset>` id, rendered as crisp responsive pure-React
+ * SVG with a legend of the remaining nodes) and four pedagogical chip
+ * variants (flow, comparison, hierarchy, cycle) as fallback.
  */
 type Variant = DiagramBlockContent["variant"];
 
@@ -117,8 +120,43 @@ function CycleLayout({ nodes }: { nodes: DiagramBlockContent["nodes"] }) {
   );
 }
 
+/** S2-FOX: technical SVG preset + numbered legend of the annotation nodes. */
+function PresetLayout({ nodes, title }: { nodes: DiagramBlockContent["nodes"]; title: string }) {
+  const preset = nodes[0].id.replace(/^svg:/, "");
+  const legend = nodes.slice(1);
+  return (
+    <figure className="space-y-3">
+      <div className="rounded-xl border bg-muted/20 p-3">
+        <DiagramPreset preset={preset} />
+      </div>
+      {legend.length > 0 ? (
+        <ol className="grid gap-2 sm:grid-cols-2" aria-label={`عناصر ${title}`}>
+          {legend.map((node, index) => (
+            <li key={node.id} className="flex items-start gap-2 rounded-lg border bg-card px-3 py-2">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary" aria-hidden="true">
+                {index + 1}
+              </span>
+              <div className="space-y-0.5">
+                <p className="text-xs font-bold leading-5">
+                  <MathText>{node.label}</MathText>
+                </p>
+                {node.detail ? (
+                  <p className="text-xs leading-5 text-muted-foreground">
+                    <MathText>{node.detail}</MathText>
+                  </p>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </figure>
+  );
+}
+
 export function DiagramBlock({ title, caption, variant, nodes }: DiagramBlockContent) {
   const heading = VARIANT_HEADINGS[variant];
+  const isPreset = nodes[0]?.id.startsWith("svg:") && hasPreset(nodes[0].id.replace(/^svg:/, ""));
   return (
     <Card className="overflow-hidden shadow-sm">
       <CardHeader className="py-3">
@@ -131,20 +169,24 @@ export function DiagramBlock({ title, caption, variant, nodes }: DiagramBlockCon
         </CardTitle>
       </CardHeader>
       <CardContent className="pt-2">
-        <figure className="space-y-2">
-          <div aria-label={title}>
-            {variant === "flow" ? <FlowLayout nodes={nodes} /> : null}
-            {variant === "comparison" ? <ComparisonLayout nodes={nodes} /> : null}
-            {variant === "hierarchy" ? <HierarchyLayout nodes={nodes} /> : null}
-            {variant === "cycle" ? <CycleLayout nodes={nodes} /> : null}
-          </div>
-          {caption ? (
-            <figcaption className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <ArrowDownWideNarrow className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden="true" />
-              <MathText>{caption}</MathText>
-            </figcaption>
-          ) : null}
-        </figure>
+        <div aria-label={title}>
+          {isPreset ? (
+            <PresetLayout nodes={nodes} title={title} />
+          ) : (
+            <>
+              {variant === "flow" ? <FlowLayout nodes={nodes} /> : null}
+              {variant === "comparison" ? <ComparisonLayout nodes={nodes} /> : null}
+              {variant === "hierarchy" ? <HierarchyLayout nodes={nodes} /> : null}
+              {variant === "cycle" ? <CycleLayout nodes={nodes} /> : null}
+            </>
+          )}
+        </div>
+        {caption ? (
+          <figcaption className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+            <ArrowDownWideNarrow className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden="true" />
+            <MathText>{caption}</MathText>
+          </figcaption>
+        ) : null}
       </CardContent>
     </Card>
   );
