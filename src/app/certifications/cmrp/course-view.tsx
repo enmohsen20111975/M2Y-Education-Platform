@@ -3,16 +3,22 @@
 import { Progress } from "@/components/ui/progress";
 import { StatusBanner } from "@/components/shared/status-banner";
 import { useLocale } from "@/components/shared/shell/locale-provider";
+import type { ContentLanguageMode } from "@/domains/certifications/language-profile-copy";
 import { AccessRequestCard } from "./access-request-card";
 import { CurriculumLessonList } from "./curriculum-lesson-list";
+import { ContentLanguageBadge } from "../content-language-badge";
+import { StudyTabsBar, CMRP_STUDY_TABS } from "../study-tabs-bar";
 import { useCmrpOverview } from "./use-cmrp-overview";
 
 /**
- * CMRP learner course view (/certifications/cmrp): personal progress, the
- * 5-pillar curriculum with completion state, exam entry, and the request-access
- * flow when the product is still locked. Gating itself stays server-side.
+ * CMRP learner course view (/certifications/cmrp): the unified study-flow tab
+ * bar (Wave S1-Chrome — same destinations as every certification track, CMRP
+ * legacy routes preserved 100%), personal progress, the 5-pillar curriculum
+ * with completion state, exam entry, the content-language transparency badge
+ * and the request-access flow when the product is still locked. Gating itself
+ * stays server-side.
  */
-export function CmrpCourseView() {
+export function CmrpCourseView({ languageMode }: { languageMode: ContentLanguageMode }) {
   const { copy } = useLocale();
   const { state, data, error } = useCmrpOverview();
 
@@ -25,8 +31,12 @@ export function CmrpCourseView() {
 
   return (
     <div className="space-y-8">
-      <header className="space-y-2">
-        <p className="text-sm font-medium text-primary">{copy.cmrp.badge}</p>
+      <header className="space-y-3">
+        <StudyTabsBar tabs={CMRP_STUDY_TABS} />
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <p className="text-sm font-medium text-primary">{copy.cmrp.badge}</p>
+          <ContentLanguageBadge mode={languageMode} />
+        </div>
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{data.course.titleAr}</h1>
         <p className="max-w-3xl text-sm leading-7 text-muted-foreground">{data.course.descriptionAr}</p>
       </header>

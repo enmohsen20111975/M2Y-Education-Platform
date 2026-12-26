@@ -15,6 +15,12 @@
           "summaryAr": "يفتح الدرس نطاق People: بناء أداء الفريق المتطور عبر تاسكمان، وإشراك أصحاب المصلحة بمصفوفة القوة والاهتمام، والفرق بين الفريق المتعاون والمتجمّع.",
           "blocks": [
             {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "أداء الفريق وأصحاب المصلحة هما نطاق People في امتحان PMP: تطمس الأرقام صالحاً هنا والمهارات السلوكية هي المُختبرة فعلاً. القاعدة الامتحانية: سيناريو السؤال يحدد الإجابة — لا تختار الأداة قبل قراءة من يستفيد ومن يقاوم في السيناريو."
+            },
+            {
               "type": "heading",
               "text": "من مجموعة أفراد إلى فريق أداء",
               "level": 2
@@ -73,6 +79,22 @@
                 "سجل أصحاب المصلحة يوثق المستوى الحالي والمستهدف للإشراك.",
                 "مراجعة المصفوفة دورية لأن القوة والاهتمام يتحركان مع مراحل المشروع."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Team charter — ميثاق الفريق: اتفاق مكتوب على القيم وقرارات العمل والالتزامات.",
+                "Tuckman — مراحل تكوّن الفريق: تشكيل ← عاصفة ← معيارية ← أداء ← تفكيك.",
+                "Stakeholder register — سجل أصحاب المصلحة: من هم، اهتمامهم، تأثيرهم، واستراتيجية التعامل.",
+                "Engagement assessment — تقييم الانخراط: من غير معني إلى مؤيد — يُقاس ويُدار.",
+                "Servant leadership — القيادة الخادمة: القائد يزيل العوائق ويخدم الفريق.",
+                "Emotional intelligence — الذكاء العاطفي: فهم الذات والآخرين وإدارة العلاقات."
+              ]
             }
           ]
         },
@@ -83,6 +105,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يعلّم الدرس الأساليب الخمسة لإدارة النزاع وسياق كل أسلوب، وأساسيات التفاوض الموقفية، وربط أسلوب القيادة بالسياق لا بشخصية القائد.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "النزاع في PMBOK ليس شراً بالضرورة: نزاع التفكير يُنظم ويُستثمر، ونزاع العلاقات يُطفأ سريعاً. أسلوب التعاون (Confront/Problem-Solve) هو الإجابة الافتراضية في الامتحان ما لم يفرض السيناريو زمناً حرجاً أو علاقة منخفضة القيمة."
+            },
             {
               "type": "heading",
               "text": "الأساليب الخمسة لإدارة النزاع",
@@ -142,6 +170,22 @@
                 "التفاوض يفصل الأشخاص عن المشكلة ويحارم على المصالح لا المواقف.",
                 "القيادة التكيفية تطابق الأسلوب مع نضج الفريق ومرحلته."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Thomas-Kilmann — نموذج توماس-كيلمان: خمسة أساليب: تعاون، تنازل، تسوية، إجبار، تجنب.",
+                "Confronting — المواجهة الحلّية: معالجة المشكلة بالبيانات — أفضل الأساليب عادة.",
+                "BATNA — أفضل بديل للتفاوض: قوة التفاوض تأتي من خطة البديل.",
+                "Situational leadership — القيادة الموقفية: أسلوب يتبع نضج الفريق والمهمة.",
+                "Ground rules — قواعد الأرض: اتفاقات سلوك تمنع تصاعد الخلاف.",
+                "Escalation path — مسار التصعيد: معلن مسبقاً — يمنع الارتجال."
+              ]
             }
           ]
         },
@@ -152,6 +196,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يبني الدرس إدارة التواصل كنظام: قناة كل رسالة بحسب حساسيتها، وقياس فعالية التواصل، وإدارة الفرق الافتراضية عبر فجوة الزمن والثقافة واللغة.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "التواصل هو 90% من عمل مدير المشروع، وفي الفرق الافتراضية يتحول إلى هندسة معلومات: قنوات معلنة، إيقاع ثابت، وثائق حية. القاعدة الامتحانية: عدد القنوات = n(n−1)/2؛ السؤال يقيس فهمك أن الإضافة تضاعف التعقيد لا أن الأدوات تلغيها."
+            },
             {
               "type": "heading",
               "text": "نظرية التواصل وقنواته",
@@ -211,6 +261,22 @@
                 "قواعد التشغيل Team Charter هي بنية الفريق الافتراضي: ساعات، أدوات، أسلوب قرار.",
                 "فجوات الثقافة تُدار بوعي بالأسلوب المباشر وغير المباشر والتوثيق المكتوب."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Communication channels — قنوات التواصل: n(n−1)/2 — التعقيد يتنامى مع كل عضو.",
+                "Push/Pull/Push-back — أنماط الإرسال: دفع، سحب، تفاعل — اختر بحسب الرسالة.",
+                "Paralingual — الإشارات المصاحبة: نبرة وتوقف وإشارات تُغيّر المعنى.",
+                "Cultural barriers — العرائق الثقافية: لغة وتوقيت وأسلوب تُدار بالوعي لا بالتجاهل.",
+                "Virtual team — الفريق الافتراضي: زمن متزامن محدود ووثائق أثقل وزناً.",
+                "Meeting etiquette — آداب الاجتماعات: جدول أعمال وتوقيت وقرارات موثقة."
+              ]
             }
           ]
         },
@@ -221,6 +287,12 @@
           "estimatedMinutes": 34,
           "summaryAr": "يغطي قيادة فريق المشروع وفق مثلث مواهب إدارة المشاريع: نظريات القيادة التحويلية والخدمية ودور مدير المشروع في بناء الأداء العالي.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "قيادة الفريق في نطاق People تُختبر عبر المواقف لا النظريات: متى تُشرك الفريق في القرار؟ متى تقرر وحدك؟ ونظريات القيادة (موقفية، تبادلية، تحويلية) وثلاثي PMI Talent Triangle (مهارات المشروع، القيادة، الإستراتيجية وأعمالها) هي لغة السيناريوهات. القاعدة الامتحانية: الفريق الناضج يأخذ تفويضاً أوسع، والفريق الجديد يأخذ إرشاداً أوثق."
+            },
             {
               "type": "heading",
               "text": "قيادة الفريق — نظريات القيادة ودور مدير المشروع ومثلث كفاءة PMI",
@@ -575,6 +647,22 @@
             {
               "type": "paragraph",
               "text": "Project leadership is a learnable competency. The PMP People domain \"Leading a Team\" task asks the candidate to select a leadership style for the project context (transformational / servant / situational / transactional / laissez-faire), apply motivation theory (Maslow + Herzberg + McClelland), and integrate the three PM roles (integrator, communicator, leader). The PMBOK® Guide 7th Edition endorses servant leadership as the default. The PMI Talent Triangle® locates leadership in the Power-Skills leg and requires the PM to develop all three legs. The communication-channel formula C(n)=n(n−1)/2 quantifies the coordination-overhead basis for team-size discipline."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Talent Triangle — ثلاثي PMI: طرق العمل، قوة القيادة، الإستراتيجية وأعمالها.",
+                "Transformational — القيادة التحويلية: إلهام برؤية ودافع داخلي — تُبنى الثقة.",
+                "Transactional — القيادة التبادلية: مقايضة أداء مقابل مكافأة — تعمل على المدى القصير.",
+                "Delegation — التفويض: نقل سلطة قرار مع بقاء المساءلة.",
+                "Autonomy — الاستقلالية: مساحة قرار تتناسب مع النضج.",
+                "Motivation theories — نظريات الدافع: هرم ماسلو، مزيج هيرزبرغ، التوقع Vroom."
+              ]
             }
           ]
         },
@@ -585,6 +673,12 @@
           "estimatedMinutes": 32,
           "summaryAr": "يشرح نموذج توماس-كيلمان لاستراتيجيات حل النزاع الخمس، ومصادر النزاع في فرق المشاريع، والذكاء العاطفي في إدارة المواقف الحرجة.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "إدارة النزاع المتقدمة تميز بين خمسة مصادر (الجدول، الأولويات، الموارد، الآراء الفنية، الشخصية) وخمسة أساليب معالجة. القاعدة الامتحانية: النزاع حول الشخصية يُعالج مباشرةً وخفياً بين الطرفين أولاً؛ والخلاف الفني يُحلّ بالمعايير والبيانات لا بالسلطة."
+            },
             {
               "type": "heading",
               "text": "إدارة النزاع — توماس-كيلمان ومصادر النزاع والذكاء العاطفي",
@@ -1007,6 +1101,22 @@
             {
               "type": "paragraph",
               "text": "Conflict on projects is predictable; managing it is a learnable competency. The Thomas-Kilmann Conflict Mode Instrument (Competing, Collaborating, Compromising, Avoiding, Accommodating) gives the candidate a typology; mode selection reads stakes × time-pressure × relationship value. Conflict sources are well-typed (scope / schedule / cost / resources / priorities / technical / administrative / personal); typing drives mode and conversation. The 5-step process is Type → Mode → Conversation → Agreement → Verify. Goleman's emotional intelligence (self-awareness, self-regulation, motivation, empathy, social skill) is the precondition for deliberate (not habitual) mode selection. The conflict-cost estimate (downtime + rework + opportunity + escalation) justifies intervention now rather than \"letting it work itself out.\""
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Conflict sources — مصادر النزاع: جدولة، أولويات، موارد، رأي فني، شخصية.",
+                "Problem-solving — حل المشكلة: الأسلوب الافتراضي للنزاعات المهمة.",
+                "Compromise — التسوية: حل مؤقت يرضي جزئياً — يكلف الطرفين.",
+                "Forcing — الإجبار: قرار سلطة — يناسب الطوارئ ويثير الكراهية.",
+                "Withdrawal — الانسحاب: تأجيل — يخفي النزاع ولا يحله.",
+                "Emotional intelligence — الذكاء العاطفي: التنظيم الذاتي قبل التعامل مع الطرف الآخر."
+              ]
             }
           ]
         },
@@ -1017,6 +1127,12 @@
           "estimatedMinutes": 33,
           "summaryAr": "يغطي التدريب والإرشاد بنموذج GROW وملاحظات SBI والقيادة الخادمة في تطوير أعضاء الفريق ورفع الأداء الفردي والجماعي بمثال تطبيقي.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "التدريب والإرشاد أداتا نمو الفريق: GROW (هدف، واقع، خيارات، إرادة) لإدارة جلسة تدريب، وSBI (موقف، سلوك، أثر) لتقديم ملاحظة محايدة، والقيادة الخادمة لتكريس دورك في إزالة العوائق. القاعدة الامتحانية: الملاحظة الفورية الخاصة بالسلوك تفوق الملاحظة العامة المتأخرة."
+            },
             {
               "type": "heading",
               "text": "التدريب والإرشاد — نموذج GROW وملاحظات SBI والقيادة الخادمة",
@@ -1427,6 +1543,22 @@
             {
               "type": "paragraph",
               "text": "Coaching (skill development, GROW, biweekly 1:1) and mentoring (career development, longer horizon, quarterly) are distinct, learnable competencies in the PMI People domain. The GROW model (Goal, Reality, Options, Will) structures the coaching conversation; the coach asks, the coachee discovers — advice-giving collapses the development opportunity. SBI (Situation-Behavior-Impact) is the canonical feedback model; SBI-I adds Intent. Servant leadership (Greenleaf; PMBOK® 7th Edition default) is the developer-of-others stance — not soft, it includes hard feedback and hard accountability. Coaching capacity ≈ 4–6 direct reports; the communication-channel formula C(n)=n(n−1)/2 justifies span-of-control discipline above 8 reports."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "GROW — نموذج الجلسة: Goal, Reality, Options, Will — مسار سؤال منظم.",
+                "SBI — نموذج الملاحظة: Situation, Behavior, Impact — ملاحظة بلا أحكام.",
+                "Servant leadership — القيادة الخادمة: إزالة العوائق وتنمية الفريق أولوية.",
+                "Coaching — التدريب: فتح خيارات عند المتدرب لا فرض الحلول.",
+                "Mentoring — الإرشاد: نقل خبرة طويلة الأمد من قائد أعلى نضجاً.",
+                "Skills gap — فجوة المهارات: تشخيص موثق يحدد نوع التدخل."
+              ]
             }
           ]
         },
@@ -1437,6 +1569,12 @@
           "estimatedMinutes": 33,
           "summaryAr": "يقدم بناء رؤية المشروع المشتركة وميثاق الفريق والسلامة النفسية كأسس للأداء العالي في بيئات المشاريع الرشيقة والتنبؤية.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "الرؤية المشتركة تُبنى لا تُعلن: تشارك الفريق صياغة الهدف، وتتوثق في ميثاق الفريق، وتحميها الأمان النفسي — فلا صوت يُكتم عند الرفع المبكر للمخاطر. القاعدة الامتحانية: عند خيار «إسكات المخالف» مقابل «استكشاف مخاوفه»، الثانية دائماً."
+            },
             {
               "type": "heading",
               "text": "بناء رؤية المشروع المشتركة — الرؤية وميثاق الفريق والأمان النفسي",
@@ -1850,6 +1988,22 @@
             {
               "type": "paragraph",
               "text": "A shared project vision is the team's common answer to \"Why does this project matter, and what will success look like?\" The 4-component template (future state + why + framing + operationalizing behaviors) structures it; Kouzes & Posner's \"Inspire a Shared Vision\" enlists the team. Stakeholder engagement moves stakeholders from Unaware → Leading. The team charter (8 contents: vision, ground rules, DACI, cadence, conflict protocol, communication norms, DoD, signatures) translates vision into daily behavior. Ground rules must be specific, observable, enforceable — not slogans. Psychological safety (Edmondson 10-item, 1–7 each; PS = Σ/70) is the precondition; safety ≠ absence of accountability. The high-performance zone requires both — high safety AND high accountability. The vision-coherence test (≥ 80% of the team can restate the vision and name one behavior) is the operational test of \"shared.\""
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Shared vision — الرؤية المشتركة: هدف يملكه الفريق لا يُلقي به القائد.",
+                "Team charter — ميثاق الفريق: قواعد عمل موثقة يوقّعها الجميع.",
+                "Psychological safety — الأمان النفسي: حرية التعبير والخطأ دون عقاب.",
+                "Buy-in — التبني: التزام الفريق بالهدف لا الالتزام الشكلي.",
+                "Escalation culture — ثقافة الرفع: رفع المخاطر مبكراً يُكافأ لا يُعاقب.",
+                "Alignment — المواءمة: اتساق الرؤية مع ميثاق المشروع وأصحاب المصلحة."
+              ]
             }
           ]
         }
@@ -1870,6 +2024,12 @@
           "estimatedMinutes": 45,
           "summaryAr": "يقارن الدرس النموذجين التنبؤي والرشيق وقرارات الاختيار بينهما، ويبني هيكل تجزئة العمل WBS ومستوياته، وينتهي بنموذج الهجين المعماري العملي.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "اختيار النهج (تنبؤي، رشيق، هجين) قرار يتحدد بثبات المتطلبات وخطر التغيير وثقافة المنظمة — لا بذوق المدير. القاعدة الامتحانية: متطلبات مستقرة وتقنية ناضجة = تنبؤي؛ غموض عالٍ وحاجة للتغذية الراجعة = رشيق؛ التنظيم يفرض وثائق والمتطلب يتقلب = هجين."
+            },
             {
               "type": "heading",
               "text": "النموذج التنبؤي Predictive: النطاق الثابت",
@@ -1937,6 +2097,22 @@
                 "قرار النموذج يتبع طبيعة المتطلبات والتنظيم والتقنية لا التفضيل.",
                 "الهجين قرار معماري موثق بنقاط تكامل محددة بين المسارين."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Predictive — التنبؤي: نطاق مثبت وجدول مسبق — السلك والنتفلت.",
+                "Iterative/Incremental — التكراري والتزايدي: تكرارات تُغذّى بملاحظات وتُسلّم قطعاً صالحة.",
+                "Hybrid — الهجين: تنبؤي في الهيكل ورشيق في التنفيذ.",
+                "WBS — هيكل تقسيم العمل: تسلسل هرمي للمخرجات — لا أنشطة.",
+                "Rolling wave — الموجة المتدرجة: تفصيل القريب وتركيب البعيد.",
+                "Backlog — قائمة المنتج: أولويات متجددة تُديرها ملكية المنتج."
+              ]
             }
           ]
         },
@@ -1947,6 +2123,12 @@
           "estimatedMinutes": 45,
           "summaryAr": "يبني الدرس منظومة EVM من الصفر: القيم الثلاث، الانحرافات والمؤشرات، التنبؤ EAC بثلاث صيغ، وTCPI كاختبار المستقبل، مع مثال محلول كامل خطوة بخطوة.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "EVM لغة الصحة المالية للمشروع: PV وEV وAC تحدث، وCV/SV وCPI/SPI تحلل، وEAC/TCPI تتنبأ. القاعدة الامتحانية المزدوجة: CPI < 1 يعني تجاوز تكلفة، وSPI < 1 تأخر؛ وإذا سُئلت عن النهاية المتوقعة استخدم EAC = BAC/CPI ما لم يفرض السؤال غير ذلك."
+            },
             {
               "type": "heading",
               "text": "القيم الثلاث الأساسية",
@@ -2025,6 +2207,22 @@
                 "EAC = BAC/CPI عند استمرار الكفاءة، أو AC + (BAC − EV) للانحراف غير المتكرر.",
                 "TCPI = (BAC − EV)/(BAC − AC) اختبار واقعية العودة للموازنة."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "PV — القيمة المخططة: ما كان يفترض إنجازه حتى اليوم.",
+                "EV — القيمة المكتسبة: قيمة العمل المنجز فعلاً بأسعار الخطة.",
+                "AC — التكلفة الفعلية: ما دُفع فعلاً.",
+                "CPI — مؤشر أداء التكلفة: EV/AC — أقل من 1 تجاوز.",
+                "SPI — مؤشر أداء الجدول: EV/PV — أقل من 1 تأخر.",
+                "TCPI — مؤشر الأداء المطلوب للإتمام: (BAC−EV)/(BAC−AC) — جهد البقاء."
+              ]
             }
           ]
         },
@@ -2035,6 +2233,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يشرح الدرس شبكة الجدولة والمسار الحرج واحتساب المرونة Float، وأداتي الضغط: Crashing بمال وFast-tracking بمخاطرة، وقرارات التوازن المعماري.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "ضغط الجدول خياران فقط: Crashing يضيف موارد للأنشطة الحرجة بكلفة إضافية، وFast-Tracking يوازي أنشطة متعاقبة بمخاطرة إعادة عمل. القاعدة الامتحانية: كلاهما يُطبق على المسار الحرج حصراً؛ وأي ضغط قد يولّد مساراً جديداً — فأعد حسابه بعد كل تغيير."
+            },
             {
               "type": "heading",
               "text": "المسار الحرج والمرونة",
@@ -2102,6 +2306,22 @@
                 "Crashing يضيف مالًا على المسار الحرج، وFast-tracking يضيف مخاطرة إعادة عمل.",
                 "الضغط ينقل المسار الحرج — إعادة الحساب بعد كل خطوة إلزامية."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Critical path — المسار الحرج: أطول مسار صفر فائض — يحدد مدة المشروع.",
+                "Float — الفائض: مساحة تأخير بلا أثر على النهاية.",
+                "Crashing — الضغط بالمصادر: وقت أقل مقابل تكلفة أعلى.",
+                "Fast-tracking — التوازي: أنشطة متزامنة مقابل مخاطرة إعادة عمل.",
+                "Lag/Lead — التراخي والاستباق: فاصل زمني بين الأنشطة المتعاقبة.",
+                "Re-baseline — إعادة المعايرة: اعتماد موثق لتغير الجدول الجذري."
+              ]
             }
           ]
         },
@@ -2112,6 +2332,12 @@
           "estimatedMinutes": 45,
           "summaryAr": "يبني الدرس المنظومة الكمية: تقييم الاحتمال والأثر، القيمة النقدية المتوقعة EMV وشجرة القرار، والاحتياطيات الطارئة والإدارية، واستراتيجيات الاستجابة للتهديدات والفرص.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "التحليل الكمي للمخاطر يحوّل التهديدات إلى أرقام: EMV = احتمال × أثر، شجرة القرار تقارن الخيارات، والاحتياطيات (طوارئ للمخاطر المعلنة، إداري للمجهولة) تُفصل محاسبياً. القاعدة الامتحانية: EMV للخطر والفرصة يدخلان بالسالب والموجب في نفس المعادلة."
+            },
             {
               "type": "heading",
               "text": "من سجل المخاطر إلى القيمة النقدية المتوقعة",
@@ -2179,6 +2405,22 @@
                 "الاحتياطي الطارئ للمخاطر المحددة داخل خط الأساس، والإداري للمجهول خارجه.",
                 "استراتيجيات التهديد: تجنب، نقل، تخفيف، قبول — وللفرص: استغلال، مشاركة، تعزيز، قبول."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "EMV — القيمة النقدية المتوقعة: احتمال × أثر — عملة الترجيح.",
+                "Decision tree — شجرة القرار: تفرعات خيارات ومخاطر بحساب EMV لكل فرع.",
+                "Contingency reserve — احتياطي الطوارئ: للمخاطر المعلنة — ضمن خط الأساس.",
+                "Management reserve — الاحتياطي الإداري: للمجهول — خارج خط الأساس.",
+                "Monte Carlo — مونت كارلو: محاكاة توزيع النتائج واحتمال تحقيق المدة.",
+                "Sensitivity analysis — تحليل الحساسية: أي مخاطر تزعزع الهدف أكثر (تورنيدو)."
+              ]
             }
           ]
         },
@@ -2189,6 +2431,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يجمع الدرس إدارة الجودة بمنطق الوقاية على الفحص، وأنواع التعاقدات وأخطارها، وممارسات التسليم الرشيق في نطاق Process: Backlog وTimebox وDefinition of Done.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "الجودة تُبنى لا تُفحص: منع العيوب أرخص من فحصها، والتعاقد ينقل المخاطر وفق نوع العقد (سعر ثابت للنطاق الواضح، تكلفة زائدة للغموض، وقت ومواد للمجهول). القاعدة الامتحانية: امتلاك الملكية للعميل لا يلغي مسؤولية المورد — وقرار العقد يتبع من يحمل عدم اليقين."
+            },
             {
               "type": "heading",
               "text": "الجودة: الوقاية لا الفحص",
@@ -2257,6 +2505,22 @@
                 "الرشيق يثبت الإيقاع: Backlog وTimebox وDoD ومراجعة دورية.",
                 "قياس الرشيق بالسرعة المتحولة وجودة الجاهزية لا بعدد الاجتماعات."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Prevention over inspection — المنع قبل الفحص: الجودة في البناء لا في الاكتشاف.",
+                "Tolerance — التسامح المحدد: نطاق قبول معلن مسبقاً.",
+                "Firm-fixed-price — سعر ثابت: المورد يحمل مخاطرة النطاق.",
+                "Cost-plus — تكلفة زائدة: العميل يحمل مخاطرة التكلفة.",
+                "T&M — وقت ومواد: للجهود الصغيرة أو غير المحددة.",
+                "Statement of work — بيان العمل: حدود التسليم والقبول معلنة للطرفين."
+              ]
             }
           ]
         },
@@ -2267,6 +2531,12 @@
           "estimatedMinutes": 36,
           "summaryAr": "يغطي إدارة الجدول من هيكل تقسيم العمل إلى المسار الحرج وتقدير PERT الثلاثي والفواصل وضغط الجدول بالتسريع والتعجيل بمثال محلول.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "إدارة الجدول الكاملة: WBS يفكك المخرجات، ثم تسلسل الأنشطة (FS/FF/SS/SF مع Leads/Lags)، ثم تقدير PERT الثلاثي، ثم حساب المسار الحرج والفائض، ثم الضغط عند الحاجة. القاعدة الامتحانية: PERT ميزان = (O + 4M + P)/6، وانحراف المسار الحرج بعد أي ضغط خطأ شائع يُكلف علامات كثيرة."
+            },
             {
               "type": "heading",
               "text": "إدارة الجدول — هيكل تقسيم العمل، تسلسل الأنشطة، مسار الحرج CPM، تقدير PERT ثلاثي النقاط، الفائض وضغط الجدول",
@@ -2643,6 +2913,58 @@
             {
               "type": "paragraph",
               "text": "Schedule management is the engineering of the project time model: a WBS, an AON network of dependency-typed activities, durations estimated by analogous / parametric / three-point / bottom-up methods, and a CPM forward/backward pass that yields ES/EF/LS/LF, total and free float, and the critical path. PERT layers a beta-distributed three-point estimate onto activities to produce a path-level mean and variance, enabling completion-date probability queries. Schedule compression uses crashing (cost-slope-ranked critical-path crashing) or fast-tracking (FS→SS overlap) to recover from a slip; both flow through integrated change control. The schedule baseline is the contractual reference against which SV, SPI, and schedule forecasts are computed in EVM."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: مسار حرج وضغط جدول ببرنامج مصنع حاويات",
+              "given": [
+                "أنشطة المشروع (أسبوع): A تنفيذات موقعية (4)، B أساسات (5، بعد A)، C هيكل إنشائي (6، بعد B)، D تركيب خطوط كهرباء (3، بعد B)، E اختبارات وتشغيل (2، بعد C وD).",
+                "المطلوب: المسار الحرج، فائض D، ثم تقليل المشروع أسبوعين بقرار Crashing متاح على C (1 أسبوع بـ 40,000 ج.م) وD (أسبوع بـ 25,000 ج.م)."
+              ],
+              "steps": [
+                {
+                  "label": "حساب المسارات الممكنة.",
+                  "detail": "المسار (1): A→B→C→E = 4+5+6+2 = 17 أسبوعاً؛ المسار (2): A→B→D→E = 4+5+3+2 = 14 أسبوعاً — الحرج هو المسار (1).",
+                  "math": "T_{CP} = 17\\ \\text{weeks}"
+                },
+                {
+                  "label": "فائض النشاط D.",
+                  "detail": "D يتبع B وتسبق E؛ أقرب بداية له = 9، وأقرب نهاية = 12، بينما يسمح المسار الحرج بانتهاء الأنشطة السابقة على E في 15 — فائض D = $15 - 12 = 3$ أسابيع.",
+                  "math": "Float_D = 15 - 12 = 3\\ \\text{weeks}"
+                },
+                {
+                  "label": "اختيار ضغط أول.",
+                  "detail": "C على الحرج وكلفته 40,000/أسبوع، وD خارج الحرج — الضغط على D لا يقلّص المشروع؛ يبدأ الضغط على C."
+                },
+                {
+                  "label": "ضغط C أسبوعاً وإعادة الفحص.",
+                  "detail": "بعد C = 5 أسابيع: المسار (1) = 16 والمسار (2) = 14 — ما زال (1) حرجاً؛ الضغط الثاني على C (5 أسابيع ← 4): المسار (1) = 15 والمسار (2) = 14 — الحرج ظل (1).",
+                  "math": "T_{CP,new} = 15\\ \\text{weeks}"
+                },
+                {
+                  "label": "الكلفة والتحقق النهائي.",
+                  "detail": "إجمالي كلفة الضغط = $2 \\times 40{,}000 = 80{,}000$ ج.م لخفض المشروع من 17 إلى 15 أسبوعاً؛ لا حاجة لضغط D بـ 25,000 لأنه غير حرج — أي أن 25,000 ستُهدر.",
+                  "math": "Cost = 2 \\times 40{,}000 = 80{,}000"
+                }
+              ],
+              "result": "المسار الحرج A→B→C→E ضُغط أسبوعين بكلفة 80,000 ج.م، وفائض D (3 أسابيع) أكد أن ضغطه عبث بالمال — قاعدة: لا تضغط إلا على الحرج وأعد حساب المسار بعد كل ضغط.",
+              "teacherNote": "فخ الامتحان: بعد ضغط متكرر قد يصير مسار آخر حرجاً بالتساوي؛ امتحان PMP يوفر هذه التوليدات لتختبر إعادة الحساب لا الحفظ."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "WBS — هيكل تقسيم العمل: تحليل هرمي للمخرجات؛ أدنى مستوى حزمة العمل.",
+                "PERT — تقدير ثلاثي النقاط: (O + 4M + P)/6 بتباين ((P−O)/6)².",
+                "Critical path — المسار الحرج: أطول مسار بفائض صفر.",
+                "Free float — الفائض الحر: تأخير دون التأثير على اللاحق.",
+                "Lead/Lag — استباق/تراخٍ: تعديل فاصلي على العلاقات.",
+                "Milestone — معلم: نقطة زمنية صفرية المدة للمراقبة."
+              ]
             }
           ]
         },
@@ -2653,6 +2975,12 @@
           "estimatedMinutes": 34,
           "summaryAr": "يقدم إدارة القيمة المكتسبة كاملة: القيمة المخططة والمكتسبة والتكلفة الفعلية ومؤشرات الأداء والتنبؤ النهائي مع مثال حسابي شامل.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "إدارة التكلفة الكاملة عبر EVM: من خط الأساس (BAC) إلى التنبؤ (EAC/ETC/VAC) إلى مؤشر الجهد المتبقي (TCPI). القاعدة الامتحانية: EAC = BAC/CPI لاستمرار الأداء الحالي، وEAC = AC + (BAC−EV) لثقة بالخطة المتبقية، وEAC = AC + ETC الجديد عند إعادة تقدير كاملة — السؤال يفصح عن أي الأداء تنوي."
+            },
             {
               "type": "heading",
               "text": "إدارة التكلفة — إدارة القيمة المكتسبة: PV/EV/AC، CV/SV، CPI/SPI، EAC/ETC/VAC/TCPI والتنبؤ",
@@ -3015,6 +3343,58 @@
             {
               "type": "paragraph",
               "text": "Cost management via EVM integrates cost and schedule on a common currency axis through three atomic measurements (PV, EV, AC) from which all variances (CV, SV), indices (CPI, SPI), and forecasts (EAC, ETC, VAC, TCPI) derive. The four EAC formulations encode four assumptions about the future; the PM selects the matching formulation based on the variance cause. TCPI(BAC) > 1.10 flags infeasibility of the original BAC. Reserves distinguish known-unknowns (contingency, PM-controlled, in the cost baseline) from unknown-unknowns (management, sponsor-controlled, in the project budget only). EVM is silent on quality and requires complementary outcome measures for non-monetary projects."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: صحة مالية لمشروع توسعة محطة تحلية",
+              "given": [
+                "المشروع BAC = 4,000,000 ج.م على 10 أشهر؛ عند نهاية الشهر 4: PV = 1,600,000، EV = 1,280,000، AC = 1,400,000.",
+                "المطلوب: تشخيص اليوم، والتنبؤ بالتكتمل بـ EAC = BAC/CPI، ثم TCPI للعودة إلى خط الأساس."
+              ],
+              "steps": [
+                {
+                  "label": "الانحرافات الحالية.",
+                  "detail": "CV = $1{,}280{,}000 - 1{,}400{,}000 = -120{,}000$ ج.م (تجاوز)؛ SV = $1{,}280{,}000 - 1{,}600{,}000 = -320{,}000$ ج.م (تأخر).",
+                  "math": "CV = EV - AC = -120{,}000"
+                },
+                {
+                  "label": "المؤشرات.",
+                  "detail": "CPI = $1{,}280{,}000/1{,}400{,}000 = 0.914$؛ SPI = $1{,}280{,}000/1{,}600{,}000 = 0.80$ — تأخر أعمق من تجاوز التكلفة.",
+                  "math": "CPI = \\frac{EV}{AC} = 0.914"
+                },
+                {
+                  "label": "التنبؤ بالتكتمل.",
+                  "detail": "بافتراض استمرار الأداء: EAC = $4{,}000{,}000/0.914 = 4{,}376{,}368$ ج.م — تجاوز متوقع ≈ 376,000 ج.م.",
+                  "math": "EAC = \\frac{BAC}{CPI} = 4{,}376{,}368"
+                },
+                {
+                  "label": "الجهد المطلوب للبقاء.",
+                  "detail": "TCPI = $\\frac{4{,}000{,}000 - 1{,}280{,}000}{4{,}000{,}000 - 1{,}400{,}000} = \\frac{2{,}720{,}000}{2{,}600{,}000} = 1.046$ — الباقي يجب أن يعمل بكفاءة 104.6%.",
+                  "math": "TCPI = \\frac{BAC-EV}{BAC-AC} = 1.046"
+                },
+                {
+                  "label": "القرار الإداري.",
+                  "detail": "TCPI ≈ 1.05 قابل للتنفيذ مع إجراءات جذرية (توازي مضبوط + شراء أسرع)؛ غير ذلك يُقر تغيير خط الأساس عبر ضبط التغيير موثقاً."
+                }
+              ],
+              "result": "تشخيص: تجاوز 120 ألف وتأخر 320 ألف؛ تكتمل متوقع 4.38 مليون؛ والعودة للخط تتطلب كفاءة 1.046 — الأرقام تقود قرار الضبط لا المزاج.",
+              "teacherNote": "فخ الامتحان: استخدم EAC = AC + (BAC−EV) فقط حين يقول السؤال «العمل المتبقي سينفذ كما خُطط»؛ قاعدة CPI مستمرة هي الافتراضية."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "BAC — الميزانية عند الإتمام: خط أساس التكلفة الكلي.",
+                "EAC — التقدير عند الإتمام: حيث ستصل التكلفة بقرارك اليوم.",
+                "ETC — التقدير للإتمام: ما يتبقى إنفاقاً.",
+                "VAC — التباين عند الإتمام: BAC − EAC.",
+                "TCPI — الأداء المطلوب للإتمام: كفاءة يجب أن يعمل بها الباقي.",
+                "Cost baseline — خط أساس التكلفة: منحنى S المعتمد للدفعات."
+              ]
             }
           ]
         },
@@ -3025,6 +3405,12 @@
           "estimatedMinutes": 36,
           "summaryAr": "يغطي دورة إدارة المخاطر من السجل والتحليل النوعي إلى التحليل الكمي بالقيمة النقدية المتوقعة وأشجار القرار ومحاكاة مونتي كارلو واستراتيجيات الاستجابة.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "إدارة المخاطر الكاملة: سجل حي، تحليل نوعي (مصفوفة P×I)، تحليل كمي (EMV/شجرة/مونت كارلو)، ثم استجابات التهديد (تجنب، نقل، تخفيف، قبول) والفرص (استغلال، مشاركة، تعزيز، قبول). القاعدة الامتحانية: الاستجابة تنفذ على النشاطات وتُخصص لها احتياطي — خطر بلا مالك واستجابة هو مجرد صف في جدول."
+            },
             {
               "type": "heading",
               "text": "إدارة المخاطر — سجل المخاطر، التحليل النوعي (P×I) والكمي (EMV، أشجار القرار، مونت كارلو)، استراتيجيات الاستجابة والمراقبة",
@@ -3429,6 +3815,57 @@
             {
               "type": "paragraph",
               "text": "Risk management is the engineering of an explicit uncertainty model: a risk register scored by qualitative P × I and quantified by EMV, decision-tree analysis, and Monte-Carlo where stakes warrant. Threat response strategies are avoid, mitigate, transfer, accept; opportunity strategies are exploit, enhance, share, accept. Every response creates residual risk (after response) and may create secondary risks (from response). The contingency reserve is the Σ EMV of residual identified risks; the management reserve is for unidentified risks. Risk monitoring is a continuous reassessment, risk-audit, and reserve-analysis loop integrated with the EVM cycle."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: ترجيح ثلاث استجابات لمخاطرة توريد محركات",
+              "given": [
+                "مخاطرة: تأخر مورد محركات التهوية 8 أسابيع؛ احتمال 30% وأثر 400,000 ج.م (توقف تركيب).",
+                "الاستجابات: (أ) قبول، (ب) تخفيف بعقد مورد بديل (تكلفة مضمونة 25,000 ج.م يخفض الأثر إلى 120,000 والاحتمال إلى 10%)، (ج) نقل بعقد غرامات توريد (تكلفة 60,000 ج.م تنقل 80% من الأثر للمورد)."
+              ],
+              "steps": [
+                {
+                  "label": "EMV للاستجابة (أ) القبول.",
+                  "detail": "$EMV = 0.30 \\times 400{,}000 = 120{,}000$ ج.م خسارة متوقعة.",
+                  "math": "EMV_A = 0.30 \\times 400{,}000 = 120{,}000"
+                },
+                {
+                  "label": "EMV للاستجابة (ب) التخفيف.",
+                  "detail": "كلفة مؤكدة 25,000 + خسارة متوقعة $0.10 \\times 120{,}000 = 12{,}000$؛ الإجمالي = 37,000 ج.م.",
+                  "math": "EMV_B = 25{,}000 + 0.10 \\times 120{,}000 = 37{,}000"
+                },
+                {
+                  "label": "EMV للاستجابة (ج) النقل.",
+                  "detail": "كلفة 60,000 + بقاء 20% من الأثر المتبقي $0.30 \\times (400{,}000 \\times 0.2) = 24{,}000$؛ الإجمالي = 84,000 ج.م.",
+                  "math": "EMV_C = 60{,}000 + 0.30 \\times 80{,}000 = 84{,}000"
+                },
+                {
+                  "label": "الترجيح والقرار.",
+                  "detail": "(ب) 37,000 < (ج) 84,000 < (أ) 120,000 — التخفيف بالمورد البديل هو الأدنى تكلفة متوقعة ويحافظ على التحكم الداخلي."
+                },
+                {
+                  "label": "توثيق الاستجابة.",
+                  "detail": "تُحدّث خطة الاستجابة: مالك المورد البديل، شرط التفعيل (تأخير مورد أساسي أكثر من أسبوعين)، وضبط الميزانية الاحتياطية بـ 37,000 ج.م."
+                }
+              ],
+              "result": "EMV قلب القرار: القبول 120 ألف، النقل 84 ألف، التخفيف 37 ألف — الاستجابة تُختار بالأرقام وتُوثق بمالك وشرط تفعيل واحتياطي.",
+              "teacherNote": "فخ الامتحان: النقل لا يلغي الخطر — يبقى جزء متبقٍ محسوب؛ وأي كلفة استجابة تُضاف إلى EMV قبل المقارنة."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Risk register — سجل المخاطر: وثيقة حية: خطر، احتمال، أثر، مالك، استجابة.",
+                "Threat responses — استجابات التهديد: تجنب، نقل، تخفيف، قبول (تصعيد للحالات العليا).",
+                "Opportunity responses — استجابات الفرص: استغلال، مشاركة، تعزيز، قبول.",
+                "Residual risk — المخاطر المتبقية: ما يبقى بعد الاستجابة — يُوثق ويُراقب.",
+                "Trigger condition — شرط التفعيل: إشارة محددة تُشغل الاستجابة.",
+                "Expected monetary value — القيمة النقدية المتوقعة: احتمال × أثر للترجيح."
+              ]
             }
           ]
         },
@@ -3439,6 +3876,12 @@
           "estimatedMinutes": 38,
           "summaryAr": "يشرح إدارة الجودة والتكامل: التخطيط والضمان والضبط بالأدوات السبع وضبط التغيير والتكوين وميثاق المشروع والإغلاق المنظم.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "الجودة والتكامل عصب التنفيذ: تخطيط الجودة يحدد المعايير، الضمان يثبت العمليات، الضبط يقيس المنتج بالأدوات السبع، وضبط التغيير يحمي خطوط الأساس عبر ضبط التكوين والإغلاق المنظم. القاعدة الامتحانية: التغيير لا يُنفذ إلا بعد اعتماده في CCB وتوثيقه — التنفيذ الأول ثم الاعتماد سلوك يُناقش في كل سؤال."
+            },
             {
               "type": "heading",
               "text": "إدارة الجودة والتكامل — تخطيط/ضمان/ضبط الجودة، أدوات الجودة السبع، ضبط التغيير، إدارة التكوين، ميثاق المشروع والإغلاق",
@@ -3840,6 +4283,56 @@
             {
               "type": "paragraph",
               "text": "Quality and integration management are the two integrative disciplines. Quality (Plan, Manage, Control) uses the seven basic quality tools (cause-and-effect, flowchart, check sheet, histogram, Pareto, scatter, control chart) to detect special-cause variation; the COQ framework invests in prevention first (the 1-10-100 rule). Integration (Charter, Plan, Direct & Manage, Knowledge, Integrated Change Control, Configuration, Closeout) coordinates the project through a single integrated plan, the CCB, and configuration-item version control. Closeout is the formal knowledge-capture and resource-release step. Together they ensure the project delivers correct deliverables through a controlled, auditable, knowledge-accumulating lifecycle."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: أولوية عيوب بباريتو وقرار تغيير موثق",
+              "given": [
+                "فحص ضبط جودة لمشروع تجميع خطوط بتسجل 60 عيبة في شهر: تسريبات وصلات 33، أخطاء محاذاة 12، عيوب طلاء 8، نقص وثائق 5، متفرقات 2.",
+                "طلب تغيير طارئ: استبدال نوع وصلة من المورد بنموذج أدق بكلفة 150,000 ج.م وزمن 3 أسابيع.",
+                "خط أساس الجدول متأصل بفائض 6 أسابيع على مسار غير حرج للتركيب المتأثر."
+              ],
+              "steps": [
+                {
+                  "label": "ترتيب العيوب بباريتو.",
+                  "detail": "التسريبات = 55% من العيوب (33/60) — المشكلة الأولى بلا نزاع؛ المحاذاة 20%، الطلاء 13%.",
+                  "math": "Share_{leaks} = \\frac{33}{60} = 55\\%"
+                },
+                {
+                  "label": "تحليل السبب قبل الإنفاق.",
+                  "detail": "جلسة إيشيكاوا: 80% من التسريبات من دفعة وصلات واحدة بحصيلة لحام ناقصة — سبب مُحدد لا مشكلة نوع عامة."
+                },
+                {
+                  "label": "تقييم طلب التغيير.",
+                  "detail": "بديل كامل بـ 150 ألف و3 أسابيع بينما إعادة علاج الدفعة المعيبة ≈ 35,000 ج.م وأسبوع — الكلفة/الأيدِي ترجّح العلاج الموجّه."
+                },
+                {
+                  "label": "مسار ضبط التغيير.",
+                  "detail": "الطلب يُوثق، CCB تقر جزئياً: علاج الدفعة فوراً + عينة بديل تجريبية موازية — لا تنفيذ قبل الاعتماد، والجدول يتأثر 1 أسبوع ضمن الفائض 6."
+                },
+                {
+                  "label": "الإغلاق والتحقق.",
+                  "detail": "بعد العلاج: عيّنة تحقق 10% صفر تسريب، وتُحدّث درس المشروع: فحص استلام المواد المشكوك بها قبل التركيب."
+                }
+              ],
+              "result": "باريتو وجّه الجهد، وإيشيكاوا حدد السبب، وCCB وثّقت القرار، والتحقق أغلق الحلقة — دورة جودة وتكامل متكاملة.",
+              "teacherNote": "فخ الامتحان: أي إجراء علاج دون مرور بضبط التغيير خرق إجرائي؛ وأي فحص بلا تحليل سبب أرقام بلا ترقية."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Quality assurance — ضمان الجودة: تدقيق العمليات — هل نصنع بالطريقة الصحيحة؟",
+                "Quality control — ضبط الجودة: فحص المخرجات — هل المنتج صحيح؟",
+                "Pareto chart — مخطط باريتو: 80/20 — ركّز على العيوب القليلة المؤثرة.",
+                "Ishikawa — مخطط السبب والنتيجة: تفكيك أسباب العيبة بالفئات.",
+                "CCB — لجنة ضبط التغيير: تعتمد/ترفض/ترجّل طلبات التغيير.",
+                "Configuration management — إدارة التكوين: نسخ معتمدة وتتبع تغييرات المنتج."
+              ]
             }
           ]
         }
@@ -3860,6 +4353,12 @@
           "estimatedMinutes": 40,
           "summaryAr": "يغطي الدرس نطاق Business Environment: الامتثال التنظيمي، وتسلسل Business Case إلى تحقيق الفوائد Benefits Realization، وأثر البيئة الخارجية على القرارات التنفيذية.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "الامتثال وتحقيق الفوائد يغلقان دورة قيمة المشروع: الامتثال قيد غير قابل للتفاوض يُخطط مبكراً، والفوائد تُقاس بعد التسليم عبر خطة تحقيق معلنة. القاعدة الامتحانية: إغلاق المشروع ≠ تحقيق الفوائد؛ فالمخرجات تُسلّم والفوائد تُدار بعد ذلك بأصحاب العمليات."
+            },
             {
               "type": "heading",
               "text": "الامتثال كمتطلب تصميمي",
@@ -3918,6 +4417,22 @@
                 "الفائدة أثر تشغيلي مقاس — لا تسليم الناتج ذاته.",
                 "الفجوة بين الفوائد المتوقعة والفعلية بيانات قرار تصحيح لا عيب نهائي."
               ]
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Compliance — الامتثال: التزام بالقوانين والمعايير — قيد حاكم.",
+                "Benefits management plan — خطة تحقيق الفوائد: من يستلم أي فائدة ومتى وكيف تُقاس.",
+                "Benefits owner — مالك الفائدة: جهة تشغيلية تحاسب على القيمة بعد التسليم.",
+                "KPI tracking — تتبع المؤشرات: قياس دوري للفوائد مقابل المستهدف.",
+                "Regulatory gap — الفجوة التنظيمية: فرق بين الحالة والمتطلب — يُخطط لإغلاقه.",
+                "Audit readiness — الجاهزية للتدقيق: أدلة موثقة على الامتثال طوال المشروع."
+              ]
             }
           ]
         },
@@ -3928,6 +4443,12 @@
           "estimatedMinutes": 34,
           "summaryAr": "يغطي التوافق الاستراتيجي واختيار المشاريع بالقيمة الحالية الصافية ومعدل العائد الداخلي وفترة الاسترداد ومواءمة المحفظة ومؤشرات الأداء المتوازن.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "التوافق الاستراتيجي يُختبر بأدوات اختيار المشاريع: NPV وIRR وفترة الاسترداد وبطاقة الأداء المتوازنة وOKRs. القاعدة الامتحانية: NPV موجب يعني إضافة قيمة، وIRR فوق معدل العائق يعني استحقاق التمويل — لكن التوافق الاستراتيجي قد يرتب مشروعاً NPV أقل قبل أعلى."
+            },
             {
               "type": "heading",
               "text": "التوافق الاستراتيجي والمؤسسي — اختيار المشاريع (NPV/IRR/فترة الاسترداد)، توافق المحفظة، OKRs وبطاقة الأداء المتوازنة",
@@ -4291,6 +4812,58 @@
             {
               "type": "paragraph",
               "text": "Strategic and organizational alignment is the engineering of a portfolio-selection model that converts organizational strategy into project investment. The candidate must: (1) read the organization's strategic plan (mission/vision/values/strategic objectives); (2) compute NPV/IRR/PI/payback on candidate projects at the hurdle rate; (3) construct a weighted-factor scoring model (criteria, weights, scores, weighted score, sensitivity); (4) apply the budget cap to select the optimal portfolio (combined NPV maxed under the constraint); (5) cascade selected projects to OKRs (Objective + 3-5 quantitative Key Results, attainment capped at 100%) and to the Balanced Scorecard (4 perspectives with cause-and-effect strategy map). NPV is the theoretically correct value measure; PI ranks under rationing; IRR is a percentage cousin (unreliable for mutually-exclusive or non-conventional cash flows); payback is a risk/liquidity screen, not a value measure. The Balanced Scorecard converts strategy to a 4-perspective management system; OKRs cascade strategy to teams; stage-gate governance ensures Go/Kill/Hold/Recycle decisions at each phase."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: ترتيب مشروعين بـ NPV وفترة الاسترداد",
+              "given": [
+                "مشروع (أ) أتمتة مستودع: استثمار 1,200,000 ج.م، ادخار 400,000 ج.م/سنة لـ 5 سنوات، معدل الخصم 10%.",
+                "مشروع (ب) فحص آلي للجودة: استثمار 700,000 ج.م، ادخار 250,000 ج.م/سنة لـ 5 سنوات، نفس الخصم.",
+                "قيد المحفظة: أولوية للسلامة والجودة عند تساوي القيمة حوالي."
+              ],
+              "steps": [
+                {
+                  "label": "NPV للمشروع (أ).",
+                  "detail": "$NPV = -1{,}200{,}000 + 400{,}000 \\times 3.7908 = -1{,}200{,}000 + 1{,}516{,}320 = 316{,}320$ ج.م.",
+                  "math": "NPV_A = -1{,}200{,}000 + 400{,}000 \\times 3.7908 = 316{,}320"
+                },
+                {
+                  "label": "NPV للمشروع (ب).",
+                  "detail": "$NPV = -700{,}000 + 250{,}000 \\times 3.7908 = -700{,}000 + 947{,}700 = 247{,}700$ ج.م.",
+                  "math": "NPV_B = -700{,}000 + 250{,}000 \\times 3.7908 = 247{,}700"
+                },
+                {
+                  "label": "فترتا الاسترداد المخصومتان.",
+                  "detail": "حوالي بالتدفقات غير المخصومة: (أ) = 3.0 سنوات، (ب) = 2.8 سنوات — الفرق ضئيل.",
+                  "math": "PB_B = \\frac{700{,}000}{250{,}000} = 2.8\\ \\text{yr}"
+                },
+                {
+                  "label": "المقارنة الاستراتيجية.",
+                  "detail": "NPV لصالح (أ) بفارق ≈ 68,600 ج.م؛ لكن (ب) يعالج نقطة ألم جودة معلنة في OKRs السنة والسلامة — العامل الاستراتيجي يقرب القرار."
+                },
+                {
+                  "label": "القرار المتوازن.",
+                  "detail": "اعتماد (ب) أولوية سنة الجودة، وتأجيل (أ) لعام مالي لاحق أو تمويل جزئي — قرار محفظة يوازن القيمة والاستراتيجية."
+                }
+              ],
+              "result": "NPV فرّق ≈ 69 ألف ج.م لصالح (أ)، لكن التوافق الاستراتيجي أرتب (ب) أولاً — مدير المحفظة يقرأ الأرقام والاستراتيجية معاً.",
+              "teacherNote": "فخ الامتحان: لا تجيب «الأعلى NPV دائماً»؛ سؤال المحفظة يسأل عن التوافق قبل القيمة الصرفة."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "NPV — صافي القيمة الحالية: مجموع التدفقات المخصومة — معيار القيمة.",
+                "IRR — معدل العائد الداخلي: المعدل الذي يجعل NPV صفراً.",
+                "Payback period — فترة الاسترداد: زمن تجاوز التدفقات التراكمية للاستثمار.",
+                "Portfolio alignment — توافق المحفظة: ملاءمة كل مشروع للاستراتيجية.",
+                "OKRs — الأهداف والنتائج الرئيسية: هدف طموح + نتائج قياس كمّية.",
+                "Balanced scorecard — بطاقة الأداء المتوازنة: مالي، عملاء، عمليات، تعلم ونمو."
+              ]
             }
           ]
         },
@@ -4301,6 +4874,12 @@
           "estimatedMinutes": 36,
           "summaryAr": "يشرح الامتثال للوائح والمعايير: تحليل الفجوة وفق ISO 45001 والمعايير البيئية والاجتماعية والحوكمة وخصوصية البيانات والصحة والسلامة المهنية.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "الامتثال للمعايير واللوائح يُدار بتحليل فجوات (ISO 45001، ESG، GDPR): حالة قائمة ← متطلب معلن ← فجوة ← خطة إغلاق مُسعّرة. القاعدة الامتحانية: الامتثال يُخطط كنطاق بمالك وميزانية — إسناده إلى «التنفيذية» عبارة تُسقط في الأسئلة الموقفية."
+            },
             {
               "type": "heading",
               "text": "الامتثال واللوائح والمعايير — تحليل الفجوة ISO 45001، ESG، خصوصية بيانات GDPR، الامتثال البيئي والصحة والسلامة المهنية",
@@ -4683,6 +5262,57 @@
             {
               "type": "paragraph",
               "text": "Compliance, regulations, and standards are externally-imposed guardrails within which projects must operate. The candidate must: (1) identify the applicable regulatory regime (industry + jurisdiction + cross-border); (2) apply the ISO/industry standards (ISO 9001, 14001, 27001, 45001:2018, 19011, ISO 21500:2021); (3) run a clause-by-clause gap analysis (scored 1-5; major gap ≤2); (4) build a CAPA register prioritized by SLD risk-priority number (Severity × Likelihood × Detectability); (5) address ESG disclosure (GRI/SASB/TCFD); (6) apply GDPR for EU personal-data (Article 30 RoPA, 6 lawful bases, 72-hour breach notification); (7) operate the internal audit program per ISO 19011 (7 stages: program → plan → conduct → report → follow-up); (8) hold management review per Clause 9.3. ISO 45001:2018 has 26 auditable sub-clauses (clauses 4-10); the threshold for Stage 1 certification readiness is typically 80%+ compliance (avg score ≥4.0)."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: إغلاق فجوة ISO 45001 في ورشة تخريب",
+              "given": [
+                "ورشة: نظام إدارة سلامة ناقص — إجراءات LOTO (عزل الطاقة) موثقة جزئياً، تدريب العاملين 60%، سجلات حوادث بسيطة غير منظمة.",
+                "متطلبات المعيار: وثائق LOTO كاملة، تدريب مُقيّم 100%، سجل حوادث مع تحليل جذري وتقرير دوري.",
+                "تسعير الإغلاق: وثائق LOTO + تنفيذ ميداني 45,000 ج.م، تدريب وتقييم 120 عاملاً 80,000 ج.م، نموذج سجل وتحليل جذري 15,000 ج.م."
+              ],
+              "steps": [
+                {
+                  "label": "جدولة الفجوات الثلاث.",
+                  "detail": "(1) وثائق LOTO ناقصة، (2) تدريب دون الاكتمال والتقييم، (3) سجل بلا تحليل جذري — كل فجوة لها متطلب معياري مرجعي."
+                },
+                {
+                  "label": "تسعير الخطة الكلية.",
+                  "detail": "$45{,}000 + 80{,}000 + 15{,}000 = 140{,}000$ ج.م على ربعين.",
+                  "math": "C_{plan} = 140{,}000"
+                },
+                {
+                  "label": "مقارنة كلفة عدم الامتثال.",
+                  "detail": "حادثة عزل ناقص واحدة متوقعة: توقف 12 ساعة × 8,000 ج.م + غرامات محتملة 100,000 — أي أن العلاقة تُبرر الخطة وحدة.",
+                  "math": "C_{nc} = 12 \\times 8{,}000 + 100{,}000 = 196{,}000"
+                },
+                {
+                  "label": "خطة التنفيذ بمالكين.",
+                  "detail": "LOTO — مهندس السلامة (45 يوماً)؛ التدريب — مدرب معتمد (90 يوماً مع تقييم كتابي وميداني)؛ السجل — قائد التشغيل (30 يوماً)."
+                },
+                {
+                  "label": "الدليل والإغلاق.",
+                  "detail": "تدقيق داخلي مصغر بعد 90 يوماً يوثق: وثائق معتمدة، نتائج تقييم 100%، وسجل بتحليل جذري لحادثتي الشهر السابق."
+                }
+              ],
+              "result": "فجوة معيارية تحولت لخطة مسعّرة 140,000 ج.م بأدلة إغلاق موثقة — الامتثال نطاق مُدار لا التزام أدبي.",
+              "teacherNote": "فخ الامتحان: السؤال الموقفي يقيس الترتيب: أوقف العمل عاجلاً عند خطر سلامة فوري، ثم وثّق، ثم عالج السبب."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Gap analysis — تحليل الفجوة: المطلوب مقابل الموجود بخطة إغلاق.",
+                "ESG — البيئة والمجتمع والحوكمة: أطر إفصاح تتحول لالتزامات سوقية.",
+                "GDPR — لائحة حماية البيانات: مبدأ الحد الأدنى وموافقة ملموسة.",
+                "ISO 45001 — نظام إدارة السلامة: صحة وسلامة مهنية قابلة للتدقيق.",
+                "Legal register — سجل المتطلبات القانونية: قائمة محدثة تربط النص بالعملية.",
+                "Non-compliance cost — كلفة عدم الامتثال: غرامات + توقف + سمعة — تُقاس عند التخطيط."
+              ]
             }
           ]
         },
@@ -4693,6 +5323,12 @@
           "estimatedMinutes": 38,
           "summaryAr": "يغطي قيمة الأعمال وتحقيق الفوائد: دورة إدارة الفوائد وتتبع القيمة وتحليل العائد وتكلفة الملكية بعد تسليم المشروع.",
           "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "title": "الملخص التنفيذي — Executive Summary",
+              "text": "قيمة الأعمال وتحقيق الفوائد: دورة الفوائد (تحديد ← قياس ← تتبع ← تحقيق) تربط مخرجات المشروع بأثر تشغيلي مقاس، وROI وTCO هما عملة العرض التنفيذي. القاعدة الامتحانية: الفائدة بلا مالك وقاعدة قياس تعود سراً إلى قائمة رغبات."
+            },
             {
               "type": "heading",
               "text": "قيمة الأعمال وتحقيق الفوائد — دورة إدارة الفوائد، تتبع القيمة، تحليل العائد على الاستثمار (ROI) والتكلفة الإجمالية للملكية (TCO)",
@@ -5086,6 +5722,59 @@
             {
               "type": "paragraph",
               "text": "Business value and benefits realization is the engineering of a benefits-management lifecycle that connects a project's deliverable to the strategic outcome it was funded to produce. The candidate must: (1) define business value across three dimensions (financial, strategic, social); (2) build the 5-stage benefits lifecycle (identify → plan → track → realize → sustain); (3) compute NPV-discounted ROI and TCO with discounting; (4) build a value-tracking dashboard with weighted, 100%-capped KPIs; (5) assign benefits ownership to a named role (CFO + COO joint); (6) run a post-implementation review (PIR) at 6-12 months post-closure; (7) feed PIR lessons into the portfolio steering committee's next-cycle scoring. NPV-discounted ROI (theoretically correct) often differs materially from undiscounted ROI when costs are front-loaded and benefits back-loaded. TCO (lifecycle cost) is the correct denominator in lifecycle ROI and the correct like-for-like cost comparison across alternatives. Project success (delivery) ≠ project value (benefits realized)."
+            },
+            {
+              "type": "worked-example",
+              "title": "مثال محلول: قياس ROI لمشروع مضخات عالية الكفاءة",
+              "given": [
+                "استثمار رأسمالي 1,600,000 ج.م (مضخات كفاءة عالية + لوحات تحكم) وتكلفة إعداد أولية 200,000 ج.م.",
+                "الادخار السنوي المتوقع: طاقة 380,000 ج.م + صيانة 120,000 ج.م؛ التكلفة التشغيلية الإضافية للنظام الجديد 50,000 ج.م/سنة.",
+                "المطلوب: ROI السنة الأولى والسنة الثالثة وخط أساس القياس."
+              ],
+              "steps": [
+                {
+                  "label": "إجمالي الاستثمار الأولي.",
+                  "detail": "$1{,}600{,}000 + 200{,}000 = 1{,}800{,}000$ ج.م.",
+                  "math": "I_0 = 1{,}800{,}000"
+                },
+                {
+                  "label": "المنفعة السنوية الصافية.",
+                  "detail": "$(380{,}000 + 120{,}000) - 50{,}000 = 450{,}000$ ج.م سنوياً.",
+                  "math": "B_{yr} = 500{,}000 - 50{,}000 = 450{,}000"
+                },
+                {
+                  "label": "ROI السنة الأولى.",
+                  "detail": "$\\frac{450{,}000 - 1{,}800{,}000}{1{,}800{,}000} = -75\\%$ — سلبية بشكل طبيعي في السنة الأولى.",
+                  "math": "ROI_1 = \\frac{450{,}000-1{,}800{,}000}{1{,}800{,}000} = -75\\%"
+                },
+                {
+                  "label": "ROI السنة الثالثة.",
+                  "detail": "المنفعة التراكمية = $3 \\times 450{,}000 = 1{,}350{,}000$؛ ROI = $\\frac{1{,}350{,}000 - 1{,}800{,}000}{1{,}800{,}000} = -25\\%$ — يقترب من التعادل.",
+                  "math": "ROI_3 = \\frac{1{,}350{,}000-1{,}800{,}000}{1{,}800{,}000} = -25\\%"
+                },
+                {
+                  "label": "خط الأساس والتتبع.",
+                  "detail": "يُقاس الاستهلاك الفعلي لثلاثة أشهر ما قبل التشغيل كخط أساس، وتُراجع لوحة الفوائد فصلياً مع مالك الفائدة (مدير المرافق)."
+                }
+              ],
+              "result": "ROI السنة الأولى −75% والثالثة −25% والتعادل في السنة الرابعة حوالي — الفوائد تُقدّم بسلسلة زمنية صادقة لا برقم واحد مشرق.",
+              "teacherNote": "فخ الامتحان: ROI سنة واحدة يضلل؛ قدم المنفعة التراكمية وأفق التعادل وخط أساس القياس ليُقبل العرض التنفيذي."
+            },
+            {
+              "type": "heading",
+              "text": "المصطلحات المفتاحية | Key Terms",
+              "level": 2
+            },
+            {
+              "type": "list",
+              "items": [
+                "Benefits lifecycle — دورة الفوائد: تحديد ← قياس ← تتبع ← تحقيق.",
+                "ROI — العائد على الاستثمار: (المنفعة − التكلفة)/التكلفة.",
+                "TCO — التكلفة الإجمالية للملكية: اقتناء + تشغيل + صيانة + تخلص.",
+                "Value tracking — تتبع القيمة: لوحة دورية للفوائد مقابل المستهدف.",
+                "Benefit baseline — خط أساس الفائدة: أداء ما قبل المشروع المقاس.",
+                "Realization date — تاريخ التحقيق: موعد ثابت يبدأ عنده القياس."
+              ]
             }
           ]
         }

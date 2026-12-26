@@ -16,6 +16,12 @@
       "summaryAr": "يفصل الدرس التكامل بين المخطط والمجدول، ومكونات خطة العمل الكاملة، وإدارة تراكم الأعمال بوحدة أسبوع-طاقم، وأثر التخطيط الجيد على وقت العمل الفعلي Wrench Time.",
       "blocks": [
         {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "التخطيط والجدولة فصلان مختلفان: المخطط يجهز العمل (مواد، أدوات، خطوات، أمان) والجدول يرتبه في الزمن (توافر موارد، أولويات، نافذة إنتاج) — دمج الدورين في شخص واحد يكسر الجودة والالتزام معاً."
+        },
+        {
           "type": "heading",
           "text": "المخطط والمجدول: فريقان يكملان بعضهما",
           "level": 2
@@ -63,6 +69,22 @@
             "التراكم يُقاس بأسبوع-طاقم ويُبقى معظمه جاهزًا للتنفيذ داخل نطاق معتدل",
             "Wrench Time مؤشر الإنتاجية الذي يرفعه التخطيط والجدولة مباشرة"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Planning — التخطيط: تحضير العمل الكامل.",
+            "Scheduling — الجدولة: توزيع زمني وموارد.",
+            "Backlog — المخزون التراكمي: أعمال بانتظار التنفيذ.",
+            "Work package — حزمة عمل: خطوات ومواد وأمان.",
+            "Resource leveling — تسوية الموارد: منع الإجهاد.",
+            "Schedule compliance — الالتزام بالجدول: مؤشر جودة الجدولة."
+          ]
         }
       ]
     },
@@ -73,6 +95,12 @@
       "estimatedMinutes": 25,
       "summaryAr": "يقدم الدرس نظام CMMS كأداة بيانات لا مجرد دفتر أوامر، ومصفوفة أولويات الأعمال، ثم مؤشرات الأداء الأساسية مع صيغها: MTBF وMTTR ونسب الالتزام بالجدول والصيانة الوقائية.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "نظام إدارة الصيانة (CMMS) هو قلب العملية: أولويات معلنة، وتصنيف أعطال صحيح، ومؤشرات مبنية على بيانات نظيفة — نظام بترميز فوضوي ينتج مؤشرات فوضوية تُسقط قرارات خاطئة."
+        },
         {
           "type": "heading",
           "text": "CMMS أكثر من مجرد أوامر عمل",
@@ -125,6 +153,22 @@
             "MTBF = زمن التشغيل ÷ عدد الأعطال، وMTTR = إجمالي زمن الإصلاح ÷ عدد الإصلاحات",
             "نسب الالتزام بالجدول وPM تقيس الانضباط التنفيذي وتغذي الثقة في النظام"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "CMMS — نظام إدارة الصيانة: قاعدة العملية.",
+            "Work prioritization — أولوية العمل: معيار معلن.",
+            "Failure coding — ترميز الأعطال: لغة التحليل.",
+            "Data quality — جودة البيانات: شرط المؤشرات.",
+            "KPIs — المؤشرات: استباقية ومتأخرة.",
+            "Master data — البيانات الأساسية: أصول ومواقع."
+          ]
         }
       ]
     },
@@ -135,6 +179,12 @@
       "estimatedMinutes": 35,
       "summaryAr": "يتبع الدرس أمر العمل من لحظة اكتشاف المشكلة حتى إغلاقه بسجل تاريخي دقيق: جودة الطلب، الفرز والاعتماد، التخطيط والجدولة، التنفيذ، الإغلاق وأكواد الفشل التي تغذي التحليل والاستراتيجية.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "دورة أمر العمل من الطلب إلى الإغلاق: تحديد، تخطيط، جدولة، تنفيذ، إغلاق بترميز فشل صحيح — كل خطوة لها مالك ومعيار، والإغلاق الرديء يفسد البيانات التي يُبنى عليها كل القرار لاحق."
+        },
         {
           "type": "heading",
           "text": "دورة حياة أمر العمل Work Order Life Cycle",
@@ -179,6 +229,22 @@
             "أكواد الفشل تحول الأعطال المتكررة إلى قرارات استراتيجية عبر Pareto",
             "جودة الإغلاق تحدد جودة التاريخ المتراكم الذي تُبنى عليه المؤشرات"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Work order lifecycle — دورة أمر العمل: من الطلب للإغلاق.",
+            "Work identification — تحديد العمل: من مصادر متعددة.",
+            "Closure — الإغلاق: بيانات كاملة.",
+            "Failure coding — ترميز الفشل: جودة الإغلاق.",
+            "Status flow — انسياب الحالة: تتبع موثق.",
+            "Feedback loop — حلقة التغذية: الإغلاق يغذي التخطيط."
+          ]
         }
       ]
     },
@@ -189,6 +255,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يبني الدرس نسبة الالتزام بالجدول وصيغتها وتفسيرها، ودورة الجدولة الأسبوعية الكاملة من التخطيط المسبق حتى التغذية الراجعة، وإدارة العمل الطارئ Break-in Work دون كسر الجدول.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "الالتزام بالجدول ودورة الجدولة الأسبوعية يحولان الخطة إلى واقع: اجتماع أسبوعي ثابت، وجدول محمي من التطفل الطارئ، ومؤشر التزام ≥ 90% — التطفل المتكرر على الجدول يعني أن الطوارئ مُخططة خطأً أو أن الجدول غير واقعي."
+        },
         {
           "type": "heading",
           "text": "نسبة الالتزام بالجدول Schedule Compliance",
@@ -235,6 +307,28 @@
             "الدورة الأسبوعية: تخطيط مسبق، بناء جدول، اجتماع اعتماد، تنفيذ، تغذية راجعة",
             "نسبة الطوارئ المرتفعة تشخيص لنقص الاكتشاف والتخطيط وليست حكمًا على الفريق"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Schedule compliance — الالتزام بالجدول: منجز كما خُطط ÷ المخطط.",
+            "Weekly scheduling cycle — الدورة الأسبوعية: إيقاع ثابت.",
+            "Schedule break-in — التطفل: الطوارئ خارج الجدول.",
+            "Protected schedule — الجدول المحمي: يُدافع عنه الجدول.",
+            "Emergency work — العمل الطارئ: يجب أن يتناقص.",
+            "Wrench time — زمن العُدة: العمل الفعلي."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "فخاخ الامتحان",
+          "tip": "امتحان CMRP يقيس التزامك بمنطق الجدولة المحمية:\n\n(a) التزام ≥ 90% مع تطفل أسبوعي منخفض = عملية صحية؛ والتزام مرتفع مع تطفل مرتفع يعني أن الطوارئ صارت الجدول فعلاً.\n(b) السؤال الموقفي المفضل: «جدولك ينهار كل أسبوع بطلبات إنتاج عاجلة — ماذا تفعل؟» الإجابة الصحيحة: اجتماع الجدولة الأسبوعي يتفق على نوافذ محمية مع الإنتاج + تصنيف العاجل فعلاً ضمن أولوية معلنة، لا فتح الجدول للجميع.\n(c) احفظ العلاقة: كل ساعة تطفل تسحب ساعة من الأعمال الاستباقية وتدفع MTBF هبوطاً لاحقاً.",
+          "commonMistake": "اعتبار التطفل شراً مطلقاً يُمنع — هو في الواقع إشارة تشخيصية: تكراره يعني خطأً في تقدير الطوارئ أو جدولاً غير واقعي، وكلاهما يُعالج بالمعايير لا بالصراخ."
         }
       ]
     },
@@ -245,6 +339,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يغطي الدرس إدارة المخزن الصيانة: تصنيف قطع الغيار بالحرجية، سياسات الحد الأدنى والأعلى والطلب، أثر نفاد القطعة الحرجة على MTTR، ودقة بيانات المخزن والقطع الوهمية Ghost Parts.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "المخزن وقطع الغيار يخفضان MTTR لو أُدارا صحيحاً: ترميز دقيق، ومستويات مخزون مبنية على حرجية الأصل ومستوى الخدمة، وقطع حرجة جاهزة لا عشوائية — مخزن فوضوي يرفع التوقف لكل عطل ويمزق العائد من كل استثمار مراقبة."
+        },
         {
           "type": "heading",
           "text": "قطع الغيار بالحرجية لا بالتقدير",
@@ -297,6 +397,22 @@
             "القطع الوهمية والبيانات غير الدقيقة تتحول إلى توقفات وشحن مستعجل",
             "التحضير المسبق للقطع Kitting يرفع Wrench Time ويكشف النقص قبل التوقف"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Storeroom — المخزن: نقطة التحكم.",
+            "Part numbering — ترميز القطع: تفرد لا تكرار.",
+            "Min-max levels — الحدود: مبنية على الطلب.",
+            "Service level — مستوى الخدمة: احتمال التوفر.",
+            "Critical spares — القطع الحرجة: جاهزة دائماً.",
+            "Obsolescence — التقادم: تُدار لا تُتراكم."
+          ]
         }
       ]
     },
@@ -307,6 +423,12 @@
       "estimatedMinutes": 28,
       "summaryAr": "يغطي تخطيط أوامر العمل وعناصر حزمة العمل السباعية وتقدير الجهد ومعامل التخطيط مع مثال محلول كامل لاستبدال رولمان إلبير في مضخة طرد مركزي.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "تخطيط أمر العمل يحوّل الطلب إلى حزمة قابلة للتنفيذ: نطاق محدد، خطوات آمنة، مواد محجوزة، أدوات جاهزة، ومعايير قبول — حزمة ناقصة تنتج توقفاً ثانياً بحثاً عن الناقص، وهو أكبر هدر وقت في الصيانة."
+        },
         {
           "type": "heading",
           "text": "تخطيط أوامر العمل",
@@ -699,6 +821,22 @@
         {
           "type": "paragraph",
           "text": "Work-order planning turns an ambiguous maintenance need into a releasable, source-of-truth job package. The planner owns the seven elements — scope, BOM, labor, tools, safety, procedure, standard — and is measured by the planning ratio (≥5:1), the % planned work (≥80%), and the estimate accuracy (±15% via the standard-job feedback loop). The separation of planning from scheduling and from supervision is non-negotiable; collapsing the roles collapses the metric. Planning is the upstream lever for every downstream KPI in the Work Management pillar — schedule compliance, wrench time, PM compliance, and reliability improvement all start at the planner's desk."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Work package — حزمة العمل: كل ما يحتاجه المنفذ.",
+            "BOM — قائمة المواد: محجوزة قبل الجدولة.",
+            "Job plan — خطة العمل: خطوات وأمان.",
+            "Estimate — التقدير: زمن وموارد.",
+            "Secondary downtime — توقف ثانوي: بحث عن الناقص.",
+            "Planning quality — جودة التخطيط: تقاس بالتنفيذ."
+          ]
         }
       ]
     },
@@ -709,6 +847,12 @@
       "estimatedMinutes": 26,
       "summaryAr": "يشرح جدولة العمل وإدارة التراكم والاجتماع الأسبوعي للجدولة ومقاييس الالتزام بالجدول وتحسين التنسيق مع الإنتاج لرفع زمن المفتاح.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "جدولة الأعمال ومخزون التراكم تُدار بإيقاع أسبوعي: أولويات معلنة، وموارد متوازنة، وجدول محمي، ومخزون تراكم يُراجع دورياً — مخزون تراكم ينمو بلا مراجعة يعني أن الأعمال الصغيرة تختنق تحت الكبيرة."
+        },
         {
           "type": "heading",
           "text": "جدولة العمل وإدارة التراكم",
@@ -1092,6 +1236,22 @@
         {
           "type": "paragraph",
           "text": "Scheduling matches planned WOs to available labor-hours, equipment windows, and operating constraints over daily, weekly, and monthly horizons. The scheduler's arithmetic (capacity leveling) is simple; the scheduler's coordination (the daily/weekly/monthly meetings) is hard. Schedule Compliance (≥85%) and Schedule Adherence (≥85%) are the two KPIs; backlog weeks (2–4) is the balancing metric. Scheduling cannot rescue a broken planning function, but a credible schedule is the entry gate to a credible wrench-time and reliability-improvement program."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Backlog management — إدارة المخزون: أسابيع عمل مقيسة.",
+            "Priority matrix — مصفوفة الأولويات: أمان ثم إنتاج.",
+            "Schedule freeze — تجميد الجدول: حماية الالتزام.",
+            "Weekly plan — الخطة الأسبوعية: إيقاع ثابت.",
+            "Resource balancing — توازن الموارد: لا إجهاد.",
+            "Aging backlog — شيخوخة التراكم: يُراجع دورياً."
+          ]
         }
       ]
     },
@@ -1102,6 +1262,12 @@
       "estimatedMinutes": 26,
       "summaryAr": "يغطي تنفيذ العمل والإغلاق وقياس زمن المفتاح وتحليل الفاقد التشغيلي من الانتظار والبحث والتنقل، ودورة التحسين على الأداء الفعلي للورش.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "التنفيذ والإغلاق وزمن العُدة يقيسان حقيقة العملية: زمن العُدة يعزل العمل الفعلي عن الانتظار والبحث والتنقل، والإغلاق الكامل يوثق ما حدث فعلاً — دون إغلاق صادق، كل مؤشرات العملية مجاملة."
+        },
         {
           "type": "heading",
           "text": "تنفيذ العمل والإغلاق وزمن المفتاح",
@@ -1498,6 +1664,22 @@
         {
           "type": "paragraph",
           "text": "Work execution is where the planned, scheduled job is performed and measured. Wrench Time (≥40%, world-class ≥55%) is the diagnostic; the NVAW Pareto is the improvement target. WO closeout quality (≥95% within 24 h, with actuals + parts + failure code + findings) is the upstream lever for reliability analytics. Failure-code discipline — controlled, right-granularity, enforced — makes MTBF and bad-actor analysis possible. The supervisor directs the craft in real time; the planner and scheduler do not. Wrench-time improvement is a 6–18 month process-re-engineering program, not a worker-discipline program."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Wrench time — زمن العُدة: العمل الفعلي ÷ الزمن الكلي.",
+            "Closeout — الإغلاق: بيانات كاملة.",
+            "Delays — التأخيرات: تُرمّز وتُحلل.",
+            "Actual hours — الساعات الفعلية: تُقارن بالمقدر.",
+            "Estimate accuracy — دقة التقدير: تحسن بالتغذية.",
+            "Field data — بيانات الميدان: أساس التحسين."
+          ]
         }
       ]
     },
@@ -1508,6 +1690,12 @@
       "estimatedMinutes": 28,
       "summaryAr": "يقدم نموذج بيانات نظام إدارة الصيانة المحوسب ودورة حياة أمر العمل والتقارير، وبناء التسلسل الهرمي للأصول وقوائم المواد ودعم القرارات بالبيانات.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "CMMS نموذج بيانات أكثر من برنامج: أصول ومواقع وقطع وأوامر عمل وسجل تاريخ — النظام الذي يخدمني الترميز الصحيح ينتج تحليلات تُدعم القرار، والنظام المليء بالفوضى ينتج تقارير تُخدع بها الإدارة."
+        },
         {
           "type": "heading",
           "text": "نظام إدارة الصيانة المحوسب — نموذج البيانات ودورة حياة أمر العمل",
@@ -1895,6 +2083,22 @@
         {
           "type": "paragraph",
           "text": "The CMMS is the single source of truth for the maintenance function. The asset hierarchy (5–7 levels), the WO lifecycle (9 standard states with timestamps), the failure-code taxonomy (controlled, 5–15 codes per equipment class), and the BOM (parts per asset/component) are the four core data entities. Data integrity — clean hierarchy, populated BOMs, controlled failure codes, disciplined closeout — is the upstream lever for every reliability metric. The CMMS administrator is the data steward. ISO 55001:2014 Cl. 7.5/9.1 treats the CMMS as part of the asset-management-system information infrastructure."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Data model — نموذج البيانات: أصول ومواقع وقطع.",
+            "Asset hierarchy — هرمية الأصول: نظام ← مجموعة ← عنصر.",
+            "WO lifecycle — دورة الأمر: حالات موثقة.",
+            "Reporting — التقارير: من بيانات نظيفة.",
+            "Failure codes — رموز الفشل: لغة التحليل.",
+            "Master data governance — حوكمة البيانات: ملكية ومراجعة."
+          ]
         }
       ]
     },
@@ -1905,6 +2109,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يغطي إدارة مواد الصيانة من قطع الغيار والمستودع إلى استراتيجيات المخزون وسياسات الطلب ونقاط إعادة الطلب وتحليل تكلفة النقص والتخزين.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "مواد MRO واستراتيجية المخزون توازن توفر القطعة مقابل رأس مال مجمد: تصنيف ABC بالقيمة والحرجية، ومستويات إعادة طلب محسوبة، وقطع حرجة بمستوى خدمة أعلى — كل قطعة غير حرجة مخزنة بلا حساب هي رأس مال هامد."
+        },
         {
           "type": "heading",
           "text": "إدارة مواد الصيانة — قطع الغيار والمخزن واستراتيجية الجرد",
@@ -2310,6 +2520,22 @@
         {
           "type": "paragraph",
           "text": "MRO materials management balances stockout cost against carrying cost. EOQ minimizes ordering + holding cost for A items; ROP triggers replenishment; safety stock absorbs lead-time variability; ABC stratifies SKUs so management effort follows the money; critical spares are insurance against catastrophic downtime; kitting converts the storeroom from a passive warehouse to a delivery service that lifts wrench time. The storeroom is upstream of every work-management KPI; a credible MRO function is the entry gate to a credible planning and scheduling function."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "MRO — مواد الصيانة والإصلاح والعمليات: قطع ومواد الاستهلاك.",
+            "ABC classification — تصنيف ABC: قيمة وحرجية.",
+            "Reorder point — نقطة إعادة الطلب: حساب بالطلب والزمن.",
+            "Inventory turns — دوران المخزون: كفاءة رأس المال.",
+            "Critical spare stocking — تخزين القطع الحرجة: قرار مستوى الخدمة.",
+            "Frozen capital — رأس المال المجمد: كلفة التخزين."
+          ]
         }
       ]
     },
@@ -2320,6 +2546,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يغطي مؤشرات أداء الصيانة والموثوقية: الفعالية الكلية للمعدات ومتوسط الزمن بين الأعطال والتراكم ونسبة العمل المخطط ولوحات القيادة للإدارة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "مؤشرات الصيانة والاعتمادية والتقارير تُبنى على استباقية ومتأخر معاً: OEE وMTBF وBacklog وSchedule compliance — مؤشر واحد يخدع؛ البطاقة المتوازنة تعرض أسباب ونتائج معاً وتحمل قراراً لكل فجوة."
+        },
         {
           "type": "heading",
           "text": "مؤشرات الأداء في الصيانة والموثوقية — الكفاءة الكلية ومتوسط الزمن",
@@ -2732,6 +2964,22 @@
         {
           "type": "paragraph",
           "text": "Measurements & Reporting is the capstone of the work-management cycle. The four KPI families (Reliability, Maintenance execution, Asset performance, Cost) cover the function's behavior. OEE = A × P × Q exposes the bottleneck; MTBF by failure mode drives RCA; PM compliance, schedule compliance, backlog weeks, and wrench time diagnose the process discipline; cost %RAV benchmarks the economic efficiency. The reporting cadence (daily/weekly/monthly/quarterly/annual) aligns to ISO 55001 Clause 9.1. Leading indicators forecast; lagging indicators report — the portfolio must have both. A KPI without a target and a cadence is just a number."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Leading KPIs — مؤشرات استباقية: الأسباب.",
+            "Lagging KPIs — مؤشرات متأخرة: النتائج.",
+            "OEE — الفعالية الإجمالية: توافر وأداء وجودة.",
+            "MTBF — الفاصل بين الأعطال: موثوقية.",
+            "Backlog — التراكم: أسابيع عمل.",
+            "Balanced scorecard — البطاقة المتوازنة: صورة كاملة."
+          ]
         }
       ]
     }

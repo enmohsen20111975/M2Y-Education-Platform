@@ -16,6 +16,12 @@
       "summaryAr": "يوضح الدرس كيف تتحول الأعطال غير المخططة إلى خسائر مالية مباشرة وغير مباشرة، وكيف تُبنى درجة أعمال مقنعة للاستثمار في مبادرات الاعتمادية بلغة الإدارة المالية.",
       "blocks": [
         {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "كلفة عدم الموثوقية هي واجهة CMRP المالية: كل عطل يُدفع ثلاث مرات — إصلاح مباشر، إنتاج مفقود، وأثر متتالٍ في الالتزامات. القاعدة الامتحانية: عرض الصيانة على الإدارة لا يبدأ بميزانيات بل بحساب كلفة الأعطال بالعملة التي تفهمها الإدارة."
+        },
+        {
           "type": "heading",
           "text": "لماذا تُعد الاعتمادية أداة ربح لا وظيفة دعم؟",
           "level": 2
@@ -76,6 +82,22 @@
             "درجة الأعمال القوية تربط التدخل الاعتمادي بـ ROI وفترة الاسترداد",
             "قياس الخسارة الحالية يسبق دائمًا اقتراح الحل وتبرير الميزانية"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Cost of unreliability — كلفة عدم الموثوقية: إصلاح + توقف + أثر متتالٍ.",
+            "Production loss — خسارة الإنتاج: وحدات لم تُنتج بسبب التوقف.",
+            "Contribution margin — هامش المساهمة: القيمة الفعلية لساعة الإنتاج.",
+            "Collateral damage — الضرر الثانوي: أضرار يتكفلها العطل على أصول مجاورة.",
+            "Cost of failure — كلفة الفشل: الرقم الذي يُقنع الإدارة.",
+            "Reliability ROI — عائد الموثوقية: استثمار تحسين مقابل توفير الأعطال."
+          ]
         }
       ]
     },
@@ -86,6 +108,12 @@
       "estimatedMinutes": 25,
       "summaryAr": "يغطي الدرس مبادئ إدارة الأصول وفق سلسلة ISO 55000 ومراحل دورة حياة الأصل، ثم أساسيات إدارة المشاريع في سياق الاعتمادية، وينتهي بنظرة على امتحان CMRP ومحاوره الخمسة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "إدارة الأصول وإدارة المشاريع تلتقيان عند دورة الحياة: الـ AMP يحدد ماذا ومتى، والمشروع ينفذ التغييرات الرأسمالية، ومهندس CMRP هو حبل الربط بين اللغة التقنية للصيانة ولغة العائد للإدارة."
+        },
         {
           "type": "heading",
           "text": "إدارة الأصول وفق سلسلة ISO 55000",
@@ -139,6 +167,22 @@
             "مراحل المشروع: التهيئة والتخطيط والتنفيذ والمراقبة ثم الإغلاق",
             "امتحان CMRP يغطي محاور SMRP الخمسة وفق الجسم المعرفي الرسمي"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "ISO 55000 — معيار إدارة الأصول: الإطار الذي يربط الأصول بالقيمة.",
+            "Asset lifecycle — دورة حياة الأصل: من التصميم للتخلص.",
+            "Capital project — مشروع رأسمالي: استثمار يخلق أو يجدد أصولاً.",
+            "SAMP — الخطة الاستراتيجية: حاكمة خطط الأصول.",
+            "Business case — دراسة الجدوى: الرقم الذي يقنع الإدارة.",
+            "Stakeholder alignment — مواءمة أصحاب المصلحة: الإنتاج والمالية والصيانة على هدف واحد."
+          ]
         }
       ]
     },
@@ -149,6 +193,12 @@
       "estimatedMinutes": 40,
       "summaryAr": "يتعمق الدرس في تكلفة دورة الحياة LCC ومقارنة بدائل الاستثمار عبر ROI وفترة الاسترداد والقيمة الحالية الصافية، مع أمثلة صناعية رقمية كاملة ومزالق اتخاذ القرار المالي في الصيانة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "تكلفة دورة الحياة (LCC) تُسقط خداع السعر الأولي: اقتناء رخيص قد يكلف ضعفاً في التشغيل والصيانة والتوقف. القاعدة الامتحانية: المقارنة السليمة تخصم كل التكاليف إلى القيمة الحالية، وتشمل التوقفات — لا السعر وحده."
+        },
         {
           "type": "heading",
           "text": "تكلفة دورة الحياة Life-Cycle Cost (LCC)",
@@ -207,6 +257,22 @@
             "التكاليف الغارقة لا تدخل في قرارات الاستبدال — تُقارن التكاليف المستقبلية فقط",
             "RAV أساس تطبيع مؤشرات تكلفة الصيانة بين المنشآت، والنطاق المرجعي العام 2% إلى 3%"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "LCC — تكلفة دورة الحياة: اقتناء + تشغيل + صيانة + توقف + تخلص.",
+            "Discount rate — معدل الخصم: قيمة المال عبر الزمن.",
+            "NPV — صافي القيمة الحالية: معيار القيمة الحاكم.",
+            "Payback — فترة الاسترداد: مؤشر سريع لا معيار نهائي.",
+            "Financial justification — التبرير المالي: لغة العرض للمشاريع.",
+            "Sensitivity analysis — تحليل الحساسية: متى يقلب القرار؟"
+          ]
         }
       ]
     },
@@ -217,6 +283,12 @@
       "estimatedMinutes": 35,
       "summaryAr": "يشرح الدرس كيف تتحول استراتيجية المنشأة إلى أهداف اعتمادية قابلة للقياس عبر أهداف SMART وبطاقة الأداء المتوازن، وكيف تُحوكَم مؤشرات الصيانة والاعتمادية وتُقارَن بالمقارنات المرجعية الصحيحة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "التخطيط الاستراتيجي وحوكمة المؤشرات تمنع انفصال الصيانة عن أهداف المنشأة: أهداف استراتيجية تتالي إلى مؤشرات صيانة معلنة القواعد، ومالك لكل مؤشر، ودورية مراجعة معلنة."
+        },
         {
           "type": "heading",
           "text": "من الرؤية إلى مؤشر اعتمادية قابل للقياس",
@@ -268,6 +340,22 @@
             "بطاقة الأداء المتوازن توازن بين المالي والعملاء والعمليات والتعلم والنمو",
             "المؤشرات القائدة تُدار لتصحيح المسار، والمتأخرة تُراقَب لتأكيد النتائج"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Strategic plan — الخطة الاستراتيجية: أهداف 3-5 سنوات.",
+            "KPI governance — حوكمة المؤشرات: قواعد، مالكون، مراجعات.",
+            "Leading indicator — مؤشر استباقي: يقيس الأسباب (نسبة استباقية، التزام جدول).",
+            "Lagging indicator — مؤشر متأخر: يقيس النتائج (MTBF، تكلفة).",
+            "Cascade — التتالي: من الاستراتيجية إلى الأنشطة.",
+            "Governance cadence — إيقاع الحوكمة: شهري/فصلي معتمد."
+          ]
         }
       ]
     },
@@ -278,6 +366,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يدرب الدرس قائد الاعتمادية على تحويل بيانات OEE وMTBF إلى قصص مالية تقنع الإدارة العليا، وبناء خريطة أصحاب المصلحة، وإعداد تقارير دورية تحقق المساءلة وتستمر في تمويل مبادرات الاعتمادية.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "بيع الموثوقية مهارة عرض لا خبرة فنية فقط: الرسالة تُبنى بالعملة والأثر، والتقارير التنفيذية تعرض الاتجاه والفجوة والإجراء — لا جداول بيانات خام. القاعدة الامتحانية: كل شريحة تنفيذية تحتاج: ماذا تغيّر؟ بأي قيمة؟ وما القرار المطلوب؟"
+        },
         {
           "type": "heading",
           "text": "من بيانات تقنية إلى قصة مالية",
@@ -330,6 +424,22 @@
             "التقرير التنفيذي يجيب: ماذا حدث؟ لماذا؟ وما القرار المطلوب؟",
             "التحقق من العائد الفعلي بعد التنفيذ يبني المصداقية ويضمن استمرار التمويل"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Executive reporting — التقرير التنفيذي: اتجاه، فجوة، قرار.",
+            "Business case — درجة الجدوى: قيمة مقابل تكلفة.",
+            "Stakeholder map — خريطة أصحاب المصلحة: من يؤثر ومن ينتفع.",
+            "Value language — لغة القيمة: مال لا عطل.",
+            "Trend vs snapshot — اتجاه مقابل لحظة: الاتجاه يبني الثقة.",
+            "Decision ask — طلب القرار: ماذا نطلب من الإدارة؟"
+          ]
         }
       ]
     },
@@ -340,6 +450,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يربط الصيانة والموثوقية بالقيمة التجارية للمنشأة عبر تكلفة عدم الاعتمادية وتكلفة الملكية الكلية والعائد على الاستثمار بمثال صناعي محلول خطوة بخطوة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "القيمة التجارية للصيانة تُقاس بثلاث لغات: TCO للملكية الكاملة، ROI للعائد على الاستثمار، وكلفة التوقف للفرصة المفقودة. المهندس الموثوق يترجم كل قرار صيانة إلى رقم في واحدة من هذه اللغات الثلاث."
+        },
         {
           "type": "heading",
           "text": "القيمة التجارية للصيانة والموثوقية",
@@ -724,6 +840,22 @@
         {
           "type": "paragraph",
           "text": "Business Management is the CFO-language wrapper for M&R. The four arithmetic layers — baseline failure cost, addressable cost, investment/opex, NPV/ROI/payback — translate engineering outcomes into finance-grade decisions. ISO 55000:2014 frames this as the asset-management value principle. The discipline lives in the closed loop: business case → funded initiative → measured benefit → reconciliation. Lowest-bid procurement on acquisition price is a false economy; TCO is the procurement criterion."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "TCO — التكلفة الإجمالية للملكية: اقتناء وتشغيل وصيانة وتخلص.",
+            "ROI — العائد على الاستثمار: (المنفعة − التكلفة)/التكلفة.",
+            "Opportunity cost — كلفة الفرصة: ما ضاع بسبب التوقف.",
+            "Value proposition — عرض القيمة: ماذا تضيف الصيانة؟",
+            "Budget cycle — دورة الميزانية: التوقيت الذي يُبنى فيه الطلب.",
+            "Cost avoidance — تجنب الكلفة: ادخار لم يحدث ضرره."
+          ]
         }
       ]
     },
@@ -734,6 +866,12 @@
       "estimatedMinutes": 32,
       "summaryAr": "يغطي صياغة استراتيجية الصيانة والموثوقية ودورة حياة الأصول واختيار استراتيجية الصيانة الملائمة باستخدام مصفوفات القرار ومعايير الاختيار العملية.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "استراتيجية الصيانة والاعتمادية تُبنى على اختيار مدروس لكل فئة أصول: من التصحيحية للأصول غير الحرجة إلى الاستباقية المكثفة للحرجة — القرار الاستراتيجي هو تخصيص الموارد على حسب الأثر لا تسوية عادلة زائفة."
+        },
         {
           "type": "heading",
           "text": "استراتيجية الصيانة والموثوقية ودورة حياة الأصول",
@@ -1122,6 +1260,22 @@
         {
           "type": "paragraph",
           "text": "Strategy nests three levels: corporate (objective function) → asset-lifecycle (stage) → maintenance (per-failure-mode). The right strategy is a matrix [asset × failure mode] → {RTF, PM, PdM, Proactive} read off the cost-vs-risk grid. ISO 55001 Cl. 6.2.2 (AMP) and Cl. 9.3 (management review) operationalize the strategy discipline. Mixed strategies dominate uniform strategies whenever the portfolio has a criticality spread (i.e., almost always)."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "M&R strategy — استراتيجية الصيانة والاعتمادية: تخصيص موارد بأثر.",
+            "Asset criticality — حرجية الأصل: أثر العطل على الأهداف.",
+            "Strategy selection — اختيار الاستراتيجية: تدخلات تناسب النمط.",
+            "Portfolio approach — منهج المحفظة: المجموع لا العنصر.",
+            "Strategic objectives — الأهداف الاستراتيجية: النهاية التي تخدمها.",
+            "Resource allocation — تخصيص الموارد: ميزانية وأشخاص وأدوات."
+          ]
         }
       ]
     },
@@ -1132,6 +1286,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يشرح مبادئ إدارة الجودة من ديمينج ودورة PDCA إلى الجودة الشاملة وتكلفة الجودة وارتباطها المباشر بموثوقية العمليات والمعدات في المصانع.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "إدارة الجودة تتكامل مع الموثوقية: PDCA يدير التحسين، وDeming يفصل الخطأ النظامي عن الفردي، وكلفة الجودة تُقسم وقاية وفحص وفشل داخلي وفشل خارجي — الاستثمار في الوقاية أرخص من كل ما بعدها."
+        },
         {
           "type": "heading",
           "text": "إدارة الجودة، ديمينج، دورة PDCA، التكلفة الإجمالية للجودة",
@@ -1508,6 +1668,22 @@
         {
           "type": "paragraph",
           "text": "Quality is the CI engine of reliability growth. COQ (Prevention + Appraisal + Internal Failure + External Failure) is U-shaped in Prevention; the optimal point is where marginal Prevention = marginal Failure avoided. Most plants under-invest in Prevention. PDCA is the iterative unit of CI; each cycle lifts one failure mode's MTBF. TQM is the organization-wide expression. ISO 55001 Cl. 10 (Improvement) is the management-system obligation. Data-quality is a Prevention investment (CMMS code-completeness)."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "PDCA — دورة التحسين: خطط ← نفذ ← تحقق ← عدّل.",
+            "TQM — الجودة الشاملة: الجودة مسؤولية الجميع.",
+            "Cost of quality — كلفة الجودة: وقاية + فحص + فشل.",
+            "Prevention cost — كلفة الوقاية: أرخص أنواع الكلفة.",
+            "External failure — فشل خارجي: الأغلى والأسوأ سمعاً.",
+            "Continuous improvement — التحسين المستمر: ثقافة لا مشروع."
+          ]
         }
       ]
     },
@@ -1518,6 +1694,12 @@
       "estimatedMinutes": 34,
       "summaryAr": "يقدم اقتصاديات القرارات الهندسية للصيانة: القيمة الحالية الصافية ومعدل العائد الداخلي وتكلفة دورة الحياة وتحليل المنفعة والتكلفة بمثال محلول.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "الاقتصاد الهندسي لغة القرار: NPV يزن القيمة عبر الزمن، وIRR يقارن العوائد، وLCC يجمع التكلفة الكاملة، وتحليل الفائدة/الكلفة يقف بين الخيارات. المهندس الموثوق يحسب قبل أن يعرض."
+        },
         {
           "type": "heading",
           "text": "اقتصاديات هندسة الصيانة: القيمة الحالية، IRR، تكلفة دورة الحياة",
@@ -1921,6 +2103,22 @@
         {
           "type": "paragraph",
           "text": "Engineering economics is the math of value-creation. TVM underpins NPV, IRR, payback, LCC, EAC, CBA. NPV > 0 ⇒ value-creating (primary criterion); IRR > WACC ⇒ secondary check; payback < 2 yr ⇒ liquidity screen; LCC for vendor selection; EAC for unequal-life comparison; CBA enumerates all benefits and costs. Sensitivity-test key inputs; the most common failure is omission (skipping a benefit or cost)."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "NPV — صافي القيمة الحالية: مجموع التدفقات المخصومة.",
+            "IRR — معدل العائد الداخلي: المعدل الذي يجعل NPV صفراً.",
+            "LCC — تكلفة دورة الحياة: التكلفة الكاملة مخصومة.",
+            "Discounting — الخصم: قيمة المال عبر الزمن.",
+            "Cost-benefit — الفائدة مقابل الكلفة: مقارنة الخيارات.",
+            "Annuity factor — معامل السنوية: يختصر الحسابات."
+          ]
         }
       ]
     },
@@ -1931,6 +2129,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يغطي تخطيط القوى العاملة وأطر الكفاءات والمهارات في إدارات الصيانة، ومقاييس الاندماج والاحتفاظ، وربط تطوير الناس بأداء الأصول.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "التخطيط للقوى العاملة يجعل الكفاءات أصل استراتيجي: إطار كفاءة يحدد المهارات المطلوبة، وخطة تطوير تسد الفجوات، ومشاركة الموظفين تحمي المعرفة من مغادرة الحفرة القديمة مع الخبراء."
+        },
         {
           "type": "heading",
           "text": "تخطيط القوى العاملة، أطر الكفاءات، وإشراك الموظفين",
@@ -2323,6 +2527,22 @@
         {
           "type": "paragraph",
           "text": "HR is the capability layer that determines whether the technical and economic cases are realized. The three levers: workforce planning (required vs. available hours by skill), competency frameworks (0-5 skills matrix per role), engagement (EI > 40% world-class). Craft utilization (wrench time) is the efficiency lever — closing 10 pp = 2 free FTE on a 20-FTE crew. Voluntary turnover < 8% world-class; replacement cost 50-200% of salary. ISO 55000 leadership + people principles operationalized; Deming's 14 points (training, leadership, drive out fear, pride of workmanship) the cultural foundation."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Competency framework — إطار الكفاءة: المهارات المطلوبة لكل دور.",
+            "Skills gap analysis — تحليل فجوة المهارات: ماذا ينقص؟ من يدرب؟",
+            "Succession planning — تخطيط التعاقب: حماية المعرفة من الخروج.",
+            "Engagement — مشاركة الموظفين: الدافع الذي يرفع الأداء.",
+            "Training ROI — عائد التدريب: أثر قابل للقياس.",
+            "Tribal knowledge — المعرفة الضمنية: المخزون الذي يغادر بالاستقالة."
+          ]
         }
       ]
     }

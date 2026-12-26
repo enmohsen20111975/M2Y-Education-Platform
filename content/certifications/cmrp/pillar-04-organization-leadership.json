@@ -16,6 +16,12 @@
       "summaryAr": "يبني الدرس مفهوم ثقافة الاعتمادية ومنظومة القيم والسلوكيات المشتركة، ويقارن أساليب القيادة وسياقات استخدامها، ثم يطبق نماذج إدارة التغيير على مقاومة العاملين لمبادرات الاعتمادية.",
       "blocks": [
         {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "ثقافة الموثوقية تُبنى لا تُعلن: قيادة تُنمذج السلوك، ومكافآت تُواءم مع الأهداف، وملكية موثوقية موزعة على الجميع — والعطل لا يعاقب من يرفع المشكلة، بل يعاقب من يخفيها."
+        },
+        {
           "type": "heading",
           "text": "الثقافة أولًا: من قصص الأبطال إلى الوقاية",
           "level": 2
@@ -57,6 +63,22 @@
             "كوتر يبدأ بالإلحاح والتحالف والرؤية، وADKAR يعالج رحلة الفرد من الوعي للتثبيت",
             "المقاومة بيانات عن مخاوف حقيقية يجب فهمها لا قوة يجب سحقها"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Reliability culture — ثقافة الموثوقية: سلوك يومي لا شعار.",
+            "Change management — إدارة التغيير: خطة نقل منظمة.",
+            "Role modeling — النمذجة القيادية: القائد أول من يطبق.",
+            "Incentive alignment — مواءمة الحوافز: ما يُكافأ يتكرر.",
+            "Ownership — الملكية: موثوقية مسؤولية الجميع.",
+            "Blame-free reporting — رفع بلا لوم: شرط اكتشاف مبكر."
+          ]
         }
       ]
     },
@@ -67,6 +89,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يشرح الدرس مصفوفة الكفاءات Skills Matrix لكشف فجوات المهارات وبناء خطط التدريب، ومصفوفة RACI لحدود المسؤولية، ونموذج الاعتمادية القائدة من المشغلين، وإيقاع التواصل المنظم في برامج الاعتمادية.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "تطوير القوى العاملة يحدد الأدوار والكفاءات والمسارات: كل دور له إطار كفاءة، وكل كفاءة لها مسار تدريب وتقييم، والتواصل الداخلي يمنع الفجوات بين الإنتاج والصيانة — وضوح الدور شرط الأداء."
+        },
         {
           "type": "heading",
           "text": "من التدريب التقليدي إلى تطوير الكفاءات",
@@ -103,6 +131,22 @@
             "الاعتمادية القائدة من المشغلين تنقل الفحوصات الأولية للتشغيل المدرب",
             "التواصل المنظم إيقاع مصمم: صباحي قصير، تسليم مكتوب، تقرير أسبوعي بالأرقام"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Role clarity — وضوح الدور: من يفعل ماذا؟",
+            "Competency model — نموذج الكفاءة: مهارات مطلوبة.",
+            "Career path — المسار المهني: نمو محفوظ.",
+            "Cross-training — تدريب متعدد: مرونة الفريق.",
+            "Communication plan — خطة التواصل: من يقول ماذا.",
+            "Performance review — مراجعة الأداء: دورية وبعد موضوعي."
+          ]
         }
       ]
     },
@@ -113,6 +157,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يقارن الدرس نماذج تنظيم الصيانة من المركزي إلى اللامركزي والهجين، ويشرح مدى الإشراف Span of Control ومخاطر التمدد الإشرافي، ومقايضة التخصص المتقدم مع التعدد المهاري، وربط الهيكل بالأهداف.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "التصميم التنظيمي يحكم الأداء أكثر من المهارات: نطاق إشراف متوازن، ونموذج تنظيمي مركزي/لامركزي يناسب الموقع، وهيكلة صيانة تخدم الإنتاج لا الإدارة — تصميم خاطئ يستهلك المواهب في التنسيق لا في العمل."
+        },
         {
           "type": "heading",
           "text": "نماذج تنظيم وظيفة الصيانة",
@@ -162,6 +212,28 @@
             "مدى إشراف من 6 إلى 12 فنيًا نموذجي في الصيانة، وتمده يقتل التوجيه والتحقق",
             "التخصص للحرج والمتقدم، والتعدد للمرونة اليومية، والمصفوفة تحمي من السطحية"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Span of control — نطاق الإشراف: عدد الخاضعين للإشراف.",
+            "Centralized — مركزي: كفاءة موردية.",
+            "Decentralized — لامركزي: استجابة ميدانية.",
+            "Maintenance structure — هيكلة الصيانة: نموذج مناسب.",
+            "Coordination cost — كلفة التنسيق: السعر الخفي للهيكلة.",
+            "Org design — التصميم التنظيمي: يخدم التشغيل."
+          ]
+        },
+        {
+          "type": "exam-tip",
+          "title": "فخاخ الامتحان",
+          "tip": "أسئلة تصميم الهيكل التنظيمي في امتحان CMRP تقيس المفاضلة لا الحفظ:\n\n(a) نطاق إشراف 8-12 مشرفاً تقنياً هو النطاق العملي — والسؤال الموقفي يعطيك نطاقاً مفرطاً (20+) مع مؤشرات إجهاد، فالإجابة: تقسيم المنطقة أو إضافة طبقة إشراف موثقة.\n(b) المركزية تناسب الأدوات المتخصصة والمعايرة، واللامركزية تناسب الاستجابة السريعة — والمصيدة الأشهر: اختيار «لامركزي دائماً» دون قراءة توزيع المواقع في السيناريو.",
+          "commonMistake": "الخلط بين نطاق الإشراف (عدد الخاضعين) وبين طبقات التسليم (المستويات الهرمية) — الأول عرض، والثاني عمق، والعلاج مختلف تماماً."
         }
       ]
     },
@@ -172,6 +244,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يربط الدرس قيادة السلامة بالاعتمادية عبر سلوكيات قائدة قابلة للقياس، وضوابط العمل الخطرة بتصاريح العمل وعزل الطاقة، وتصنيف الأخطاء البشرية ودفاعات المنشأة ضد التزحلق والنسيان والخطأ المعرفي.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "السلامة واداء الإنسان تُدار بنظم لا بشعارات: عوامل بشرية معروفة (إجهاد، تشتت، ضغط وقت)، ودفاوسات خطأ معروفة (انزلاق، حادث)، وحواجز تمنع الوصول للحدث — كل حادث يكشف حاجزاً فاقداً لا موظفاً فاشلاً."
+        },
         {
           "type": "heading",
           "text": "السلامة والاعتمادية وجهان لنظام واحد",
@@ -223,6 +301,22 @@
             "تصريح العمل وعزل الطاقة وحق إيقاف العمل ثلاثية ضوابط التدخل الخطرة",
             "التزحلق دفعه قوائم التحقق، والخطأ المعرفي دفعه الإيقاف والتقييم، والتصميم المقاوم أقوى الدفاعات"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Human factors — العوامل البشرية: تصميم يمنع الخطأ.",
+            "Error traps — فخاخ الخطأ: ظروف تدعو للخطأ.",
+            "Defenses in depth — حوافز متعددة: طبقات الحماية.",
+            "Safety leadership — قيادة السلامة: الأولوية المعلنة.",
+            "Behavioral safety — سلامة سلوكية: ملاحظة وتغذية.",
+            "Incident learning — التعلم من الحوادث: لا لوم بل أسباب."
+          ]
         }
       ]
     },
@@ -233,6 +327,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "ينظم الدرس دورة إدارة الأداء من الأهداف والتغذية الراجعة المستمرة إلى المحادثات التصحيحية، والفرق بين التوجيه والإرشاد، والاعتراف بالسلوك الصحيح، وضرورات النزاهة المهنية في بيانات الصيانة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "إدارة الأداء والتدريب والأخلاقيات ثلاثية الأداء البشري: أهداف فردية تلتصق بأهداف الوحدة، وتغذية راجعة فورية سلوكية، وأخلاقيات مهنية تُقاس بالقرارات الصعبة — لا بالوعود السهلة."
+        },
         {
           "type": "heading",
           "text": "دورة إدارة الأداء",
@@ -284,6 +384,22 @@
             "الاعتراف المحدد الفوري يثبت السلوك الصحيح، والاحتفاء بالتجاوز يعلّم الفريق خرق الضوابط",
             "نزاهة بيانات الصيانة شرط بقاء المؤشرات صالحة للقرار والإدارة"
           ]
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Performance management — إدارة الأداء: أهداف وقياس وتغذية.",
+            "Coaching — التدريب: تطوير بالنموذج.",
+            "Feedback — التغذية الراجعة: فورية وسلوكية.",
+            "Professional ethics — أخلاقيات مهنية: قرارات صعبة.",
+            "Goal alignment — مواءمة الأهداف: فرد ← وحدة ← منشأة.",
+            "Recognition — التكريم: ما يُكرر السلوك."
+          ]
         }
       ]
     },
@@ -294,6 +410,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يحلل هياكل تنظيم الصيانة والموثوقية والأدوار ومصفوفة المسؤوليات، ومزايا كل هيكل من المركزي إلى اللامركزي مع معايير الاختيار العملية.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "هيكلة الصيانة والاعتمادية تحدد من يقرر ماذا: RACI موثق يمنع التصادم، وأدوار معلنة (مخطط، منفذ، موثوقية) تحمي التخصص، وهيكلة خدمة مركزية للأدوات المتخصصة ولامركزية للاستجابة."
+        },
         {
           "type": "heading",
           "text": "هياكل تنظيم الصيانة والموثوقية والأدوار ومصفوفة المسؤولية",
@@ -688,6 +810,22 @@
         {
           "type": "paragraph",
           "text": "Organizational Structures is the design discipline that decides who does what in M&R. Three levers — centralization (CI 10-25% hybrid), planner-vs-scheduler separation (above 100 crafts non-negotiable), and span of control (12-18 mature, 8-12 immature) — together determine whether the org is reactive or proactive. RACI discipline (one A per activity, ≥1 R) operationalizes role clarity. ISO 55000 Cl. 5 and Cl. 7.2 frame org design as the structural expression of leadership intent. Structure is destiny in M&R — and is the first OL deliverable."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "RACI — مصفوفة المسؤوليات: من ينفذ ومن يقرر.",
+            "Planner — المخطط: يحمي الجودة.",
+            "Reliability engineer — مهندس الموثوقية: يحلل ويمنع.",
+            "Centralized services — خدمات مركزية: أدوات متخصصة.",
+            "Field response — استجابة ميدانية: سرعة محلية.",
+            "Role conflict — تعارض الأدوار: يُمنع بالتوثيق."
+          ]
         }
       ]
     },
@@ -698,6 +836,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يغطي قيادة وظائف وفرق الصيانة والموثوقية: أساليب القيادة، بناء الفريق، وإدارة العلاقات مع الإنتاج والهندسة والإدارة العليا بمهارات عملية.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "قيادة الصيانة والاعتمادية تجمع خيوط ثلاثة: قيادة فنية (قرارات مستندة للبيانات)، وقيادة بشرية (تحفيز وتطوير)، وقيادة تغيير (نقل النظام من رد الفعل إلى الاستباق) — القائد يبيع الرؤية داخليةً وخارجيةً."
+        },
         {
           "type": "heading",
           "text": "قيادة وظائف وفرق الصيانة والموثوقية",
@@ -1106,6 +1250,22 @@
         {
           "type": "paragraph",
           "text": "Leadership is the multiplier on every OL competency. Three layers: situational style (Directive/Coaching/Supportive/Delegating), reliability leadership (5 behaviors: visible commitment, data-driven, walk-downs, RCA follow-through, recognition), and executive sponsorship (5 critical behaviors, ≥ 80% engagement). LEI < 50 = reactive; 70-85 = proactive. ISO 55000 Cl. 5.1 makes leadership demonstrable; Deming's 14 Points supply the behavioral content. Recognize proactive behavior, not reactive heroism — celebrating firefighting creates more firefighting. The leadership metrics are leading indicators; the KPIs follow by 3-6 months."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Technical leadership — القيادة الفنية: قرارات بالبيانات.",
+            "People leadership — القيادة البشرية: تحفيز وتطوير.",
+            "Change leadership — قيادة التغيير: استباق لا رد فعل.",
+            "Vision — الرؤية: هدف مشترك.",
+            "Influence — التأثير: دون سلطة رسمية.",
+            "Trust — الثقة: عملة الفريق."
+          ]
         }
       ]
     },
@@ -1116,6 +1276,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يشرح بناء ثقافة الموثوقية والدافعية وديناميكيات الفريق، ونماذج تغيير السلوك، وقياس المناخ التنظيمي المؤيد للاعتمادية في المصانع.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "سلوك المنظمة يفسر لماذا تفشل نظريات مثالية: التحفيز يتبع الاحتياجات، والديناميات الجماعية تُدار لا تُترك، والثقافة تُعدل بالسلوك المتكرر لا بالمذكرات — ما يُلاحظ ويُكافأ هو ما يستقر."
+        },
         {
           "type": "heading",
           "text": "ثقافة الموثوقية والدافعية وديناميكا الفريق",
@@ -1533,6 +1699,22 @@
         {
           "type": "paragraph",
           "text": "Organizational Behavior is where the OL pillar meets psychology. The 8-dimension Culture Index (0-100) places the plant on a 4-stage maturity ladder (Reactive → Planned → Proactive → Reliability-Centered). Intrinsic motivation (autonomy, mastery, purpose) beats extrinsic for sustained proactive behavior. Deming: drive out fear, remove slogans without method — the prerequisite for any culture initiative. Psychological safety is the foundation — without it, Likert scores are inflated. Culture initiatives are zero-cost in capital but expensive in leadership consistency; the binding constraint is the leader's calendar, not the budget. CI is the 3-6 month leading indicator of KPI movement."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Motivation — التحفيز: احتياجات ومكافآت.",
+            "Team dynamics — ديناميات الفريق: تفاعلات تُدار.",
+            "Culture — الثقافة: سلوك مستقر.",
+            "Behavior reinforcement — تعزيز السلوك: ما يُكافأ يتكرر.",
+            "Group norms — معايير الجماعة: قواعد غير مكتوبة.",
+            "Trust building — بناء الثقة: أساس التعاون."
+          ]
         }
       ]
     },
@@ -1543,6 +1725,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يقدم قيادة التغيير واستدامته وفق خطوات كوتر الثمانية مطبقة على تحولات الصيانة والموثوقية مع مثال صناعي وخطة تواصل مفصلة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "إدارة التغيير بمنهج كوتر ثماني خطوات تحمي التحول: إلحاح، فريق قوي، رؤية، تواصل، تمكين، مكاسب سريعة، تعزيز، وتثبيت ثقافي — تثبيت الثقافة هو الخطوة التي يُهزم بها التحول أو يُنجز."
+        },
         {
           "type": "heading",
           "text": "قيادة التغيير واستدامته — خطوات كوتر الثماني للصيانة",
@@ -1978,6 +2166,22 @@
         {
           "type": "paragraph",
           "text": "Change Management converts an M&R initiative from a project into a sustained capability. Kotter's 8-step model (Urgency → Coalition → Vision → Communicate → Empower → Wins → Consolidate → Anchor) is the canonical framework — sequential, with predictable failure modes for each skipped step. The 18-month TPM rollout is the canonical pattern: burning-platform 1-pager; 8-10 named coalition; ≤25-word vision; 7× communication; barrier removal; ≤90-day short-term wins; consolidation in job descriptions and performance reviews; anchoring in hiring, walk-downs, and the annual business plan. ISO 55000 Cl. 7.4 (Communication) and Cl. 9.3 (Management Review) operationalize the discipline. The stakeholder support score (influence × impact × stance) is the proceed/no-go threshold."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Kotter 8 steps — خطوات كوتر: منهج تغيير متدرج.",
+            "Urgency — الإلحاح: شرط البدء.",
+            "Guiding coalition — الفريق المحوري: قوة قيادة.",
+            "Quick wins — مكاسب سريعة: تبني ملموس.",
+            "Anchoring — التثبيت الثقافي: الخطوة الحاسمة.",
+            "Resistance — المقاومة: تُفهم لا تُ سحق."
+          ]
         }
       ]
     },
@@ -1988,6 +2192,12 @@
       "estimatedMinutes": 30,
       "summaryAr": "يغطي تطوير المهارات وبرامج الشهادات الداخلية والعائد على التدريب ومصفوفات الكفاءة ومسارات التقدم الوظيفي لفنيي ومهندسي الصيانة.",
       "blocks": [
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "الملخص التنفيذي — Executive Summary",
+          "text": "تطوير المهارات والاعتمادات والتدريب يُقاس بأثر لا بساعات: فجوة مهارة معلنة، وتدريب موجّه، وتقييم ما بعد التدريب (معرفة، سلوك، نتيجة)، وعائد تدريب محسوب بالأداء — ساعات تدريب بلا أثر هي رضا لا تنمية."
+        },
         {
           "type": "heading",
           "text": "تطوير المهارات والشهادات والعائد على التدريب",
@@ -2438,6 +2648,22 @@
         {
           "type": "paragraph",
           "text": "Training & Development builds the human capability that the org structure requires and the leadership deploys. Three disciplines: skills matrix (required vs actual proficiency per role × skill, levels 1-4), certification paths (CMRP, ISO Cat I-IV, MLT, NICET, STLE, OSHA — auditable evidence), and training ROI ((gain − cost) / cost × 100; 50-150% 1-yr / 300-700% 3-yr for M&R). ISO 55000 Cl. 7.2 (Competence) requires documented evidence — assertion is non-conformant. Deming Point 13: every employee, every year, builds capability. Training is downstream of structure, leadership, culture, change — train without those and the training is wasted; train with them and the human capability compounds. Onboarding (30/60/90) is the highest-ROI HR investment in M&R."
+        },
+        {
+          "type": "heading",
+          "text": "المصطلحات المفتاحية | Key Terms",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "Training ROI — عائد التدريب: أثر مقاس.",
+            "Skills matrix — مصفوفة المهارات: من يعرف ماذا.",
+            "Certification — الاعتماد: دليل كفاءة.",
+            "Kirkpatrick — نموذج تقييم: 4 مستويات أثر.",
+            "OJT — تدريب على العمل: أسرع طريق للكفاءة.",
+            "Transfer of training — نقل التدريب: من القاعة للعمل."
+          ]
         }
       ]
     }

@@ -8,12 +8,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { StatusBanner } from "@/components/shared/status-banner";
+import { useLocale } from "@/components/shared/shell/locale-provider";
 import { apiErrorMessage, fetchJson } from "@/lib/http-client";
 import type {
   MultiCertOverviewPayload,
   MultiCertStudyAidsPayload,
 } from "@/app/api/v1/certifications/[slug]/payload-types";
+import type { CertificationLanguageProfile } from "@/domains/certifications/language-profile-copy";
 import { UpgradeCard } from "./upgrade-card";
+import { ContentLanguageBadge } from "../content-language-badge";
 import { OverviewTab } from "./tabs/overview-tab";
 import { LessonsTab } from "./tabs/lessons-tab";
 import { ExamTab } from "./tabs/exam-tab";
@@ -27,7 +30,14 @@ type LoadState =
   | { kind: "error"; message: string }
   | { kind: "ready"; overview: MultiCertOverviewPayload; aids: MultiCertStudyAidsPayload | null };
 
-export function MultiCertExperience({ slug }: { slug: string }) {
+export function MultiCertExperience({
+  slug,
+  languageProfile,
+}: {
+  slug: string;
+  languageProfile: CertificationLanguageProfile | null;
+}) {
+  const { copy } = useLocale();
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   const [reloadToken, setReloadToken] = useState(0);
 
@@ -43,13 +53,13 @@ export function MultiCertExperience({ slug }: { slug: string }) {
       })
       .catch((caught) => {
         if (active) {
-          setState({ kind: "error", message: apiErrorMessage(caught, "تعذر تحميل بيانات الشهادة.") });
+          setState({ kind: "error", message: apiErrorMessage(caught, copy.common.error) });
         }
       });
     return () => {
       active = false;
     };
-  }, [slug, reloadToken]);
+  }, [slug, reloadToken, copy.common.error]);
 
   if (state.kind === "loading") return <StatusBanner state="loading" />;
   if (state.kind === "error") return <StatusBanner state="error" message={state.message} />;
@@ -58,12 +68,19 @@ export function MultiCertExperience({ slug }: { slug: string }) {
       slug={slug}
       overview={state.overview}
       aids={state.aids}
+      languageProfile={languageProfile}
       onRetry={() => setReloadToken((token) => token + 1)}
     />
   );
 }
 
-function ComingSoon({ overview }: { overview: MultiCertOverviewPayload }) {
+function ComingSoon({
+  overview,
+  languageProfile,
+}: {
+  overview: MultiCertOverviewPayload;
+  languageProfile: CertificationLanguageProfile | null;
+}) {
   const cert = overview.certification;
   return (
     <div className="space-y-8">
@@ -79,6 +96,7 @@ function ComingSoon({ overview }: { overview: MultiCertOverviewPayload }) {
           <Badge variant="outline" className="gap-1 border-amber-500 text-amber-600">
             <CircleDashed className="h-3 w-3" aria-hidden="true" /> قريباً
           </Badge>
+          {languageProfile ? <ContentLanguageBadge mode={languageProfile.mode} /> : null}
         </div>
         <h1 className="text-2xl font-bold leading-snug sm:text-3xl">{cert.titleAr}</h1>
         <p className="text-sm text-muted-foreground" dir="ltr">
@@ -131,15 +149,19 @@ function CertExperience({
   slug,
   overview,
   aids,
+  languageProfile,
   onRetry,
 }: {
   slug: string;
   overview: MultiCertOverviewPayload;
   aids: MultiCertStudyAidsPayload | null;
+  languageProfile: CertificationLanguageProfile | null;
   onRetry: () => void;
 }) {
   const cert = overview.certification;
-  if (overview.status === "coming-soon") return <ComingSoon overview={overview} />;
+  if (overview.status === "coming-soon") {
+    return <ComingSoon overview={overview} languageProfile={languageProfile} />;
+  }
   if (overview.status === "legacy") {
     return <StatusBanner state="empty" title="تجربة CMRP الكاملة" message="انتقل تلقائياً إلى صفحة CMRP المخصصة." />;
   }
@@ -166,12 +188,21 @@ function CertExperience({
           <Badge variant="secondary" className="text-xs">
             {cert.issuingBodyAr}
           </Badge>
+          {languageProfile ? <ContentLanguageBadge mode={languageProfile.mode} /> : null}
         </div>
         <h1 className="text-2xl font-bold leading-snug sm:text-3xl">{cert.titleAr}</h1>
         <p className="text-sm text-muted-foreground" dir="ltr">
           {cert.titleEn}
         </p>
         <p className="max-w-3xl text-sm leading-7 text-muted-foreground">{cert.summaryAr}</p>
+        {languageProfile ? (
+          <p className="max-w-3xl text-xs leading-6 text-muted-foreground">
+            <span className="font-medium text-foreground">
+              عمق المحتوى العربي: {languageProfile.ratioPercent}%
+            </span>{" "}
+            — {languageProfile.descriptionAr}
+          </p>
+        ) : null}
       </header>
 
       {!overview.access.hasAccess ? (
