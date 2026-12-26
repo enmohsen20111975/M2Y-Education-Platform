@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 /** /dashboard skeleton — progress card + course rows, learner-first layout. */
 export default function DashboardLoading() {
   return (
-    <div className="space-y-8" aria-busy="true" aria-label="جارٍ تحميل لوحة التحكم">
+    <div className="space-y-8" aria-busy="true" aria-label="جارٍ تحميل لوحة التحكم / Loading the dashboard">
       <header className="space-y-3">
         <Skeleton className="h-8 w-64" />
         <Skeleton className="h-4 w-80" />
@@ -32,7 +32,7 @@ export default function DashboardLoading() {
         ))}
       </section>
       <p className="sr-only">
-        <LayoutDashboard className="h-4 w-4" aria-hidden="true" /> جارٍ تحميل لوحة التحكم
+        <LayoutDashboard className="h-4 w-4" aria-hidden="true" /> جارٍ تحميل لوحة التحكم / Loading the dashboard
       </p>
     </div>
   );
