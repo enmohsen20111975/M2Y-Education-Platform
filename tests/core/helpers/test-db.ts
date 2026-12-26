@@ -1,6 +1,7 @@
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { afterAll } from "vitest";
 
 /**
  * Per-test-file isolated SQLite database for vitest workers.
@@ -78,3 +79,34 @@ export function ensureTestDb(): void {
   });
   ensured = true;
 }
+
+/**
+ * Deletes this worker's DB file plus any SQLite sidecars (-journal/-wal/-shm)
+ * left behind by the engine or a crashed connection (S1-FOX test hygiene:
+ * `prisma/` must stay 100% clean after the suite finishes).
+ */
+export function cleanupTestDatabaseFiles(suffix: string = DB_SUFFIX): void {
+  const candidates = [
+    path.join(PRISMA_DIR, `w2-test-${suffix}.db`),
+    path.join(PRISMA_DIR, `w2-test-${suffix}.db-journal`),
+    path.join(PRISMA_DIR, `w2-test-${suffix}.db-wal`),
+    path.join(PRISMA_DIR, `w2-test-${suffix}.db-shm`),
+  ];
+  for (const candidate of candidates) {
+    try {
+      if (fs.existsSync(candidate)) fs.unlinkSync(candidate);
+    } catch {
+      // best-effort cleanup only
+    }
+  }
+}
+
+/**
+ * Registered once per test file (module import happens during vitest
+ * collection), so every suite that touches the helper deletes its own DB and
+ * sidecars in afterAll — including suites that crashed mid-run (vitest runs
+ * afterAll even on failures).
+ */
+afterAll(() => {
+  cleanupTestDatabaseFiles();
+});

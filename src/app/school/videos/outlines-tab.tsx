@@ -6,14 +6,16 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { listGradeOutlines, type OutlineBook, type OutlineSubject, type SchoolGrade } from "@/domains/school/media/media-service";
+import { OUTLINE_SUBJECT_LABELS, useSchoolLocale } from "@/lib/school-i18n";
 
-const GRADE_LABELS: Record<SchoolGrade, string> = { "grade-10": "أولى ثانوي", "grade-11": "ثانية ثانوي" };
+const GRADE_KEYS: Record<SchoolGrade, "grade10" | "grade11"> = { "grade-10": "grade10", "grade-11": "grade11" };
 
 function countBookLessons(book: OutlineBook): number {
   return book.units.reduce((sum, unit) => sum + unit.lessons.length, 0);
 }
 
 function BookBlock({ book }: { book: OutlineBook }) {
+  const { t } = useSchoolLocale();
   const [open, setOpen] = React.useState(false);
   return (
     <li className="rounded-lg border">
@@ -28,7 +30,7 @@ function BookBlock({ book }: { book: OutlineBook }) {
             {book.title}
           </span>
           <span className="text-xs text-muted-foreground">
-            {book.units.length} وحدة · {countBookLessons(book)} درساً · {book.totalPages} صفحة
+            {book.units.length} {t("unitsOfWord")} · {countBookLessons(book)} {t("lessonsCountWord")} · {book.totalPages} {t("pagesWord")}
           </span>
         </span>
         {open ? (
@@ -42,7 +44,7 @@ function BookBlock({ book }: { book: OutlineBook }) {
           {book.units.map((unit) => (
             <div key={unit.unitId} className="rounded-md bg-muted/40 p-3">
               <p className="text-sm font-semibold" dir="auto">
-                الوحدة {unit.unitNumber}: {unit.title}
+                {t("unitPrefix")} {unit.unitNumber}: {unit.title}
               </p>
               {unit.lessons.length > 0 ? (
                 <ul className="mt-2 space-y-1">
@@ -58,7 +60,7 @@ function BookBlock({ book }: { book: OutlineBook }) {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-2 text-xs text-muted-foreground">لا توجد دروس مسجّلة لهذه الوحدة.</p>
+                <p className="mt-2 text-xs text-muted-foreground">{t("noLessonsInUnit")}</p>
               )}
             </div>
           ))}
@@ -69,6 +71,7 @@ function BookBlock({ book }: { book: OutlineBook }) {
 }
 
 function SubjectBlock({ subject }: { subject: OutlineSubject }) {
+  const { t, locale } = useSchoolLocale();
   const [open, setOpen] = React.useState(false);
   const totalLessons = subject.books.reduce((sum, book) => sum + countBookLessons(book), 0);
   return (
@@ -82,9 +85,13 @@ function SubjectBlock({ subject }: { subject: OutlineSubject }) {
         >
           <CardTitle className="flex items-center gap-2 text-base">
             <Layers className="h-4 w-4 text-primary" aria-hidden="true" />
-            {subject.labelAr}
-            <Badge variant="outline">{subject.books.length} كتاباً</Badge>
-            <Badge variant="secondary">{totalLessons} درساً</Badge>
+            {OUTLINE_SUBJECT_LABELS[subject.subject]?.[locale] ?? subject.labelAr}
+            <Badge variant="outline">
+              {subject.books.length} {t("booksCount")}
+            </Badge>
+            <Badge variant="secondary">
+              {totalLessons} {t("lessonsCountWord")}
+            </Badge>
           </CardTitle>
           {open ? (
             <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -111,6 +118,7 @@ function SubjectBlock({ subject }: { subject: OutlineSubject }) {
  * subject → book → unit → lesson maps from the official outline harvest.
  */
 export function OutlinesTab({ grades }: { grades: readonly SchoolGrade[] }) {
+  const { t } = useSchoolLocale();
   const [grade, setGrade] = React.useState<SchoolGrade>("grade-10");
   const gradeOutlines = React.useMemo(() => listGradeOutlines(grade), [grade]);
   const active = gradeOutlines[0];
@@ -128,7 +136,7 @@ export function OutlinesTab({ grades }: { grades: readonly SchoolGrade[] }) {
             onClick={() => setGrade(gradeOption)}
           >
             <Library className="h-4 w-4" aria-hidden="true" />
-            خريطة {GRADE_LABELS[gradeOption]}
+            {t("gradeMapOf")} {t(GRADE_KEYS[gradeOption])}
           </Button>
         ))}
       </div>
@@ -136,8 +144,7 @@ export function OutlinesTab({ grades }: { grades: readonly SchoolGrade[] }) {
       {active ? (
         <div className="space-y-4">
           <p className="text-sm text-muted-foreground">
-            المناهج الرسمية لـ{active.labelAr} موزّعة على {active.subjects.length} مواد — انقر أي مادة لعرض كتبها
-            ووحداتها ودروسها.
+            {t("outlinesIntro")} ({active.subjects.length})
           </p>
           <div className="grid gap-4 lg:grid-cols-2">
             {active.subjects.map((subject) => (
@@ -146,9 +153,7 @@ export function OutlinesTab({ grades }: { grades: readonly SchoolGrade[] }) {
           </div>
         </div>
       ) : (
-        <p className="rounded-md border bg-muted/40 px-4 py-6 text-center text-sm text-muted-foreground">
-          لا توجد خريطة مناهج لهذا الصف.
-        </p>
+        <p className="rounded-md border bg-muted/40 px-4 py-6 text-center text-sm text-muted-foreground">{t("noOutlines")}</p>
       )}
     </div>
   );

@@ -7,20 +7,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { buildVideoEmbedUrl, listSchoolVideos, type SchoolGrade, type SchoolVideo, type VideoSubject } from "@/domains/school/media/media-service";
+import { useSchoolLocale, VIDEO_SUBJECT_LABELS } from "@/lib/school-i18n";
 
-const GRADE_LABELS: Record<SchoolGrade, string> = { "grade-10": "أولى ثانوي", "grade-11": "ثانية ثانوي" };
-const SUBJECT_LABELS: Record<VideoSubject, string> = {
-  math: "رياضيات",
-  physics: "فيزياء",
-  science: "علوم متكاملة",
-  general: "مواد عامة",
-};
+const GRADE_KEYS: Record<SchoolGrade, "grade10" | "grade11"> = { "grade-10": "grade10", "grade-11": "grade11" };
 
 /**
  * Videos tab (P2-SCHOOL-VIDEOS-AND-GRADES): search + grade/subject filters
  * and click-to-load privacy-enhanced embeds (no iframe until requested).
  */
 export function VideosTab({ stats }: { stats: { total: number; byGrade: Record<SchoolGrade, number>; bySubject: Record<VideoSubject, number> } }) {
+  const { t, locale } = useSchoolLocale();
   const [grade, setGrade] = React.useState<SchoolGrade | null>(null);
   const [subject, setSubject] = React.useState<VideoSubject | null>(null);
   const [query, setQuery] = React.useState("");
@@ -41,16 +37,16 @@ export function VideosTab({ stats }: { stats: { total: number; byGrade: Record<S
           type="search"
           dir="auto"
           className="ps-9"
-          placeholder={`ابحث في ${stats.total} درساً: جبر، مصفوفات، فيزياء، مدرّس…`}
+          placeholder={t("searchPlaceholder")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          aria-label="بحث في الدروس المرئية"
+          aria-label={t("searchAria")}
         />
       </div>
 
       <div className="flex flex-wrap gap-2" role="group" aria-label="تصفية حسب الصف">
         <Button type="button" size="sm" variant={grade === null ? "secondary" : "ghost"} onClick={() => setGrade(null)}>
-          كل الصفوف ({stats.total})
+          {t("allGrades")} ({stats.total})
         </Button>
         {(["grade-10", "grade-11"] as SchoolGrade[]).map((gradeOption) => (
           <Button
@@ -61,14 +57,14 @@ export function VideosTab({ stats }: { stats: { total: number; byGrade: Record<S
             aria-pressed={grade === gradeOption}
             onClick={() => setGrade(gradeOption)}
           >
-            {GRADE_LABELS[gradeOption]} ({stats.byGrade[gradeOption]})
+            {t(GRADE_KEYS[gradeOption])} ({stats.byGrade[gradeOption]})
           </Button>
         ))}
         <span className="mx-1 hidden w-px self-stretch bg-border sm:block" aria-hidden="true" />
         <Button type="button" size="sm" variant={subject === null ? "secondary" : "ghost"} onClick={() => setSubject(null)}>
-          كل المواد
+          {t("allSubjects")}
         </Button>
-        {(Object.keys(SUBJECT_LABELS) as VideoSubject[]).map((subjectOption) => (
+        {(Object.keys(VIDEO_SUBJECT_LABELS) as VideoSubject[]).map((subjectOption) => (
           <Button
             key={subjectOption}
             type="button"
@@ -77,7 +73,7 @@ export function VideosTab({ stats }: { stats: { total: number; byGrade: Record<S
             aria-pressed={subject === subjectOption}
             onClick={() => setSubject(subject === subjectOption ? null : subjectOption)}
           >
-            {SUBJECT_LABELS[subjectOption]} ({stats.bySubject[subjectOption]})
+            {VIDEO_SUBJECT_LABELS[subjectOption][locale]} ({stats.bySubject[subjectOption]})
           </Button>
         ))}
       </div>
@@ -93,8 +89,8 @@ export function VideosTab({ stats }: { stats: { total: number; byGrade: Record<S
                 <UserRound className="h-3 w-3" aria-hidden="true" />
                 {activeVideo.trainerName}
               </Badge>
-              <Badge variant="outline">{GRADE_LABELS[activeVideo.grade]}</Badge>
-              <Badge variant="secondary">{SUBJECT_LABELS[activeVideo.subject]}</Badge>
+              <Badge variant="outline">{t(GRADE_KEYS[activeVideo.grade])}</Badge>
+              <Badge variant="secondary">{VIDEO_SUBJECT_LABELS[activeVideo.subject][locale]}</Badge>
               <span className="text-xs text-muted-foreground" dir="ltr">
                 {activeVideo.channelTitle}
               </span>
@@ -118,14 +114,16 @@ export function VideosTab({ stats }: { stats: { total: number; byGrade: Record<S
               </p>
             ) : null}
             <Button type="button" size="sm" variant="outline" onClick={() => setActiveVideoId(null)}>
-              إغلاق المشغّل
+              {t("closePlayer")}
             </Button>
           </CardContent>
         </Card>
       ) : null}
 
       <div>
-        <p className="mb-3 text-xs text-muted-foreground">{results.length} درساً مطابقاً — انقر أي درس لتشغيله هنا</p>
+        <p className="mb-3 text-xs text-muted-foreground">
+          {results.length} {t("matchedCount")}
+        </p>
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {results.slice(0, 60).map((video: SchoolVideo) => (
             <li key={video.id}>
@@ -143,8 +141,8 @@ export function VideosTab({ stats }: { stats: { total: number; byGrade: Record<S
                     {video.title}
                   </CardTitle>
                   <CardDescription className="flex flex-wrap items-center gap-1.5 text-xs">
-                    <Badge variant="outline">{GRADE_LABELS[video.grade]}</Badge>
-                    <Badge variant="secondary">{SUBJECT_LABELS[video.subject]}</Badge>
+                    <Badge variant="outline">{t(GRADE_KEYS[video.grade])}</Badge>
+                    <Badge variant="secondary">{VIDEO_SUBJECT_LABELS[video.subject][locale]}</Badge>
                     <span className="flex items-center gap-1" dir="auto">
                       <UserRound className="h-3 w-3" aria-hidden="true" />
                       {video.trainerName}
@@ -155,13 +153,9 @@ export function VideosTab({ stats }: { stats: { total: number; byGrade: Record<S
             </li>
           ))}
         </ul>
-        {results.length > 60 ? (
-          <p className="mt-3 text-xs text-muted-foreground">تُعرض أول 60 نتيجة — استخدم البحث أو المرشّحات لتضييق النطاق.</p>
-        ) : null}
+        {results.length > 60 ? <p className="mt-3 text-xs text-muted-foreground">{t("first60Hint")}</p> : null}
         {results.length === 0 ? (
-          <p className="rounded-md border bg-muted/40 px-4 py-6 text-center text-sm text-muted-foreground">
-            لا توجد دروس مطابقة — جرّب كلمة أبسط أو أزل المرشّحات.
-          </p>
+          <p className="rounded-md border bg-muted/40 px-4 py-6 text-center text-sm text-muted-foreground">{t("noMatch")}</p>
         ) : null}
       </div>
     </div>

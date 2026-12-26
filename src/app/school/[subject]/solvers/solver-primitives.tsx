@@ -25,7 +25,7 @@ export function SolverPanel({
   children,
 }: {
   title: string;
-  description?: string;
+  description?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -48,7 +48,7 @@ export function SolverNumberField({
   placeholder,
 }: {
   id: string;
-  label: string;
+  label: React.ReactNode;
   value: string;
   onChange: (value: string) => void;
   step?: string;

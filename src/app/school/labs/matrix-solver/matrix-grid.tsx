@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Input } from "@/components/ui/input";
+import { useSchoolLocale } from "@/lib/school-i18n";
 
 /**
  * Editable matrix grid (Wave SCHOOL-SIMS-ARMY): numeric cells with LTR
@@ -20,6 +21,7 @@ export function MatrixGrid({
   label: string;
   maxCells?: number;
 }) {
+  const { t } = useSchoolLocale();
   const update = (rowIndex: number, colIndex: number, raw: string) => {
     const parsed = raw.trim() === "" || Number.isNaN(Number(raw)) ? 0 : Number(raw);
     const next = matrix.map((row) => [...row]);
@@ -42,13 +44,13 @@ export function MatrixGrid({
               value={String(value)}
               onChange={(event) => update(rowIndex, colIndex, event.target.value)}
               className="h-9 w-14 text-center font-mono text-sm tabular-nums"
-              aria-label={`خلية ${rowIndex + 1},${colIndex + 1} في ${label}`}
+              aria-label={`${t("cellAria")} ${rowIndex + 1},${colIndex + 1} ${t("cellIn")} ${label}`}
             />
           )),
         )}
       </div>
       <p className="text-[10px] text-muted-foreground">
-        {matrix.length}×{matrix[0]?.length ?? 0} — الحد الأقصى {maxCells} خلية
+        <bdi dir="ltr">{matrix.length}×{matrix[0]?.length ?? 0}</bdi> — {t("maxCellsNote")} {maxCells} {t("cellsWord")}
       </p>
     </div>
   );

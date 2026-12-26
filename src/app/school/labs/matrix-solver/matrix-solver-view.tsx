@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { determinant, inverse, multiply, num, transpose, cramer, type Matrix } from "@/domains/school/math/matrix-solver";
 import { MathFormula } from "@/components/shared/lesson/math-text";
+import { useSchoolLocale, type SchoolTextKey } from "@/lib/school-i18n";
 import { MatrixGrid, zeroMatrix } from "./matrix-grid";
 
 /**
@@ -19,12 +20,12 @@ import { MatrixGrid, zeroMatrix } from "./matrix-grid";
 
 type Mode = "determinant" | "inverse" | "multiply" | "transpose" | "cramer";
 
-const MODES: Array<{ key: Mode; labelAr: string; latex: string }> = [
-  { key: "determinant", labelAr: "المحدد", latex: "\\det(A) = ad - bc" },
-  { key: "inverse", labelAr: "المعكوس", latex: "A^{-1} = \\dfrac{\\mathrm{adj}(A)}{\\det(A)}" },
-  { key: "multiply", labelAr: "الضرب", latex: "(AB)_{ij} = \\sum_k a_{ik} b_{kj}" },
-  { key: "transpose", labelAr: "المنقول", latex: "(A^{T})_{ij} = a_{ji}" },
-  { key: "cramer", labelAr: "قاعدة كرامر", latex: "x_i = \\dfrac{\\Delta_i}{\\Delta}" },
+const MODES: Array<{ key: Mode; labelKey: SchoolTextKey; latex: string }> = [
+  { key: "determinant", labelKey: "modeDeterminant", latex: "\\det(A) = ad - bc" },
+  { key: "inverse", labelKey: "modeInverse", latex: "A^{-1} = \\dfrac{\\mathrm{adj}(A)}{\\det(A)}" },
+  { key: "multiply", labelKey: "modeMultiply", latex: "(AB)_{ij} = \\sum_k a_{ik} b_{kj}" },
+  { key: "transpose", labelKey: "modeTranspose", latex: "(A^{T})_{ij} = a_{ji}" },
+  { key: "cramer", labelKey: "modeCramer", latex: "x_i = \\dfrac{\\Delta_i}{\\Delta}" },
 ];
 
 function MatrixResultView({ matrix }: { matrix: Matrix }) {
@@ -59,6 +60,7 @@ function StepsList({ steps }: { steps: string[] }) {
 }
 
 export function MatrixSolverView() {
+  const { t } = useSchoolLocale();
   const [mode, setMode] = React.useState<Mode>("determinant");
   const [size, setSize] = React.useState<2 | 3>(2);
   const [matrixA, setMatrixA] = React.useState<number[][]>(() => [
@@ -101,16 +103,13 @@ export function MatrixSolverView() {
       <header className="space-y-3">
         <Badge variant="secondary">
           <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
-          الجبر والهندسة الفراغية — الثانوية العامة
+          {t("matrixBadge")}
         </Badge>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">حلّال المصفوفات والمحددات</h1>
-        <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-          أدخل مصفوفتك وشاهد الحل خطوة بخطوة بالعربية: المحدد بتطوير الصف الأول، المعكوس بطريقة الملحق،
-          وقاعدة كرامر للأنظمة الخطية — ومع المصفوفة الشاذة (المحدد = 0) تشرح لك النتيجة سبب استحالة العكس بدل رسالة خطأ غامضة.
-        </p>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("matrixTitle")}</h1>
+        <p className="max-w-3xl text-base leading-8 text-muted-foreground">{t("matrixSubtitle")}</p>
       </header>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="اختيار العملية">
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t("modesAria")}>
         {MODES.map((item) => (
           <Button
             key={item.key}
@@ -120,7 +119,7 @@ export function MatrixSolverView() {
             onClick={() => setMode(item.key)}
           >
             <Table2 className="h-3.5 w-3.5" aria-hidden="true" />
-            {item.labelAr}
+            {t(item.labelKey)}
           </Button>
         ))}
         <span className="mx-1 w-px self-stretch bg-border" aria-hidden="true" />
@@ -141,14 +140,14 @@ export function MatrixSolverView() {
       <div className="grid gap-6 lg:grid-cols-[auto_1fr]">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">المدخلات</CardTitle>
+            <CardTitle className="text-base">{t("inputsTitle")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <MatrixGrid matrix={matrixA} onChange={setMatrixA} label={`المصفوفة A (${size}×${size})`} />
-            {needsB ? <MatrixGrid matrix={matrixB} onChange={setMatrixB} label={`المصفوفة B (${size}×${size})`} /> : null}
+            <MatrixGrid matrix={matrixA} onChange={setMatrixA} label={`${t("matrixAOf")} (${size}×${size})`} />
+            {needsB ? <MatrixGrid matrix={matrixB} onChange={setMatrixB} label={`${t("matrixBOf")} (${size}×${size})`} /> : null}
             {needsVector ? (
               <div className="space-y-1" aria-label="عمود الثوابت">
-                <p className="text-xs font-medium text-muted-foreground">عمود الثوابت b</p>
+                <p className="text-xs font-medium text-muted-foreground">{t("constantsColumn")}</p>
                 <div className="flex flex-col gap-1">
                   {vectorB.map((value, index) => (
                     <Input
@@ -175,9 +174,9 @@ export function MatrixSolverView() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center justify-between gap-2 text-base">
-              النتيجة والخطوات
+              {t("resultTitleMatrix")}
               <Badge variant={outcome?.ok ? "default" : "outline"}>
-                {outcome?.ok ? "حل ناجح" : "غير قابل للحل"}
+                {outcome?.ok ? t("solvedOk") : t("unsolvable")}
               </Badge>
             </CardTitle>
           </CardHeader>
@@ -198,9 +197,7 @@ export function MatrixSolverView() {
                   </p>
                 )}
                 {mode === "cramer" ? (
-                  <p className="text-sm text-muted-foreground">
-                    تحقق: عوّض القيم في المعادلات — كل معادلة تساوي ثابتها تمامًا.
-                  </p>
+                  <p className="text-sm text-muted-foreground">{t("cramerVerify")}</p>
                 ) : null}
               </div>
             ) : null}

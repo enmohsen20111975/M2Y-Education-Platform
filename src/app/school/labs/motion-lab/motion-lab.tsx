@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { useSchoolLocale, type SchoolTextKey } from "@/lib/school-i18n";
 import {
   inclineAcceleration,
   pairKineticEnergy,
@@ -17,17 +18,12 @@ import type { ExperimentKind, SceneParams, SceneSample } from "./motion-scenes";
 
 const MotionCanvas = nextDynamic(() => import("./motion-canvas").then((m) => m.MotionCanvas), {
   ssr: false,
-  loading: () => (
-    <div className="flex h-64 items-center justify-center rounded-xl border border-border bg-muted/30 text-sm text-muted-foreground">
-      جارٍ تشغيل محرك الفيزياء matter-js…
-    </div>
-  ),
 });
 
-const EXPERIMENTS: Array<{ value: ExperimentKind; labelAr: string }> = [
-  { value: "projectile", labelAr: "المقذوفات" },
-  { value: "collisions", labelAr: "التصادمات والزخم" },
-  { value: "incline", labelAr: "السطح المائل والاحتكاك" },
+const EXPERIMENTS: Array<{ value: ExperimentKind; labelKey: SchoolTextKey }> = [
+  { value: "projectile", labelKey: "expProjectile" },
+  { value: "collisions", labelKey: "expCollisions" },
+  { value: "incline", labelKey: "expIncline" },
 ];
 
 const DEFAULT_PARAMS: SceneParams = {
@@ -87,6 +83,7 @@ function ParamSlider({
 
 /** matter-js motion lab orchestrator: 3 experiments with live Arabic physics readouts. */
 export function MotionLab() {
+  const { t } = useSchoolLocale();
   const [experiment, setExperiment] = React.useState<ExperimentKind>("projectile");
   const [params, setParams] = React.useState<SceneParams>(DEFAULT_PARAMS);
   const [sample, setSample] = React.useState<SceneSample | null>(null);
@@ -124,7 +121,7 @@ export function MotionLab() {
       <Card>
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <CardTitle className="text-lg">مختبر الفيزياء التفاعلي (محرك matter-js)</CardTitle>
+            <CardTitle className="text-lg">{t("motionTitle")}</CardTitle>
             <div className="flex items-center gap-2">
               {EXPERIMENTS.map((item) => (
                 <Button
@@ -138,7 +135,7 @@ export function MotionLab() {
                     setRunning(true);
                   }}
                 >
-                  {item.labelAr}
+                  {t(item.labelKey)}
                 </Button>
               ))}
               <Button
@@ -160,31 +157,39 @@ export function MotionLab() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {experiment === "projectile"
               ? [
-                  slider("v0", "السرعة الابتدائية v₀ (م/ث)", 5, 60, 1),
-                  slider("angleDeg", "زاوية الإطلاق θ (درجة)", 5, 85, 1),
-                  slider("g", "الجاذبية g (م/ث²)", 1.6, 20, 0.1),
-                  slider("mass", "الكتلة m (كجم)", 0.5, 10, 0.5),
+                  slider("v0", t("msV0"), 5, 60, 1),
+                  slider("angleDeg", t("msAngle"), 5, 85, 1),
+                  slider("g", t("msG"), 1.6, 20, 0.1),
+                  slider("mass", t("msMass"), 0.5, 10, 0.5),
                 ]
               : null}
             {experiment === "collisions"
               ? [
-                  slider("m1", "كتلة الكرة الأولى m₁ (كجم)", 0.5, 10, 0.5),
-                  slider("m2", "كتلة الكرة الثانية m₂ (كجم)", 0.5, 10, 0.5),
-                  slider("v1", "سرعة الأولى v₁ (م/ث)", 1, 12, 0.5),
-                  slider("v2", "سرعة الثانية v₂ (م/ث)", 1, 12, 0.5),
-                  slider("restitution", "معامل الارتداد e", 0, 1, 0.05),
+                  slider("m1", t("msM1"), 0.5, 10, 0.5),
+                  slider("m2", t("msM2"), 0.5, 10, 0.5),
+                  slider("v1", t("msV1"), 1, 12, 0.5),
+                  slider("v2", t("msV2"), 1, 12, 0.5),
+                  slider("restitution", t("msRestitution"), 0, 1, 0.05),
                 ]
               : null}
             {experiment === "incline"
               ? [
-                  slider("inclineAngleDeg", "زاوية الميل θ (درجة)", 5, 60, 1),
-                  slider("mu", "معامل الاحتكاك μ", 0, 1, 0.05),
-                  slider("mass", "كتلة الصندوق (كجم)", 0.5, 10, 0.5),
+                  slider("inclineAngleDeg", t("msInclineAngle"), 5, 60, 1),
+                  slider("mu", t("msMu"), 0, 1, 0.05),
+                  slider("mass", t("msBoxMass"), 0.5, 10, 0.5),
                 ]
               : null}
           </div>
 
-          <MotionCanvas experiment={experiment} params={params} paused={!running} onSample={setSample} />
+          <React.Suspense
+            fallback={
+              <div className="flex h-64 items-center justify-center rounded-xl border border-border bg-muted/30 text-sm text-muted-foreground">
+                {t("matterLoading")}
+              </div>
+            }
+          >
+            <MotionCanvas experiment={experiment} params={params} paused={!running} onSample={setSample} />
+          </React.Suspense>
 
           <div className="flex items-center gap-2">
             <Button
@@ -195,7 +200,7 @@ export function MotionLab() {
               }}
             >
               {running ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-              {running ? "إيقاف مؤقت" : "تشغيل"}
+              {running ? t("pauseBtn") : t("playBtn")}
             </Button>
             <Button
               type="button"
@@ -208,57 +213,60 @@ export function MotionLab() {
               }}
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              إعادة إطلاق
+              {t("relaunchBtn")}
             </Button>
-            <span className="text-xs text-muted-foreground">
-              تعديل أي قيمة يعيد إطلاق التجربة تلقائياً بالقيم الجديدة.
-            </span>
+            <span className="text-xs text-muted-foreground">{t("autoRelaunchHint")}</span>
           </div>
 
           {experiment === "projectile" ? (
-            <div className="flex flex-wrap gap-2" aria-label="قراءات المقذوفات">
-              <Badge variant="secondary" dir="ltr">
-                تحليلي: المدى = {formatNumber(analytical.range)} م ، الارتفاع = {formatNumber(analytical.maxHeight)} م
+            <div className="flex flex-wrap gap-2" aria-label={t("projReadoutsAria")}>
+              <Badge variant="secondary">
+                {t("analyticalLabel")} = <bdi dir="ltr">{formatNumber(analytical.range)}</bdi> · {t("heightLabel")} = <bdi dir="ltr">{formatNumber(analytical.maxHeight)}</bdi>
               </Badge>
-              <Badge variant="secondary" dir="ltr">
-                محاكاة matter-js: الارتفاع = {formatNumber(sample?.peakHeightM ?? 0)} م
+              <Badge variant="secondary">
+                {t("simHeightLabel")} = <bdi dir="ltr">{formatNumber(sample?.peakHeightM ?? 0)}</bdi>
               </Badge>
-              <Badge variant="secondary" dir="ltr">
-                السرعة اللحظية = {formatNumber(liveSpeed ?? 0)} م/ث {sample?.landed ? "(هبوط)" : ""}
+              <Badge variant="secondary">
+                {t("instantSpeed")} = <bdi dir="ltr">{formatNumber(liveSpeed ?? 0)}</bdi> {sample?.landed ? t("landedTag") : ""}
               </Badge>
             </div>
           ) : null}
           {experiment === "collisions" ? (
-            <div className="flex flex-wrap gap-2" aria-label="قراءات التصادمات">
-              <Badge variant="secondary" dir="ltr">
-                الزخم الابتدائي = {formatNumber(initialMomentum)} kg·m/s
+            <div className="flex flex-wrap gap-2" aria-label={t("collReadoutsAria")}>
+              <Badge variant="secondary">
+                {t("initialMomentum")} = <bdi dir="ltr">{formatNumber(initialMomentum)} kg·m/s</bdi>
               </Badge>
-              <Badge variant="secondary" dir="ltr">
-                الزخم الحركي الكلي = {formatNumber(initialKe)} J (e = {formatNumber(params.restitution)})
+              <Badge variant="secondary">
+                {t("totalKe")} = <bdi dir="ltr">{formatNumber(initialKe)} J</bdi> <bdi dir="ltr">(e = {formatNumber(params.restitution)})</bdi>
               </Badge>
-              <Badge variant="secondary" dir="ltr">
-                v₁ = {formatNumber(sample?.velocityMps?.x ?? 0)} ، v₂ = {formatNumber(sample?.velocityBMps?.x ?? 0)} م/ث
+              <Badge variant="secondary">
+                <bdi dir="ltr">v₁ = {formatNumber(sample?.velocityMps?.x ?? 0)}</bdi> · <bdi dir="ltr">v₂ = {formatNumber(sample?.velocityBMps?.x ?? 0)}</bdi>
               </Badge>
             </div>
           ) : null}
           {experiment === "incline" ? (
-            <div className="flex flex-wrap gap-2" aria-label="قراءات السطح المائل">
-              <Badge variant="secondary" dir="ltr">
-                التسارع التحليلي على السطح = {formatNumber(inclineA)} م/ث²
-              </Badge>
-              <Badge variant="secondary" dir="ltr">
-                السرعة اللحظية = {formatNumber(liveSpeed ?? 0)} م/ث {sample?.landed ? "(وصل الأرض)" : ""}
+            <div className="flex flex-wrap gap-2" aria-label={t("inclReadoutsAria")}>
+              <Badge variant="secondary">
+                {t("inclineAccel")} = <bdi dir="ltr">{formatNumber(inclineA)}</bdi>
               </Badge>
               <Badge variant="secondary">
-                {inclineA === 0 ? "الاحتكاك الساكن يمنع الانزلاق (μ ≥ tan θ)" : "الصندوق ينزلق — راقب السهمين"}
+                {t("instantSpeed")} = <bdi dir="ltr">{formatNumber(liveSpeed ?? 0)}</bdi> {sample?.landed ? t("reachedGroundTag") : ""}
+              </Badge>
+              <Badge variant="secondary">
+                {inclineA === 0 ? (
+                  <>
+                    {t("staticFrictionNote")} <bdi dir="ltr">(μ ≥ tan θ)</bdi>
+                  </>
+                ) : (
+                  t("slidingNote")
+                )}
               </Badge>
             </div>
           ) : null}
 
           <p className="text-xs leading-6 text-muted-foreground">
-            المحاكاة تعمل بمحرك الأجسام الصلبة matter-js داخل متصفحك: قارن المدى والأرتفاع
-            المحاكى بالحل التحليلي في المقذوفات، ولاحظ حفظ الزخم وتحول الطاقة الحركية في
-            التصادمات المرنة وغير المرنة، وراقب سهمي السرعة والتسارع على السطح المائل.
+            {t("motionFootnote").replace("matter-js", "")}
+            <bdi dir="ltr">matter-js</bdi>
           </p>
         </CardContent>
       </Card>

@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useSchoolLocale, type SchoolTextKey } from "@/lib/school-i18n";
 import {
   derivativeAt,
   findRoots,
@@ -25,20 +26,15 @@ import {
 
 const MafsCanvas = nextDynamic(() => import("./mafs-canvas").then((m) => m.MafsCanvas), {
   ssr: false,
-  loading: () => (
-    <div className="flex h-72 items-center justify-center rounded-xl border border-border bg-muted/30 text-sm text-muted-foreground">
-      جارٍ تشغيل محرك الرسم التفاعلي mafs…
-    </div>
-  ),
 });
 
-const KINDS: Array<{ value: FunctionKind; labelAr: string; formulaAr: string }> = [
-  { value: "linear", labelAr: "خط مستقيم", formulaAr: "y = a·x + b" },
-  { value: "quadratic", labelAr: "دالة تربيعية", formulaAr: "y = a·x² + b·x + c" },
-  { value: "cubic", labelAr: "دالة تكعيبية", formulaAr: "y = a·x³ + b·x² + c·x" },
-  { value: "sine", labelAr: "جيب", formulaAr: "y = a·sin(b·x + c)" },
-  { value: "cosine", labelAr: "جيب تمام", formulaAr: "y = a·cos(b·x + c)" },
-  { value: "exponential", labelAr: "أسّية", formulaAr: "y = a·e^(b·x) + c" },
+const KINDS: Array<{ value: FunctionKind; labelKey: SchoolTextKey; formula: string }> = [
+  { value: "linear", labelKey: "kindLinear", formula: "y = a·x + b" },
+  { value: "quadratic", labelKey: "kindQuadratic", formula: "y = a·x² + b·x + c" },
+  { value: "cubic", labelKey: "kindCubic", formula: "y = a·x³ + b·x² + c·x" },
+  { value: "sine", labelKey: "kindSine", formula: "y = a·sin(b·x + c)" },
+  { value: "cosine", labelKey: "kindCosine", formula: "y = a·cos(b·x + c)" },
+  { value: "exponential", labelKey: "kindExponential", formula: "y = a·e^(b·x) + c" },
 ];
 
 const DEFAULTS: Coeffs = { a: 1, b: -2, c: -3 };
@@ -88,6 +84,7 @@ function SliderRow({
  * dynamic chunk (zero main-bundle cost). Draggable points ride the curve.
  */
 export function FunctionPlotterLab() {
+  const { t } = useSchoolLocale();
   const [kind, setKind] = React.useState<FunctionKind>("quadratic");
   const [coeffs, setCoeffs] = React.useState<Coeffs>(DEFAULTS);
   const [x0, setX0] = React.useState(3);
@@ -125,7 +122,7 @@ export function FunctionPlotterLab() {
       <Card>
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <CardTitle className="text-lg">راسم الدوال التفاعلي (محرك mafs)</CardTitle>
+            <CardTitle className="text-lg">{t("plotterTitle")}</CardTitle>
             <div className="flex items-center gap-2">
               <Button
                 type="button"
@@ -133,7 +130,7 @@ export function FunctionPlotterLab() {
                 variant={showTangent ? "default" : "outline"}
                 onClick={() => setShowTangent((v) => !v)}
               >
-                المماس
+                {t("tangentToggle")}
               </Button>
               <Button
                 type="button"
@@ -141,7 +138,7 @@ export function FunctionPlotterLab() {
                 variant={showArea ? "default" : "outline"}
                 onClick={() => setShowArea((v) => !v)}
               >
-                المساحة
+                {t("areaToggle")}
               </Button>
               <Button
                 type="button"
@@ -154,7 +151,7 @@ export function FunctionPlotterLab() {
                 }}
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                إعادة الضبط
+                {t("resetBtn")}
               </Button>
             </div>
           </div>
@@ -162,25 +159,32 @@ export function FunctionPlotterLab() {
         <CardContent className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="space-y-1">
-              <Label>نوع الدالة</Label>
+              <Label>{t("functionKind")}</Label>
               <Select value={kind} onValueChange={(value) => setKind(value as FunctionKind)}>
-                <SelectTrigger aria-label="نوع الدالة">
+                <SelectTrigger aria-label={t("functionKind")}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {KINDS.map((item) => (
                     <SelectItem key={item.value} value={item.value}>
-                      {item.labelAr} — <span dir="ltr" className="font-mono text-xs">{item.formulaAr}</span>
+                      {t(item.labelKey)} — <bdi dir="ltr" className="font-mono text-xs">{item.formula}</bdi>
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
-            <SliderRow label="المعامل a" value={coeffs.a} min={-5} max={5} onChange={(v) => setCoeffs((c) => ({ ...c, a: v }))} />
-            <SliderRow label="المعامل b" value={coeffs.b} min={-10} max={10} onChange={(v) => setCoeffs((c) => ({ ...c, b: v }))} />
-            <SliderRow label="المعامل c" value={coeffs.c} min={-10} max={10} onChange={(v) => setCoeffs((c) => ({ ...c, c: v }))} />
+            <SliderRow label={t("coeffA")} value={coeffs.a} min={-5} max={5} onChange={(v) => setCoeffs((c) => ({ ...c, a: v }))} />
+            <SliderRow label={t("coeffB")} value={coeffs.b} min={-10} max={10} onChange={(v) => setCoeffs((c) => ({ ...c, b: v }))} />
+            <SliderRow label={t("coeffC")} value={coeffs.c} min={-10} max={10} onChange={(v) => setCoeffs((c) => ({ ...c, c: v }))} />
           </div>
 
+          <React.Suspense
+            fallback={
+              <div className="flex h-72 items-center justify-center rounded-xl border border-border bg-muted/30 text-sm text-muted-foreground">
+                {t("mafsLoading")}
+              </div>
+            }
+          >
           <MafsCanvas
             kind={kind}
             coeffs={coeffs}
@@ -192,27 +196,29 @@ export function FunctionPlotterLab() {
             onAreaEndChange={setAreaEnd}
             onVertexDrag={handleVertexDrag}
           />
+          </React.Suspense>
 
-          <p className="text-xs leading-6 text-muted-foreground">
-            اسحب النقطة البرتقالية على المنحنى لتتحرك نقطة التماس مع قراءة الميل لحظياً، والنقطة
-            الخضراء على المحور الأفقي لتغيّر حدود المساحة، والنقطة البنفسجية (في التربيعية) لتعديل
-            رأس الدالة مباشرة — مع تكبير وتحريك سلس بالمؤشر أو بلمسة اللمس.
-          </p>
+          <p className="text-xs leading-6 text-muted-foreground">{t("dragHint")}</p>
 
-          <div className="flex flex-wrap gap-2" aria-label="قراءات المختبر">
+          <div className="flex flex-wrap gap-2" aria-label={t("readoutsAria")}>
             <Badge variant="secondary">
-              الجذور: {roots.length ? roots.map(formatNumber).join(" , ") : "لا توجد جذور حقيقية معروضة"}
+              {t("rootsLabel")}{" "}
+              {roots.length ? (
+                <bdi dir="ltr">{roots.map(formatNumber).join(" , ")}</bdi>
+              ) : (
+                t("noRealRoots")
+              )}
             </Badge>
             {vertex ? (
               <Badge variant="secondary">
-                الرأس: ({formatNumber(vertex.x)}, {formatNumber(vertex.y)})
+                {t("vertexLabel")} <bdi dir="ltr">({formatNumber(vertex.x)}, {formatNumber(vertex.y)})</bdi>
               </Badge>
             ) : null}
-            <Badge variant="secondary" dir="ltr">
-              الميل عند x₀ = {formatNumber(x0)} ⇒ {formatNumber(slope)}
+            <Badge variant="secondary">
+              {t("slopeLabel")} <bdi dir="ltr">x₀ = {formatNumber(x0)} ⇒ {formatNumber(slope)}</bdi>
             </Badge>
-            <Badge variant="secondary" dir="ltr">
-              المساحة من 0 إلى {formatNumber(areaEnd)} ≈ {formatNumber(area)}
+            <Badge variant="secondary">
+              {t("areaLabel")} <bdi dir="ltr">{formatNumber(areaEnd)} ≈ {formatNumber(area)}</bdi>
             </Badge>
           </div>
         </CardContent>
