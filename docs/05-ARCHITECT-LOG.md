@@ -25,7 +25,7 @@
 ## 2. الحالة اللحظية للمنصة وفريق المبرمجين الثابت (2026-12-26)
 
 - **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`
-- **حالة `main`:** أخضر 100% في `npm run verify` — **52 ملف اختبار / 957 اختباراً ناجحاً + 97 مساراً (0 أخطاء، 0 تحذيرات، 0 ملفات DB مسرّبة في `prisma/`).**
+- **حالة `main`:** أخضر 100% في `npm run verify` — **53 ملف اختبار / 967 اختباراً ناجحاً + 97 مساراً (0 أخطاء، 0 تحذيرات، 0 ملفات DB مسرّبة في `prisma/`).**
 - **الأصول المرفوعة في `staging-sources/s3-sims-harvest/`:** `eng-sims` (13 محاكياً / 100KB) + `sinamics` (76KB) + `pdf-tables` (24KB) + `school-sims` (2.1MB).
 - **ما تم بناؤه وتثبيته حتى الآن:**
   - **الشهادات الـ 7 (`CMRP, CAMA, CRE, PMP, Six Sigma, MLT, CRL`):** 4.7+ MB، تم إثراء 123 درساً بـ 738 مصطلحاً ثنائي اللغة و26 مثالاً ميدانياً بالـ KaTeX + شريط تبويبات موحد + شارات لغة المحتوى + شهادات PDF + FSRS-4.5 + إصلاح مسار `/certifications/[slug]/lessons/[lessonSlug]`.
@@ -39,7 +39,7 @@
 | الاسم الثابت | المهمة الحالية (Live In-Flight) | الفرع | الحالة |
 |---|---|---|---|
 | **براف (`Brave`)** | `S3 MEGA-A`: حصاد **13 محاكياً هندسياً** (`mechanical-civil` + `Transformer3D/Lissajous/SineWave`) + **`SINAMICS MasterClass` الكامل** (`/engineering/sinamics`) في رسالة واحدة | `wave/s3-brave-eng-sims-sinamics` | 🚀 جاهز للإرسال الآن (`S2` ✅ مدمج `5fc3c12`) |
-| **فوكس (`Fox`)** | `S2`: رسوم هندسية وفيزيائية SVG (`≥25`) + خرائط ذهنية (`≥25`) في الـ 70 درساً + تنظيف LaTeX وخلط `x`/`س` | `wave/s2-fox-school-visuals-katex` | 🔄 شغال الآن (على وشك الانتهاء) |
+| **فوكس (`Fox`)** | `S3 MEGA-C`: **التأسيس التراكمي من ابتدائي للثانوي (`/school/foundations`) + موسوعة القوانين البصرية المجمّعة (`/school/formulas`) + حصاد 16 محاكياً جاهزاً (`/school/labs/interactive-suite`)** في رسالة واحدة | `wave/s3-fox-foundations-formulas-sims` | 🚀 جاهز للإرسال الآن (`S2` ✅ مدمج `ec9e36f`) |
 | **كروم (`Chrome`)** | `S2`: بنك الأسئلة المقالية + طريقتا الحل (مقالي + اختصار MCQ) + مسائل المستويات العليا (`/school/essay-bank`) | `wave/s2-chrome-school-essay-mastery` | 🔄 شغال الآن |
 | **أوبرا (`Opera`)** | `S3 MEGA-B`: **`echarts`** (منحنيات Pump/Weibull/Motor/Bode في `/engineering/charts`) + **`mermaid`** (`/free-tools/mermaid-studio`) + **حصاد `pdf-scribe-tables`** (`/free-tools/pdf-tables`) في رسالة واحدة | `wave/s3-opera-echarts-mermaid-pdftables` | 🚀 جاهز للإرسال الآن (`S2` ✅ مدمج `930becb`) |
 | **إدج (`Edge`)** | `S2`: الشرح البشري العميق + قصص المصانع الحقيقية + 60 FAQ (أسلوب OmniCalculator) أسفل الحاسبات الـ 20 | `wave/s2-edge-calculator-field-articles` | 🔄 شغال الآن (على وشك الانتهاء) |
@@ -55,7 +55,8 @@
 | **P0** | تسريب 10 ملفات `prisma/w2-test-*.db` أثناء Vitest | ✅ مغلقة نهائياً | فوكس (`Batch S1`) |
 | **P0** | مسار `/certifications/[slug]/lessons/[lessonSlug]` كان يرجع `404` | ✅ مغلقة | كروم (`Batch S1`) |
 | **P0** | ضعف القيمة العربية في الشهادات والأكاديمية الـ 22 (كانت 1%–19% عربي) | ✅ تم رفعها جذرياً لـ 4 شهادات + كل الـ 22 مقرراً (متبقٍ تعميق `Six Sigma / MLT / CRL` في `S4`) | كروم + أوبرا (`Batch S1`) |
-| **P0** | **0 رسوم هندسية (`diagram`) و0 خرائط ذهنية (`mind-map`) + أخطاء LaTeX وخلط `x`/`س`** في الـ 70 درساً للثانوية | 🔄 قيد الحل الآن | فوكس (`Batch S2`) |
+| **P0** | **0 رسوم هندسية (`diagram`) و0 خرائط ذهنية (`mind-map`) + أخطاء LaTeX وخلط `x`/`س`** في الـ 70 درساً للثانوية | ✅ مغلقة (35 رسماً SVG + 27 خريطة + ~3,700 إصلاح) | فوكس (`Batch S2 — ec9e36f`) |
+| **P0** | **التأسيس التراكمي من ابتدائي للثانوي (`/school/foundations`) + موسوعة القوانين البصرية المجمّعة في مكان واحد (`/school/formulas`)** (طلب المالك الإضافي لقيمة مضاعفة) | 🚀 يُطلق الآن | فوكس (`Batch S3 MEGA-C`) |
 | **P0** | **0 أسئلة مقالية (`Essay`)** وغياب طريقتي الحل (مقالي + اختصار MCQ) ومسائل المستويات العليا للثانوية المصرية | 🚀 يُطلق الآن | كروم (`Batch S2`) |
 | **P0** | حماية المحتوى أمام جوجل (`E-E-A-T` + `/about` + إصدار المنهج `2025/2026` + حارس منع AI الوهمي) | ✅ مغلقة | براف (`Batch S2 — 5fc3c12`) |
 | **P1** | بطاقات تلخيص بصرية (`Infographic Cheat Sheets`) قابلة للتحميل والمشاركة ليلة الامتحان | ✅ مغلقة | أوبرا (`Batch S2 — 930becb`) |
