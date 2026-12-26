@@ -19,6 +19,7 @@ import { HttpApiError, apiErrorMessage, postJson } from "@/lib/http-client";
 import { useLocale } from "@/components/shared/shell/locale-provider";
 import { SLUG_COPY } from "./copy";
 import { EngineeringGuidePanel } from "./engineering-guide-panel";
+import { FieldArticleSection } from "./field-article-section";
 import { RunHistory } from "./run-history";
 import { ReportExportButton } from "./report-export-button";
 import {
@@ -227,6 +228,8 @@ export function CalculatorToolView({ tool }: { tool: ToolMeta }) {
       </div>
 
       <EngineeringGuidePanel slug={tool.slug} />
+
+      <FieldArticleSection slug={tool.slug} />
 
       {tool.equations.length > 0 ? (
         <Card>
