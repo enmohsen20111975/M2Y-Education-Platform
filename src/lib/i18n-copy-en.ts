@@ -286,6 +286,7 @@ export const COPY_EN: ExtendedPlatformCopy = {
     footerSchool: "High School & Labs Track",
     footerFreeTools: "Free Tools",
     footerAccount: "Account & Support",
+    footerAbout: "Methodology & Experts",
     footerTagline: "Clear portals for engineers, high-school students, and free tools — verified science, live tools, zero fake data.",
     footerNote: "All content and tools follow the adopted architectural constitution, and data gaps are surfaced honestly.",
     footerCmrp: "CMRP Certification",

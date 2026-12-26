@@ -14,6 +14,7 @@ import { getSchoolOverview } from "@/domains/school/core/curriculum-service";
  *    + all 22 academy courses
  *  - High school Math & Physics subjects, units, 4 interactive labs & video academy
  *  - 4 browser-native free lead-magnet tools
+ *  - /about E-E-A-T editorial & engineering authority page (S2-Brave)
  * Admin/API/dashboard routes are intentionally absent (see robots.ts).
  */
 
@@ -25,6 +26,7 @@ interface StaticRoute {
 
 const STATIC_ROUTES: readonly StaticRoute[] = [
   { path: "/", priority: 1.0, changeFrequency: "daily" },
+  { path: "/about", priority: 0.8, changeFrequency: "monthly" },
   { path: "/certifications", priority: 0.95, changeFrequency: "weekly" },
   { path: "/certifications/cmrp", priority: 0.95, changeFrequency: "weekly" },
   { path: "/certifications/cmrp/flashcards", priority: 0.8, changeFrequency: "weekly" },

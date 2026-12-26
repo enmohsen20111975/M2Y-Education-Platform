@@ -8,10 +8,11 @@ import { portalCopyOf, type PortalCopyExtension } from "@/lib/i18n-copy-ar";
 import { cn } from "@/lib/utils";
 
 /**
- * Rich commercial footer (Wave UX-2 + S1-Brave IA): four sector columns —
- * engineers & the 7 certifications (with pipelines, equations, scientific
- * workbench, simulators & the 22-course academy), high school & labs (with
- * the 400+ video academy), the 4 free tools, account & support — with
+ * Rich commercial footer (Wave UX-2 + S1-Brave IA + S2-Brave trust): four
+ * sector columns — engineers & the 7 certifications (with pipelines,
+ * equations, scientific workbench, simulators & the 22-course academy),
+ * high school & labs (with the 400+ video academy), the 4 free tools,
+ * account & support (including the /about E-E-A-T authority page) — with
  * logical (start/end) layout so RTL/LTR never misaligns. It contains no
  * `/admin` link at all: the admin entry exists ONLY in the SUPER_ADMIN-gated
  * nav (security rule — hiding here is deny-by-default, enforcement is
@@ -84,6 +85,7 @@ export function ShellFooter() {
         { portalKey: "myDashboard", href: "/dashboard" },
         { navKey: "login", href: "/login" },
         { navKey: "register", href: "/register" },
+        { portalKey: "footerAbout", href: "/about" },
       ],
     },
   ];

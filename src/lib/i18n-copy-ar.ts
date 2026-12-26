@@ -38,6 +38,7 @@ export interface PortalCopyExtension {
     footerSchool: string;
     footerFreeTools: string;
     footerAccount: string;
+    footerAbout: string;
     footerTagline: string;
     footerNote: string;
     footerCmrp: string;
@@ -345,6 +346,7 @@ export const COPY_AR: ExtendedPlatformCopy = {
     footerSchool: "مسار الثانوية والمختبرات",
     footerFreeTools: "الأدوات المجانية",
     footerAccount: "الحساب والدعم",
+    footerAbout: "عن المنهجية والخبراء",
     footerTagline: "بوابات واضحة للمهندسين وطلاب الثانوية والأدوات المجانية — علم موثق وأدوات حية وصفر بيانات وهمية.",
     footerNote: "كل المحتوى والأدوات تعمل وفق الدستور المعماري المعتمد، وحالات نقص البيانات تُعرض بصراحة كاملة.",
     footerCmrp: "شهادة CMRP",
