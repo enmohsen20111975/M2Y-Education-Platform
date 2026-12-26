@@ -4,7 +4,10 @@
 
 **آخر تحديث:** 2026-12-26  
 **المستودع الموحّد:** `https://github.com/enmohsen20111975/M2Y-Education-Platform`  
-**آخر Commit على `main`:** `e22e38d` — **43 ملف اختبار / 741 اختباراً ناجحاً + 91 مساراً ناجحاً (0 أخطاء، 0 تحذيرات)**
+**آخر Commit على `main`:** مدمج عليه `Batch P2-B` بالكامل — **45 ملف اختبار / 778 اختباراً ناجحاً + 94 مساراً ناجحاً (0 أخطاء، 0 تحذيرات)**
+
+### فريق المبرمجين السحابيين الثابت (5 مبرمجين بالتوازي):
+- **براف (`Brave`)** | **فوكس (`Fox`)** | **كروم (`Chrome`)** | **أوبرا (`Opera`)** | **إدج (`Edge`)**
 
 ---
 
@@ -40,9 +43,9 @@
 | **W9 Final SEO/AI/Ads** | `public/llms.txt`, `public/llms-full.txt`, `public/ads.txt`, ترقية `robots.ts` (Googlebot + AI Bots), ترقية `sitemap.ts`, `JSON-LD` (`schema.org`), ربط `AdSense`/`GA4`/`Search Console` عبر env vars، شعار M2Y الرسمي (`m2y.jpg`) | ✅ مدمج على `main` | `24246f5`, `18258cf` | 0 أخطاء و0 تحذيرات (بما فيها `metadataBase`) |
 | **P2-ACADEMY-22** | استخراج كل الـ 17 مقرراً هندسياً المتبقية من `EngiSuite-Analytics/src/ref-content/` → **22 مقرراً جامعياً كاملاً** في `/engineering/academy` مع بحث وتصنيف بالتخصص | ✅ مدمج على `main` | `c4e33a0` | 29 ملفاً (+13,547 سطراً)، كل الـ 46 ملفاً في `ref-content` أصبحت حيّة الآن |
 | **P2-EQUATIONS-SCIENTIFIC** | **298 معادلة هندسية تفاعلية** (`/engineering/equations`) بمحرك حساب آمن (صفر `eval()`) + منصة الحاسبة العلمية ومحول الوحدات والثوابت ومختبر الكيمياء (`/engineering/scientific`) | ✅ مدمج على `main` | `5b38a7f` | 26 ملفاً (+17,198 سطراً)، `npm run verify` ناجح (**43 ملف اختبار / 741 اختباراً + 91 مساراً**) |
-| **P2-PRO-TOOLS-AND-LOGIC** | محاكي البوابات الرقمية (`/engineering/simulators/logic`) + محرر PDF (علامة مائية/ختم/ترقيم) + مكتبة أشكال وقوالب `diagram-studio` + منشئ تقارير BI (`/free-tools/report-builder`) | 🔄 بانتظار الرفع (`push`) | `wave/p2-pro-tools-and-logic` | لم يُرفع على `origin` بعد — يُراجع ويُدمج غداً |
-| **P2-SCHOOL-VIDEOS-AND-GRADES** | مكتبة الفيديوهات التعليمية (400 فيديو YouTube `youtube-nocookie`) + خريطة مناهج أولى وثانية ثانوي (31 كتاباً / 506 وحدات / 498 درساً) + 12 اختباراً تحت `/school/videos` | 🟡 وصل على `origin` (`e1d7e23`) | `origin/wave/p2-school-videos-and-grades` | 12 ملفاً، 44 suite / 754 اختباراً — جاهز للمراجعة والدمج غداً |
-| **Foundation Stabilization & Polish (أولوية الغد #1)** | مراجعة ودمج `Batch P2-B` ثم **حملة تثبيت الأساس وحل كل العيوب (الـ 50% المرصودة + الـ 50% من ملاحظات المالك)** قبل أي توسع جديد | ⏳ أولوية قصوى غداً | — | راجع القسم 6 أدناه |
+| **P2-PRO-TOOLS-AND-LOGIC** | محاكي البوابات الرقمية (`/engineering/simulators/logic`) + محرر PDF (علامة مائية/ختم/ترقيم) + مكتبة أشكال وقوالب `diagram-studio` + منشئ تقارير BI (`/free-tools/report-builder`) | ✅ مدمج على `main` | `ac9936a` | 24 ملفاً، صفر تبعيات جديدة، 24 اختباراً ناجحاً |
+| **P2-SCHOOL-VIDEOS-AND-GRADES** | مكتبة الفيديوهات التعليمية (400 فيديو YouTube `youtube-nocookie`) + خريطة مناهج أولى وثانية ثانوي (31 كتاباً / 506 وحدات / 498 درساً) + 12 اختباراً تحت `/school/videos` | ✅ مدمج على `main` | `e1d7e23` | 12 ملفاً، 13 اختباراً ناجحاً، `npm run verify` ناجح (**45 suite / 778 اختباراً + 94 مساراً**) |
+| **Batch S1 — تثبيت الأساس ورفع القيمة العلمية (الآن — 5 مبرمجين)** | **براف:** الهيكلة والتنقل والأرقام الحية | **فوكس:** توحيد اللغة `i18n` والـ BiDi | **كروم:** توحيد الشهادات الـ 7 + عمق علمي عربي | **أوبرا:** تعريب وربط أكاديمية الـ 22 مقرراً بالأدوات | **إدج:** الدليل الهندسي للحاسبات والمعادلات + تجربة `/free-tools` | 🚀 جاهز للإطلاق اليوم | 5 فروع `wave/s1-*` | 0% تداخل ملفات |
 | **Batch P3 (بعد تثبيت الأساس فقط)** | 1) منحنيات `echarts` + 2) سبورة ومخططات `@excalidraw/excalidraw` & `mermaid` + 3) `SINAMICS MasterClass` + 4) الجبر الرمزي `algebrite` + 5) تعميق أولى وثانية ثانوي ومركز الامتحانات `/school/exams` + `@tiptap/react` لـ `/admin` | ⏳ مؤجلة لحين تثبيت الأساس 100% | — | لا نبدأ التوسع قبل إغلاق كل عيوب الأساس |
 | **W9 Launch + `m2y_home` (`m2y.net`)** | تنظيف `staging-sources/` (و`_sources/` بإذن المالك)، تحديث `sitemap.ts` و`llms.txt` للمسارات النهائية، الإطلاق على `smarteducation.sbs` (حماية الـ VPS `72.61.137.86` لـ `invist.m2y.net` + 301 من `engisuite.m2y.net`)، ثم ترقية مستودع **`https://github.com/enmohsen20111975/m2y_home`** (`m2y.net`) كبوابة الهبوط المركزية لكل قطاعات M2Y | ⏳ المرحلة الأخيرة بقرار المالك | `m2y_home` | لا نلمس Hostinger أو الـ VPS إلا بإذن صريح |
 
