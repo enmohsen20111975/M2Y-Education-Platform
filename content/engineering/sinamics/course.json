@@ -1,0 +1,492 @@
+{
+  "id": "sinamics-masterclass",
+  "titleAr": "الماستر كلاس الكامل لمحوّلات Siemens SINAMICS",
+  "titleEn": "Complete Siemens SINAMICS VFD MasterClass",
+  "subtitleAr": "من فيزياء الموجة الحاملة PWM إلى المعايرة الميدانية الكاملة: منهج صناعي بأربع محطات — المنهج، مختبر العاكس، مختبر المحرك، ومختبر الضبط الحلقي",
+  "subtitleEn": "From PWM carrier physics to full field commissioning: an industrial curriculum in four stations — syllabus, inverter lab, motor lab, and closed-loop tuning lab",
+  "level": "intermediate",
+  "durationHours": 20,
+  "positioningAr": [
+    "محركات حسابية حتمية 100% تعمل فوراً في المتصفح — كل قيمة تُحسب بمعادلات مكتوبة ومعلنة، لا صندوق أسود",
+    "جداول معايرة P1080/P1120/P1121/P1300 كما تُضبط فعلياً على لوحة G120",
+    "ملاحظات ميدانية من مواقع التشغيل والصيانة لا تُقرأ في الكتب"
+  ],
+  "positioningEn": [
+    "100% deterministic engines running instantly in the browser — every value follows a published equation, no black box",
+    "Commissioning tables P1080/P1120/P1121/P1300 exactly as dialed on a G120 keypad",
+    "Field notes from real commissioning and maintenance sites"
+  ],
+  "modules": [
+    {
+      "id": "sinamics-m1",
+      "order": 1,
+      "titleAr": "الوحدة 1: مدخل إلى عائلة SINAMICS",
+      "titleEn": "Module 1: Introduction to SINAMICS",
+      "summaryAr": "خريطة العائلة الكاملة V/G/S، فلسفة TIA Portal، ولماذا يستهلك المحارك الكهربائية أكثر من 60% من الطاقة الصناعية في العالم.",
+      "summaryEn": "The full V/G/S family map, the TIA Portal philosophy, and why electric motors burn over 60% of the world's industrial energy.",
+      "lessons": [
+        {
+          "id": "sinamics-l1-1",
+          "order": 1,
+          "titleAr": "القوة الخفية خلف الأتمتة الصناعية",
+          "titleEn": "Welcome to SINAMICS — The Power Behind Automation",
+          "durationMin": 15,
+          "contentEn": "SINAMICS is the umbrella brand for Siemens electric drives technology. From a simple 0.12 kW fan drive to a 120 MW ship propulsion system, SINAMICS provides the muscle for modern industry, built on the philosophy of Integrated Drive Systems (IDS).\n\nAn engineering fact worth memorizing: over 60% of the world's industrial electrical energy is consumed by electric motors. Optimizing these motors with VFDs can reduce global energy consumption measurably.\n\nWhy SINAMICS wins plants over:\n1. Uniformity: the p-code parameter structure stays consistent from a G120 to an S120 — learning one family teaches most of the next.\n2. Totally Integrated Automation (TIA): drives are not islands; PLC, HMI and drive share one engineering database, cutting engineering time by up to 30%.\n3. Safety Integrated: functional safety (STO, SS1, SLS) lives on the electronics themselves — no external safety relay banks, less cabinet footprint.\n\nCourse roadmap: from \"what is a VFD?\" to commissioning-ready parameterization — hardware selection, electrical installation, software parameterization and structured troubleshooting.",
+          "contentAr": "لو دخلت أي مصنع حديث — مصنع أسمنت، محطة مياه، أو حتى خط تعبئة مياة معدنية — ستجد في غرفة التوزيع صندوقاً أو عدة صناديق مكتوب عليها $\\text{SINAMICS}$: هذه هي العاكسات (VFD) التي تحكم سرعة كل محرك في المصنع، من مروحة 0.12 كيلوواط صغيرة إلى دافع سفينة بقدرة 120 ميغاواط.\n\nالحقيقة الهندسية التي يجب أن تحفظها: أكثر من 60% من الطاقة الكهربائية الصناعية في العالم تُستهلك بواسطة المحارك الكهربائية. وحين نضبط سرعة المحرك على الحمل الفعلي عبر العاكس بدل «كهرباء على أوف أو أوف»، نوفّر نسباً ضخمة من فاتورة المصنع — هذا بالضبط ما يجعل مهارة معايرة الـ VFD من أعلى المهارات طلباً في سوق العمل الصناعي المصري والخليجي.\n\nلماذا يختار المهندسون عائلة $\\text{SINAMICS}$ بالذات؟ ثلاثة أسباب جوهرية:\n\nأولاً — وحدة البنية: بنية البارامترات (الـ p-codes) واحدة تقريباً من العاكس الصغير G120 إلى العاكس الضخم S120. من يتقن ضبط $P1120$ على G120 يعرف 80% من طريقه في S120.\n\nثانياً — التكامل الكامل $\\text{TIA}$: العاكس ليس جزيرة معزولة؛ فبرنامج الـ PLC والـ HMI والعاكس يشتركون في قاعدة بيانات واحدة داخل TIA Portal — علامة مثل $\\text{Conveyor\\_Speed}$ تنشأ مرة واحدة وتُسحب إلى تكوين العاكس دون أخطاء عنوان. توفير زمن الهندسة يصل إلى 30%.\n\nثالثاً — الأمان المدمج: دوال الأمان الوظيفي ($\\text{STO}$ و $\\text{SS1}$ و $\\text{SLS}$) مبنية داخل اللوحات الإلكترونية نفسها، فلا حاجة لبنوك ريلات أمان خارجية ولا أسلاك إضافية تمتلئ بها الحاضنة.\n\nخريطة الرحلة في هذا الماستر كلاس: سنبني الأساس الفيزيائي (فيزياء العاكس والمحرك)، ثم نضبط الحلقة المغلقة، وكل خطوة أمام محرك حسابي حتمي تعمل في المتصفح — كل رقم تراه ناتج معادلة معلنة تكتبها وتتحقق منها بنفسك.",
+          "keyTerms": [
+            { "term": "VFD (Variable Frequency Drive)", "glossAr": "محوّل تردد متغير — العاكس الذي يتحكم في سرعة المحرك عبر تغيير التردد" },
+            { "term": "IDS (Integrated Drive Systems)", "glossAr": "أنظمة الدفع المتكاملة — فلسفة سيمنس في دمج العاكس مع خط الإنتاج" },
+            { "term": "TIA Portal", "glossAr": "بيئة الهندسة الموحدة لسيمنس: PLC + HMI + العاكس في مكان واحد" },
+            { "term": "STO (Safe Torque Off)", "glossAr": "إزالة العزم بأمان — أمر أمان يمنع توليد العزم دون قطع القدرة" }
+          ],
+          "formulas": [
+            {
+              "latex": "\\eta_{\\text{pump}} \\propto \\left(\\dfrac{n}{n_{\\text{rated}}}\\right)^{3}",
+              "captionAr": "قانون التربيع التكعيبي للمضخات: خفض السرعة إلى النصف يخفض استهلاك الطاقة إلى الثمن تقريباً — سرّ التوفير الحقيقي في العاكسات",
+              "captionEn": "Pump affinity cube law: half speed ≈ one-eighth of the power — the real money behind VFDs"
+            }
+          ],
+          "fieldTipAr": "قبل أي معايرة، افتح غطاء العاكس وتأكد بصرياً من نظافة المرشح (Filter) ومروحة التبريد: 40% من الأعطال الصيفية في مصر سببها غبار مرشح مسدود لا عطل إلكتروني — والفني الذي يبدأ بالبارامترات قبل النظافة يخسر ساعة كل مرة.",
+          "fieldTipEn": "Before any parameterization, physically check the filter and fan: in dusty plants nearly half of summer faults are a clogged filter, not electronics."
+        },
+        {
+          "id": "sinamics-l1-2",
+          "order": 2,
+          "titleAr": "خريطة عائلة SINAMICS: اختر العاكس الصحيح من البداية",
+          "titleEn": "The SINAMICS Portfolio — Pick the Right Family Early",
+          "durationMin": 20,
+          "contentEn": "Understanding the families is crucial for selection; choosing the wrong family is a classic engineering mistake that ends in cost overruns or hard technical limits.\n\nSINAMICS V (basic performance) — connect & run:\n- V20: basic general purpose for pumps, fans and conveyors; no PROFINET IRT, no advanced safety — a cost-effective standalone answer.\n- V90: the basic servo paired with the 1FL6 motor; ideal for pick-and-place, packaging and basic positioning over pulse/direction or PROFINET.\n\nSINAMICS G (general purpose) — the industry workhorse:\n- G120: the modular standard — a Control Unit (CU) plus a Power Module (PM); upgrade the brain without replacing the muscle.\n- G120C: compact, CU and PM fused in one housing; smaller footprint, less flexibility (no CU swap).\n- G120X: the infrastructure specialist for pumps & fans (HVAC/water) with built-in deragging, pipe-filling mode and multi-pump cascade control.\n\nSINAMICS S (high performance):\n- S120: the flagship on a Common DC Bus — one Line Module rectifies the supply and several Motor Modules draw from the shared DC link; in a winder/unwinder pair the braking axis regenerates energy straight across the bus.\n- S210: high-dynamic single-axis servo for fast packaging machines, connecting to 1FK2 motors over a single OCC cable carrying power, brake and encoder signals.",
+          "contentAr": "أشهر سؤال يضيع فيه المهندسون الجدد: «عايز عاكس لموتور 22 كيلوواط — أطلب أي موديل؟». الاختيار الخاطئ لعائلة العاكس خطأ هندسي كلاسيكي ينتهي إما بتكلفة زائدة أو بسقف تقني صلب تكتشفه بعد التسليم.\n\nالعائلة $\\text{V}$ (الأداء الأساسي — وصّل وشغّل):\n• $\\text{V20}$: العاكس الاقتصادي للمضخات والمراوح والسيور البسيطة. لا يدعم PROFINET IRT ولا الأمان المتقدم — لكنه حل مثالي لماكينة مستقلة واحدة بسعر منافس.\n• $\\text{V90}$: السيرفو الأساسي المقترن بمحرك $\\text{1FL6}$، مثالي للتغليف وآلات الالتقاط والوضع (Pick-and-Place) عبر نبضة/اتجاه أو PROFINET أساسي.\n\nالعائلة $\\text{G}$ (الغرض العام — حصان العمل):\n• $\\text{G120}$: المعيار المودولاري — وحدة تحكم $\\text{CU}$ + وحدة قدرة $\\text{PM}$ منفصلتان. الميزة الذهبية: ترفع العقل دون تغيير العضلة؛ لو احتجت I/O أكثر أو بروتوكولاً أحدث تغيّر الـ CU فقط.\n• $\\text{G120C}$: مدمج، الوحدتان في علبة واحدة — حاضنة أصغر لكن مرونة أقل.\n• $\\text{G120X}$: متخصص البنية التحتية للمضخات والمراوح (مياه وتكييف): يحمل داخل أوامره دالة تنظيف المضخة من الطحالب $\\text{Deragging}$ ووضع ملء الخط $\\text{Pipe\\ Filling}$ والتحكم المتسلسل لعدة مضخات.\n\nالعائلة $\\text{S}$ (الأداء العالي):\n• $\\text{S120}$: القائد ببنية مشترك التيار المستمر $\\text{Common\\ DC\\ Bus}$: وحدة خط واحدة تقوّم الشبكة وعدة وحدات محركات تشرب من ناقل الـ DC نفسه. القصة الذهبية: في آلة لفّ/فكّ اللف (Winder/Unwinder)، المحرك الذي يكبح يولّد طاقة تعبر الناقل وتغذي المحرك الآخر — توفير هائل.\n• $\\text{S210}$: سيرفو محور واحد عالي الحدّة للخطوط السريعة، يتصل بمحرك $\\text{1FK2}$ بكابل $\\text{OCC}$ واحد يحمل القدرة والفرملة والإينكودر معاً.",
+          "keyTerms": [
+            { "term": "CU (Control Unit)", "glossAr": "وحدة التحكم — عقل العاكس الذي يحمل البارامترات والبروتوكولات" },
+            { "term": "PM (Power Module)", "glossAr": "وحدة القدرة — العضلة التي تحمل تيار المحرك عبر الـ IGBT" },
+            { "term": "Common DC Bus", "glossAr": "ناقل تيار مستمر مشترك — طاقة الكبح تُعاد للأنظمة الأخرى بدل مقاومة تبديد" },
+            { "term": "Deragging", "glossAr": "دالة تنظيف المضخة من الطحالب في G120X بعكس اتجاه الدوران دورياً" }
+          ],
+          "formulas": [
+            {
+              "latex": "P_{\\text{shaft}} = \\dfrac{M \\cdot n}{9550} \\; [\\text{kW}]",
+              "captionAr": "قدرة العمود من العزم والسرعة — المعادلة الأولى التي تفتح بها كتالوج الاختيار",
+              "captionEn": "Shaft power from torque and speed — the first selection-catalog equation"
+            }
+          ],
+          "fieldTipAr": "في مناقصات محطات المياه، انتبه لفخ «أقل سعر»: عرض V20 لمضخة تعمل بنظام Cascade يعني شراء عاكس لا يفهم التشغيل المتسلسل وسيُستبدل خلال عام — G120X موجود لسبب.",
+          "fieldTipEn": "In water-plant tenders the cheapest offer often hides a V20 where cascade control is required — the drive gets replaced within a year; G120X exists for that reason."
+        },
+        {
+          "id": "sinamics-l1-3",
+          "order": 3,
+          "titleAr": "ميزة TIA Portal: عقل واحد لكل المصنع",
+          "titleEn": "The TIA Portal Advantage — One Engineering Brain",
+          "durationMin": 15,
+          "contentEn": "Unlike ecosystems where the PLC software and drive software are separate programs that crash or drift across versions, Siemens engineers PLC, HMI, drive and safety inside one TIA Portal project.\n\nKey benefits:\n1. Shared database: a tag like Conveyor_Speed created in the PLC can be dragged straight into the drive telegram configuration — no typos, no address mismatch spreadsheets.\n2. System diagnostics: a drive fault (e.g. F30002 overvoltage) surfaces on the PLC diagnostics view and the HMI without writing a single PLC line.\n3. Library concept: a tested \"Standard Pump Block\" — PLC logic plus drive parameter set — can be dragged into any new project and instantiated in seconds.\n\nStartdrive vs. STARTER: STARTER is the legacy tool still seen on older fleets; Startdrive inside TIA Portal is the modern standard for G120, S120 and S210.",
+          "contentAr": "تخيل مصنعاً يعمل فيه برنامج للـ PLC وبرنامج منفصل للعاكس، كل واحد بنسخة وتاريخ مختلف، وبينهما جدول Excel يترجم العناوين يدوياً — هذه كانت الواقع قبل بيئات الهندسة الموحدة، وما زال كثير من المنافسين يعيشون فيه.\n\nفي $\\text{TIA\\ Portal}$ يفتح المهندس مشروعاً واحداً يجد فيه الـ PLC والـ HMI والعواكس كلها كعقد في شجرة واحدة، وهنا ثلاث هدايا عملية:\n\n1. قاعدة بيانات مشتركة: أنشئ وسم $\\text{Conveyor\\_Speed}$ في الـ PLC مرة واحدة ثم اسحبه إلى تكوين التيليجرام في العاكس — لا أخطاء إملائية ولا تعارض عناوين ولا جداول Excel هشة.\n\n2. تشخيص نظامي: لو فصل العاكس بخطأ $F30002$ (جهد زائد على ناقل DC)، يظهر الخطأ فوراً في نافذة تشخيص الـ PLC وعلى شاشة الـ HMI دون كتابة سطر واحد من كود الـ PLC — الفني في الموقع يرى السبب مباشرة.\n\n3. مفهوم المكتبة: أنشئ بلوك «مضخة قياسية» يجمع منطق الـ PLC ومجموعة بارامترات العاكس، ثم اسحبه في أي مشروع جديد فيُولد مضخة كاملة مختبرة في ثوانٍ — هكذا تبني مكتبة خبرة المصنع نفسها.\n\nملاحظة أدوات: $\\text{STARTER}$ أداة العصور السابقة ما زالت تُرى على أساطيل قديمة، بينما $\\text{Startdrive}$ داخل TIA Portal هو المعيار الحديث لـ G120 وS120 وS210.",
+          "keyTerms": [
+            { "term": "Tag", "glossAr": "وسم — متغير مسمى مشترك بين كل أدوات المشروع" },
+            { "term": "Telegram", "glossAr": "تيليجرام PROFINET — خريطة الكلمات المتدفقة بين PLC والعاكس" },
+            { "term": "Library", "glossAr": "المكتبة — مخزن البلوكات المجربة القابلة للإعادة" },
+            { "term": "Startdrive", "glossAr": "أداة معايرة العاكسات داخل TIA Portal الحديثة" }
+          ],
+          "formulas": [
+            {
+              "latex": "t_{\\text{engineering}}^{\\text{TIA}} \\approx 0.7\\, t_{\\text{engineering}}^{\\text{separate}}",
+              "captionAr": "تقدير سيمنس لخفض زمن الهندسة مع بيئة موحدة — 30% زمن يتحول لوقت إنتاج",
+              "captionEn": "Siemens' estimate of engineering-time reduction inside one unified environment"
+            }
+          ],
+          "fieldTipAr": "عند استلام مشروع من مقاول: اطلب ملف الـ TIA كاملاً (بما فيه معايرة العاكسات) لا مجرد كود PLC — نصف قيمة الأصل الرقمي في مجموعة البارامترات المحفوظة، وفقدانها يعني إعادة معايرة يدوية يومين.",
+          "fieldTipEn": "When receiving a contractor's project, demand the full TIA archive including drive parameter sets — half the digital asset lives in those parameters."
+        }
+      ]
+    },
+    {
+      "id": "sinamics-m2",
+      "order": 2,
+      "titleAr": "الوحدة 2: أساسيات الدفع الكهربائي وفيزياء العاكس",
+      "titleEn": "Module 2: Drive Fundamentals & Inverter Physics",
+      "summaryAr": "من كيفية دوران المحرك الحثي إلى سلسلة القدرة الكاملة: تقويم ثلاثي الطور، ناقل DC، ثم PWM — مغطاة بمختبر العاكس الحي.",
+      "summaryEn": "From induction-motor physics to the full power chain: three-phase rectification, the DC link, then PWM — backed by the live inverter lab.",
+      "labTab": "inverter",
+      "lessons": [
+        {
+          "id": "sinamics-l2-1",
+          "order": 1,
+          "titleAr": "أساسيات المحرك الحثي: الحقل الدوار والانزلاق",
+          "titleEn": "AC Induction Motor Fundamentals — Rotating Field & Slip",
+          "durationMin": 20,
+          "contentEn": "An AC induction motor has two core parts: the stator (stationary windings creating a rotating magnetic field) and the rotor (the cage that chases that field).\n\nSynchronous speed is set by supply frequency and pole count:\n    n_sync = (120 x f) / p\nA 4-pole motor on 50 Hz: (120 x 50) / 4 = 1500 rpm.\n\nThe rotor never quite reaches synchronous speed — it slips behind, and that slip is essential for torque production:\n    slip % = (n_sync - n) / n_sync x 100\nTypical full-load slip is 2-5%. No slip, no relative motion, no induced rotor current, no torque.",
+          "contentAr": "المحرك الحثي آلة جمال بسيطة: الجزء الثابت $\\text{Stator}$ يحمل ملفات تُغذّى بثلاثة أطوار متزاحة 120 درجة، فتنتج مجالاً مغناطيسياً دواراً — وكأنك تدير مغناطيساً حول المحرك. الجزء الدوار $\\text{Rotor}$ قفص سنجابي من ألمنيوم أو نحاس يقف خلف هذا الحقل الدوار.\n\nالسرعة المتزامنة تُحسب بقانون الأقطاب الشهير:\n$$n_{sync} = \\dfrac{120 \\times f}{p}$$\nمثال حي: محرك 4 أقطاب على شبكة 50 هرتز: $\\dfrac{120 \\times 50}{4} = 1500\\ \\text{rpm}$ — ولهذا نرى محارك المضخات المصرية تدور حول 1450-1475 دورة لا 1500 بالضبط.\n\nالانزلاق $\\text{Slip}$ هو روح المحرك: الـ rotor لن يلحق بالحقل الدوار أبداً — يبتعد عنه بنسبة صغيرة تسمى الانزلاق:\n$$s\\% = \\dfrac{n_{sync} - n}{n_{sync}} \\times 100$$\nولماذا؟ لأنه بلا فرق سرعة لن يُحث تيار في القفص، وبلا تيار محثوث لا يوجد عزم — الانزلاق ليس عيباً بل شرط التوليد. عند الحمل الاسمي يكون الانزلاق 2-5% فقط.\n\nالاستنتاج الذي يحكم كل ما سنفعله في الماستر كلاس: إن أردنا تغيير سرعة المحرك الحثي، فالطريق النظيف هو تغيير تردد التغذية $f$ — وهذا بالضبط وظيفة العاكس، ولذلك سنشاهد في مختبر المحرك كيف يرتفع الانزلاق مع الحمل في وضع V/f ويكاد يختفي في وضع التحكم الشعاعي.",
+          "keyTerms": [
+            { "term": "Stator", "glossAr": "الجزء الثابت — الملفات التي تنتج الحقل الدوار" },
+            { "term": "Rotor (Squirrel Cage)", "glossAr": "القفص الدوار الذي يُحث فيه التيار ويتولد العزم" },
+            { "term": "Slip", "glossAr": "الانزلاق — الفرق النسبي بين سرعة الحقل وسرعة المحرك، شرط توليد العزم" },
+            { "term": "Poles (p)", "glossAr": "عدد الأقطاب — يحدد السرعة المتزامنة عند تردد معين" }
+          ],
+          "formulas": [
+            {
+              "latex": "n_{sync} = \\dfrac{120\\,f}{p}",
+              "captionAr": "السرعة المتزامنة: القانون الملكي لأي حساب سرعة على شبكة",
+              "captionEn": "Synchronous speed: the governing law of grid-speed calculations"
+            },
+            {
+              "latex": "s = \\dfrac{n_{sync} - n}{n_{sync}} \\times 100\\% , \\quad s_{\\text{rated}} \\approx 2{-}5\\%",
+              "captionAr": "الانزلاق النسبي ومديه الطبيعي عند الحمل الاسمي",
+              "captionEn": "Relative slip and its natural band at rated load"
+            }
+          ],
+          "fieldTipAr": "عند قياس سرعة محرك بمضادة (Tachometer) فسرعة 1440 rpm على محرك مكتوب عليه 1500 rpm ليست عطلاً — إنها بصمة انزلاق طبيعية 4% على حمل كامل. فني قرأ 1440 وقرر فك المحرك لصيانته هدر شهر صيانة كامل.",
+          "fieldTipEn": "1440 rpm on a 1500 rpm nameplate is a healthy 4% slip at full load — a tech who opened that motor for 'slow speed' wasted a month of maintenance."
+        },
+        {
+          "id": "sinamics-l2-2",
+          "order": 2,
+          "titleAr": "تحكم V/f وسلسلة القدرة داخل العاكس",
+          "titleEn": "V/f Control & the Power Chain Inside the Drive",
+          "durationMin": 20,
+          "contentEn": "V/f control keeps the voltage-to-frequency ratio constant so the motor flux stays constant while speed varies. On a 400 V / 50 Hz machine the ratio is 8 V/Hz: 25 Hz gets 200 V, 10 Hz gets 80 V.\n\nThe power chain inside the cabinet:\n1. Rectifier: a 6-pulse diode bridge rectifies the three-phase supply.\n2. DC link: electrolytic capacitors smooth the rectified humps into a stiff bus (~565 V DC on a 400 V line).\n3. Inverter: six IGBT switches chop the DC into a synthesized sine — Pulse Width Modulation (PWM). Wide pulses emulate high instantaneous voltage; the motor's inductance filters the switching into a near-sine current.\n\nV/f limitations: weak torque at very low frequency (needs voltage boost), no true speed feedback (slip grows with load), and slower dynamics under sudden load steps.",
+          "contentAr": "قاعدة $V/f$ هي أبسط وأشهر استراتيجية تحكم: حافظ على النسبة بين الجهذ والتردد ثابتة ليظل الفيض المغناطيسي في المحرك ثابتاً. على محرك $400\\ V / 50\\ Hz$ النسبة $8\\ V/Hz$:\n$$\\dfrac{400}{50} = \\dfrac{200}{25} = \\dfrac{80}{10} = 8\\ \\text{V/Hz}$$\nلو خفضت التردد دون خفض الجهذ فسيتشبع القلب المغناطيسي ويسخن المحرك بلا حمل مفيد؛ ولو خفضت الجهذ أكثر من اللازم فضعف العزم — النسبة هي التوازن.\n\nسلسلة القدرة داخل حاضنة العاكس ثلاث محطات (سنشاهدها حية في مختبر العاكس):\n1. المقوّم $\\text{Rectifier}$: جسر دايودات ست النبضة يقوّم الأطوار الثلاثة إلى حزم $\\text{humps}$ متتالية.\n2. ناقل التيار المستمر $\\text{DC\\ Link}$: مكثفات كيميائية تمتص ما بين الحزم وترفع ناقلاً صلباً يقارب $565\\ V$ على خط 400 فولت — لهذا تنفجر مكثفات الـ DC بعد سنوات الخدمة لو تدهور تهوية الحاضنة.\n3. العاكس $\\text{Inverter}$: ست مفاتيح $\\text{IGBT}$ تقطع الـ DC بعرض نبضات متغير $\\text{PWM}$: نبضات عريضة تحاكي جهذاً لحظياً عالياً، ولياقة المحرك الحثية تحوّل القطع إلى تيار شبه جيبي نظيف.\n\nحدود V/f التي ستلمسها عملياً: عزم ضعيف عند الترددات المنخفضة جداً (نحتاج رفع جهذ $\\text{Boost}$ عبر $P1310$)، وغياب تغذية راجعة حقيقية للسرعة (الانزلاق يزيد مع الحمل ولم تسمعه العاكس)، وديناميكا أبطأ عند قفزات الحمل المفاجئة — ومن هنا يبدأ حديث الوحدة الثالثة عن التحكم الشعاعي.",
+          "keyTerms": [
+            { "term": "Rectifier (6-pulse)", "glossAr": "جسر التقويم ست النبضة — يحول الشبكة المترددة إلى DC نابض" },
+            { "term": "DC Link", "glossAr": "ناقل التيار المستمر ومكثفاته المخزنة للطاقة" },
+            { "term": "PWM (Pulse Width Modulation)", "glossAr": "تعديل عرض النبضة — طريقة تركيب الموجة الجيبية من قطع DC" },
+            { "term": "IGBT", "glossAr": "مفتاح القدرة السريع الذي ينفذ قطع PWM داخل العاكس" },
+            { "term": "Voltage Boost (p1310)", "glossAr": "رفع جهذ إضافي عند الترددات المنخفضة لتعويض سقوط العزم" }
+          ],
+          "formulas": [
+            {
+              "latex": "\\dfrac{V}{f} = \\dfrac{400}{50} = 8\\ \\text{V/Hz}",
+              "captionAr": "الخاصية الثابتة على محرك 400 فولت / 50 هرتز",
+              "captionEn": "The constant characteristic of a 400 V / 50 Hz machine"
+            },
+            {
+              "latex": "V_{DC,\\text{bus}} \\approx \\sqrt{2}\\,V_{LL} = \\sqrt{2}\\times 400 \\approx 565\\ \\text{V}",
+              "captionAr": "جهذ ناقل DC بعد التقويم الكامل — القيمة التي تتحقق بها سلامة العزل قبل أي تشغيل",
+              "captionEn": "DC-bus voltage after full rectification — the number behind pre-charge checks"
+            }
+          ],
+          "fieldTipAr": "قاعدة ميدانية: قبل لمس أي طرف في العاكس، انتظر 5 دقائق بعد الفصل ثم قس جهذ ناقل DC — المكثفات تحتفظ بـ 565 فولت قاتلة بعد إطفاء الشبكة، والفني الذي يثق في «اللمبة الداخلية المطفاة» يراهن بحياته.",
+          "fieldTipEn": "Wait 5 minutes and measure the DC bus before touching terminals — the capacitors hold a lethal ~565 V long after the line dies."
+        }
+      ]
+    },
+    {
+      "id": "sinamics-m3",
+      "order": 3,
+      "titleAr": "الوحدة 3: أوضاع التحكم — من V/f إلى التحكم الشعاعي SLVC",
+      "titleEn": "Module 3: Control Modes — From V/f to Sensorless Vector (SLVC)",
+      "summaryAr": "القفزة الكبرى في أداء المحرك: نموذج الدوران بدون إينكودر، انفصال التيار إلى مركبتي الفيض والعزم، ومعامل P1300 الذي يبدّل بين العوالم.",
+      "summaryEn": "The performance leap: sensorless rotor modeling, splitting current into flux and torque components, and the P1300 switch between worlds.",
+      "labTab": "motor",
+      "lessons": [
+        {
+          "id": "sinamics-l3-1",
+          "order": 1,
+          "titleAr": "التحكم الشعاعي بدون إينكودر (SLVC)",
+          "titleEn": "Sensorless Vector Control (SLVC)",
+          "durationMin": 20,
+          "contentEn": "SLVC uses an internal motor model to estimate rotor flux position without an encoder: the drive measures voltage and current, solves the model in real time, and splits the stator current into two orthogonal components — Id (flux current, builds the magnetic field) and Iq (torque current, produces the shaft torque).\n\nGains over V/f:\n- Full torque available from ~1-3 Hz upward.\n- Dynamic response to load steps in milliseconds.\n- Optimized flux means better efficiency and less heat.\n- Speed accuracy around ±0.5% instead of ±2-3%.\n\nThe switch lives in p1300: 0 = V/f control, 20 = sensorless vector control, 21 = vector control with speed-controller optimization.",
+          "contentAr": "الانتقال من V/f إلى التحكم الشعاعي هو الفرق بين قيادة سيارة بالنظر إلى عداد الوقود فقط وبين قيادتها بنظرة مباشرة على الطريق.\n\nفي وضع $\\text{SLVC}$ (Sensorless Vector Control) لا يحتاج العاكس إينكودراً على عمود المحرك — بل يبني نموذجاً رياضياً حياً للمحرك داخل معالجه: يقيس الجهذ والتيار لحظة بلحظة، يحل معادلات نموذج الآلة، فيقدّر موقع فيض الـ rotor دون أي حساس.\n\nالسر السحري هو تفكيك تيار الـ stator إلى مركبتين عموديتين (شعاعيتين):\n• $I_d$ — مركبة الفيض: تبني الحقل المغناطيسي (كالوقود الذي يشعل النار)\n• $I_q$ — مركبة العزم: هي التي تولد عزم العمود (كالبنزين الذي يدفع)\n\nبمجرد التحكم في المركبتين مستقلة، تفتح عوالم جديدة ستشهدها في مختبر المحرك:\n• عزم كامل من $1{-}3\\ Hz$ صعوداً — ضخ كثيف عند سرعات منخفضة يصبح ممكناً\n• استجابة لقفزات الحمل بالمللي ثانية بدل ثوانٍ\n• فيض مضبوط = كفاءة أعلى وحرارة أقل\n• دقة سرعة $\\pm 0.5\\%$ بدل $\\pm 2{-}3\\%$\n\nمفتاح التبديل بين العوالم هو بارامتر واحد: $P1300$ — الصفر يعني V/f، والعشرون يعني SLVC، والحادى والعشرون يضيف تحسين آلي لحاكم السرعة.",
+          "keyTerms": [
+            { "term": "SLVC (Sensorless Vector Control)", "glossAr": "تحكم شعاعي بدون إينكودر — نموذج رياضي يقدّر دوران الـ rotor" },
+            { "term": "Id (Flux current)", "glossAr": "مركبة التيار المنتجة للحقل المغناطيسي" },
+            { "term": "Iq (Torque current)", "glossAr": "مركبة التيار المنتجة لعزم العمود" },
+            { "term": "p1300", "glossAr": "بارامتر اختيار وضع التحكم: 0 = V/f، 20 = SLVC، 21 = SLVC مع تحسين الحاكم" }
+          ],
+          "formulas": [
+            {
+              "latex": "\\vec{I_s} = I_{d}\\,\\hat{u}_{\\text{flux}} + I_{q}\\,\\hat{u}_{\\text{torque}}",
+              "captionAr": "تفكيك شعاعي للتيار: الفيض والعزم يصبحان ملفين مستقلين نتحكم فيهما",
+              "captionEn": "Vector decomposition of stator current: flux and torque become independent handles"
+            },
+            {
+              "latex": "M \\propto \\psi_{r} \\times I_{q}",
+              "captionAr": "العزم = فيض الـ rotor × المركبة العمودية — قلب نظرية التحكم الشعاعي",
+              "captionEn": "Torque = rotor flux x quadrature current — the heart of vector theory"
+            }
+          ],
+          "fieldTipAr": "أشهر فخ معايرة: مهندس يفعّل SLVC (P1300=20) ثم يترك بيانات لوحة المحرك الاسمية عفوية أو نجمي/مثلث خطأ — النموذج الشعاعي يأكل هذه الأرقام حرفياً؛ بيانات خاطئة = أداء أسوأ من V/f نفسه. اكتب من لوحة المحرك لا من الذاكرة.",
+          "fieldTipEn": "Enable SLVC with wrong nameplate data (or a Star/Delta mix-up) and the model performs worse than plain V/f — copy motor data from the nameplate, never from memory."
+        }
+      ]
+    },
+    {
+      "id": "sinamics-m4",
+      "order": 4,
+      "titleAr": "الوحدة 4: ضبط حاكم السرعة الحلقي (PI Tuning)",
+      "titleEn": "Module 4: Closed-Loop Speed Controller Tuning",
+      "summaryAr": "Kp و Tn على الطريقة الصناعية: كيف ترفع الحدة دون رنين، وكيف تقتل الهبوط الساكن، وبروتوكول الضبط خطوة بخطوة.",
+      "summaryEn": "Kp and Tn the industrial way: raise stiffness without ringing, kill steady-state droop, and a step-by-step tuning protocol.",
+      "labTab": "pid",
+      "lessons": [
+        {
+          "id": "sinamics-l4-1",
+          "order": 1,
+          "titleAr": "حاكم PI: البارامترات P1460 و P1462 وبروتوكول الضبط",
+          "titleEn": "The PI Controller: p1460, p1462 & the Tuning Protocol",
+          "durationMin": 25,
+          "contentEn": "The speed controller inside a SINAMICS drive is a PI loop that adjusts torque to hold the setpoint speed:\n- p1460 (Kp): proportional gain. Higher = stiffer response; too high = oscillation and torque ringing.\n- p1462 (Tn): integral time in ms. Lower = faster elimination of steady-state error; too low = overshoot and instability.\n\nField tuning protocol:\n1. Start conservative: Kp = 1, Tn = 2000 ms (almost P-only).\n2. Apply step setpoint changes and watch the response.\n3. Raise Kp until slight ringing appears, then back off ~20%.\n4. Decrease Tn stepwise until droop under load disappears without overshoot.\n5. Verify with real load disturbances (load shock) — recovery should be quick and smooth.",
+          "contentAr": "حاكم السرعة داخل العاكس حاكم تناسبي-تكاملي ($\\text{PI}$) يقارن السرعة المطلوبة بالفعلية ويعدّل العزم لسد الفجوة، ويحكمه بارامتران اثنان:\n\n$P1460\\ (K_p)$ — الكسب التناسبي: عدسة الحدة. ارفعه فيستجيب المحرك كالصاعقة ويقاوم الانزلاق؛ زِده فوق الحد فيدخل النظام ريناً — عزم يهتز ذهاباً وإياباً والمحرك يزمجر.\n\n$P1462\\ (T_n)$ — زمن التكامل بالمللي ثانية: قاتل الهبوط الساكن $\\text{Droop}$. مع احتكاك أو حمل ثابت يبقى خطأ صغير لا يزيله الجزء التناسبي وحده؛ التكامل يجمعه مع الزمن حتى يصححه. قلّل $T_n$ فتسدّ الفجوة أسرع؛ قللته أكثر من اللازم فيقفز التجاوز $\\text{Overshoot}$ ويفقد النظام توازنه.\n\nالبروتوكول الميداني الذي نطبقه حرفياً في مختبر الضبط:\n1. ابدأ متحفظاً: $K_p = 1$ و $T_n = 2000\\ ms$ — نظام شبه تناسبي فقط.\n2. طبّق قفزات Setpoint وراقب الاستجابة.\n3. ارفع $K_p$ حتى يظهر رنين خفيف ثم ارجع 20% للخلف — هامش أمان صناعي.\n4. خفض $T_n$ تدريجياً حتى يختفي الهبوط تحت الحمل دون تجاوز مزعج.\n5. الاختبار الحاسم: صدمة حمل ($\\text{Load\\ Shock}$) — سرعة تهبط وتعود بسلاسة سريعة.\n\nتذكر دائماً الهدف الصناعي: لا نبحث عن استجابة مثالية على الورق، بل عن نظام يتحمل حمولات حقيقية ومتغيرة دون أن يصفر حماية العاكس ولا يهز الخط الميكانيكي.",
+          "keyTerms": [
+            { "term": "Kp (p1460)", "glossAr": "الكسب التناسبي — حدّة استجابة الحاكم للخطأ اللحظي" },
+            { "term": "Tn (p1462)", "glossAr": "زمن التكامل — سرعة إزالة الخطأ الساكن بالمللي ثانية" },
+            { "term": "Droop", "glossAr": "الهبوط الساكن — فرق دائم بين المطلوب والفعلي تحت حمل ثابت" },
+            { "term": "Load Shock", "glossAr": "صدمة حمل — قفزة مفاجئة في مقاومة الحمل تختبر قوة الضبط" },
+            { "term": "Anti-Windup", "glossAr": "سقف التكامل — حماية من تراكم الخطأ أثناء التشبع" }
+          ],
+          "formulas": [
+            {
+              "latex": "M_{out} = K_{p}\\left(e + \\dfrac{1}{T_{n}}\\int e\\,dt\\right), \\quad e = n_{set} - n_{act}",
+              "captionAr": "معادلة حاكم PI التي تنفذها العاكسة لحظياً — الجزء P يمسك اللحظة والجزء I يمسك التاريخ",
+              "captionEn": "The PI law executed in real time: P holds the instant, I holds the history"
+            }
+          ],
+          "fieldTipAr": "على سيور التغليف السريعة: Tn أقل من 150ms مع Kp عالٍ يجعل العزم «يقفز» عند كل علبة تمر، فيتآكل ناقل الحركة. الصناعي المحترف يضبط للحمل الحقيقي المتكرر لا لمنحنى جميل على الشاشة.",
+          "fieldTipEn": "On fast packaging conveyors, aggressive Tn below 150 ms makes torque jump per package and wears the drivetrain — tune for the real repetitive load, not a pretty screen curve."
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "code": "P1080",
+      "nameAr": "الحد الأدنى لتردد المحرك",
+      "nameEn": "Minimum motor frequency",
+      "range": "0 – 650 Hz",
+      "defaultValue": "0",
+      "unit": "Hz",
+      "descriptionAr": "أقل تردد يعمل عنده المحرك. ضبطه فوق الصفر يمنع المحرك من الوقوف في منطقة العزم الضعيف أو إعادة تشغيل عشوائية للمضخات.",
+      "descriptionEn": "Lowest frequency the drive may output. Setting it above zero keeps motors out of weak-torque regions and stops pump hunting."
+    },
+    {
+      "code": "P1082",
+      "nameAr": "الحد الأقصى لتردد المحرك",
+      "nameEn": "Maximum motor frequency",
+      "range": "0 – 650 Hz",
+      "defaultValue": "50",
+      "unit": "Hz",
+      "descriptionAr": "سقف التردد الذي لا يتجاوزه العاكس مهما طلب الـ setpoint. يحمي المحرك والميكانيكا من التجاوز السرعي غير المصمم.",
+      "descriptionEn": "Frequency ceiling the drive never exceeds regardless of setpoint — protects the motor and mechanics from overspeed."
+    },
+    {
+      "code": "P1120",
+      "nameAr": "زمن التسارع (Ramp-up)",
+      "nameEn": "Ramp-up time",
+      "range": "0 – 650 s",
+      "defaultValue": "10",
+      "unit": "s",
+      "descriptionAr": "الزمن للوصول من الصفر إلى أقصى تردد. زمن قصير جداً = تيار بدء مسحوب وتدخل حماية F07801؛ زمن طويل جداً = إنتاجية بطيئة.",
+      "descriptionEn": "Time from 0 to maximum frequency. Too short pulls overcurrent trips (F07801); too long wastes cycle time."
+    },
+    {
+      "code": "P1121",
+      "nameAr": "زمن التباطؤ (Ramp-down)",
+      "nameEn": "Ramp-down time",
+      "range": "0 – 650 s",
+      "defaultValue": "10",
+      "unit": "s",
+      "descriptionAr": "الزمن للهبوط من أقصى تردد إلى الصفر. قصير جداً = المحرك يتولد طاقة داخل ناقل DC فيرتفع الجهد ويظهر F30002.",
+      "descriptionEn": "Time from maximum frequency to 0. Too short regenerates energy into the DC link and lifts the bus toward F30002."
+    },
+    {
+      "code": "P1300",
+      "nameAr": "نمط التحكم",
+      "nameEn": "Control mode",
+      "range": "0 / 20 / 21",
+      "defaultValue": "0",
+      "unit": "",
+      "descriptionAr": "0 = تحكم V/f الخطي، 20 = تحكم شعاعي بدون إينكودر SLVC، 21 = SLVC مع تحسين آلي لحاكم السرعة. القلب النابض لأداء العاكس.",
+      "descriptionEn": "0 = linear V/f, 20 = sensorless vector (SLVC), 21 = SLVC with automatic speed-controller tuning. The heart of drive performance."
+    },
+    {
+      "code": "P0640",
+      "nameAr": "حد تيار المحرك",
+      "nameEn": "Motor current limit",
+      "range": "10 – 400 % of rated",
+      "defaultValue": "150 %",
+      "unit": "%",
+      "descriptionAr": "سقف التيار الذي يسمح العاكس للمحرك ببلوغه قبل التدخل. استخدمه كمنطقة عزم مخصص بدل رفض حماية عشوائي.",
+      "descriptionEn": "Current ceiling the drive allows before intervening — treat it as a defined torque headroom, not an arbitrary trip."
+    },
+    {
+      "code": "P1310",
+      "nameAr": "رفع الجهذ المستمر (Boost)",
+      "nameEn": "Continuous voltage boost",
+      "range": "0 – 250 %",
+      "defaultValue": "0",
+      "unit": "%",
+      "descriptionAr": "جهذ إضافي تحت الترددات المنخفضة في وضع V/f لتعويض سقوط العزم. زيادة عن الحاجة = تسخين المحرك عند التشغيل البطيء.",
+      "descriptionEn": "Extra voltage at low frequencies in V/f to restore torque. Oversetting overheats the motor at slow speeds."
+    },
+    {
+      "code": "P1333",
+      "nameAr": "تعويض الانزلاق",
+      "nameEn": "Slip compensation",
+      "range": "0 – 300 %",
+      "defaultValue": "0",
+      "unit": "%",
+      "descriptionAr": "يرفع التردد تلقائياً متناسباً مع الحمل ليحافظ على السرعة الميكانيكية. 100% يعني تعويضاً كاملاً لانزلاق اللوحة الاسمية.",
+      "descriptionEn": "Raises output frequency with load to hold shaft speed; 100% fully compensates nameplate slip."
+    },
+    {
+      "code": "P1460",
+      "nameAr": "الكسب التناسبي لحاكم السرعة",
+      "nameEn": "Speed controller proportional gain",
+      "range": "0.0 – 10.0",
+      "defaultValue": "3.0",
+      "unit": "",
+      "descriptionAr": "حدّة استجابة الحاكم للخطأ اللحظي في أوضاع التحكم الشعاعي. ارفعه تدريجياً حتى رنين خفيف ثم ارجع 20%.",
+      "descriptionEn": "Gain of the speed loop's proportional action in vector modes. Raise until slight ringing, then back off 20%."
+    },
+    {
+      "code": "P1462",
+      "nameAr": "زمن التكامل لحاكم السرعة",
+      "nameEn": "Speed controller integral time",
+      "range": "10 – 10000 ms",
+      "defaultValue": "1000",
+      "unit": "ms",
+      "descriptionAr": "زمن إزالة الخطأ الساكن (الهبوط تحت الحمل). قيمه المنخفضة تسرّع التصحيح وتُقابلها مخاطرة اهتزاز.",
+      "descriptionEn": "Time constant for killing steady-state droop. Lower values correct faster at the price of oscillation risk."
+    },
+    {
+      "code": "P1240",
+      "nameAr": "مكبح ناقل DC (Vdc_max)",
+      "nameEn": "DC-link voltage controller (Vdc_max)",
+      "range": "0 / 1 / 3",
+      "defaultValue": "1",
+      "unit": "",
+      "descriptionAr": "عند الكبح المكثف يرفع العاكس التردد مؤقتاً أو يعيد التدفق لحماية ناقل DC من الجهد الزائد بدل مقاومة كبح خارجية.",
+      "descriptionEn": "During heavy braking the drive modulates frequency to protect the DC bus from overvoltage instead of an external brake resistor."
+    },
+    {
+      "code": "P1200",
+      "nameAr": "إعادة التقاط محرك دوار (Flying restart)",
+      "nameEn": "Flying restart",
+      "range": "0 – 4",
+      "defaultValue": "0",
+      "unit": "",
+      "descriptionAr": "عند إعادة التشغيل على محرك ما زال يدور (مروحة تدفعها النسيم مثلًا) يقارن العاكس تردده الدوار قبل التوليد بدل قفزة تيار ترفع F07320.",
+      "descriptionEn": "On restart into a still-spinning motor (a wind-pushed fan), the drive synchronizes before energizing instead of tripping F07320."
+    }
+  ],
+  "faults": [
+    {
+      "code": "F07801",
+      "nameAr": "تيار زائد على المحرك",
+      "nameEn": "Motor overcurrent",
+      "causeAr": "تجاوز حد التيار المضبوط — عطل عتادي أو ضبط PI عدواني أو بيانات لوحة محرك خاطئة (نجمي/مثلث).",
+      "causeEn": "Current limit exceeded — hardware fault, aggressive PI tuning, or wrong nameplate (Star/Delta) data.",
+      "remedyAr": "1. تحقق من بيانات المحرك على اللوحة الاسمية. 2. افحص قصر كهربائي أو تماس أرضي. 3. زد زمن التسارع P1120.",
+      "remedyEn": "1. Verify motor nameplate data. 2. Check for short/ground fault. 3. Increase ramp-up time p1120."
+    },
+    {
+      "code": "F30001",
+      "nameAr": "تيار زائد في وحدة القدرة",
+      "nameEn": "Power unit overcurrent",
+      "causeAr": "قفزة تيار ضخمة كشفها عتاد الوحدة — قصر داخلي أو تلف عزل المحرك أو الكابل.",
+      "causeEn": "Hard current spike detected by the power unit hardware — internal short, motor or cable insulation breakdown.",
+      "remedyAr": "1. افحص عزل المحرك بجهاز Megger. 2. افحص كابل المحرك من التلف الميكانيكي. 3. لو انفجر IGBT فاستبدل وحدة القدرة.",
+      "remedyEn": "1. Megger the motor insulation. 2. Inspect the motor cable for damage. 3. Replace the power module if the IGBT is blown."
+    },
+    {
+      "code": "F07900",
+      "nameAr": "المحرك محجوب",
+      "nameEn": "Motor blocked",
+      "causeAr": "المحرك عالق على حد العزم أطول من زمن P2177 — حمل ميكانيكي مغلق أو فرملة لم تُفتح.",
+      "causeEn": "Motor stuck at torque limit longer than p2177 — jammed mechanical load or a brake that never opened.",
+      "remedyAr": "1. افحص الحمل الميكانيكي من الانحصار. 2. تحقق من فتح الفرملة الكهربائية. 3. راجع حدود العزم P640.",
+      "remedyEn": "1. Check the mechanical load for jamming. 2. Verify the motor brake opens. 3. Review torque limits p640."
+    },
+    {
+      "code": "F30002",
+      "nameAr": "جهد زائد على ناقل DC",
+      "nameEn": "DC link overvoltage",
+      "causeAr": "المحرك يولد طاقة للناقل — كبح عنيف أو زمن تباطؤ قصير أو حمل يدفع المحرك.",
+      "causeEn": "The motor is regenerating into the bus — aggressive braking, a short ramp-down, or an overhauling load.",
+      "remedyAr": "1. زد زمن التباطؤ P1121. 2. فعّل حاكم Vdc_max عبر P1240. 3. ركّب مقاومة كبح عند التكرار.",
+      "remedyEn": "1. Increase ramp-down p1121. 2. Enable the Vdc_max controller via p1240. 3. Fit a braking resistor if it recurs."
+    },
+    {
+      "code": "F30003",
+      "nameAr": "جهد منخفض على ناقل DC",
+      "nameEn": "DC link undervoltage",
+      "causeAr": "انقطاع في التغذية أو فقد طور أو أطراف شبكة مرخية.",
+      "causeEn": "Supply failure, phase loss, or loose line-side terminals.",
+      "remedyAr": "1. قس جهذ الشبكة الثلاثي. 2. افحص فيوزات الدخل. 3. شدّ أطراف طرفية التغذية بعد الفحص الحراري.",
+      "remedyEn": "1. Measure the three-phase supply. 2. Check input fuses. 3. Tighten line terminals after a thermal scan."
+    },
+    {
+      "code": "F07320",
+      "nameAr": "إعادة تشغيل تلقائية أُلغيت",
+      "nameEn": "Automatic restart aborted",
+      "causeAr": "العاكس فشل في التقاط محرك ما زال يدور (Flying restart) — مراوح التهوية المدفوعة بالنسيم أشهر حالة.",
+      "causeEn": "The drive failed to catch a spinning motor (flying restart) — wind-pushed cooling fans are the classic case.",
+      "remedyAr": "1. فعّل Flying restart عبر P1200. 2. تحقق من زمن مغنطة المحرك المضبوط.",
+      "remedyEn": "1. Enable flying restart via p1200. 2. Verify the configured motor magnetizing time."
+    },
+    {
+      "code": "F01600",
+      "nameAr": "الأمان المتكامل: أمر إيقاف A",
+      "nameEn": "SI: STOP A initiated",
+      "causeAr": "دائرة الأمان الوظيفي فعلت الإيقاف الفوري — تفاوت بين قناتي الأمان أو ضغط زر طوارئ.",
+      "causeEn": "The functional-safety circuit initiated an immediate stop — dual-channel discrepancy or an E-stop press.",
+      "remedyAr": "1. افحص أسلاك الأمان من التفاوت بين القناتين. 2. نفّذ اختبار القبول الآمن (Safe Acceptance Test) بعد أي تعديل.",
+      "remedyEn": "1. Check safety wiring for dual-channel discrepancy. 2. Run the Safe Acceptance Test after any change."
+    },
+    {
+      "code": "F01910",
+      "nameAr": "انقطاع الإشارة من شبكة الحقل",
+      "nameEn": "Fieldbus setpoint timeout",
+      "causeAr": "الـ PLC توقف عن مخاطبة العاكس على الشبكة — كابل PROFINET أو PLC خارج وضع RUN أو انقطاع نبض الحياة.",
+      "causeEn": "The PLC stopped communicating with the drive — PROFINET cable, a PLC out of RUN, or a broken sign-of-life stream.",
+      "remedyAr": "1. افحص كابل PROFINET والموصلات. 2. تأكد أن PLC في وضع RUN. 3. راجع منطق Master Sign of Life (STW2) في كود الـ PLC.",
+      "remedyEn": "1. Inspect the PROFINET cable and connectors. 2. Confirm the PLC is in RUN. 3. Review the Master Sign of Life (STW2) logic."
+    }
+  ],
+  "quiz": [
+    {
+      "id": 1,
+      "questionAr": "لديك محرك لوحته الاسمية 230/400 فولت وشبكة تغذية 400 فولت — كيف توصل ملفات المحرك؟",
+      "questionEn": "You have a 230/400V motor nameplate and a 400V supply. How must you wire the motor?",
+      "optionsAr": ["مثلث (Delta)", "نجمة (Star)", "كلاهما مقبول", "توصيل تسلسلي"],
+      "optionsEn": ["Delta", "Star", "Either is fine", "Series"],
+      "correctIndex": 1,
+      "explanationAr": "الرقم الثاني في اللوحة (400) يخص توصيل النجمة — على شبكة 400 فولت نصل النجمة كي يرى كل ملف 230 فولت كما صُمم. التوصيل مثلث على 400 يضع 400 فولت على ملف مصمم لـ 230 فيسخن ويحترق."
+    },
+    {
+      "id": 2,
+      "questionAr": "ما الميزة الجوهرية للخاصية 87Hz على شبكة 400/50؟",
+      "questionEn": "What is the primary advantage of the 87Hz characteristic on a 400/50 supply?",
+      "optionsAr": ["توفير الطاقة", "خفض حرارة المحرك", "عزم ثابت وقدرة أعلى فوق 50 هرتز", "كابل أصغر"],
+      "optionsEn": ["It saves energy", "It reduces motor temperature", "Constant torque and higher power above 50 Hz", "It allows a smaller cable"],
+      "correctIndex": 2,
+      "explanationAr": "بالتغذية نجمة على شبكة 400 والخاصية 87Hz يصل المحرك لـ 87 هرتز عند 400 فولت: النسبة تصبح 4.6 V/Hz مع جهذ كامل، فيتحول المحرك لتوصيل قدرته الاسمية أعلى بنسبة 87/50 = 1.74 مع عزم ثابت — مكسب هندسي مقصود لا صدفة."
+    },
+    {
+      "id": 3,
+      "questionAr": "في تيليجرام PROFIdrive رقم 1، ما وظيفة البت رقم 10 في كلمة التحكم STW1؟",
+      "questionEn": "In PROFIdrive Telegram 1, what does Bit 10 of the control word (STW1) do?",
+      "optionsAr": ["تفعيل الأمان", "طلب الاستلام من PLC", "إعادة تعيين الأعطال", "تفعيل وضع Jog"],
+      "optionsEn": ["Enables safety", "Requests control from the PLC", "Resets faults", "Activates jog mode"],
+      "correctIndex": 1,
+      "explanationAr": "البت 10 = PLC in control: يخبر العاكس أن مصدر الأوامر هو الـ PLC لا لوحة المفاتيح المحلية — أول بت تفحصه حين يرفض العاكس الاستجابة لأوامر الشبكة."
+    },
+    {
+      "id": 4,
+      "questionAr": "أي دالة أمان تراقب منحنى التباطؤ قبل إزالة العزم؟",
+      "questionEn": "Which safety function monitors the deceleration ramp before removing torque?",
+      "optionsAr": ["STO — إزالة العزم الآمنة", "SS1 — الإيقاف الآمن 1", "SLS — السرعة المقيدة بأمان", "SBC — التحكم الآمن بالفرملة"],
+      "optionsEn": ["STO (Safe Torque Off)", "SS1 (Safe Stop 1)", "SLS (Safely Limited Speed)", "SBC (Safe Brake Control)"],
+      "correctIndex": 1,
+      "explanationAr": "SS1 يبدأ التباطؤ المتحكم به أولاً ويراقب منحنى التوقف، ثم بعد زمن معين يفعّل STO لإزالة العزم نهائياً — تسلسل إيقاف مؤدى لا قطع مفاجئ."
+    },
+    {
+      "id": 5,
+      "questionAr": "ما دلالة البت رقم 13 في كلمة الحالة ZSW2؟",
+      "questionEn": "What does ZSW2 Bit 13 signal?",
+      "optionsAr": ["العاكس جاهز", "المحرك محجوب/عالق", "ناقل DC مشحون", "المروحة تعمل"],
+      "optionsEn": ["Drive is ready", "Motor blocked/jammed", "DC link charged", "Fan is running"],
+      "correctIndex": 1,
+      "explanationAr": "ZSW2.13 = Motor blocked: المحرك على حد العزم دون حركة — أول إنذار يصل للـ PLC قبل ظهور خطأ F07900 الرسمي، فرصتك للتدخل المبكر."
+    }
+  ]
+}
