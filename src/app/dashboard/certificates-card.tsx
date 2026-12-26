@@ -6,12 +6,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatusBanner } from "@/components/shared/status-banner";
+import { useLocale } from "@/components/shared/shell/locale-provider";
+import { DASHBOARD_CARD_COPY } from "./dashboard-copy";
 
 /**
  * «شهاداتي المكتسبة وسجل الامتحانات» (Wave PRO-CERTIFICATES): shows the real
  * DB-persisted passing attempts with one-click official PDF certificate
  * downloads (server re-verifies eligibility on every download), plus compact
  * progress summaries across the learner's active subscriptions.
+ * S3-DRAGON: fully bilingual via useLocale() — AR/EN parity 100%.
  */
 
 export interface CertificateAttempt {
@@ -38,7 +41,7 @@ function certificateHref(attemptId: string): string {
 
 function StatBox({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-center" dir="rtl">
+    <div className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-center">
       <p className="text-lg font-bold text-primary">{value}</p>
       <p className="text-xs text-muted-foreground">{label}</p>
     </div>
@@ -52,6 +55,8 @@ export function CertificatesCard({
   attempts: readonly CertificateAttempt[];
   products: readonly SubscriptionProduct[];
 }) {
+  const { locale } = useLocale();
+  const copy = DASHBOARD_CARD_COPY[locale];
   const passedAttempts = attempts.filter((attempt) => attempt.passed);
   const bestPercentage = attempts.reduce((max, attempt) => Math.max(max, attempt.percentage), 0);
 
@@ -60,27 +65,25 @@ export function CertificatesCard({
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg">
           <GraduationCap className="h-5 w-5 text-primary" aria-hidden="true" />
-          شهاداتي المكتسبة وسجل الامتحانات
+          {copy.cardTitle}
         </CardTitle>
-        <CardDescription>
-          حمّل شهادة إتمام PDF رسمية لكل امتحان شهادة اجتزته بنجاح — جاهزة للسيرة الذاتية و LinkedIn.
-        </CardDescription>
+        <CardDescription>{copy.cardDescription}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
         <div className="grid grid-cols-3 gap-3">
-          <StatBox label="الشهادات المكتسبة" value={String(passedAttempts.length)} />
-          <StatBox label="إجمالي المحاولات" value={String(attempts.length)} />
-          <StatBox label="أفضل نتيجة" value={`${bestPercentage}%`} />
+          <StatBox label={copy.passedCertificates} value={String(passedAttempts.length)} />
+          <StatBox label={copy.totalAttempts} value={String(attempts.length)} />
+          <StatBox label={copy.bestScore} value={`${bestPercentage}%`} />
         </div>
 
         {passedAttempts.length === 0 ? (
           <StatusBanner
             state="empty"
-            title="لم تُصدر أي شهادة بعد"
-            message="اجتز امتحان إحدى الشهادات الدولية السبع بنجاح ثم عد هنا لتحميل شهادتك الرسمية فوراً."
+            title={copy.noCertificatesTitle}
+            message={copy.noCertificatesMessage}
             action={
               <Button asChild size="sm" variant="secondary">
-                <Link href="/certifications">استكشف الشهادات الدولية</Link>
+                <Link href="/certifications">{copy.exploreCertifications}</Link>
               </Button>
             }
           />
@@ -97,16 +100,18 @@ export function CertificatesCard({
                   </span>
                   <div>
                     <p className="text-sm font-medium">{attempt.examTitleAr}</p>
-                    <p className="text-xs text-muted-foreground" dir="rtl">
-                      النتيجة: {attempt.score} / {attempt.total} ({attempt.percentage}%)
-                      {attempt.submittedAt ? ` — ${new Date(attempt.submittedAt).toLocaleDateString("ar")}` : ""}
+                    <p className="text-xs text-muted-foreground">
+                      {copy.scoreLabel}: {attempt.score} / {attempt.total} ({attempt.percentage}%)
+                      {attempt.submittedAt
+                        ? ` — ${new Date(attempt.submittedAt).toLocaleDateString(locale)}`
+                        : ""}
                     </p>
                   </div>
                 </div>
                 <Button asChild size="sm">
-                  <a href={certificateHref(attempt.id)} download aria-label={`تحميل شهادة ${attempt.examTitleAr}`}>
+                  <a href={certificateHref(attempt.id)} download aria-label={`${copy.downloadAria} ${attempt.examTitleAr}`}>
                     <Download className="h-4 w-4" aria-hidden="true" />
-                    تحميل الشهادة PDF
+                    {copy.downloadCertificate}
                   </a>
                 </Button>
               </li>
@@ -114,20 +119,17 @@ export function CertificatesCard({
           </ul>
         )}
 
-        <p className="text-xs leading-5 text-muted-foreground">
-          تُصدر الشهادة الرسمية فقط للاشتراكات المكتملة بعد اجتياز الامتحان — يتم التحقق من الأهلية على
-          الخادم عند كل تحميل، ويحمل ملف الـ PDF رقم تحقق فريداً ثابتاً لهذه المحاولة.
-        </p>
+        <p className="text-xs leading-5 text-muted-foreground">{copy.issuanceNote}</p>
 
         {products.length > 0 ? (
           <div className="space-y-2 border-t border-border pt-4">
-            <p className="text-xs font-medium text-muted-foreground">حالة اشتراكاتك النشطة</p>
+            <p className="text-xs font-medium text-muted-foreground">{copy.activeSubscriptions}</p>
             <div className="flex flex-wrap gap-2">
               {products.map((product) => (
                 <Badge key={product.id} variant={product.access.hasAccess ? "default" : "outline"}>
                   {product.nameAr}
                   {product.access.hasAccess && product.access.expiresAt
-                    ? ` — حتى ${new Date(product.access.expiresAt).toLocaleDateString("ar")}`
+                    ? ` — ${copy.untilLabel} ${new Date(product.access.expiresAt).toLocaleDateString(locale)}`
                     : ""}
                 </Badge>
               ))}

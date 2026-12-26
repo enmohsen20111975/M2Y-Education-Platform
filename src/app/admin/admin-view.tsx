@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatusBanner } from "@/components/shared/status-banner";
@@ -17,8 +17,16 @@ import { PaymentsPanel } from "./payments-panel";
  * unlock CMRP access) and the audit trail. Authorization is enforced
  * server-side on every API; this UI only reflects the SUPER_ADMIN role.
  * W8-A adds the modular "إدارة المحتوى" Content Studio tab.
+ * S3-DRAGON adds the read-only "المنهج المصري والجودة" Curriculum & Quality
+ * panel: the server computes its snapshot in page.tsx and injects it here as
+ * a rendered element (client tree never touches content loaders directly).
  */
-export function AdminView() {
+export interface AdminViewProps {
+  /** Server-rendered read-only Curriculum & Quality panel element. */
+  curriculumQualityPanel?: ReactNode;
+}
+
+export function AdminView({ curriculumQualityPanel }: AdminViewProps) {
   const { locale, copy } = useLocale();
   const [state, setState] = useState<"loading" | "forbidden" | "unauthenticated" | "ready" | "error">("loading");
   const [error, setError] = useState<string | null>(null);
@@ -84,6 +92,16 @@ export function AdminView() {
           <ContentStudioPanel />
         </CardContent>
       </Card>
+
+      {curriculumQualityPanel ? (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">{CONTENT_STUDIO_COPY[locale].curriculumPanelTitle}</CardTitle>
+            <CardDescription>{CONTENT_STUDIO_COPY[locale].curriculumPanelDescription}</CardDescription>
+          </CardHeader>
+          <CardContent>{curriculumQualityPanel}</CardContent>
+        </Card>
+      ) : null}
 
       <Card>
         <CardHeader>
