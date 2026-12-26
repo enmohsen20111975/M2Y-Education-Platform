@@ -8,14 +8,17 @@ import { LessonViewer } from "@/components/shared/lesson-viewer";
 import type { SchoolSubject, SchoolUnit } from "@/domains/school/core/types";
 import { estimateLessonMinutes, schoolLessonToBlocks } from "../../school-ui-helpers";
 import { SCHOOL_SUBJECT_LABELS, useSchoolLocale } from "@/lib/school-i18n";
-import { PracticePanel } from "./practice-panel";
+import { PracticeGatewayBanner } from "./practice-gateway-banner";
 
 /**
- * Unit workspace (Wave W6 UI): renders each canonical school lesson through
- * the shared LessonViewer (same presentation path as CMRP lessons —
- * Constitution §3) with an in-unit lesson switcher and the server-graded
- * practice panel. School progress is not wired yet, so no completion
- * endpoint is passed (no fake completed state — Constitution §11.6).
+ * Unit study surface (Wave S4-CHROME): a pure, distraction-free reading flow —
+ * deep explanation + SVG diagrams + mind maps + graded worked examples — with
+ * an in-unit lesson switcher. ALL practice/exam clutter moved out of the
+ * reading flow (owner decision 2026-12-26): the PracticeGatewayBanner routes
+ * drills, essays and timed exams to their dedicated wings
+ * (/school/question-bank, /school/essay-bank, /school/exams). School progress
+ * is not wired yet, so no completion endpoint is passed (no fake completed
+ * state — Constitution §11.6).
  */
 export function UnitView({
   subject,
@@ -81,9 +84,7 @@ export function UnitView({
         />
       ) : null}
 
-      <section aria-label={t("unitPracticeAria")} className="space-y-4">
-        <PracticePanel subject={subject} unit={unit} />
-      </section>
+      <PracticeGatewayBanner subject={subject} unit={unit} />
 
       <div>
         <Button asChild variant="outline" size="sm">
