@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 /** /school hub skeleton — subject tracks with unit cards. */
 export default function SchoolLoading() {
   return (
-    <div className="space-y-8" aria-busy="true" aria-label="جارٍ تحميل منصة الثانوية">
+    <div className="space-y-8" aria-busy="true" aria-label="جارٍ تحميل منصة الثانوية / Loading the secondary platform">
       <header className="space-y-3 text-center">
         <Skeleton className="mx-auto h-7 w-40 rounded-full" />
         <Skeleton className="mx-auto h-8 w-72" />
@@ -35,7 +35,7 @@ export default function SchoolLoading() {
         </section>
       ))}
       <p className="sr-only">
-        <BookOpen className="h-4 w-4" aria-hidden="true" /> جارٍ تحميل المنهج الدراسي
+        <BookOpen className="h-4 w-4" aria-hidden="true" /> جارٍ تحميل المنهج الدراسي / Loading the curriculum
       </p>
     </div>
   );

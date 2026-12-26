@@ -14,6 +14,7 @@ import type {
   SchoolUnit,
 } from "@/domains/school/core/types";
 import { countAnswered, formatScorePct, initialPracticeAnswers, type PracticeAnswers } from "../../school-ui-helpers";
+import { useSchoolLocale } from "@/lib/school-i18n";
 
 /**
  * Server-graded practice (Wave W6 UI): answers are submitted to
@@ -21,6 +22,7 @@ import { countAnswered, formatScorePct, initialPracticeAnswers, type PracticeAns
  * grading (scores + per-question explanations) is the only truth displayed.
  */
 export function PracticePanel({ subject, unit }: { subject: SchoolSubject; unit: SchoolUnit }) {
+  const { t } = useSchoolLocale();
   const [answers, setAnswers] = React.useState<PracticeAnswers>(() => initialPracticeAnswers());
   const [submitting, setSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -35,7 +37,7 @@ export function PracticePanel({ subject, unit }: { subject: SchoolSubject; unit:
 
   async function handleSubmit() {
     if (answered === 0) {
-      setError("أجب عن سؤال واحد على الأقل قبل التصحيح.");
+      setError(t("needOneAnswer"));
       return;
     }
     setSubmitting(true);
@@ -48,7 +50,7 @@ export function PracticePanel({ subject, unit }: { subject: SchoolSubject; unit:
       setGrading(result);
     } catch (caught) {
       setGrading(null);
-      setError(caught instanceof Error ? caught.message : "تعذر إرسال الإجابات للتصحيح، حاول مرة أخرى.");
+      setError(caught instanceof Error ? caught.message : t("submitFailed"));
     } finally {
       setSubmitting(false);
     }
@@ -65,16 +67,18 @@ export function PracticePanel({ subject, unit }: { subject: SchoolSubject; unit:
       <Card className="border-primary/40">
         <CardHeader className="flex-row items-start justify-between gap-4 space-y-0">
           <div className="space-y-1.5">
-            <CardTitle className="text-base">نتيجة التدريب — {unit.titleAr}</CardTitle>
+            <CardTitle className="text-base">
+              {t("resultTitle")} — {unit.titleAr}
+            </CardTitle>
             <CardDescription>
-              أجبت عن {grading.answered} من {grading.total} — صحيح {grading.correct}.
+              {t("resultSummary")} {grading.answered} {t("practiceOf")} {grading.total} — {t("resultCorrect")} {grading.correct}.
             </CardDescription>
           </div>
           <Badge
             variant={grading.passed ? "default" : "secondary"}
             className={cn("shrink-0 text-sm", !grading.passed && "border-destructive/40 text-destructive")}
           >
-            {formatScorePct(grading.scorePct)} — {grading.passed ? "ناجح" : "لم تجتز بعد"}
+            <bdi dir="ltr">{formatScorePct(grading.scorePct)}</bdi> — {grading.passed ? t("passed") : t("notPassed")}
           </Badge>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -88,14 +92,18 @@ export function PracticePanel({ subject, unit }: { subject: SchoolSubject; unit:
                       {index + 1}. {original?.promptAr ?? question.id}
                     </p>
                     {question.isCorrect ? (
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" aria-label="إجابة صحيحة" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" aria-label={t("correctAria")} />
                     ) : (
-                      <XCircle className="h-4 w-4 shrink-0 text-destructive" aria-label="إجابة غير صحيحة" />
+                      <XCircle className="h-4 w-4 shrink-0 text-destructive" aria-label={t("wrongAria")} />
                     )}
                   </div>
                   <div className="mt-1 flex flex-wrap gap-3 text-xs text-muted-foreground">
-                    <span>اخترت: {question.chosenIndex === null ? "بدون إجابة" : original?.optionsAr[question.chosenIndex]}</span>
-                    <span>الصحيح: {original?.optionsAr[question.correctIndex]}</span>
+                    <span>
+                      {t("chose")} {question.chosenIndex === null ? t("noAnswerGiven") : original?.optionsAr[question.chosenIndex]}
+                    </span>
+                    <span>
+                      {t("correctIs")} {original?.optionsAr[question.correctIndex]}
+                    </span>
                   </div>
                   <ol className="mt-2 list-decimal space-y-1 ps-5 text-xs leading-6 text-muted-foreground">
                     {question.explanationStepsAr.map((step) => (
@@ -108,7 +116,7 @@ export function PracticePanel({ subject, unit }: { subject: SchoolSubject; unit:
           </ul>
           <Button type="button" variant="outline" onClick={handleRetake}>
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            إعادة المحاولة
+            {t("retake")}
           </Button>
         </CardContent>
       </Card>
@@ -118,9 +126,9 @@ export function PracticePanel({ subject, unit }: { subject: SchoolSubject; unit:
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">تدريبات الوحدة — تصحيح على الخادم</CardTitle>
+        <CardTitle className="text-base">{t("practiceTitle")}</CardTitle>
         <CardDescription>
-          أجبت عن {answered} من {unit.practice.length} — يتم التصحيح حصرياً على الخادم ثم تظهر شرح كل سؤال.
+          {t("practiceIntro")} {answered} {t("practiceOf")} {unit.practice.length} — {t("practiceGradedNote")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -134,7 +142,7 @@ export function PracticePanel({ subject, unit }: { subject: SchoolSubject; unit:
               <div
                 className="mt-2 grid gap-2"
                 role="radiogroup"
-                aria-label={`خيارات السؤال ${questionIndex + 1}`}
+                aria-label={`${t("optionsGroupAria")} ${questionIndex + 1}`}
               >
                 {question.optionsAr.map((option, optionIndex) => {
                   const optionId = `${question.id}-${optionIndex}`;
@@ -166,11 +174,9 @@ export function PracticePanel({ subject, unit }: { subject: SchoolSubject; unit:
           ))}
         </ul>
         <Button type="button" onClick={() => void handleSubmit()} disabled={submitting || answered === 0}>
-          {submitting ? "جارٍ التصحيح..." : "أرسل للتصحيح"}
+          {submitting ? t("submitting") : t("submitGrading")}
         </Button>
-        {answered === 0 ? (
-          <p className="text-xs text-muted-foreground">اختر إجابة سؤال واحد على الأقل لتفعيل زر التصحيح.</p>
-        ) : null}
+        {answered === 0 ? <p className="text-xs text-muted-foreground">{t("chooseOneHint")}</p> : null}
       </CardContent>
     </Card>
   );

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { LessonViewer } from "@/components/shared/lesson-viewer";
 import type { SchoolSubject, SchoolUnit } from "@/domains/school/core/types";
 import { estimateLessonMinutes, schoolLessonToBlocks } from "../../school-ui-helpers";
+import { SCHOOL_SUBJECT_LABELS, useSchoolLocale } from "@/lib/school-i18n";
 import { PracticePanel } from "./practice-panel";
 
 /**
@@ -25,18 +26,19 @@ export function UnitView({
   unit: SchoolUnit;
   gradeLabelAr: string;
 }) {
+  const { t, locale } = useSchoolLocale();
   const [activeIndex, setActiveIndex] = React.useState(0);
   const activeLesson = unit.lessons[Math.min(activeIndex, unit.lessons.length - 1)];
 
   return (
     <div className="space-y-8">
-      <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+      <nav aria-label={t("breadcrumbAria")} className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <Link href="/school" className="hover:text-foreground">
-          الثانوية العامة
+          {t("breadcrumbSchool")}
         </Link>
         <span aria-hidden="true">/</span>
         <Link href={`/school/${subject}`} className="hover:text-foreground">
-          {subject === "math" ? "الرياضيات" : "الفيزياء"}
+          {SCHOOL_SUBJECT_LABELS[subject][locale]}
         </Link>
         <span aria-hidden="true">/</span>
         <span className="text-foreground">{unit.titleAr}</span>
@@ -51,7 +53,7 @@ export function UnitView({
       </header>
 
       {unit.lessons.length > 1 ? (
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="دروس الوحدة">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label={t("unitLessonsAria")}>
           {unit.lessons.map((lesson, index) => (
             <Button
               key={lesson.slug}
@@ -74,12 +76,12 @@ export function UnitView({
           titleEn={activeLesson.titleEn}
           pillarBadge={gradeLabelAr}
           estimatedMinutes={estimateLessonMinutes(activeLesson)}
-          blocks={schoolLessonToBlocks(activeLesson)}
+          blocks={schoolLessonToBlocks(activeLesson, locale)}
           isCompleted={false}
         />
       ) : null}
 
-      <section aria-label="تدريبات الوحدة" className="space-y-4">
+      <section aria-label={t("unitPracticeAria")} className="space-y-4">
         <PracticePanel subject={subject} unit={unit} />
       </section>
 
@@ -87,7 +89,7 @@ export function UnitView({
         <Button asChild variant="outline" size="sm">
           <Link href={`/school/${subject}`}>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            عودة إلى قائمة الوحدات
+            {t("backToUnits")}
           </Link>
         </Button>
       </div>

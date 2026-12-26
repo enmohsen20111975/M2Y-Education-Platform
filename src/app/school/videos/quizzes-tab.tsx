@@ -6,17 +6,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { listExtraQuizzes, type ExtraQuiz } from "@/domains/school/media/media-service";
+import { quizSubjectLabel, useSchoolLocale } from "@/lib/school-i18n";
 
-const SUBJECT_LABELS: Record<string, string> = {
-  math: "رياضيات",
-  physics: "فيزياء",
-  chemistry: "كيمياء",
-  biology: "أحياء",
-  arabic: "لغة عربية",
-  science: "علوم",
-  general: "عام",
+const DIFFICULTY_KEYS: Record<string, "diffEasy" | "diffMedium" | "diffHard"> = {
+  easy: "diffEasy",
+  medium: "diffMedium",
+  hard: "diffHard",
 };
-const DIFFICULTY_LABELS: Record<string, string> = { easy: "سهل", medium: "متوسط", hard: "صعب" };
 
 interface RunnerState {
   quizId: number;
@@ -29,6 +25,7 @@ interface RunnerState {
  * over the cleaned extra quizzes — instant grading with explanations.
  */
 export function QuizzesTab() {
+  const { t, locale } = useSchoolLocale();
   const quizzes = React.useMemo(() => listExtraQuizzes(), []);
   const [state, setState] = React.useState<RunnerState | null>(null);
   const activeQuiz = state ? quizzes.find((quiz) => quiz.quizId === state.quizId) ?? null : null;
@@ -48,10 +45,7 @@ export function QuizzesTab() {
     <div className="space-y-5">
       {!state || !activeQuiz ? (
         <>
-          <p className="text-sm leading-7 text-muted-foreground">
-            {quizzes.length} اختبارات تدريبية سريعة ({quizzes.reduce((sum, quiz) => sum + quiz.questionCount, 0)} سؤالاً)
-            — اختر اختباراً وابدأ؛ التصحيح فوري مع شرح لكل إجابة.
-          </p>
+          <p className="text-sm leading-7 text-muted-foreground">{t("quizzesIntro")}</p>
           <ul className="grid gap-3 sm:grid-cols-2">
             {quizzes.map((quiz) => (
               <li key={quiz.quizId}>
@@ -66,9 +60,11 @@ export function QuizzesTab() {
                       {quiz.title}
                     </CardTitle>
                     <CardDescription className="flex flex-wrap items-center gap-1.5 text-xs">
-                      <Badge variant="outline">{SUBJECT_LABELS[quiz.subject] ?? quiz.subject}</Badge>
-                      <Badge variant="secondary">{DIFFICULTY_LABELS[quiz.difficulty]}</Badge>
-                      <span>{quiz.questionCount} أسئلة</span>
+                      <Badge variant="outline">{quizSubjectLabel(quiz.subject)[locale]}</Badge>
+                      <Badge variant="secondary">{t(DIFFICULTY_KEYS[quiz.difficulty] ?? "diffMedium")}</Badge>
+                      <span>
+                        {quiz.questionCount} {t("questionsOf")}
+                      </span>
                     </CardDescription>
                   </CardHeader>
                 </Card>
@@ -85,10 +81,12 @@ export function QuizzesTab() {
             <div className="flex items-center gap-2">
               {score ? (
                 <Badge variant={score.correct === score.total ? "default" : "outline"} className="text-sm">
-                  النتيجة: {score.correct}/{score.total}
+                  {t("scoreLabel")} <bdi dir="ltr">{score.correct}/{score.total}</bdi>
                 </Badge>
               ) : (
-                <Badge variant="outline">أجب عن {activeQuiz.questions.length} أسئلة ثم صحّح</Badge>
+                <Badge variant="outline">
+                  {t("answerPrompt")} {activeQuiz.questions.length} {t("thenGrade")}
+                </Badge>
               )}
               <Button
                 type="button"
@@ -96,10 +94,10 @@ export function QuizzesTab() {
                 onClick={() => setState({ ...state!, submitted: true })}
                 disabled={state!.submitted}
               >
-                صحّح الإجابات
+                {t("gradeBtn")}
               </Button>
               <Button type="button" size="sm" variant="outline" onClick={() => setState(null)}>
-                رجوع للقائمة
+                {t("backToList")}
               </Button>
               <Button
                 type="button"
@@ -108,7 +106,7 @@ export function QuizzesTab() {
                 onClick={() => setState({ quizId: activeQuiz.quizId, answers: {}, submitted: false })}
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                إعادة
+                {t("restartBtn")}
               </Button>
             </div>
           </div>
@@ -160,7 +158,7 @@ export function QuizzesTab() {
                   </div>
                   {state!.submitted && question.explanation ? (
                     <p className="mt-3 rounded-md bg-muted/60 px-3 py-2 text-sm leading-7 text-muted-foreground" dir="auto">
-                      التوضيح: {question.explanation}
+                      {t("explanationPrefix")} {question.explanation}
                     </p>
                   ) : null}
                 </li>

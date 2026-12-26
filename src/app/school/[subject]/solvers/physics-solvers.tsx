@@ -18,6 +18,7 @@ import {
   projectileRows,
   workPowerRows,
 } from "./solver-format";
+import { useSchoolLocale } from "@/lib/school-i18n";
 import {
   SolverError,
   SolverNumberField,
@@ -26,13 +27,16 @@ import {
   parseSolverNumber,
 } from "./solver-primitives";
 
-const SOLVE_LABEL = "احسب";
+function useSolverT() {
+  return useSchoolLocale().t;
+}
 
 /**
  * Ohm's law panel: leave exactly one of V / I / R empty and the canonical
  * W6 physics solver computes it (plus the dissipated power).
  */
 function OhmPanel() {
+  const t = useSolverT();
   const [voltage, setVoltage] = React.useState("");
   const [current, setCurrent] = React.useState("2");
   const [resistance, setResistance] = React.useState("10");
@@ -46,26 +50,26 @@ function OhmPanel() {
         current: parseSolverNumber(current) ?? undefined,
         resistance: parseSolverNumber(resistance) ?? undefined,
       });
-      setRows(ohmRows(result));
+      setRows(ohmRows(result, t));
       setError(null);
     } catch (caught) {
       setRows(null);
-      setError(caught instanceof Error ? caught.message : "تعذر حل قانون أوم.");
+      setError(caught instanceof Error ? caught.message : t("errOhm"));
     }
   }
 
   return (
     <SolverPanel
-      title="قانون أوم والقدرة الكهربية"
-      description="اترك حقلاً واحداً فارغاً فقط (V أو I أو R) لاحتسابه مع القدرة P."
+      title={t("ohmTitle")}
+      description={t("ohmDesc")}
     >
       <div className="grid gap-3 sm:grid-cols-3">
-        <SolverNumberField id="ohm-v" label="الجهد V (فولت)" value={voltage} onChange={setVoltage} placeholder="اتركه فارغاً للاحتساب" />
-        <SolverNumberField id="ohm-i" label="التيار I (أمبير)" value={current} onChange={setCurrent} />
-        <SolverNumberField id="ohm-r" label="المقاومة R (أوم)" value={resistance} onChange={setResistance} />
+        <SolverNumberField id="ohm-v" label={<bdi dir="ltr">V (volt)</bdi>} value={voltage} onChange={setVoltage} placeholder={t("leaveEmptyHint")} />
+        <SolverNumberField id="ohm-i" label={<bdi dir="ltr">I (ampere)</bdi>} value={current} onChange={setCurrent} />
+        <SolverNumberField id="ohm-r" label={<bdi dir="ltr">R (ohm)</bdi>} value={resistance} onChange={setResistance} />
       </div>
       <Button type="button" onClick={handleSolve}>
-        {SOLVE_LABEL}
+        {t("solveBtn")}
       </Button>
       <SolverError message={error} />
       {rows ? <SolverRows rows={rows} /> : null}
@@ -75,6 +79,7 @@ function OhmPanel() {
 
 /** Uniform acceleration kinematics panel. */
 function KinematicsPanel() {
+  const t = useSolverT();
   const [v0, setV0] = React.useState("0");
   const [acceleration, setAcceleration] = React.useState("2");
   const [time, setTime] = React.useState("5");
@@ -87,27 +92,27 @@ function KinematicsPanel() {
     const tNum = parseSolverNumber(time);
     if (v0Num === null || aNum === null || tNum === null) {
       setRows(null);
-      setError("أدخل قيماً رقمية للسرعة الابتدائية والتسارع والزمن.");
+      setError(t("errKinInput"));
       return;
     }
     try {
-      setRows(kinematicsRows(kinematicsUniformAcceleration({ initialVelocityMs: v0Num, accelerationMs2: aNum, timeS: tNum })));
+      setRows(kinematicsRows(kinematicsUniformAcceleration({ initialVelocityMs: v0Num, accelerationMs2: aNum, timeS: tNum }), t));
       setError(null);
     } catch (caught) {
       setRows(null);
-      setError(caught instanceof Error ? caught.message : "تعذر حل معادلات الحركة.");
+      setError(caught instanceof Error ? caught.message : t("errMotion"));
     }
   }
 
   return (
-    <SolverPanel title="معادلات الحركة بتسارع منتظم" description="السرعة النهائية والإزاحة من v₀ و a و t.">
+    <SolverPanel title={t("kinTitle")} description={t("kinDesc")}>
       <div className="grid gap-3 sm:grid-cols-3">
-        <SolverNumberField id="kin-v0" label="السرعة الابتدائية v₀ (m/s)" value={v0} onChange={setV0} />
-        <SolverNumberField id="kin-a" label="التسارع a (m/s²)" value={acceleration} onChange={setAcceleration} />
-        <SolverNumberField id="kin-t" label="الزمن t (s)" value={time} onChange={setTime} />
+        <SolverNumberField id="kin-v0" label={t("msV0")} value={v0} onChange={setV0} />
+        <SolverNumberField id="kin-a" label={<bdi dir="ltr">a (m/s²)</bdi>} value={acceleration} onChange={setAcceleration} />
+        <SolverNumberField id="kin-t" label={<bdi dir="ltr">t (s)</bdi>} value={time} onChange={setTime} />
       </div>
       <Button type="button" onClick={handleSolve}>
-        {SOLVE_LABEL}
+        {t("solveBtn")}
       </Button>
       <SolverError message={error} />
       {rows ? <SolverRows rows={rows} /> : null}
@@ -117,6 +122,7 @@ function KinematicsPanel() {
 
 /** Projectile motion panel (flat ground, optional custom gravity). */
 function ProjectilePanel() {
+  const t = useSolverT();
   const [speed, setSpeed] = React.useState("20");
   const [angle, setAngle] = React.useState("30");
   const [gravity, setGravity] = React.useState("");
@@ -129,7 +135,7 @@ function ProjectilePanel() {
     const gravityNum = parseSolverNumber(gravity);
     if (speedNum === null || angleNum === null || (gravity !== "" && gravityNum === null)) {
       setRows(null);
-      setError("أدخل السرعة الابتدائية والزاوية، والجاذبية اختيارية (اتركها فارغة = 9.81).");
+      setError(t("errProjInput"));
       return;
     }
     try {
@@ -138,23 +144,23 @@ function ProjectilePanel() {
         angleDeg: angleNum,
         ...(gravityNum !== null ? { gravityMs2: gravityNum } : {}),
       });
-      setRows(projectileRows(result));
+      setRows(projectileRows(result, t));
       setError(null);
     } catch (caught) {
       setRows(null);
-      setError(caught instanceof Error ? caught.message : "تعذر حل حركة المقذوفات.");
+      setError(caught instanceof Error ? caught.message : t("errProjectile"));
     }
   }
 
   return (
-    <SolverPanel title="حركة المقذوفات" description="مقذوف من مستوى الأرض: زمن الطيران والأقصى ارتفاع والمدى.">
+    <SolverPanel title={t("projTitle")} description={t("projDesc")}>
       <div className="grid gap-3 sm:grid-cols-3">
-        <SolverNumberField id="proj-v0" label="السرعة الابتدائية (m/s)" value={speed} onChange={setSpeed} />
-        <SolverNumberField id="proj-angle" label="زاوية الإطلاق (°) بين 0 و 90" value={angle} onChange={setAngle} />
-        <SolverNumberField id="proj-g" label="الجاذبية g (m/s²) — اختياري" value={gravity} onChange={setGravity} placeholder="9.81" />
+        <SolverNumberField id="proj-v0" label={t("msV0")} value={speed} onChange={setSpeed} />
+        <SolverNumberField id="proj-angle" label={`${t("msAngle")} 0–90`} value={angle} onChange={setAngle} />
+        <SolverNumberField id="proj-g" label={`${t("msG")} — ${t("optionalGravity")}`} value={gravity} onChange={setGravity} placeholder="9.81" />
       </div>
       <Button type="button" onClick={handleSolve}>
-        {SOLVE_LABEL}
+        {t("solveBtn")}
       </Button>
       <SolverError message={error} />
       {rows ? <SolverRows rows={rows} /> : null}
@@ -164,6 +170,7 @@ function ProjectilePanel() {
 
 /** Work & power panel: W = F·d·cosθ then P = W/t. */
 function WorkPowerPanel() {
+  const t = useSolverT();
   const [force, setForce] = React.useState("10");
   const [displacement, setDisplacement] = React.useState("5");
   const [angle, setAngle] = React.useState("0");
@@ -178,29 +185,29 @@ function WorkPowerPanel() {
     const tNum = parseSolverNumber(time);
     if (forceNum === null || dNum === null || tNum === null) {
       setRows(null);
-      setError("أدخل قيماً رقمية للقوة والإزاحة والزمن (الزاوية اختيارية وبالدرجات).");
+      setError(t("errWorkInput"));
       return;
     }
     try {
       const workJ = workDone({ forceN: forceNum, displacementM: dNum, angleDeg: angleNum });
-      setRows(workPowerRows(workJ, powerW({ workJ, timeS: tNum })));
+      setRows(workPowerRows(workJ, powerW({ workJ, timeS: tNum }), t));
       setError(null);
     } catch (caught) {
       setRows(null);
-      setError(caught instanceof Error ? caught.message : "تعذر حساب الشغل والقدرة.");
+      setError(caught instanceof Error ? caught.message : t("errWorkPower"));
     }
   }
 
   return (
-    <SolverPanel title="الشغل والقدرة" description="W = F·d·cos(θ) والقدرة P = W/t.">
+    <SolverPanel title={t("workTitle")} description={<bdi dir="ltr">W = F·d·cos(θ) · P = W/t</bdi>}>
       <div className="grid gap-3 sm:grid-cols-4">
-        <SolverNumberField id="wp-f" label="القوة F (N)" value={force} onChange={setForce} />
-        <SolverNumberField id="wp-d" label="الإزاحة d (m)" value={displacement} onChange={setDisplacement} />
-        <SolverNumberField id="wp-angle" label="الزاوية θ (°)" value={angle} onChange={setAngle} />
-        <SolverNumberField id="wp-t" label="الزمن t (s)" value={time} onChange={setTime} />
+        <SolverNumberField id="wp-f" label={<bdi dir="ltr">F (N)</bdi>} value={force} onChange={setForce} />
+        <SolverNumberField id="wp-d" label={<bdi dir="ltr">d (m)</bdi>} value={displacement} onChange={setDisplacement} />
+        <SolverNumberField id="wp-angle" label={<bdi dir="ltr">θ (°)</bdi>} value={angle} onChange={setAngle} />
+        <SolverNumberField id="wp-t" label={<bdi dir="ltr">t (s)</bdi>} value={time} onChange={setTime} />
       </div>
       <Button type="button" onClick={handleSolve}>
-        {SOLVE_LABEL}
+        {t("solveBtn")}
       </Button>
       <SolverError message={error} />
       {rows ? <SolverRows rows={rows} /> : null}
@@ -210,6 +217,7 @@ function WorkPowerPanel() {
 
 /** Kinetic & potential energy panel. */
 function EnergyPanel() {
+  const t = useSolverT();
   const [mass, setMass] = React.useState("2");
   const [velocity, setVelocity] = React.useState("3");
   const [height, setHeight] = React.useState("5");
@@ -222,29 +230,29 @@ function EnergyPanel() {
     const hNum = parseSolverNumber(height);
     if (massNum === null || vNum === null || hNum === null) {
       setRows(null);
-      setError("أدخل قيماً رقمية للكتلة والسرعة والارتفاع.");
+      setError(t("errEnergyInput"));
       return;
     }
     try {
       const kineticJ = kineticEnergyJ({ massKg: massNum, velocityMs: vNum });
       const potentialJ = potentialEnergyJ({ massKg: massNum, heightM: hNum });
-      setRows(energyRows(kineticJ, potentialJ));
+      setRows(energyRows(kineticJ, potentialJ, t));
       setError(null);
     } catch (caught) {
       setRows(null);
-      setError(caught instanceof Error ? caught.message : "تعذر حساب الطاقة.");
+      setError(caught instanceof Error ? caught.message : t("errEnergy"));
     }
   }
 
   return (
-    <SolverPanel title="الطاقة الحركية وطاقة الوضع" description="K = ½mv² و U = mgh (بجاذبية 9.81 m/s²).">
+    <SolverPanel title={t("energyTitle")} description={<bdi dir="ltr">K = ½mv² · U = mgh (g = 9.81 m/s²)</bdi>}>
       <div className="grid gap-3 sm:grid-cols-3">
-        <SolverNumberField id="en-m" label="الكتلة m (kg)" value={mass} onChange={setMass} />
-        <SolverNumberField id="en-v" label="السرعة v (m/s)" value={velocity} onChange={setVelocity} />
-        <SolverNumberField id="en-h" label="الارتفاع h (m)" value={height} onChange={setHeight} />
+        <SolverNumberField id="en-m" label={t("msMass")} value={mass} onChange={setMass} />
+        <SolverNumberField id="en-v" label={<bdi dir="ltr">v (m/s)</bdi>} value={velocity} onChange={setVelocity} />
+        <SolverNumberField id="en-h" label={<bdi dir="ltr">h (m)</bdi>} value={height} onChange={setHeight} />
       </div>
       <Button type="button" onClick={handleSolve}>
-        {SOLVE_LABEL}
+        {t("solveBtn")}
       </Button>
       <SolverError message={error} />
       {rows ? <SolverRows rows={rows} /> : null}

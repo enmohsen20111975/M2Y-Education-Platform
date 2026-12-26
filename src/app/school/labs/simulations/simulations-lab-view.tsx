@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MathFormula } from "@/components/shared/lesson/math-text";
+import { useSchoolLocale, type SchoolTextKey } from "@/lib/school-i18n";
 import {
   computeSimulation,
   defaultChoices,
@@ -26,10 +27,10 @@ import { SimVisualizer } from "./sim-visualizers";
 
 type SubjectFilter = "all" | "physics" | "math";
 
-const SUBJECT_LABELS: Record<SubjectFilter, string> = {
-  all: "الكل",
-  physics: "الفيزياء",
-  math: "الرياضيات",
+const FILTER_KEYS: Record<SubjectFilter, SchoolTextKey> = {
+  all: "filterAll",
+  physics: "filterPhysics",
+  math: "filterMath",
 };
 
 function ParamSlider({
@@ -64,11 +65,13 @@ function ParamSlider({
 }
 
 function ChoiceSwitches({
+  tLabel,
   label,
   options,
   value,
   onChange,
 }: {
+  tLabel: (key: SchoolTextKey) => string;
   label: string;
   options: readonly string[];
   value: string;
@@ -87,7 +90,7 @@ function ChoiceSwitches({
             className="h-7 px-2.5 text-xs"
             onClick={() => onChange(option)}
           >
-            {option === "series" ? "تسلسلي" : option === "parallel" ? "توازي" : option === "0" ? "0" : option === "1" ? "1" : option}
+            {option === "series" ? tLabel("choiceSeries") : option === "parallel" ? tLabel("choiceParallel") : option}
           </Button>
         ))}
       </div>
@@ -96,6 +99,7 @@ function ChoiceSwitches({
 }
 
 function SimDetail({ sim }: { sim: InteractiveSimulation }) {
+  const { t } = useSchoolLocale();
   const [values, setValues] = React.useState<Record<string, number>>(() => defaultValues(sim));
   const [choices, setChoices] = React.useState<Record<string, string>>(() => defaultChoices(sim));
   const readouts = React.useMemo(() => computeSimulation(sim, values, choices), [sim, values, choices]);
@@ -107,7 +111,7 @@ function SimDetail({ sim }: { sim: InteractiveSimulation }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="text-lg">{sim.titleAr}</CardTitle>
           <Badge variant={sim.subject === "physics" ? "default" : "secondary"}>
-            {sim.subject === "physics" ? "فيزياء" : "رياضيات"}
+            {sim.subject === "physics" ? t("subjectPhysics") : t("subjectMath")}
           </Badge>
         </div>
         <p className="text-sm leading-7 text-muted-foreground">{sim.descriptionAr}</p>
@@ -126,6 +130,7 @@ function SimDetail({ sim }: { sim: InteractiveSimulation }) {
           {(sim.choices ?? []).map((choice) => (
             <ChoiceSwitches
               key={choice.key}
+              tLabel={t}
               label={choice.labelAr}
               options={choice.options}
               value={choices[choice.key] ?? choice.default}
@@ -135,7 +140,7 @@ function SimDetail({ sim }: { sim: InteractiveSimulation }) {
         </div>
         <div className="space-y-3">
           <SimVisualizer sim={sim} values={values} choices={choices} />
-          <div className="grid gap-2 sm:grid-cols-2" aria-label="القراءات الحية">
+          <div className="grid gap-2 sm:grid-cols-2" aria-label={t("liveReadoutsAria")}>
             {readouts.map((readout) => (
               <div
                 key={readout.labelAr}
@@ -144,12 +149,12 @@ function SimDetail({ sim }: { sim: InteractiveSimulation }) {
                 }`}
               >
                 <span className="text-muted-foreground">{readout.labelAr}</span>
-                <span className="font-mono font-medium tabular-nums" dir="rtl">{readout.valueAr}</span>
+                <bdi dir="ltr" className="font-mono font-medium tabular-nums">{readout.valueAr}</bdi>
               </div>
             ))}
           </div>
           <div className="rounded-lg border border-emerald-600/30 bg-emerald-50 px-4 py-3 text-sm leading-7 dark:bg-emerald-950/30">
-            <span className="font-bold text-emerald-800 dark:text-emerald-300">خلاصة الدرس: </span>
+            <span className="font-bold text-emerald-800 dark:text-emerald-300">{t("takeawayLabel")} </span>
             <span className="text-emerald-900 dark:text-emerald-200">{sim.takeawayAr}</span>
           </div>
         </div>
@@ -166,6 +171,7 @@ function SimDetail({ sim }: { sim: InteractiveSimulation }) {
 }
 
 export function SimulationsLabView() {
+  const { t } = useSchoolLocale();
   const [filter, setFilter] = React.useState<SubjectFilter>("all");
   const [selectedId, setSelectedId] = React.useState<string>(SIMULATIONS[0].id);
   const visible = React.useMemo(() => filterSimulations(filter === "all" ? undefined : filter), [filter]);
@@ -179,18 +185,14 @@ export function SimulationsLabView() {
       <header className="space-y-3">
         <Badge variant="secondary">
           <Atom className="h-3.5 w-3.5" aria-hidden="true" />
-          مختبر المحاكيات العلمية والإنفوجرافيك — الثانوية العامة
+          {t("simsBadge")}
         </Badge>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">المحاكيات التفاعلية</h1>
-        <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-          عشر محاكاة تفاعلية تغطي فصول الفيزياء (أوم وكيرشوف والحث والرنين والكهروضوئي والبوابات)
-          والرياضيات (المشتقة والتكامل وأرجاند والمتجهات) — كل محاكاة بشرائح حية وصيغة KaTeX وخلاصة
-          تعليمية، مع إنفوجرافيك مرتبط بكل فصل.
-        </p>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("simsTitle")}</h1>
+        <p className="max-w-3xl text-base leading-8 text-muted-foreground">{t("simsSubtitle")}</p>
       </header>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="تصفية المادة">
-        {(Object.keys(SUBJECT_LABELS) as SubjectFilter[]).map((subject) => (
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t("filterAria")}>
+        {(Object.keys(FILTER_KEYS) as SubjectFilter[]).map((subject) => (
           <Button
             key={subject}
             type="button"
@@ -199,12 +201,12 @@ export function SimulationsLabView() {
             onClick={() => setFilter(subject)}
           >
             {subject === "math" ? <Sigma className="h-3.5 w-3.5" aria-hidden="true" /> : <Atom className="h-3.5 w-3.5" aria-hidden="true" />}
-            {SUBJECT_LABELS[subject]} ({filterSimulations(subject === "all" ? undefined : subject).length})
+            {t(FILTER_KEYS[subject])} ({filterSimulations(subject === "all" ? undefined : subject).length})
           </Button>
         ))}
       </div>
 
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="قائمة المحاكيات">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label={t("simsListAria")}>
         {visible.map((sim) => (
           <li key={sim.id}>
             <button
@@ -218,8 +220,8 @@ export function SimulationsLabView() {
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <Badge variant="outline" className="text-[10px]">{sim.subject === "physics" ? "فيزياء" : "رياضيات"}</Badge>
-                <span className="text-[10px] text-muted-foreground">{sim.category === "experiment" ? "تجربة" : sim.category === "calculator" ? "حاسبة" : "تصور"}</span>
+                <Badge variant="outline" className="text-[10px]">{sim.subject === "physics" ? t("subjectPhysics") : t("subjectMath")}</Badge>
+                <span className="text-[10px] text-muted-foreground">{sim.category === "experiment" ? t("catExperiment") : sim.category === "calculator" ? t("catCalculator") : t("catVisual")}</span>
               </div>
               <h3 className="mt-2 text-sm font-bold leading-6">{sim.titleAr}</h3>
               <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{sim.descriptionAr}</p>

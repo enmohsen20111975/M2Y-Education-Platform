@@ -22,6 +22,7 @@ import {
   quadraticRows,
   vector2Rows,
 } from "./solver-format";
+import { useSchoolLocale } from "@/lib/school-i18n";
 import {
   SolverError,
   SolverNumberField,
@@ -31,10 +32,13 @@ import {
   parseSolverNumber,
 } from "./solver-primitives";
 
-const SOLVE_LABEL = "احسب";
+function useSolverT() {
+  return useSchoolLocale().t;
+}
 
 /** Quadratic equation panel: a·x² + b·x + c = 0 (canonical W6 math solver). */
 function QuadraticPanel() {
+  const t = useSolverT();
   const [a, setA] = React.useState("1");
   const [b, setB] = React.useState("-3");
   const [c, setC] = React.useState("2");
@@ -47,22 +51,22 @@ function QuadraticPanel() {
     const cNum = parseSolverNumber(c);
     if (aNum === null || bNum === null || cNum === null) {
       setRows(null);
-      setError("أدخل قيماً رقمية لكل المعاملات a و b و c.");
+      setError(t("errQuadInput"));
       return;
     }
     try {
-      setRows(quadraticRows(solveQuadratic(aNum, bNum, cNum)));
+      setRows(quadraticRows(solveQuadratic(aNum, bNum, cNum), t));
       setError(null);
     } catch (caught) {
       setRows(null);
-      setError(caught instanceof Error ? caught.message : "تعذر حل المعادلة.");
+      setError(caught instanceof Error ? caught.message : t("errGeneric"));
     }
   }
 
   return (
     <SolverPanel
-      title="حل المعادلة التربيعية"
-      description="المميز Δ والجذرين — جذر حقيقي أو زوج مركب حسب قيمة المميز."
+      title={t("quadTitle")}
+      description={t("quadDesc")}
     >
       <div className="grid gap-3 sm:grid-cols-3">
         <SolverNumberField id="quad-a" label="المعامل a" value={a} onChange={setA} />
@@ -70,7 +74,7 @@ function QuadraticPanel() {
         <SolverNumberField id="quad-c" label="المعامل c" value={c} onChange={setC} />
       </div>
       <Button type="button" onClick={handleSolve}>
-        {SOLVE_LABEL}
+        {t("solveBtn")}
       </Button>
       <SolverError message={error} />
       {rows ? <SolverRows rows={rows} /> : null}
@@ -80,6 +84,7 @@ function QuadraticPanel() {
 
 /** Calculus panel: numeric derivative at a point + definite integral over [a, b]. */
 function CalculusPanel() {
+  const t = useSolverT();
   const [functionId, setFunctionId] = React.useState<string>(CALCULUS_FUNCTIONS[0].id);
   const [x, setX] = React.useState("2");
   const [a, setA] = React.useState("0");
@@ -95,45 +100,48 @@ function CalculusPanel() {
     const bNum = parseSolverNumber(b);
     if (xNum === null || aNum === null || bNum === null) {
       setRows(null);
-      setError("أدخل قيماً رقمية للنقطة x وحدود التكامل a و b.");
+      setError(t("errCalcInput"));
       return;
     }
     try {
       const derivative = numericDerivative(selected.fn, xNum);
       const integral = numericIntegral(selected.fn, aNum, bNum);
       setRows([
-        { label: `f'(${formatNumber(xNum)}) بالفروق المركزية`, value: formatNumber(derivative) },
-        { label: `∫ f(x) dx على [${formatNumber(aNum)}, ${formatNumber(bNum)}] (سيمبسون)`, value: formatNumber(integral) },
+        { label: `f'(${formatNumber(xNum)}) ${t("derivCentral")}`, value: formatNumber(derivative) },
+        { label: `∫ f(x) dx [${formatNumber(aNum)}, ${formatNumber(bNum)}] (${t("integralSimpson")})`, value: formatNumber(integral) },
       ]);
       setError(null);
     } catch (caught) {
       setRows(null);
-      setError(caught instanceof Error ? caught.message : "تعذر إجراء الاشتقاق أو التكامل.");
+      setError(caught instanceof Error ? caught.message : t("errDerivative"));
     }
   }
 
   return (
     <SolverPanel
-      title="التفاضل والتكامل العددي"
-      description="مشتقة مركزية عند نقطة وتكامل محدد بطريقة سيمبسون — اختر الدالة من القائمة."
+      title={t("calcTitle")}
+      description={t("calcDesc")}
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <SolverSelectField
           id="calc-fn"
-          label="الدالة"
+          label={t("fieldFunction")}
           value={selected.id}
           options={CALCULUS_FUNCTIONS.map((entry) => ({ value: entry.id, labelAr: entry.labelAr }))}
           onChange={setFunctionId}
         />
-        <SolverNumberField id="calc-x" label="نقطة الاشتقاق x" value={x} onChange={setX} />
-        <SolverNumberField id="calc-a" label="الحد الأدنى a" value={a} onChange={setA} />
-        <SolverNumberField id="calc-b" label="الحد الأعلى b" value={b} onChange={setB} />
+        <SolverNumberField id="calc-x" label={t("fieldDerivAt")} value={x} onChange={setX} />
+        <SolverNumberField id="calc-a" label={t("fieldMinA")} value={a} onChange={setA} />
+        <SolverNumberField id="calc-b" label={t("fieldMaxB")} value={b} onChange={setB} />
       </div>
       {selected.domainNoteAr ? (
-        <p className="text-xs text-muted-foreground">ملاحظة المجال: {selected.domainNoteAr}</p>
+        <p className="text-xs text-muted-foreground">
+          {t("domainNotePrefix")}{" "}
+          {selected.domainNoteKey ? <bdi dir="ltr">{t(selected.domainNoteKey)}</bdi> : selected.domainNoteAr}
+        </p>
       ) : null}
       <Button type="button" onClick={handleSolve}>
-        {SOLVE_LABEL}
+        {t("solveBtn")}
       </Button>
       <SolverError message={error} />
       {rows ? <SolverRows rows={rows} /> : null}
@@ -143,6 +151,7 @@ function CalculusPanel() {
 
 /** 2D vectors panel: magnitudes, sum, difference, dot product and angle. */
 function Vector2Panel() {
+  const t = useSolverT();
   const [ax, setAx] = React.useState("3");
   const [ay, setAy] = React.useState("4");
   const [bx, setBx] = React.useState("1");
@@ -154,7 +163,7 @@ function Vector2Panel() {
     const values = [ax, ay, bx, by].map(parseSolverNumber);
     if (values.some((value) => value === null)) {
       setRows(null);
-      setError("أدخل مركبات رقمية للمتجهين a و b.");
+      setError(t("errVecInput"));
       return;
     }
     try {
@@ -169,19 +178,20 @@ function Vector2Panel() {
           sub: subVec2,
           dot: dotVec2,
           angleBetween: angleBetweenVec2,
+          translate: t,
         }),
       );
       setError(null);
     } catch (caught) {
       setRows(null);
-      setError(caught instanceof Error ? caught.message : "تعذر إجراء عملية المتجهات.");
+      setError(caught instanceof Error ? caught.message : t("errVector"));
     }
   }
 
   return (
     <SolverPanel
-      title="المتجهات في المستوى (2D)"
-      description="الطول والمجموع والطرح والضرب القياسي والزاوية بين متجهين."
+      title={t("vec2Title")}
+      description={t("vec2Desc")}
     >
       <div className="grid gap-3 sm:grid-cols-4">
         <SolverNumberField id="vec-ax" label="aₓ" value={ax} onChange={setAx} />
@@ -190,7 +200,7 @@ function Vector2Panel() {
         <SolverNumberField id="vec-by" label="bᵧ" value={by} onChange={setBy} />
       </div>
       <Button type="button" onClick={handleSolve}>
-        {SOLVE_LABEL}
+        {t("solveBtn")}
       </Button>
       <SolverError message={error} />
       {rows ? <SolverRows rows={rows} /> : null}
@@ -200,6 +210,7 @@ function Vector2Panel() {
 
 /** 3D cross product panel. */
 function Cross3Panel() {
+  const t = useSolverT();
   const [ax, setAx] = React.useState("1");
   const [ay, setAy] = React.useState("0");
   const [az, setAz] = React.useState("0");
@@ -213,7 +224,7 @@ function Cross3Panel() {
     const values = [ax, ay, az, bx, by, bz].map(parseSolverNumber);
     if (values.some((value) => value === null)) {
       setRows(null);
-      setError("أدخل المركبات الست للمتجهين a و b.");
+      setError(t("errCrossInput"));
       return;
     }
     const [n0, n1, n2, n3, n4, n5] = values as number[];
@@ -229,7 +240,7 @@ function Cross3Panel() {
   }
 
   return (
-    <SolverPanel title="الضرب الاتجاهي في الفراغ (3D)" description="a × b وطوله — متعامد على مستوى المتجهين.">
+    <SolverPanel title={t("cross3Title")} description={t("cross3Desc")}>
       <div className="grid gap-3 sm:grid-cols-3">
         <SolverNumberField id="cross-ax" label="aₓ" value={ax} onChange={setAx} />
         <SolverNumberField id="cross-ay" label="aᵧ" value={ay} onChange={setAy} />
@@ -239,7 +250,7 @@ function Cross3Panel() {
         <SolverNumberField id="cross-bz" label="b_z" value={bz} onChange={setBz} />
       </div>
       <Button type="button" onClick={handleSolve}>
-        {SOLVE_LABEL}
+        {t("solveBtn")}
       </Button>
       <SolverError message={error} />
       {rows ? <SolverRows rows={rows} /> : null}

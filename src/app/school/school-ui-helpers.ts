@@ -11,6 +11,8 @@ import type {
   SchoolSubject,
   SchoolUnit,
 } from "@/domains/school/core/types";
+import { schoolText } from "@/lib/school-i18n";
+import type { Locale } from "@/lib/i18n";
 
 // ─────────────────────────── Subject metadata ───────────────────────────
 
@@ -74,27 +76,29 @@ export function estimateLessonMinutes(lesson: Lesson): number {
  * notes. Lessons without the optional rich fields render exactly as before —
  * 100% backward-compatible.
  */
-export function schoolLessonToBlocks(lesson: Lesson): LessonBlock[] {
+export function schoolLessonToBlocks(lesson: Lesson, locale?: Locale): LessonBlock[] {
+  const tr = locale ? schoolText(locale) : null;
+  const blockTitle = (ar: string, key: Parameters<ReturnType<typeof schoolText>>[0]) => (tr ? tr(key) : ar);
   const blocks: LessonBlock[] = [];
   if (lesson.analogyAr) {
     blocks.push({
       type: "callout",
       variant: "tip",
-      title: "تشبيه يقرّب الفكرة",
+      title: blockTitle("تشبيه يقرّب الفكرة", "blockAnalogy"),
       text: lesson.analogyAr,
     });
   }
   blocks.push(
-    { type: "heading", level: 2, text: "أهداف الدرس" },
+    { type: "heading", level: 2, text: blockTitle("أهداف الدرس", "blockObjectives") },
     { type: "list", items: [...lesson.objectivesAr] },
   );
   if (lesson.deepExplanationAr && lesson.deepExplanationAr.length > 0) {
-    blocks.push({ type: "heading", level: 2, text: "شرح معمّق خطوة بخطوة" });
+    blocks.push({ type: "heading", level: 2, text: blockTitle("شرح معمّق خطوة بخطوة", "blockDeepExplanation") });
     for (const paragraph of lesson.deepExplanationAr) {
       blocks.push({ type: "paragraph", text: paragraph });
     }
   }
-  blocks.push({ type: "heading", level: 2, text: "القوانين الأساسية" });
+  blocks.push({ type: "heading", level: 2, text: blockTitle("القوانين الأساسية", "blockFormulas") });
   for (const latex of lesson.formulasLatex) {
     blocks.push({ type: "formula", latex });
   }
@@ -102,16 +106,16 @@ export function schoolLessonToBlocks(lesson: Lesson): LessonBlock[] {
     blocks.push(...lesson.blocks);
   }
   lesson.workedExamples.forEach((example, index) => {
-    blocks.push({ type: "heading", level: 3, text: `مثال ${index + 1}: ${example.problemAr}` });
+    blocks.push({ type: "heading", level: 3, text: `${blockTitle("مثال", "blockExample")} ${index + 1}: ${example.problemAr}` });
     blocks.push({ type: "list", items: [...example.stepsAr], ordered: true });
     blocks.push({
       type: "callout",
       variant: "tip",
-      title: "الإجابة النهائية",
+      title: blockTitle("الإجابة النهائية", "blockFinalAnswer"),
       text: example.finalAnswerAr,
     });
   });
-  blocks.push({ type: "heading", level: 2, text: "ملاحظات مهمة" });
+  blocks.push({ type: "heading", level: 2, text: blockTitle("ملاحظات مهمة", "blockKeyNotes") });
   blocks.push({ type: "list", items: [...lesson.keyNotesAr] });
   return blocks;
 }

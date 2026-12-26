@@ -11,6 +11,7 @@ import { StatusBanner, StatusLoadingBlock } from "@/components/shared/status-ban
 import { fetchJson } from "@/lib/http-client";
 import type { SchoolSubject, SchoolUnit } from "@/domains/school/core/types";
 import { SUBJECT_META } from "../school-ui-helpers";
+import { SCHOOL_SUBJECT_LABELS, SCHOOL_SUBJECT_TAGLINES, useSchoolLocale } from "@/lib/school-i18n";
 import { MathSolvers } from "./solvers/math-solvers";
 import { PhysicsSolvers } from "./solvers/physics-solvers";
 
@@ -26,7 +27,10 @@ interface SubjectCurriculum {
  * solvers composed directly from the canonical W6 solver modules.
  */
 export function SubjectView({ subject }: { subject: SchoolSubject }) {
+  const { t, locale } = useSchoolLocale();
   const meta = SUBJECT_META[subject];
+  const subjectLabel = SCHOOL_SUBJECT_LABELS[subject][locale];
+  const subjectTagline = SCHOOL_SUBJECT_TAGLINES[subject][locale];
   const [state, setState] = React.useState<"loading" | "ready" | "error">("loading");
   const [curriculum, setCurriculum] = React.useState<SubjectCurriculum | null>(null);
   const [error, setError] = React.useState<string | null>(null);
@@ -68,18 +72,24 @@ export function SubjectView({ subject }: { subject: SchoolSubject }) {
             ) : (
               <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
             )}
-            {meta.labelAr}
+            {subjectLabel}
           </Badge>
           {curriculum ? (
             <>
-              <Badge variant="outline">{curriculum.units.length} وحدة</Badge>
-              <Badge variant="outline">{lessonCount} درس</Badge>
-              <Badge variant="outline">{practiceCount} تدريب</Badge>
+              <Badge variant="outline">
+                {curriculum.units.length} {t("unitsWord")}
+              </Badge>
+              <Badge variant="outline">
+                {lessonCount} {t("lessonsWord")}
+              </Badge>
+              <Badge variant="outline">
+                {practiceCount} {t("drillsWord")}
+              </Badge>
             </>
           ) : null}
         </div>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{meta.labelAr}</h1>
-        <p className="max-w-3xl text-base leading-8 text-muted-foreground">{meta.taglineAr}</p>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{subjectLabel}</h1>
+        <p className="max-w-3xl text-base leading-8 text-muted-foreground">{subjectTagline}</p>
         {curriculum ? (
           <p className="text-sm text-muted-foreground">{curriculum.gradeLabelAr}</p>
         ) : null}
@@ -93,25 +103,25 @@ export function SubjectView({ subject }: { subject: SchoolSubject }) {
           message={error ?? undefined}
           action={
             <Button type="button" size="sm" variant="outline" onClick={refetch}>
-              إعادة المحاولة
+              {t("retry")}
             </Button>
           }
         />
       ) : null}
 
       {state === "ready" && curriculum && curriculum.units.length === 0 ? (
-        <StatusBanner state="empty" title="لا توجد وحدات منشورة بعد" />
+        <StatusBanner state="empty" title={t("noUnitsYet")} />
       ) : null}
 
       {state === "ready" && curriculum && curriculum.units.length > 0 ? (
         <Tabs defaultValue="units" className="w-full">
-          <TabsList aria-label="أقسام المقرر">
-            <TabsTrigger value="units">الوحدات والدروس</TabsTrigger>
-            <TabsTrigger value="solvers">حلابات تفاعلية</TabsTrigger>
+          <TabsList aria-label={t("curriculumTabsAria")}>
+            <TabsTrigger value="units">{t("unitsTab")}</TabsTrigger>
+            <TabsTrigger value="solvers">{t("solversTab")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="units" className="mt-6">
-            <ul className="grid gap-4 md:grid-cols-2" aria-label="قائمة الوحدات">
+            <ul className="grid gap-4 md:grid-cols-2" aria-label={t("unitsListAria")}>
               {curriculum.units.map((unit) => (
                 <li key={unit.slug}>
                   <Card className="h-full transition-shadow hover:shadow-md">
@@ -124,12 +134,16 @@ export function SubjectView({ subject }: { subject: SchoolSubject }) {
                     <CardContent className="space-y-4">
                       <p className="text-sm leading-7 text-muted-foreground">{unit.summaryAr}</p>
                       <div className="flex flex-wrap gap-2 text-xs">
-                        <Badge variant="secondary">{unit.lessons.length} دروس</Badge>
-                        <Badge variant="secondary">{unit.practice.length} تدريبات</Badge>
+                        <Badge variant="secondary">
+                          {unit.lessons.length} {t("lessonsCountBadge")}
+                        </Badge>
+                        <Badge variant="secondary">
+                          {unit.practice.length} {t("drillsCountBadge")}
+                        </Badge>
                       </div>
                       <Button asChild size="sm" className="w-full">
                         <Link href={`/school/${subject}/${unit.slug}`}>
-                          افتح الوحدة
+                          {t("openUnit")}
                           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                         </Link>
                       </Button>
