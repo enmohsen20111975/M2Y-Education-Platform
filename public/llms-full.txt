@@ -6,7 +6,7 @@
 - Brand Storefront Hub: https://m2y.net
 - Languages: Arabic (primary, RTL) and English (bilingual technical terminology, BiDi isolated)
 - Math & Science Rendering: KaTeX (academic typography, zero raw LaTeX)
-- Privacy & Performance Architecture: All free tools (PDF, CSV, Diagrams) and simulators run 100% client-side in the browser; server-side APIs enforce RBAC and entitlement verification.
+- Privacy & Performance Architecture: All free tools (PDF, CSV, Diagrams, BI reports) and simulators run 100% client-side in the browser; server-side APIs enforce RBAC and entitlement verification.
 
 ## 1. International Professional Certifications (`/certifications`)
 All 7 credentials include structured Arabic-first lessons with English terminology, KaTeX formulas, worked industrial examples, exam banks with standard citations, FSRS-4.5 spaced-repetition flashcards, case studies, cheatsheets, and downloadable PDF Completion Certificates upon passing:
@@ -25,33 +25,61 @@ All 7 credentials include structured Arabic-first lessons with English terminolo
   - Hydraulic: Pipe Flow & Friction (Darcy-Weisbach), Pump Power, Pump NPSHa, Orifice Flow.
   - HVAC: Cooling Load, Duct Sizing.
   - Civil: Concrete Mix Volume, RC Beam Bending.
+  - Reliability: OEE, MTBF & Reliability.
   - Pro Deliverable: Instant downloadable PDF Engineering Calculation Reports (`pdf-lib`, client-side).
 - Engineering Pipelines & IEC/NEC Tables (`/engineering/pipelines`):
   - Chained multi-step engineering workflows where each step's outputs feed the next step with pass/warn engineering checks.
   - Searchable IEC/NEC standard cable ampacity and industrial motor specification tables.
+- 298-Equation Interactive Encyclopedia (`/engineering/equations`):
+  - Searchable, solvable engineering equations with a safe (zero-`eval()`) expression engine across 5 discipline packs: Electrical (93), Civil (89), Mechanical (68), Chemical (34), Mathematics (14).
+- Scientific & Chemistry Workbench (`/engineering/scientific`):
+  - Scientific calculator, unit converter, physical constants reference, and an interactive chemistry lab (molar masses & reaction tooling).
 - Interactive Engineering Simulators (`/engineering/simulators`):
-  - Electrical DC Circuit Simulator (Modified Nodal Analysis on React Flow).
-  - Hydraulic Network Simulator (Newton-Raphson solver on React Flow).
+  - Electrical DC Circuit Simulator (`/engineering/simulators/electrical`, Modified Nodal Analysis on React Flow).
+  - Hydraulic Network Simulator (`/engineering/simulators/hydraulic`, Newton-Raphson solver on React Flow).
   - PLC & Ladder Logic Simulator (`/engineering/simulators/plc`): XIC/XIO/OTE/OTL/OTU/TON/TOF/CTU scan-cycle engine, live I/O panel, SVG Waveform Oscilloscope, 5 industrial presets.
+  - Digital Logic Gates Simulator (`/engineering/simulators/logic`): AND/OR/NOT/NAND/NOR/XOR/XNOR circuits with truth tables.
   - Hydraulic & Automation Training Lab (`/engineering/simulators/training`): Interactive hydraulic/pneumatic lessons + real circuit breakers & motors catalog.
-- Engineering Foundation Academy (`/engineering/academy`):
+- Engineering Foundation Academy (`/engineering/academy`) — 22 university-grade courses:
   - Thermodynamics (`/engineering/academy/thermodynamics`)
+  - Fluid Mechanics (`/engineering/academy/fluid-mechanics`)
   - Hydraulics & Hydrology (`/engineering/academy/hydraulics-and-hydrology`)
   - Electrical Circuits (`/engineering/academy/electrical-circuits`)
   - Digital Logic Design (`/engineering/academy/digital-logic-design`)
   - Engineering Chemistry (`/engineering/academy/engineering-chemistry`)
+  - Control Systems (`/engineering/academy/control-systems`)
+  - Electronics (`/engineering/academy/electronics`)
+  - Engineering Physics (`/engineering/academy/engineering-physics`)
+  - Engineering Mechanics (`/engineering/academy/engineering-mechanics`)
+  - Engineering Economics & Management (`/engineering/academy/engineering-economics-management`)
+  - Environmental Engineering (`/engineering/academy/environmental-engineering`)
+  - Geotechnical Engineering (`/engineering/academy/geotechnical-engineering`)
+  - Heat Transfer (`/engineering/academy/heat-transfer`)
+  - Machine Design (`/engineering/academy/machine-design`)
+  - Materials Science (`/engineering/academy/materials-science`)
+  - Mechanical Engineering Design (`/engineering/academy/mechanical-engineering-design`)
+  - Mechanical Vibrations (`/engineering/academy/mechanical-vibrations`)
+  - Mechanics of Materials (`/engineering/academy/mechanics-of-materials`)
+  - Structural Analysis (`/engineering/academy/structural-analysis`)
+  - Surveying (`/engineering/academy/surveying`)
+  - Transportation Engineering (`/engineering/academy/transportation-engineering`)
 
 ## 3. High School Science — الثانوية العامة المصرية (`/school`)
 - 70+ deep Arabic lessons with human-professor analogies, KaTeX equations, graduated worked examples, and 280+ server-graded practice questions with exam-trap warnings:
   - Mathematics (`/school/math`): Algebra & Solid Geometry, Calculus (Differentiation & Integration), Analytic Geometry & Statistics, Applied Mechanics (Statics & Dynamics).
   - Physics (`/school/physics`): All 8 official chapters (Electricity & Kirchhoff, Magnetism & Measuring Instruments, Electromagnetic Induction, AC RLC Circuits, Wave-Particle Duality, Atomic Spectra, Lasers, Modern Electronics & Logic Gates).
+- Video Academy (`/school/videos`):
+  - 400+ curriculum-aligned YouTube lesson videos (`youtube-nocookie`) across math, physics, science, and general subjects.
+  - Official Grade 10 & Grade 11 curriculum maps (31 books / 506 units / 498 lessons).
+  - 12 quick self-check quizzes wired to the outline lessons.
 - 4 Interactive High School Labs (`/school/labs`):
   - Mafs Interactive Function Plotter (`/school/labs/function-plotter`)
   - Matter.js 2D Physics Motion Lab (`/school/labs/motion-lab`)
   - Chapter Science Simulations & Infographics (`/school/labs/simulations`)
   - Step-by-Step Matrix & Determinant Solver (`/school/labs/matrix-solver`)
 
-## 4. Free Lead-Magnet Tools (`/free-tools`)
+## 4. Free Lead-Magnet Tools (`/free-tools`) — 4 tools, 100% client-side
 - CSV Data Analyzer (`/free-tools/data-analyzer`): PapaParse streaming parser, descriptive statistics, interactive numeric histograms.
 - PDF Studio (`/free-tools/pdf`): Visual page thumbnails (`pdfjs-dist`), merge, split, rotate (`pdf-lib`).
 - Diagram Studio (`/free-tools/diagram-studio`): Interactive node/edge engineering & process diagramming (`@xyflow/react`).
+- BI Report Builder (`/free-tools/report-builder`): KPI reports, charts & tables from CSV data with 3 ready templates and JSON/HTML/print export.

@@ -5,14 +5,29 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { isNavActive, type NavPortalPlan } from "./nav-model";
-import { portalCopyOf } from "@/lib/i18n-copy-ar";
+import { portalCopyOf, type PortalCopyExtension } from "@/lib/i18n-copy-ar";
 import { useLocale } from "./locale-provider";
 
 /**
- * Desktop portal menu (Wave UX-2): an accessible disclosure for one
- * commercial pillar. Colors come from static per-portal accent maps so
- * Tailwind can see every class — no dynamic class construction.
+ * Desktop portal menu (Wave UX-2 + S1-Brave IA): an accessible disclosure
+ * for one commercial pillar. Labels/taglines resolve through per-portal key
+ * maps; colors come from static per-portal accent maps so Tailwind can see
+ * every class — no dynamic class construction.
  */
+
+type PortalKey = keyof PortalCopyExtension["portals"];
+
+const PORTAL_LABEL_KEY: Record<NavPortalPlan["id"], PortalKey> = {
+  engineers: "engineers",
+  school: "school",
+  free: "freeTools",
+};
+
+const PORTAL_TAGLINE_KEY: Record<NavPortalPlan["id"], PortalKey> = {
+  engineers: "engineersTagline",
+  school: "schoolTagline",
+  free: "freeToolsTagline",
+};
 
 const PORTAL_ACCENT: Record<
   NavPortalPlan["id"],
@@ -31,6 +46,13 @@ const PORTAL_ACCENT: Record<
     triggerActive: "bg-sector-school-soft text-sector-school-strong",
     itemDot: "bg-sector-school",
     itemHover: "hover:bg-sector-school-soft hover:text-sector-school-strong",
+  },
+  free: {
+    dot: "bg-sector-free",
+    panel: "border-sector-free-border",
+    triggerActive: "bg-sector-free-soft text-sector-free-strong",
+    itemDot: "bg-sector-free",
+    itemHover: "hover:bg-sector-free-soft hover:text-sector-free-strong",
   },
 };
 
@@ -79,7 +101,7 @@ export function PortalMenu({ portal, pathname }: PortalMenuProps) {
         )}
       >
         <span className={cn("h-1.5 w-1.5 rounded-full", accent.dot)} aria-hidden="true" />
-        <span>{ext.portals[portal.id]}</span>
+        <span>{ext.portals[PORTAL_LABEL_KEY[portal.id]]}</span>
         <ChevronDown
           className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")}
           aria-hidden="true"
@@ -88,14 +110,14 @@ export function PortalMenu({ portal, pathname }: PortalMenuProps) {
       {open ? (
         <div
           role="menu"
-          aria-label={ext.portals[portal.id]}
+          aria-label={ext.portals[PORTAL_LABEL_KEY[portal.id]]}
           className={cn(
-            "absolute top-full start-0 z-50 mt-2 w-72 rounded-xl border bg-popover p-2 shadow-lg",
+            "absolute top-full start-0 z-50 mt-2 w-80 rounded-xl border bg-popover p-2 shadow-lg",
             accent.panel,
           )}
         >
           <p className="px-3 pb-2 pt-1 text-xs leading-relaxed text-muted-foreground">
-            {ext.portals[portal.id === "engineers" ? "engineersTagline" : "schoolTagline"]}
+            {ext.portals[PORTAL_TAGLINE_KEY[portal.id]]}
           </p>
           {portal.children.map((child) => (
             <Link

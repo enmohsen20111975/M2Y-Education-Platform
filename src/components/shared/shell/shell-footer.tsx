@@ -8,9 +8,11 @@ import { portalCopyOf, type PortalCopyExtension } from "@/lib/i18n-copy-ar";
 import { cn } from "@/lib/utils";
 
 /**
- * Rich commercial footer (Wave UX-2): four sector columns — engineers &
- * the 7 certifications, high school & labs, free tools, account & support —
- * with logical (start/end) layout so RTL/LTR never misaligns. It contains no
+ * Rich commercial footer (Wave UX-2 + S1-Brave IA): four sector columns —
+ * engineers & the 7 certifications (with pipelines, equations, scientific
+ * workbench, simulators & the 22-course academy), high school & labs (with
+ * the 400+ video academy), the 4 free tools, account & support — with
+ * logical (start/end) layout so RTL/LTR never misaligns. It contains no
  * `/admin` link at all: the admin entry exists ONLY in the SUPER_ADMIN-gated
  * nav (security rule — hiding here is deny-by-default, enforcement is
  * server-side on the /admin routes themselves).
@@ -44,7 +46,11 @@ export function ShellFooter() {
         { portalKey: "certifications", href: "/certifications" },
         { portalKey: "footerCmrp", href: "/certifications/cmrp" },
         { portalKey: "calculators", href: "/engineering" },
+        { portalKey: "pipelines", href: "/engineering/pipelines" },
+        { portalKey: "equations", href: "/engineering/equations" },
+        { portalKey: "scientific", href: "/engineering/scientific" },
         { portalKey: "simulators", href: "/engineering/simulators" },
+        { portalKey: "academy", href: "/engineering/academy" },
       ],
     },
     {
@@ -54,6 +60,7 @@ export function ShellFooter() {
         { portalKey: "curriculum", href: "/school" },
         { portalKey: "footerMath", href: "/school/math" },
         { portalKey: "footerPhysics", href: "/school/physics" },
+        { portalKey: "videos", href: "/school/videos" },
         { portalKey: "labs", href: "/school/labs" },
         { portalKey: "footerFunctionLab", href: "/school/labs/function-plotter" },
         { portalKey: "footerMotionLab", href: "/school/labs/motion-lab" },
@@ -64,9 +71,10 @@ export function ShellFooter() {
       accentDot: "bg-sector-free",
       links: [
         { portalKey: "freeTools", href: "/free-tools" },
-        { portalKey: "footerDataAnalyzer", href: "/free-tools/data-analyzer" },
-        { portalKey: "footerPdfStudio", href: "/free-tools/pdf" },
-        { portalKey: "footerDiagramStudio", href: "/free-tools/diagram-studio" },
+        { portalKey: "dataAnalyzer", href: "/free-tools/data-analyzer" },
+        { portalKey: "pdfStudio", href: "/free-tools/pdf" },
+        { portalKey: "diagramStudio", href: "/free-tools/diagram-studio" },
+        { portalKey: "reportBuilder", href: "/free-tools/report-builder" },
       ],
     },
     {

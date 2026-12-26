@@ -9,9 +9,11 @@ import { getSchoolOverview } from "@/domains/school/core/curriculum-service";
  * Canonical dynamic sitemap — pulls every public route from the platform's
  * canonical registries (Constitution §8: zero duplicated slug lists):
  *  - 7 international certifications (/certifications + /certifications/[slug])
- *  - 20 engineering calculators (/engineering/[slug]) + pipelines + simulators + 5 academy courses
- *  - High school Math & Physics subjects, units & 4 interactive labs
- *  - 3 browser-native free lead-magnet tools
+ *  - 20 engineering calculators (/engineering/[slug]) + pipelines + equations
+ *    + scientific workbench + simulators (electrical/hydraulic/PLC/logic/training)
+ *    + all 22 academy courses
+ *  - High school Math & Physics subjects, units, 4 interactive labs & video academy
+ *  - 4 browser-native free lead-magnet tools
  * Admin/API/dashboard routes are intentionally absent (see robots.ts).
  */
 
@@ -32,9 +34,13 @@ const STATIC_ROUTES: readonly StaticRoute[] = [
   { path: "/engineering/pipelines", priority: 0.9, changeFrequency: "weekly" },
   { path: "/engineering/academy", priority: 0.9, changeFrequency: "weekly" },
   { path: "/engineering/simulators", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/engineering/simulators/electrical", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/engineering/simulators/hydraulic", priority: 0.85, changeFrequency: "weekly" },
   { path: "/engineering/simulators/plc", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/engineering/simulators/logic", priority: 0.85, changeFrequency: "weekly" },
   { path: "/engineering/simulators/training", priority: 0.85, changeFrequency: "weekly" },
   { path: "/school", priority: 0.95, changeFrequency: "weekly" },
+  { path: "/school/videos", priority: 0.9, changeFrequency: "weekly" },
   { path: "/school/labs", priority: 0.85, changeFrequency: "weekly" },
   { path: "/school/labs/function-plotter", priority: 0.8, changeFrequency: "weekly" },
   { path: "/school/labs/motion-lab", priority: 0.8, changeFrequency: "weekly" },
@@ -44,6 +50,7 @@ const STATIC_ROUTES: readonly StaticRoute[] = [
   { path: "/free-tools/data-analyzer", priority: 0.85, changeFrequency: "weekly" },
   { path: "/free-tools/pdf", priority: 0.85, changeFrequency: "weekly" },
   { path: "/free-tools/diagram-studio", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/free-tools/report-builder", priority: 0.85, changeFrequency: "weekly" },
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

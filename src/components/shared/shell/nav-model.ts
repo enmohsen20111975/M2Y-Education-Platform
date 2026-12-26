@@ -1,10 +1,11 @@
 import type { PortalCopyExtension } from "@/lib/i18n-copy-ar";
 
 /**
- * Pure navigation model (Wave UX-2 — Constitution §4: one canonical nav
- * source). No React, no DOM, no fetch: fully unit-testable in node. The
- * NavBar renders from this model, so portal separation and the SUPER_ADMIN
- * gating of `/admin` are enforced in ONE place.
+ * Pure navigation model (Wave UX-2 + Wave S1-Brave IA). Constitution §4: one
+ * canonical nav source. No React, no DOM, no fetch: fully unit-testable in
+ * node. The NavBar, PortalMenu, MobileNavDrawer and ShellFooter all render
+ * from this model, so portal separation and the SUPER_ADMIN gating of
+ * `/admin` are enforced in ONE place.
  */
 
 type PortalKey = keyof PortalCopyExtension["portals"];
@@ -15,7 +16,7 @@ export interface NavDestination {
   href: string;
 }
 
-export type PortalId = "engineers" | "school";
+export type PortalId = "engineers" | "school" | "free";
 
 /** A commercial pillar that opens a small menu of its own destinations. */
 export interface NavPortalPlan {
@@ -26,9 +27,11 @@ export interface NavPortalPlan {
 }
 
 /**
- * The two color-coded commercial pillars. Free tools stay a flat link and
- * `/dashboard` + `/admin` are session-gated — they are NOT part of the
- * always-visible portal data, so `/admin` can never leak by accident.
+ * The three color-coded commercial pillars (Wave S1-Brave IA): every real
+ * platform wing is a first-class destination — the 7 engineer wings, the
+ * 3 high-school wings, and the free-tools hub with all 4 browser-native
+ * tools. `/dashboard` + `/admin` are session-gated — they are NOT part of
+ * the always-visible portal data, so `/admin` can never leak by accident.
  */
 export const NAV_PORTALS: readonly NavPortalPlan[] = [
   {
@@ -37,7 +40,11 @@ export const NAV_PORTALS: readonly NavPortalPlan[] = [
     children: [
       { key: "certifications", href: "/certifications" },
       { key: "calculators", href: "/engineering" },
+      { key: "pipelines", href: "/engineering/pipelines" },
+      { key: "equations", href: "/engineering/equations" },
+      { key: "scientific", href: "/engineering/scientific" },
       { key: "simulators", href: "/engineering/simulators" },
+      { key: "academy", href: "/engineering/academy" },
     ],
   },
   {
@@ -45,7 +52,19 @@ export const NAV_PORTALS: readonly NavPortalPlan[] = [
     href: "/school",
     children: [
       { key: "curriculum", href: "/school" },
+      { key: "videos", href: "/school/videos" },
       { key: "labs", href: "/school/labs" },
+    ],
+  },
+  {
+    id: "free",
+    href: "/free-tools",
+    children: [
+      { key: "freeTools", href: "/free-tools" },
+      { key: "dataAnalyzer", href: "/free-tools/data-analyzer" },
+      { key: "pdfStudio", href: "/free-tools/pdf" },
+      { key: "diagramStudio", href: "/free-tools/diagram-studio" },
+      { key: "reportBuilder", href: "/free-tools/report-builder" },
     ],
   },
 ] as const;

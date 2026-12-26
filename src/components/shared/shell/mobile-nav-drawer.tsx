@@ -5,16 +5,36 @@ import Link from "next/link";
 import { LayoutDashboard, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "./locale-provider";
-import { isNavActive, type PrimaryNavPlan } from "./nav-model";
-import { portalCopyOf } from "@/lib/i18n-copy-ar";
+import { isNavActive, type NavPortalPlan, type PrimaryNavPlan } from "./nav-model";
+import { portalCopyOf, type PortalCopyExtension } from "@/lib/i18n-copy-ar";
 import { cn } from "@/lib/utils";
 
 /**
- * Mobile navigation drawer (Wave UX-2): grouped commercial portals with
- * logical (start/end) layout so RTL/LTR never misaligns, session-gated
- * «لوحتي» entry, and an `/admin` entry that exists ONLY when the nav plan
- * was derived for a SUPER_ADMIN session.
+ * Mobile navigation drawer (Wave UX-2 + S1-Brave IA): grouped commercial
+ * portals with logical (start/end) layout so RTL/LTR never misaligns,
+ * session-gated «لوحتي» entry, and an `/admin` entry that exists ONLY when
+ * the nav plan was derived for a SUPER_ADMIN session.
  */
+
+type PortalKey = keyof PortalCopyExtension["portals"];
+
+const PORTAL_LABEL_KEY: Record<NavPortalPlan["id"], PortalKey> = {
+  engineers: "engineers",
+  school: "school",
+  free: "freeTools",
+};
+
+const PORTAL_TAGLINE_KEY: Record<NavPortalPlan["id"], PortalKey> = {
+  engineers: "engineersTagline",
+  school: "schoolTagline",
+  free: "freeToolsTagline",
+};
+
+const PORTAL_DOT: Record<NavPortalPlan["id"], string> = {
+  engineers: "bg-sector-eng",
+  school: "bg-sector-school",
+  free: "bg-sector-free",
+};
 
 interface MobileNavDrawerProps {
   plan: PrimaryNavPlan;
@@ -68,14 +88,11 @@ export function MobileNavDrawer({
         {plan.portals.map((portal) => (
           <div key={portal.id} className="space-y-1">
             <p className="flex items-center gap-2 px-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-              <span
-                className={cn(
-                  "h-1.5 w-1.5 rounded-full",
-                  portal.id === "engineers" ? "bg-sector-eng" : "bg-sector-school",
-                )}
-                aria-hidden="true"
-              />
-              {ext.portals[portal.id]}
+              <span className={cn("h-1.5 w-1.5 rounded-full", PORTAL_DOT[portal.id])} aria-hidden="true" />
+              {ext.portals[PORTAL_LABEL_KEY[portal.id]]}
+            </p>
+            <p className="px-3 pb-1 text-xs text-muted-foreground">
+              {ext.portals[PORTAL_TAGLINE_KEY[portal.id]]}
             </p>
             {portal.children.map((child) => (
               <Link key={child.href} href={child.href} className={drawerLink(child.href)} onClick={onClose}>
@@ -84,16 +101,6 @@ export function MobileNavDrawer({
             ))}
           </div>
         ))}
-        <div className="space-y-1">
-          <p className="flex items-center gap-2 px-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-sector-free" aria-hidden="true" />
-            {ext.portals.freeTools}
-          </p>
-          <p className="px-3 pb-1 text-xs text-muted-foreground">{ext.portals.freeToolsTagline}</p>
-          <Link href={plan.freeTools.href} className={drawerLink(plan.freeTools.href)} onClick={onClose}>
-            {ext.portals.freeTools}
-          </Link>
-        </div>
         {plan.showDashboard ? (
           <Link href="/dashboard" className={drawerLink("/dashboard")} onClick={onClose}>
             <LayoutDashboard className="me-1.5 inline h-4 w-4 align-text-bottom" aria-hidden="true" />

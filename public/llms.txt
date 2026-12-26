@@ -1,6 +1,6 @@
 # M2Y Education Platform — منصة M2Y التعليمية والهندسية
 
-> Arabic-first, bilingual (Arabic/English) commercial education and engineering platform by M2Y Developers (`https://smarteducation.sbs` / `https://m2y.net`). Combines 7 international professional certifications, 20 industrial engineering calculators, chained engineering pipelines, PLC/Electrical/Hydraulic simulators, 5 engineering foundation courses, complete Egyptian High School (Thanaweya Amma) Math & Physics curricula with interactive labs, and 100% browser-native free tools.
+> Arabic-first, bilingual (Arabic/English) commercial education and engineering platform by M2Y Developers (`https://smarteducation.sbs` / `https://m2y.net`). Combines 7 international professional certifications, 20 industrial engineering calculators, chained engineering pipelines & IEC/NEC tables, a 298-equation interactive encyclopedia, a scientific & chemistry workbench, industrial simulators (Electrical, Hydraulic, PLC, Digital Logic), a 22-course Engineering Foundation Academy, complete Egyptian High School (Thanaweya Amma) Math & Physics curricula with a 400+ video academy and interactive labs, and 4 100% browser-native free tools.
 
 ## Primary Portals
 
@@ -16,16 +16,20 @@
 - [Engineering Tools, Pipelines & Simulators](https://smarteducation.sbs/engineering):
   - 20 industrial calculators (Electrical, Mechanical, Hydraulic, HVAC, Civil) with downloadable Pro PDF Engineering Reports.
   - [Chained Engineering Pipelines & IEC/NEC Tables](https://smarteducation.sbs/engineering/pipelines): Multi-step chained workflows + standard cable & motor lookup tables.
-  - [Engineering Simulators](https://smarteducation.sbs/engineering/simulators): Electrical DC MNA, Hydraulic Newton-Raphson, [PLC & Ladder Logic + Oscilloscope](https://smarteducation.sbs/engineering/simulators/plc), and [Hydraulic/PLC Training Lab](https://smarteducation.sbs/engineering/simulators/training).
-  - [Engineering Foundation Academy](https://smarteducation.sbs/engineering/academy): Thermodynamics, Hydraulics & Hydrology, Electrical Circuits, Digital Logic Design, and Engineering Chemistry.
+  - [298-Equation Interactive Encyclopedia](https://smarteducation.sbs/engineering/equations): Searchable & solvable engineering equations across electrical, mechanical, civil, chemical, and mathematical disciplines with a safe expression engine.
+  - [Scientific & Chemistry Workbench](https://smarteducation.sbs/engineering/scientific): Scientific calculator, unit converter, physical constants, and an interactive chemistry lab.
+  - [Engineering Simulators](https://smarteducation.sbs/engineering/simulators): [Electrical DC MNA](https://smarteducation.sbs/engineering/simulators/electrical), [Hydraulic Newton-Raphson](https://smarteducation.sbs/engineering/simulators/hydraulic), [PLC & Ladder Logic + Oscilloscope](https://smarteducation.sbs/engineering/simulators/plc), [Digital Logic Gates](https://smarteducation.sbs/engineering/simulators/logic), and the [Hydraulic/PLC Training Lab](https://smarteducation.sbs/engineering/simulators/training).
+  - [Engineering Foundation Academy (22 University-Grade Courses)](https://smarteducation.sbs/engineering/academy): Thermodynamics, Fluid Mechanics, Hydraulics & Hydrology, Electrical Circuits, Digital Logic Design, Engineering Chemistry, Control Systems, Electronics, Heat Transfer, Machine Design, Mechanics of Materials, Structural Analysis, and more.
 - [High School Science — الثانوية العامة (علمي رياضة وعلوم)](https://smarteducation.sbs/school):
   - [Mathematics](https://smarteducation.sbs/school/math): Pure & Applied Math (Algebra & Solid Geometry, Calculus, Statics & Dynamics, Statistics).
   - [Physics](https://smarteducation.sbs/school/physics): All 8 official Thanaweya Amma chapters (Electricity & Kirchhoff, Magnetism, Electromagnetic Induction, AC RLC Circuits, Modern Physics).
+  - [Video Academy (400+ Videos)](https://smarteducation.sbs/school/videos): YouTube-based lesson library with Grade 10/11 official curriculum maps (31 books / 506 units / 498 lessons) and 12 quick quizzes.
   - [Interactive Labs](https://smarteducation.sbs/school/labs): Mafs Function Plotter, Matter.js 2D Physics Motion Lab, Chapter Simulations & Infographics, and Step-by-Step Matrix Solver.
-- [Free Browser-Native Tools (Lead Magnets)](https://smarteducation.sbs/free-tools):
+- [Free Browser-Native Tools (4 Lead Magnets)](https://smarteducation.sbs/free-tools):
   - [CSV Data Analyzer](https://smarteducation.sbs/free-tools/data-analyzer): Streaming PapaParse CSV statistics & numeric histograms (100% client-side).
   - [PDF Studio](https://smarteducation.sbs/free-tools/pdf): Visual PDF page thumbnails (`pdfjs-dist`), merge, split & rotate (`pdf-lib`, 100% client-side).
   - [Diagram Studio](https://smarteducation.sbs/free-tools/diagram-studio): Interactive engineering & flowchart builder (`@xyflow/react`).
+  - [BI Report Builder](https://smarteducation.sbs/free-tools/report-builder): KPI reports, charts & tables from CSV data with ready templates and JSON/HTML/print export.
 
 ## Extended Reference
 

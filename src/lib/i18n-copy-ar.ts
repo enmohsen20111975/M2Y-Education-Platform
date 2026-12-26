@@ -22,9 +22,18 @@ export interface PortalCopyExtension {
     signedInAs: string;
     certifications: string;
     calculators: string;
+    pipelines: string;
+    equations: string;
+    scientific: string;
     simulators: string;
+    academy: string;
     curriculum: string;
+    videos: string;
     labs: string;
+    dataAnalyzer: string;
+    pdfStudio: string;
+    diagramStudio: string;
+    reportBuilder: string;
     footerEngineers: string;
     footerSchool: string;
     footerFreeTools: string;
@@ -36,9 +45,6 @@ export interface PortalCopyExtension {
     footerPhysics: string;
     footerFunctionLab: string;
     footerMotionLab: string;
-    footerDataAnalyzer: string;
-    footerPdfStudio: string;
-    footerDiagramStudio: string;
   };
 }
 
@@ -225,7 +231,7 @@ export const COPY_AR: ExtendedPlatformCopy = {
     hubBadge: "مجاني 100% — يعمل داخل متصفحك",
     hubTitle: "الأدوات المجانية",
     hubSubtitle:
-      "أدوات فورية لا تحتاج حساباً ولا رفع ملفات لأي سيرفر: محلل بيانات CSV، استوديو PDF، واستوديو مخططات هندسية — كلها خطوة أولى نحو الأدوات الاحترافية المدفوعة.",
+      "أدوات فورية لا تحتاج حساباً ولا رفع ملفات لأي سيرفر: محلل بيانات CSV، استوديو PDF، استوديو مخططات هندسية، ومنشئ تقارير BI — كلها خطوة أولى نحو الأدوات الاحترافية المدفوعة.",
     toolsHeading: "اختر أداة للبدء",
     openTool: "افتح الأداة",
     backToHub: "رجوع إلى الأدوات المجانية",
@@ -317,33 +323,39 @@ export const COPY_AR: ExtendedPlatformCopy = {
     menu: "القائمة",
     closeMenu: "إغلاق القائمة",
     engineers: "بوابة المهندسين والشهادات",
-    engineersTagline: "شهادات دولية معتمدة وحاسبات مرجعية ومحاكيات حية",
+    engineersTagline: "شهادات دولية وحاسبات ومعادلات ومحاكيات وأكاديمية بـ 22 مقرراً",
     school: "بوابة الثانوية العامة",
-    schoolTagline: "رياضيات وفيزياء بأسلوب المدرس المحترف مع مختبرات تفاعلية",
+    schoolTagline: "رياضيات وفيزياء بأسلوب المدرس المحترف مع أكاديمية فيديو ومختبرات تفاعلية",
     freeTools: "الأدوات المجانية",
-    freeToolsTagline: "ثلاث أدوات احترافية تعمل بالكامل داخل متصفحك — بدون تسجيل",
+    freeToolsTagline: "أربع أدوات احترافية تعمل بالكامل داخل متصفحك — بدون تسجيل",
     myDashboard: "لوحتي",
     adminPanel: "لوحة الإدارة",
     signedInAs: "مسجّل باسم",
-    certifications: "الشهادات الدولية الـ 7",
-    calculators: "الحاسبات الهندسية المرجعية",
-    simulators: "المحاكيات الفيزيائية الحية",
+    certifications: "الشهادات الدولية (7 مسارات)",
+    calculators: "الحاسبات الهندسية (20 أداة)",
+    pipelines: "خطوط الحساب وجداول IEC/NEC",
+    equations: "موسوعة المعادلات (298 معادلة)",
+    scientific: "المنصة العلمية والكيمياء",
+    simulators: "المحاكيات الصناعية التفاعلية",
+    academy: "أكاديمية الأسس (22 مقرراً)",
     curriculum: "منهج الرياضيات والفيزياء",
-    labs: "مختبر الدوال والحركة التفاعلي",
+    videos: "أكاديمية الفيديو (400+ فيديو)",
+    labs: "المختبرات والمحاكاة التفاعلية",
     footerEngineers: "مسار المهندسين والشهادات الـ 7",
     footerSchool: "مسار الثانوية والمختبرات",
     footerFreeTools: "الأدوات المجانية",
     footerAccount: "الحساب والدعم",
-    footerTagline: "بوابتان واضحتان للمهندسين وطلاب الثانوية — علم موثق وأدوات حية وصفر بيانات وهمية.",
+    footerTagline: "بوابات واضحة للمهندسين وطلاب الثانوية والأدوات المجانية — علم موثق وأدوات حية وصفر بيانات وهمية.",
     footerNote: "كل المحتوى والأدوات تعمل وفق الدستور المعماري المعتمد، وحالات نقص البيانات تُعرض بصراحة كاملة.",
     footerCmrp: "شهادة CMRP",
     footerMath: "الرياضيات",
     footerPhysics: "الفيزياء",
     footerFunctionLab: "مختبر الدوال التفاعلي",
     footerMotionLab: "مختبر الحركة التفاعلي",
-    footerDataAnalyzer: "محلل البيانات",
-    footerPdfStudio: "استوديو PDF",
-    footerDiagramStudio: "استوديو المخططات",
+    dataAnalyzer: "محلل البيانات",
+    pdfStudio: "استوديو PDF",
+    diagramStudio: "استوديو المخططات",
+    reportBuilder: "منشئ تقارير BI",
   },
   footer: "M2Y Education Platform — بنية معمارية موحدة وفق الدستور المعتمد",
 };
